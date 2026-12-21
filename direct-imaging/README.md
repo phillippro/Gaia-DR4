@@ -6,7 +6,41 @@
 
 二分求解开普勒方程，将轨道旋转并投影为角距。工作角范围内的极限星等差取 limit 加 slope 乘角距与内工作角之比的十进制对数。
 
-## 从零开始
+
+## 真实观测数据
+
+[下载脚本](download.py) · [共用程序及缓存说明](../DATA.md) · [实测接口复验](../VALIDATION.md)
+
+**可显式运行情景分析，正式模型需补充数据。** NASA PS 中轨道参数完整且视差为正的默认解，按显式 DR4 ID 下载对应源表。
+
+保留本目录的上一级 archive.py，先在本课题目录安装 requirements.txt。命令中的 observed 是本地数据目录。
+
+~~~bash
+python -m pip install -r requirements.txt
+python download.py --out observed
+~~~
+
+orbits.csv 把周期化为儒略年、近心时刻化为十进制年。情景运行使用 --year 2028、星等差 12、内外工作角 100 和 700 mas、内边界极限 10 等、斜率 5 等每十倍角距。
+
+本次 233 个名义轨道，每目标单样本只给 0 或 1。不能将其解释成后验探测率。需要概率时，应按 README 直接提供多组联合轨道样本并采用仪器实测曲线。
+
+**补充输入**　instrument_template.csv 以 target 关联，填 year、dm、iwa、owa、limit、slope。可为每个目标提供多个观测日期。 将填好的表另存为 calibration.csv。模板在 observed 下，脚本每次运行可能重写空模板，请勿直接编辑原模板。补充表只用于本地拼接。
+
+~~~bash
+python download.py --stage prepare --extra calibration.csv --out observed
+python analysis.py --input observed/input.csv --out real_fit
+~~~
+
+若暂时没有校准表，可以显式使用上文的假设做灵敏度练习。不要将情景输出当作完整观测约束。
+
+~~~bash
+python download.py --stage prepare --scenario --out observed
+python analysis.py --input observed/scenario.csv --out conditional_fit
+~~~
+
+用 --offline 从已下载的原始缓存回放整个流程；用 --stage prepare 只读取已整理的 CSV。两者都无需网络。更换样本或参数时请换输出目录，避免沿用旧表。下方原有示例和 PDF 讲解模拟实验。
+
+## 离线模拟与安装
 
 以下命令在本课题目录执行。推荐 Python 3.11。示例无需连接观测档案，安装依赖时需要软件源。
 

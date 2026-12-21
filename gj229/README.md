@@ -6,7 +6,34 @@
 
 光心相对质心的位移为内轨道向量乘以次星光通量份额与质量份额之差 k。在 −0.8 到 0.8 扫描 k，每点重拟合位置、斜率和二阶项。
 
-## 从零开始
+
+## 真实观测数据
+
+[下载脚本](download.py) · [共用程序及缓存说明](../DATA.md) · [实测接口复验](../VALIDATION.md)
+
+**自动输出诊断表，完整模型需补充数据。** Gaia DR4 主星 2940856402123426176，DR3 邻域、Hipparcos-2 HIP 29295，以及 [Brandt 等预印本表 1](https://arxiv.org/abs/1910.01652)。
+
+保留本目录的上一级 archive.py，先在本课题目录安装 requirements.txt。命令中的 observed 是本地数据目录。
+
+~~~bash
+python -m pip install -r requirements.txt
+python download.py --out observed
+~~~
+
+hst.csv 为自动抽取的 6 个 HST WFPC2 历元，东向为分离乘位置角正弦，北向为分离乘余弦。hst_curve.csv 给出两轴二次趋势残差。al_periods.csv 是主星 10 至 15 天诊断，不是 B 内轨道测量。本次主星有 213 个有效过境，DR4 主表视差缺失。
+
+预印本与最终刊表可能有修订，尤其要核对首历元和导星系统误差。A 的 AL 不能顶替 B 的光心。内轨道模板必须有相位、投影方向和波段信息。
+
+**补充输入**　relative_template.csv 按 HST 的 year、east、errE 对应 year、offset、err。另填同一时刻 Bb 相对 Ba 的有符号东向分离 inner（mas）；北向另跑。 将填好的表另存为 calibration.csv。模板在 observed 下，脚本每次运行可能重写空模板，请勿直接编辑原模板。补充表只用于本地拼接。
+
+~~~bash
+python download.py --stage prepare --extra calibration.csv --out observed
+python analysis.py --input observed/input.csv --out real_fit
+~~~
+
+用 --offline 从已下载的原始缓存回放整个流程；用 --stage prepare 只读取已整理的 CSV。两者都无需网络。更换样本或参数时请换输出目录，避免沿用旧表。下方原有示例和 PDF 讲解模拟实验。
+
+## 离线模拟与安装
 
 以下命令在本课题目录执行。推荐 Python 3.11。示例无需连接观测档案，安装依赖时需要软件源。
 

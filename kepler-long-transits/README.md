@@ -6,7 +6,41 @@
 
 将中心间隔除以每个候选整数。采用圆轨道、小行星半径和短时长近似预测持续时间。固定质量与距离，令天测振幅正比于周期的三分之二次方。
 
-## 从零开始
+
+## 真实观测数据
+
+[下载脚本](download.py) · [共用程序及缓存说明](../DATA.md) · [实测接口复验](../VALIDATION.md)
+
+**可显式运行情景分析，正式模型需补充数据。** NASA cumulative 中轨道周期超过 100 天的已确认 KOI、[Holczer 等表 3](https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/ApJS/225/9/table3)，另查前三个 KOI 的 Gaia DR4 视场。
+
+保留本目录的上一级 archive.py，先在本课题目录安装 requirements.txt。命令中的 observed 是本地数据目录。
+
+~~~bash
+python -m pip install -r requirements.txt
+python download.py --out observed
+~~~
+
+将 tn 加 2454900 和 O−C 分钟除以 1440，还原中心时刻。剔除 Out 或 Over 非零的事件。295187 条计时记录与 KOI 合并后得到 122 组。pairs.csv 保留实际计时数，使用首末两次做回测，不声称只观测到两次。
+
+情景分析将天测项设为零，仅测试时长；取 1 至 20 个整数周期，默认从 2028.0 起预报。应将真实中间凌星与缺测窗口用于排除别名。
+
+**补充输入**　amplitude_template.csv 用 koi 如 K00490.02 关联，填 alpha1、alpha_obs、err_mas。三项均为 mas；须区分物理模型与独立天测测量。 将填好的表另存为 calibration.csv。模板在 observed 下，脚本每次运行可能重写空模板，请勿直接编辑原模板。补充表只用于本地拼接。
+
+~~~bash
+python download.py --stage prepare --extra calibration.csv --out observed
+python analysis.py --input observed/input.csv --out real_fit
+~~~
+
+若暂时没有校准表，可以显式使用上文的假设做灵敏度练习。不要将情景输出当作完整观测约束。
+
+~~~bash
+python download.py --stage prepare --scenario --out observed
+python analysis.py --input observed/scenario.csv --out conditional_fit
+~~~
+
+用 --offline 从已下载的原始缓存回放整个流程；用 --stage prepare 只读取已整理的 CSV。两者都无需网络。更换样本或参数时请换输出目录，避免沿用旧表。下方原有示例和 PDF 讲解模拟实验。
+
+## 离线模拟与安装
 
 以下命令在本课题目录执行。推荐 Python 3.11。示例无需连接观测档案，安装依赖时需要软件源。
 

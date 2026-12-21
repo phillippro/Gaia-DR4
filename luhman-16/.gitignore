@@ -5,3 +5,8 @@ demo/
 replay/
 trial*/
 observations.csv
+observed/
+real_fit/
+conditional_fit/
+local_gold/
+calibration.csv

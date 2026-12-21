@@ -6,7 +6,41 @@
 
 沿切平面线性传播差分位置，赤经方向需含 cos δ。计算终点距离及标准化距离。将中心沿 10 角秒环错开 12 次，记录每对落入三倍误差圆的比例。
 
-## 从零开始
+
+## 真实观测数据
+
+[下载脚本](download.py) · [共用程序及缓存说明](../DATA.md) · [实测接口复验](../VALIDATION.md)
+
+**可显式运行情景分析，正式模型需补充数据。** [ATNF PSRCAT](https://www.atnf.csiro.au/research/pulsar/psrcat/downloads/) 中含 RAJ、DECJ、POSEPOCH、PMRA、PMDEC 的记录。对前 5 颗查询 Gaia DR4，各视场半径为 30 角秒加自行传播余量。
+
+保留本目录的上一级 archive.py，先在本课题目录安装 requirements.txt。命令中的 observed 是本地数据目录。
+
+~~~bash
+python -m pip install -r requirements.txt
+python download.py --out observed
+~~~
+
+pulsars.csv 列出可用脉冲星，candidates.csv 保留 pid 和完整 DR4 source_id。Gaia 坐标已在目标历元，代码只传播射电源。情景误差统一设为 0.3 角秒。
+
+三倍误差只作筛查。需把射电位置、自行、视差、参考架和 Gaia 误差传播到共同历元。错位率不能当成后验匹配概率。
+
+**补充输入**　errors_template.csv 按 pid 和 source_id 逐对填 err（角秒），长整数须以文本保存。 将填好的表另存为 calibration.csv。模板在 observed 下，脚本每次运行可能重写空模板，请勿直接编辑原模板。补充表只用于本地拼接。
+
+~~~bash
+python download.py --stage prepare --extra calibration.csv --out observed
+python analysis.py --input observed/input.csv --out real_fit
+~~~
+
+若暂时没有校准表，可以显式使用上文的假设做灵敏度练习。不要将情景输出当作完整观测约束。
+
+~~~bash
+python download.py --stage prepare --scenario --out observed
+python analysis.py --input observed/scenario.csv --out conditional_fit
+~~~
+
+用 --offline 从已下载的原始缓存回放整个流程；用 --stage prepare 只读取已整理的 CSV。两者都无需网络。更换样本或参数时请换输出目录，避免沿用旧表。下方原有示例和 PDF 讲解模拟实验。
+
+## 离线模拟与安装
 
 以下命令在本课题目录执行。推荐 Python 3.11。示例无需连接观测档案，安装依赖时需要软件源。
 

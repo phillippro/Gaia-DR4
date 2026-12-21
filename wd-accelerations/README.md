@@ -6,7 +6,34 @@
 
 两分量各有位置与线性项，二阶项方向相反且按质量比约束。只给白矮星加一组正余弦，在 2 至 80 年对数网格上扫描。
 
-## 从零开始
+
+## 真实观测数据
+
+[下载脚本](download.py) · [共用程序及缓存说明](../DATA.md) · [实测接口复验](../VALIDATION.md)
+
+**自动输出诊断表，完整模型需补充数据。** Gaia DR4 nss_acceleration_astro 与 gaia_source 联表，视差大于 10 mas，BP−RP 小于 1，绝对 G 大于 10+3(BP−RP)。
+
+保留本目录的上一级 archive.py，先在本课题目录安装 requirements.txt。命令中的 observed 是本地数据目录。
+
+~~~bash
+python -m pip install -r requirements.txt
+python download.py --out observed
+~~~
+
+wd_rank.csv 按显著性排序，输出加速度模长。首次取回 24 个颜色星等候选，默认只下载原始返回首行的天测与邻域。al_periods.csv 是单星投影周期扫描。可用 --pair WD_ID REF_ID --ratio 1.5 另行下载指定两源并生成 pair_al.csv 和 pair_scan.csv，质量比须替换为实际参考星质量除以白矮星质量。
+
+颜色切割不能确认白矮星身份。配对模式要求至少 15 个共同过境，按反向加速度约束两星，须核对病态矩阵与长期退化。未自动拼入历史位置。
+
+**补充输入**　wide_template.csv 供历史固定轴联合分析，需要 year、wd、ref、errW、errR、ratio；使用 --pair 时独立运行，无需该表。 将填好的表另存为 calibration.csv。模板在 observed 下，脚本每次运行可能重写空模板，请勿直接编辑原模板。补充表只用于本地拼接。
+
+~~~bash
+python download.py --stage prepare --extra calibration.csv --out observed
+python analysis.py --input observed/input.csv --out real_fit
+~~~
+
+用 --offline 从已下载的原始缓存回放整个流程；用 --stage prepare 只读取已整理的 CSV。两者都无需网络。更换样本或参数时请换输出目录，避免沿用旧表。下方原有示例和 PDF 讲解模拟实验。
+
+## 离线模拟与安装
 
 以下命令在本课题目录执行。推荐 Python 3.11。示例无需连接观测档案，安装依赖时需要软件源。
 

@@ -6,7 +6,31 @@
 
 以 A−B 消除共同平移。各仪器设独立零点，拟合线性漂移。用 95% 窄高斯和 5% 十倍宽高斯迭代加权，再固定权重逐周期加入正余弦项。
 
-## 从零开始
+
+## 真实观测数据
+
+[下载脚本](download.py) · [共用程序及缓存说明](../DATA.md) · [实测接口复验](../VALIDATION.md)
+
+**可直接运行 input.csv 先导拟合。** Gaia DR4 两分量 5353626573566855040、5353626573563200384。按 source_id 获取星表和两套逐 CCD 天测。
+
+保留本目录的上一级 archive.py，先在本课题目录安装 requirements.txt。命令中的 observed 是本地数据目录。
+
+~~~bash
+python -m pip install -r requirements.txt
+python download.py --out observed
+~~~
+
+paired.csv 仅保留时间相差不超过 30 秒、扫描角差小于 0.05 度的唯一配对。本次得到 83 对。al_periods.csv 投影双轴轨道到逐次扫描方向，扫描 100 至 400 天。input.csv 则提供分别去趋势的差分先导实验，inst=0 仅代表 Gaia。
+
+不能将单轴脚本的峰当作轨道确认。先查看两分量的 used 数量、混光与过境异常，复核 214 天附近的窗口函数。HST 精测位置未自动获取，联合时需另做参考架和扫描方向变换。
+
+~~~bash
+python analysis.py --input observed/input.csv --out real_fit
+~~~
+
+用 --offline 从已下载的原始缓存回放整个流程；用 --stage prepare 只读取已整理的 CSV。两者都无需网络。更换样本或参数时请换输出目录，避免沿用旧表。下方原有示例和 PDF 讲解模拟实验。
+
+## 离线模拟与安装
 
 以下命令在本课题目录执行。推荐 Python 3.11。示例无需连接观测档案，安装依赖时需要软件源。
 

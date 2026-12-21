@@ -6,7 +6,31 @@
 
 以牛顿法求偏近点角，在 e=0 至 0.85 上逐点拟合速度半振幅和仪器零点。分别加入或移除线性活动项，依次去掉每台仪器。
 
-## 从零开始
+
+## 真实观测数据
+
+[下载脚本](download.py) · [共用程序及缓存说明](../DATA.md) · [实测接口复验](../VALIDATION.md)
+
+**可直接运行 input.csv 先导拟合。** Gaia DR4 5164707970261890560、[California Legacy Survey 表 6](https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/ApJS/255/8/table6) 的 CPS 22049、NASA PS 的 eps Eri b 轨道文献行。
+
+保留本目录的上一级 archive.py，先在本课题目录安装 requirements.txt。命令中的 observed 是本地数据目录。
+
+~~~bash
+python -m pip install -r requirements.txt
+python download.py --out observed
+~~~
+
+rv_all.csv 保留有效误差的全部 RV，rv_all_profile.csv 对各仪器拟合独立零点。原始 1080 行中仅 169 行有正 SVal，input.csv 用这部分做活动对照。本次仅剩 j 一台仪器，不能做留一仪器验证。ephemeris_used.csv 保存近心时刻数值最大的完整星历。
+
+该选法不代表最新或最优文献。若 signed_K 为负，核对恒星与行星近心点幅角是否相差 180 度。天测与 RV 分开整理，尚未联合采样。
+
+~~~bash
+python analysis.py --input observed/input.csv --out real_fit
+~~~
+
+用 --offline 从已下载的原始缓存回放整个流程；用 --stage prepare 只读取已整理的 CSV。两者都无需网络。更换样本或参数时请换输出目录，避免沿用旧表。下方原有示例和 PDF 讲解模拟实验。
+
+## 离线模拟与安装
 
 以下命令在本课题目录执行。推荐 Python 3.11。示例无需连接观测档案，安装依赖时需要软件源。
 

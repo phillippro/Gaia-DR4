@@ -6,7 +6,41 @@
 
 扣除透视项，以 29.785 乘总质量与间距之比的平方根归一化速度。按 1000、5000、10000 au 分箱，对中位数做 500 次双星级自助抽样。
 
-## 从零开始
+
+## 真实观测数据
+
+[下载脚本](download.py) · [共用程序及缓存说明](../DATA.md) · [实测接口复验](../VALIDATION.md)
+
+**可显式运行情景分析，正式模型需补充数据。** [El-Badry 等双星目录](https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/MNRAS/506/2269/catalog)，默认前 50 对；前 3 对另取 Gaia DR4 视场。
+
+保留本目录的上一级 archive.py，先在本课题目录安装 requirements.txt。命令中的 observed 是本地数据目录。
+
+~~~bash
+python -m pip install -r requirements.txt
+python download.py --out observed
+~~~
+
+kinematics.csv 以 EDR3 自行差及平均视差换算 km/s。dr4_candidates.csv 将 EDR3 坐标按自行传播到候选历元，保留一角秒内的所有关联。R 大于 0.01 标为污染风险。
+
+默认分析未将 EDR3 速度替换成 DR4。人工确认成对的唯一身份、视差和速度，再做独立重算。情景模式假定总质量 1.4 太阳质量、透视项均为零，不能据此检验 MOND。
+
+**补充输入**　corrections_template.csv 用 kinematics.csv 的 row（从零起）关联，给出 msun、perspE、perspN，速度方向为第二颗减第一颗。 将填好的表另存为 calibration.csv。模板在 observed 下，脚本每次运行可能重写空模板，请勿直接编辑原模板。补充表只用于本地拼接。
+
+~~~bash
+python download.py --stage prepare --extra calibration.csv --out observed
+python analysis.py --input observed/input.csv --out real_fit
+~~~
+
+若暂时没有校准表，可以显式使用上文的假设做灵敏度练习。不要将情景输出当作完整观测约束。
+
+~~~bash
+python download.py --stage prepare --scenario --out observed
+python analysis.py --input observed/scenario.csv --out conditional_fit
+~~~
+
+用 --offline 从已下载的原始缓存回放整个流程；用 --stage prepare 只读取已整理的 CSV。两者都无需网络。更换样本或参数时请换输出目录，避免沿用旧表。下方原有示例和 PDF 讲解模拟实验。
+
+## 离线模拟与安装
 
 以下命令在本课题目录执行。推荐 Python 3.11。示例无需连接观测档案，安装依赖时需要软件源。
 
