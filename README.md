@@ -2,6 +2,12 @@
 
 共 **46 个课题**，每个目录均提供代码和说明。点击目录名查看各课题的使用说明。代码包含先导分析、模拟和后随观测工具。各项目的观测数据、运行环境及验证程度不同，解读结果前请核对相应说明。
 
+## 学生如何开始
+
+46 个课题均可从下表进入报告。新增的 21 份中文研究简报按原分析记录整理，说明数据、对照实验和验收标准。历史数值没有在本次更新中重新测定。另有 9 项在原报告旁补充复验任务。完整观测和受限输入需按项目说明准备。
+
+推荐从 [τ Ceti 复验说明](tau-ceti/) 和 [近周年信号研究简报](tau-ceti/study.pdf) 开始。先运行离线自检，再比较 CCD 权重、视差简并和逐组删除的影响。涉及真实档案的 12 个实践课题另见[数据指南](DATA.md)。
+
 ## 已有代码与报告
 
 | 课题 | 研究问题与方法 | 报告 |
@@ -17,50 +23,50 @@
 | 课题目录 | 研究内容 | 材料 |
 |---|---|---|
 | [hat-p-7](hat-p-7/) | HAT-P-7 的伴星轨道与热木星迁移实验 | [报告](hat-p-7/hat-p-7-cascade/postdoc/HAT-P-7_Postdoc_EN.pdf) |
-| [hd20794](hd20794/) | HD 20794 的冷行星质量、倾角及外伴星约束 | 代码 |
+| [hd20794](hd20794/) | HD 20794 的冷行星质量、倾角及外伴星约束 | [中文研究简报](hd20794/study.pdf) · [复验说明](hd20794/) |
 | [hd41004](hd41004/) | HD 41004 的双星混光、图像拟合和行星信号恢复 | [报告](hd41004/HD41004-Gaia-DR4/HD41004_Gaia_DR4_Student.pdf) |
-| [hd4113](hd4113/) | HD 4113 的轨道拟合与独立视向速度输入 | 代码 |
+| [hd4113](hd4113/) | HD 4113 的轨道拟合与独立视向速度输入 | [中文研究简报](hd4113/study.pdf) · [复验说明](hd4113/) |
 | [ltt1445](ltt1445/) | LTT 1445 三星系统的相对天测与轨道分析 | [报告](ltt1445/ltt1445-gaia-dr4/docs/Gaia_DR4_HST_JWST_LTT1445_CN.pdf) |
 | [pi-men](pi-men/) | π Mensae 的视向速度与天测联合轨道拟合 | [报告](pi-men/pi-men-gaia-dr4/Pi_Men_Gaia_DR4_Student_Guide.pdf) · [报告2](pi-men/pi-men-gaia-dr4/reference/Pi_Men_Joint_Fit.pdf) |
-| [proxima](proxima/) | 比邻星 c 的参考星校准及视向速度检验 | 代码 |
+| [proxima](proxima/) | 比邻星 c 的参考星校准及视向速度检验 | [中文研究简报](proxima/study.pdf) · [复验说明](proxima/) |
 | [sirius](sirius/) | 天狼星 AB 的多任务天测轨道 | [报告](sirius/Sirius-AB/docs/Sirius_AB_HST_CN.pdf) |
-| [tau-ceti](tau-ceti/) | τ Ceti 周围参考星的天测系统误差检验 | 代码 |
-| [transit-followup](transit-followup/) | 利用轨道后验样本筛选凌星后随目标 | 代码 |
-| [v3101-cyg](v3101-cyg/) | V3101 Cyg 双星轨道联合分析 | 代码 |
-| [brown-dwarfs](brown-dwarfs/) | 已分辨褐矮星的伴星候选筛选与假阳性检查 | 代码 |
+| [τ Ceti · HD 10700](tau-ceti/) | τ Ceti 周围参考星的天测系统误差检验 | [中文研究简报](tau-ceti/study.pdf) · [复验说明](tau-ceti/) |
+| [transit-followup](transit-followup/) | 利用轨道后验样本筛选凌星后随目标 | [中文研究简报](transit-followup/study.pdf) · [复验说明](transit-followup/) |
+| [v3101-cyg](v3101-cyg/) | V3101 Cyg 双星轨道联合分析 | [中文研究简报](v3101-cyg/study.pdf) · [复验说明](v3101-cyg/) |
+| [brown-dwarfs](brown-dwarfs/) | 已分辨褐矮星的伴星候选筛选与假阳性检查 | [中文研究简报](brown-dwarfs/study.pdf) · [复验说明](brown-dwarfs/) |
 
 ## 白矮星、黑洞与致密伴星
 
 | 课题目录 | 研究内容 | 材料 |
 |---|---|---|
-| [g3425](g3425/) | G3425 隐藏内双星的光谱搜索、轨道约束和注入恢复 | 代码 |
+| [g3425](g3425/) | G3425 隐藏内双星的光谱搜索、轨道约束和注入恢复 | [中文研究简报](g3425/study.pdf) · [复验说明](g3425/) |
 | [gaia-bh4](gaia-bh4/) | Gaia BH4 的 TESS 光变与天测轨道分析 | [报告](gaia-bh4/Gaia-BH4/docs/BH4_TESS_Gaia_CN.pdf) · [报告2](gaia-bh4/Gaia-BH4/docs/Gaia_BH_1PN_CN.pdf) · [报告3](gaia-bh4/Gaia-BH4/docs/Gaia_BH_Relativity_CN.pdf) |
-| [black-hole-relativity](black-hole-relativity/) | 黑洞双星的相对论轨道效应及注入实验 | 代码 |
+| [black-hole-relativity](black-hole-relativity/) | 黑洞双星的相对论轨道效应及注入实验 | [中文研究简报](black-hole-relativity/study.pdf) · [复验说明](black-hole-relativity/) |
 | [gd133](gd133/) | GD 133 的白矮星脉动计时与伴星灵敏度 | [报告](gd133/docs/GD133_Injection_CN.pdf) |
-| [gd66](gd66/) | GD 66 的脉动时延与天测行星检验 | 代码 |
-| [pulsators](pulsators/) | 适合脉动计时研究的恒星样本筛选 | 代码 |
+| [gd66](gd66/) | GD 66 的脉动时延与天测行星检验 | [中文研究简报](gd66/study.pdf) · [复验说明](gd66/) |
+| [pulsators](pulsators/) | 适合脉动计时研究的恒星样本筛选 | [中文研究简报](pulsators/study.pdf) · [复验说明](pulsators/) |
 | [wd-transits](wd-transits/) | 白矮星单次深凌星搜索与天语后随 | [报告](wd-transits/docs/Gaia_DR4_WD_Transits_Tianyu.pdf) |
 
 ## 跨巡天天测、成像与恒星近遇
 
 | 课题目录 | 研究内容 | 材料 |
 |---|---|---|
-| [ab-aur-pds70](ab-aur-pds70/) | AB Aur 与 PDS 70 的 Gaia 残差图像和行星位置检验 | 代码 |
-| [euclid](euclid/) | Gaia 目标与 Euclid 历史成像交叉匹配 | 代码 |
-| [euclid-1440788221583803008](euclid-1440788221583803008/) | Gaia 1440788221583803008 的 Euclid VIS 天测 | 代码 |
-| [gj710](gj710/) | GJ 710 的视向速度和天测联合轨道拟合 | 代码 |
-| [hst-csst](hst-csst/) | Gaia、HST 与 CSST 联合天测精度预估 | 代码 |
-| [hst-jwst](hst-jwst/) | Gaia 目标与 HST、JWST 曝光覆盖交叉筛选 | 代码 |
-| [microlensing](microlensing/) | 半人马座 α 星和比邻星的微引力透镜事件预报 | 代码 |
-| [rv-accelerations](rv-accelerations/) | 天测加速度源与高精度视向速度巡天交叉匹配 | 代码 |
-| [solar-encounters](solar-encounters/) | 太阳系近遇恒星的轨迹与不确定性 | 代码 |
+| [ab-aur-pds70](ab-aur-pds70/) | AB Aur 与 PDS 70 的 Gaia 残差图像和行星位置检验 | [中文研究简报](ab-aur-pds70/study.pdf) · [复验说明](ab-aur-pds70/) |
+| [euclid](euclid/) | Gaia 目标与 Euclid 历史成像交叉匹配 | [中文研究简报](euclid/study.pdf) · [复验说明](euclid/) |
+| [euclid-1440788221583803008](euclid-1440788221583803008/) | Gaia 1440788221583803008 的 Euclid VIS 天测 | [中文研究简报](euclid-1440788221583803008/study.pdf) · [复验说明](euclid-1440788221583803008/) |
+| [gj710](gj710/) | GJ 710 的视向速度和天测联合轨道拟合 | [中文研究简报](gj710/study.pdf) · [复验说明](gj710/) |
+| [hst-csst](hst-csst/) | Gaia、HST 与 CSST 联合天测精度预估 | [中文研究简报](hst-csst/study.pdf) · [复验说明](hst-csst/) |
+| [hst-jwst](hst-jwst/) | Gaia 目标与 HST、JWST 曝光覆盖交叉筛选 | [中文研究简报](hst-jwst/study.pdf) · [复验说明](hst-jwst/) |
+| [microlensing](microlensing/) | 半人马座 α 星和比邻星的微引力透镜事件预报 | [中文研究简报](microlensing/study.pdf) · [复验说明](microlensing/) |
+| [rv-accelerations](rv-accelerations/) | 天测加速度源与高精度视向速度巡天交叉匹配 | [中文研究简报](rv-accelerations/study.pdf) · [复验说明](rv-accelerations/) |
+| [solar-encounters](solar-encounters/) | 太阳系近遇恒星的轨迹与不确定性 | [中文研究简报](solar-encounters/study.pdf) · [复验说明](solar-encounters/) |
 
 ## 恒星活动与光回声
 
 | 课题目录 | 研究内容 | 材料 |
 |---|---|---|
 | [au-mic](au-mic/) | AU Mic 的 TESS 耀斑光回声及多波段验证（配套研究） | [报告](au-mic/au-mic-flare-echoes/AU_Mic_TESS_Echo_CN.pdf) |
-| [flares](flares/) | 耀斑期间的光心偏移与未分辨伴星检验 | 代码 |
+| [flares](flares/) | 耀斑期间的光心偏移与未分辨伴星检验 | [中文研究简报](flares/study.pdf) · [复验说明](flares/) |
 
 ## 学生研究实践 · 12 个可独立运行的课题
 

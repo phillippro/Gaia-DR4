@@ -1,5 +1,16 @@
 # Companion orbits and migration experiments in HAT-P-7
 
+## 学生复验任务
+
+[代码检查入口](HAT-P-7_NRM_analysis/fit.py) · [报告索引](../README.md)
+
+先复现近邻成像约束。将同一批 192 条初始轨道分别置于含与不含远距 B 星的模型，逐轨配对记录极端偏心率、潮汐俘获和抛射。改变时间步长后复核边界案例，分开报告数值失败和未迁移。
+
+**运行前检查**　请在副本中安装本目录 requirements.txt，先阅读 [HAT-P-7_NRM_analysis/fit.py](HAT-P-7_NRM_analysis/fit.py) 的输入路径和原包说明。不同阶段可能需切换工作目录。原始表不随本指南提供。将长编号按文本读取，记录档案版本、时间系统和单位。
+
+**提交材料**　保留输入清单、运行命令、筛选前后样本数及一张对照图。注明假设、失败案例及仍缺的数据。
+
+
 [All projects](../README.md)
 
 Run each analysis in its own working directory. The package names identify the original analysis stages. Related stages may retain different versions of the same module. Original notes describe the full data layout. Supply missing observational inputs separately.

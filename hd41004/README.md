@@ -1,5 +1,16 @@
 # Blended binary astrometry and planetary recovery
 
+## 学生复验任务
+
+[代码检查入口](HD41004_DR4/fit.py) · [报告索引](../README.md)
+
+先将 CORALIE 按仪器时期拆分。分别向主星和伴星注入信号，图像层重拟合混光后再拟合双星长期轨道。比较 963 天相位和回收振幅，按光比分组给出条件上限。
+
+**运行前检查**　请在副本中安装本目录 requirements.txt，先阅读 [HD41004_DR4/fit.py](HD41004_DR4/fit.py) 的输入路径和原包说明。不同阶段可能需切换工作目录。原始表不随本指南提供。将长编号按文本读取，记录档案版本、时间系统和单位。
+
+**提交材料**　保留输入清单、运行命令、筛选前后样本数及一张对照图。注明假设、失败案例及仍缺的数据。
+
+
 [All projects](../README.md)
 
 Run each analysis in its own working directory. The package names identify the original analysis stages. Related stages may retain different versions of the same module. Original notes describe the full data layout. Supply missing observational inputs separately.

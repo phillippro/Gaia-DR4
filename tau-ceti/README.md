@@ -1,5 +1,66 @@
 # Reference-star systematics around Tau Ceti
 
+## 385.2 天的轨道能否与视差分离？
+
+[中文研究报告](study.pdf) · [原项目代码](Tau_Ceti_DR4_pilot/check.py)
+
+旧指南记录 79 次穿越中保留 59 次，522 个有效 AF 天测点配到 521 个测光点。全部使用 Gate 4。合并权重变化会同时改变轨道半长轴和视差。
+
+历史数字来自 Tau_Ceti_DR4_Student_Guide_CN.pdf 第 1 至 5 页及 check.py。本版未重新拟合观测。
+
+### 数据准备
+
+在课题目录运行 python fetch_tau.py，再进入 Tau_Ceti_DR4_pilot 运行 python check.py > rerun.txt。用同视场 20 秒内的参考星，核对六颗邻星及每次匹配数。
+
+### 方法与对照
+
+每次至少保留五个有效 CCD。将位置、自行、视差与四个圆轨道投影列同时拟合。按相邻间隔超过七天分组，删除整组后再拟合，避免把同一次扫描拆入训练与验证集。
+
+### 验收标准
+
+检查第 3、25、26 组的扫描角、视差因子和 AF 权重。比较加常数项与加轨道的留出误差。视差简并且对合并方式敏感时，不将半长轴换算为行星质量。
+
+## 数值复核表
+
+以下摘自 2026 年 12 月 18 日的学生指南。本次没有重新下载并拟合观测。半长轴和预测 RMS 单位为微角秒，视差单位为 mas。
+
+| CCD 合并 | AL 常数项 | 半长轴 | 视差 | 预测 RMS |
+|---|---|---:|---:|---:|
+| 中位数 | 无 | 493 | 273.568 | 371.2 |
+| 中位数 | 有 | 451 | 273.565 | 376.7 |
+| 逆方差 | 无 | 281 | 273.787 | 435.6 |
+| 逆方差 | 有 | 482 | 273.789 | 444.3 |
+
+中位数五参数基准 RMS 为 384.6。只加 AL 常数项得到 371.3，与只加轨道的 371.2 几乎持平。如果从常数模型再加轨道，误差增至 376.7。不同合并方式改变响应变量，只在同一方式内比较。
+
+## 从干净的课题目录开始
+
+~~~bash
+python -m pip install numpy pandas
+python fetch_tau.py > download.log
+cd Tau_Ceti_DR4_pilot
+python check.py > rerun.txt
+python ../sensitivity.py transits.csv
+~~~
+
+下载器按原笔记的星等、RUWE 和 0.30 度搜索半径取最亮 15 颗，再按局部角距离取最近 6 颗。历史参考星编号未随代码提交，请保留实际编号与下载日志。若接口或产品缺失，核查原始响应，不能用模拟数据补齐。原脚本会重写 transits.csv，请使用单独的工作副本。
+
+新增 sensitivity.csv 中 omitted_group 为 0 表示全样本，其他编号从 1 开始。R_full 是扣除位置和自行后，轨道列重建视差因子的复相关系数。旧报告在 160、365.25、385.2、642 天依次为 0.209、0.99998、0.955、0.163。无常数的 385.2 天解删除一组后的历史范围为 331 至 622 和 203 至 478 微角秒，不能解释为置信区间。
+
+## 下一轮实验
+
+1. 逐一剔除 AF1 至 AF9。按整颗星留出，比较同视场 5、10、20 秒窗口；参考星模板和中心化均需在训练折重算。原 check.py 使用部分全样本信息，只适合内部诊断。
+2. 在原始 AL 层向以上四个周期注入 10、30、100、300、600 微角秒的圆轨道。每格至少 200 次，相位与节点均匀、cos i 均匀。每次重新拟合五参数与校正项。
+3. 用零信号分组模拟的全频段最大统计量第 99 百分位定盲搜阈值。分别记录固定周期振幅偏差、盲搜检出率和年周期混淆率。仅在外推改善且未明显衰减注入信号时推进 Hipparcos 与 RV 联合拟合。
+
+**运行前检查**　请在副本中安装本目录 requirements.txt，先阅读 [Tau_Ceti_DR4_pilot/check.py](Tau_Ceti_DR4_pilot/check.py) 的输入路径和原包说明。不同阶段可能需切换工作目录。原始表不随本指南提供。将长编号按文本读取，记录档案版本、时间系统和单位。
+
+**提交材料**　保留输入清单、运行命令、筛选前后样本数及一张对照图。注明假设、失败案例及仍缺的数据。
+
+
+离线数值自检使用 `python test_sensitivity.py`。注入的 400 微角秒仅测试数学计算。新增下载脚本尚未在真实档案端验证。
+
+
 [All projects](../README.md)
 
 Run each analysis in its own working directory. The package names identify the original analysis stages. Related stages may retain different versions of the same module. Original notes describe the full data layout. Supply missing observational inputs separately.
