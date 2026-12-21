@@ -1,9 +1,65 @@
-# Stellar obliquity and outer companion architecture
+# 恒星自转与行星轨道几何
 
-[All projects](../README.md)
+[总目录](../README.md) · [研究报告](report.pdf) · [Python](analysis.py) · [离线自检](test_demo.py)
 
-This topic has no standalone source package in this snapshot.
+投影角较小是否足以说明三维对齐？
 
-Combine projected spin–orbit angles with stellar inclination posteriors. Retain node degeneracy and model the selection of measured systems.
+每行抽取 4096 组高斯投影角和自转倾角，丢弃超界值。等概率保留自转轴镜像。通过球面余弦公式计算真实自旋轨道夹角，另对未知升交点差均匀采样。
 
-Related methods in [mutual-inclinations](../mutual-inclinations/).
+## 从零开始
+
+以下命令在本课题目录执行。推荐 Python 3.11。示例无需连接观测档案，安装依赖时需要软件源。
+
+~~~bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python test_demo.py
+python analysis.py --demo --seed 42 --out demo
+python analysis.py --input demo/synthetic.csv --out replay
+~~~
+
+自检在临时目录运行模拟与 CSV 回读，比较全部结果表，再检查本课题的数值条件。末行应为 PASS。Windows 可用 .venv\Scripts\activate 激活。相同输出目录会覆盖同名输出，请按实验分目录。
+
+## 准备观测输入
+
+[数据入口或方法文献](https://exoplanetarchive.ipac.caltech.edu/) · [Gaia Archive](https://gea.esac.esa.int/archive/)
+
+匹配投影自旋轨道角、恒星倾角估计和内外轨道倾角。统一为相对于视线的倾角。把选择模型给出的测量概率单独保存。
+
+以 demo/synthetic.csv 为格式模板。以下是首行模拟输入，不是观测数据。所有字段均为数值，逗号分隔，小数点使用英文句点。ID 先映射到短整数，单独保存原始标识对照表。
+
+~~~csv
+id,lam,errLam,spin,errSpin,orbit,outer,selection
+0,8.532078233124079,6.0,60.63479845838079,5.0,88.0,90.1334135164216,0.6752476251633461
+~~~
+
+id 本地整数；lam、errLam、spin、errSpin、orbit、outer 依次为投影角及误差、自转倾角及误差、内外轨道倾角，均为度；selection 为非零入样概率。
+
+~~~bash
+python analysis.py --input observations.csv --out trial01 --seed 42
+~~~
+
+脚本读取已整理的 CSV，不会自动下载或转换档案原表。真实输入下种子仅影响随机步骤。先核对单位、符号与行粒度，记录数据版本、查询和排除规则。缺列时核对大小写，非有限值或非正误差应先查来源，不能用零填充。矩阵奇异时检查重复列、历元数量和相位覆盖。
+
+## 输出与验收
+
+results.csv 字段为 `id, lo, median, hi, psi_gt30, mutual_gt30, weight`。
+
+lo、median、hi 为夹角的 16%、50%、84% 分位数。psi_gt30 与 mutual_gt30 为两种角度超过 30 度的比例。weight 为选择概率倒数。
+
+模拟基准（种子 42，100 行输入）对应报告第二页的“按三维夹角中位数排序的模拟系统”。median    min = 7.868    /    median = 29.59    /    max = 61.7。以下检查中的 d 是结果表。
+
+~~~python
+assert (d.lo<=d['median']).all() and (d['median']<=d.hi).all()
+~~~
+
+## 学生实验
+
+1. 用原样模拟文件复跑，核对表头、样本数和报告图。
+2. 分别固定两个镜像分支，比较均匀节点和共面节点先验。汇总时用选择权重，同时展示未加权结果和有效样本量。
+3. 提交原始数据出处、清洗脚本、基线与对照结果、诊断图及一个可能推翻结论的检验。不要提交受限观测文件。
+
+未知节点下的互倾角分布强烈依赖先验。真实分析应读入联合后验，保留自转周期、半径及投影速度的相关性。
+
+[原研究提纲（英文）](outline.md)

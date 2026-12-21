@@ -1,6 +1,6 @@
 # Gaia DR4 研究项目 · Research projects
 
-共 **46 个课题**，其中 34 个提供代码，12 个提供研究提纲。点击目录名查看各课题的使用说明。代码包含先导分析、模拟和后随观测工具。各项目的观测数据、运行环境及验证程度不同，解读结果前请核对相应说明。
+共 **46 个课题**，每个目录均提供代码和说明。点击目录名查看各课题的使用说明。代码包含先导分析、模拟和后随观测工具。各项目的观测数据、运行环境及验证程度不同，解读结果前请核对相应说明。
 
 ## 已有代码与报告
 
@@ -62,22 +62,38 @@
 | [au-mic](au-mic/) | AU Mic 的 TESS 耀斑光回声及多波段验证（配套研究） | [报告](au-mic/au-mic-flare-echoes/AU_Mic_TESS_Echo_CN.pdf) |
 | [flares](flares/) | 耀斑期间的光心偏移与未分辨伴星检验 | 代码 |
 
-## 研究提纲（暂无独立代码包）
+## 学生研究实践 · 12 个可独立运行的课题
+
+以下项目均提供两页中文研究报告、输入字段定义、模拟数据生成和数值自检。报告中的图表来自模拟，不能作为天体实测结论。真实分析需要准备符合各目录说明的 CSV，脚本不自动下载观测数据。
+
+以 Luhman 16 为例，从仓库根目录执行以下命令。切换课题时只需更换目录名。
+
+~~~bash
+cd luhman-16
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python test_demo.py
+python analysis.py --demo --out demo
+python analysis.py --input demo/synthetic.csv --out replay
+~~~
+
+将最后一行的输入换为自己的观测表，并指定新的输出目录。
 
 | 课题目录 | 研究内容 | 材料 |
 |---|---|---|
-| [luhman-16](luhman-16/) | Luhman 16 AB 双分量联合拟合和 214 天信号检验 | 提纲 |
-| [gj229](gj229/) | GJ 229 系统的天测约束 | 提纲 |
-| [epsilon-indi](epsilon-indi/) | ε Indi Ba 与 Bb 的分辨天测 | 提纲 |
-| [epsilon-eridani](epsilon-eridani/) | ε Eridani b 的轨道偏心率 | 提纲 |
-| [wide-binaries](wide-binaries/) | 宽距双星引力检验与未分辨伴星污染 | 提纲 |
-| [wd-accelerations](wd-accelerations/) | 从白矮星加速度解约束长周期轨道 | 提纲 |
-| [neutron-stars](neutron-stars/) | 中子星候选体的天测筛选 | 提纲 |
-| [gold](gold/) | GOLD 样本的质量比、轨道周期与金属丰度 | 提纲 |
-| [obliquity](obliquity/) | 恒星自转倾角与外伴星系统结构 | 提纲 |
-| [xray-binaries](xray-binaries/) | X 射线双星的动力学质量 | 提纲 |
-| [kepler-long-transits](kepler-long-transits/) | 利用 Gaia 约束 Kepler 稀疏凌星事件 | 提纲 |
-| [direct-imaging](direct-imaging/) | 可直接成像的伴星目标筛选 | 提纲 |
+| [luhman-16](luhman-16/) | Luhman 16 AB 双分量联合拟合和 214 天信号检验 | [代码](luhman-16/analysis.py) · [报告](luhman-16/report.pdf) · [自检](luhman-16/test_demo.py) |
+| [gj229](gj229/) | GJ 229 系统的天测约束 | [代码](gj229/analysis.py) · [报告](gj229/report.pdf) · [自检](gj229/test_demo.py) |
+| [epsilon-indi](epsilon-indi/) | ε Indi Ba 与 Bb 的分辨天测 | [代码](epsilon-indi/analysis.py) · [报告](epsilon-indi/report.pdf) · [自检](epsilon-indi/test_demo.py) |
+| [epsilon-eridani](epsilon-eridani/) | ε Eridani b 的轨道偏心率 | [代码](epsilon-eridani/analysis.py) · [报告](epsilon-eridani/report.pdf) · [自检](epsilon-eridani/test_demo.py) |
+| [wide-binaries](wide-binaries/) | 宽距双星引力检验与未分辨伴星污染 | [代码](wide-binaries/analysis.py) · [报告](wide-binaries/report.pdf) · [自检](wide-binaries/test_demo.py) |
+| [wd-accelerations](wd-accelerations/) | 从白矮星加速度解约束长周期轨道 | [代码](wd-accelerations/analysis.py) · [报告](wd-accelerations/report.pdf) · [自检](wd-accelerations/test_demo.py) |
+| [neutron-stars](neutron-stars/) | 中子星候选体的天测筛选 | [代码](neutron-stars/analysis.py) · [报告](neutron-stars/report.pdf) · [自检](neutron-stars/test_demo.py) |
+| [gold](gold/) | GOLD 样本的质量比、轨道周期与金属丰度 | [代码](gold/analysis.py) · [报告](gold/report.pdf) · [自检](gold/test_demo.py) |
+| [obliquity](obliquity/) | 恒星自转倾角与外伴星系统结构 | [代码](obliquity/analysis.py) · [报告](obliquity/report.pdf) · [自检](obliquity/test_demo.py) |
+| [xray-binaries](xray-binaries/) | X 射线双星的动力学质量 | [代码](xray-binaries/analysis.py) · [报告](xray-binaries/report.pdf) · [自检](xray-binaries/test_demo.py) |
+| [kepler-long-transits](kepler-long-transits/) | 利用 Gaia 振幅与 Kepler 双次凌星周期别名 | [代码](kepler-long-transits/analysis.py) · [报告](kepler-long-transits/report.pdf) · [自检](kepler-long-transits/test_demo.py) |
+| [direct-imaging](direct-imaging/) | 可直接成像的伴星目标筛选 | [代码](direct-imaging/analysis.py) · [报告](direct-imaging/report.pdf) · [自检](direct-imaging/test_demo.py) |
 
 ## 使用方法
 
@@ -101,3 +117,4 @@ python test.py
 - [Barnard-Star-Gaia-DR4 · 4e035f14](https://github.com/phillippro/Barnard-Star-Gaia-DR4/tree/4e035f144da3a0069934c846163c01745cbe69ae)
 - [CD-35-2722 · c6898a37](https://github.com/phillippro/CD-35-2722/tree/c6898a37b481a0e56934378e934ca4911db1c315)
 - [gaia-dr4-mutual-inclinations · c5e7e9b4](https://github.com/phillippro/gaia-dr4-mutual-inclinations/tree/c5e7e9b4c06b9acc9bee3c0564e01a90a29a0270)
+
