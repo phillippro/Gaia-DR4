@@ -1,0 +1,9 @@
+numpy==2.3.5
+pandas==2.2.3
+scipy==1.17.0
+matplotlib==3.10.8
+rebound==4.6.0
+reboundx==4.6.2
+weasyprint==70.0
+pymupdf==1.26.6
+pillow==13.0.0

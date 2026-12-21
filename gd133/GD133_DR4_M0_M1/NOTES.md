@@ -1,0 +1,11 @@
+GD 133 | Gaia DR4 | 3810933247769901696
+
+Data credit ESA/Gaia/DPAC. See README.txt for provenance of the included astrometry and original analysis. The earlier circular scan and photometry files are omitted here. This analysis uses AL astrometry alone. Python dependencies numpy, pandas, pyarrow, scipy. Run from the extracted directory with OPENBLAS_NUM_THREADS=1.
+
+* python fit.py > results.txt
+* python bound.py > bounds.txt
+* python residuals.py
+
+fit.py prints the five-parameter CCD fit, then the CCD fit including a colour coefficient, then the colour fit averaged by transit (inverse formal variance). Each block reports fitted jitter in mas replacing source excess noise, negative log likelihood, coefficients (east, north, proper motions, parallax, optional colour, optional four orbit coefficients), unweighted AL RMS (mas). Period 2.94 Julian years, eccentricity 0.863. M1 uses four Thiele-Innes coefficients with mean anomaly at J2017.5 searched on a 0.5 degree grid and refined. The larger singular value is the true angular semimajor axis of the photocentre. Timing fits impose a_star sin i = 0.0845 au and negligible companion light. The vector is mean anomaly, two rotation angles (radians), signed a_star cos i (au), jitter. Parallax is refitted. Three optimisation seeds. 2dll in Timing rows is twice the log likelihood loss vs M1. vs0 gives the loss vs M0. BIC is nominal. Wild prints fixed-null-weight improvement, empirical p and 90/95/99 percentiles from 5000 sign flips by transit with a 1 degree phase search. This tests orbital detection, not exclusion.
+
+bound.py uses unweighted regression on 64 transit means with colour assuming independent equal variance Gaussian errors across transits. For each phase form the joint four-coefficient F ellipsoid with residual df=54. Bound the spectral norm by the fitted spectral norm plus the longest ellipsoid radius. Take the maximum over phases (0.1 degree grid with refinement). This union includes the true phase region, giving a conservative conditional bound up to numerical resolution. No correction for unknown periods, eccentricities or cross-transit systematics. residuals.csv contains observed minus predicted values in mas for the first block, using rounded best phase and constrained parameters from results.txt.

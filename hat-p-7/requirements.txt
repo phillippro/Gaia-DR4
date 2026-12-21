@@ -1,0 +1,11 @@
+numpy
+pandas
+scipy
+astropy
+requests
+matplotlib
+rebound
+reboundx
+Pillow
+PyMuPDF
+weasyprint

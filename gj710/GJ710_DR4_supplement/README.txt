@@ -1,0 +1,2 @@
+Use eccentric.py inside the bayes folder from GJ710_Bayesian_DR4.zip after compiling model.so as directed there. Seed 897. Each cell uses 2000 trials, the same phases across eccentricities for a given period. Column hip=1 includes Hipparcos. Both detection and recovery fractions use all injections as denominator.
+Run query.py in a separate folder to repeat the ESA TAP queries, then lin.py for linear closest approaches (pc, Myr). Input source IDs from Taylor 2026, DOI 10.3847/2515-5172/aeccdb. Single header rows signify empty matches. Keep source IDs as strings.

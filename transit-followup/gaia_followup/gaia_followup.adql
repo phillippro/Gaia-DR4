@@ -1,0 +1,5 @@
+SELECT c.source_id,c.gaia_candidate_id,c.gaia_confirmed_id,c.known_system,c.origin,c.solution_type AS candidate_solution,c.comments,o.solution_id,o.solution_type,o.period,o.period_error,o.t_periastron,o.t_periastron_error,o.eccentricity,o.eccentricity_error,o.inclination,o.inclination_error,o.arg_periastron,o.arg_periastron_error,o.significance,o.flags,o.bit_index,o.correlations,g.ra,g.dec,g.phot_g_mean_mag,g.parallax
+FROM gaiadr4.gaia_exoplanet_candidates AS c
+JOIN gaiadr4.nss_two_body_orbit AS o ON c.source_id=o.source_id
+JOIN gaiadr4.gaia_source AS g ON c.source_id=g.source_id
+WHERE c.gaia_candidate_id LIKE 'Gaia-ASOI-%' AND o.period>=100 AND o.inclination IS NOT NULL AND o.arg_periastron IS NOT NULL

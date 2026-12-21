@@ -1,0 +1,1 @@
+curl -sS -G https://gea.esac.esa.int/tap-server/tap/sync --max-time 600 --data-urlencode REQUEST=doQuery --data-urlencode LANG=ADQL --data-urlencode FORMAT=csv --data-urlencode MAXREC=500000 --data-urlencode "QUERY=$1"

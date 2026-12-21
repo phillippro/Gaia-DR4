@@ -1,0 +1,7 @@
+numpy==2.3.5
+scipy==1.17.0
+astropy==8.0.3
+matplotlib==3.10.8
+emcee==3.1.6
+pandas==2.2.3
+requests==2.34.2

@@ -1,0 +1,4 @@
+numpy
+astropy
+requests
+urllib3
