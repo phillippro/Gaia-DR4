@@ -32,7 +32,7 @@
 
 | 课题 | 研究问题与方法 | 报告 |
 | --- | --- | --- |
-| [小行星掩星 · Stellar occultations](stellar-occultations/) | 将小行星过境轨迹与背景恒星交叉匹配，按遮挡概率排序，再联合拟合逐 CCD 测光与沿扫描方向的天测。百万次过境测试使用合成数据，真实档案接口仍待验证。 | [中文先导报告](stellar-occultations/Gaia_DR4_Occultations_v3.pdf) |
+| [小行星掩星 · Stellar occultations](stellar-occultations/dr4/) | 实测筛选 1,045,761 次小行星过境，并对 30 颗小行星回算扫描。三次标称几何相交尚无可靠掩星证据。含逐 CCD 复核、空间错位对照和 150 万次条件注入。 | [中文实测报告](stellar-occultations/Gaia_DR4_Occultations_v3.pdf) |
 | [巴纳德星 · Barnard’s Star](barnards-star/) | 结合 Gaia 天测、Hipparcos 和历史视向速度，研究恒星运动拟合对冷行星信号的影响。比较相关噪声模型，并用圆轨道注入恢复评估灵敏度。 | [中文研究指南](barnards-star/Barnard_Star_Gaia_DR4_CN.pdf) |
 | [CD−35 2722 B](cd-35-2722/) | 检验 Gaia 能否独立确认褐矮星周围的 171 天视向速度信号。联合分析 23 次视向速度观测与 16 次 Gaia 过境，估计伴星质量及轨道倾角的条件限制。 | [研究报告](cd-35-2722/results/CD35_2722_DR4_Epoch_Report.pdf) · [限制图](cd-35-2722/results/limits.pdf) |
 | [行星系统互倾角 · Mutual inclinations](mutual-inclinations/) | 统一比较三篇 DR4 论文的 [44 颗宿主星](mutual-inclinations/overlap.csv)。用 8 组实测时序模拟 5–100 pc 的太阳系，木土 1.25° 互倾角与完全共面难以区分。另保留 [49 系统质量依赖分析](mutual-inclinations/Mass_Study.pdf)。 | [英文报告](mutual-inclinations/Gaia_DR4_Mutual_Inclinations.pdf) |
