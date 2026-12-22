@@ -1116,6 +1116,26 @@ def space(root, batch, scan, a):
     )
 
 
+def note_batch(root, scan, entries, phase, focus=None):
+    """Publish counts only. A dashboard write must not interrupt a transfer."""
+    counts = defaultdict(Counter)
+    for e in entries:
+        kind = scan.state(e)
+        bucket = counts[e.region]
+        bucket["expected"] += 1
+        bucket[kind + "_files"] += 1
+        if kind in ("bright", "raw", "incoming"):
+            bucket["files"] += 1
+            bucket[kind] += int(scan.found[e.rel][1].split(":")[2])
+    try:
+        dump(
+            root / ".mirror" / "batch-phase.json",
+            dict(phase=phase, focus=focus, regions=counts, at_ns=time.time_ns()),
+        )
+    except OSError as exc:
+        log("Dashboard snapshot unavailable", type(exc).__name__)
+
+
 def publish_region(root, r, entries, scan, a):
     for e in entries:
         if scan.state(e) not in ("raw", "bright", "incoming"):
@@ -1173,6 +1193,7 @@ def execute(root, groups, regs, bright, scan, a):
                     "Unsafe stage file",
                 )
                 q.parent.mkdir(parents=True, exist_ok=True)
+            note_batch(root, scan, entries, "transfer")
             event(state="request", via=a.via, files=[e.rel for e in todo])
             if a.via == "globus":
                 if dest is None:
@@ -1192,13 +1213,18 @@ def execute(root, groups, regs, bright, scan, a):
                     get_file(e, root / "incoming" / e.rel)
             else:
                 raise RuntimeError("Unexpected missing files in local mode")
+            last_check = 0
             for e in todo:
+                if time.monotonic() - last_check >= 3:
+                    note_batch(root, scan, entries, "verify", e.region)
+                    last_check = time.monotonic()
                 st = scan.inspect(root / "incoming" / e.rel, "incoming", e)
                 require(
                     scan.state(e) == "incoming", f"Failed staged MD5: {e.rel} {st[0]}"
                 )
             count["requested"] += len(todo)
         for r in chosen:
+            note_batch(root, scan, entries, "index", r)
             meta = publish_region(root, r, groups[r], scan, a)
             count["indexed"] += 1
             count["transits"] += meta["transit_rows"]
@@ -1207,6 +1233,7 @@ def execute(root, groups, regs, bright, scan, a):
                 state="ready",
                 **{k: meta[k] for k in ("fingerprint", "transit_rows", "g_gt_16")},
             )
+    note_batch(root, scan, [], "idle")
     count["requested"] += 0
     count["deferred"] += 0
     print(json.dumps(dict(count), ensure_ascii=False))

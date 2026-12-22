@@ -437,6 +437,7 @@ def run_pilot(a, groups, bright, cache, src, dest, report):
             p = m.safe_path(a.root, "incoming/" + e.rel)
             require(not Path(str(p) + ".part").is_symlink(), "临时路径异常")
             p.parent.mkdir(exist_ok=True, parents=True)
+        m.note_batch(a.root, scan, rows, "transfer", r)
         job = m.submit(
             a.root,
             need,
@@ -448,6 +449,7 @@ def run_pilot(a, groups, bright, cache, src, dest, report):
         )
     report.update(task_id=job["task_id"], stage="md5")
     m.dump(a.root / REPORT, report)
+    m.note_batch(a.root, scan, rows, "verify", r)
     # Read back the received files AND external inputs, bypassing the hash cache.
     for e in rows:
         if e in need:
@@ -460,7 +462,9 @@ def run_pilot(a, groups, bright, cache, src, dest, report):
     report["transfer"] = speed(job, src, dest, rows, scan)
     report["stage"] = "index_and_query"
     m.dump(a.root / REPORT, report)
+    m.note_batch(a.root, scan, rows, "index", r)
     meta = m.publish_region(a.root, r, rows, scan, a)
+    m.note_batch(a.root, scan, [], "idle")
     require(
         meta["md5_verified_files"] == len(rows) and meta["g_gt_16"] > 0,
         "试区索引不完整",
@@ -546,6 +550,7 @@ def bulk(a, groups, bright, cache, src, dest, report, pilot):
     a.approved_pilot = report["task_id"]
     code = m.execute(a.root, groups, sorted(groups), bright, scan, a)
     report["stage"] = "bulk_verify"
+    m.dump(a.root / REPORT, report)
     buf = io.StringIO()
     with redirect_stdout(buf):
         st = m.status(a.root)

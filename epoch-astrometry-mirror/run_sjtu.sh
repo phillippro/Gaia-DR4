@@ -3,6 +3,10 @@
 set -euo pipefail
 here="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 (cd "$here" && sha256sum --quiet --check SHA256SUMS.txt)
+if [[ "${1:-}" == "--web" ]]; then
+    shift
+    exec "${SJTU_PYTHON:-python3}" -u "$here/sjtu_web.py" "$@"
+fi
 if [[ -n "${SJTU_PYTHON:-}" ]]; then
     py="$SJTU_PYTHON"
 else
@@ -21,7 +25,7 @@ if [[ "${1:-}" == "--login-only" && "$#" -eq 1 ]]; then
 fi
 if [[ "${1:-}" == "--offline" && "$#" -eq 1 ]]; then
     cd "$here"
-    exec "$py" -m unittest -v test_dr4_mirror test_sjtu_preflight test_sjtu_monitor
+    exec "$py" -m unittest -v test_dr4_mirror test_sjtu_preflight test_sjtu_monitor test_sjtu_web
 fi
 if [[ "${1:-}" == "--monitor" ]]; then
     shift

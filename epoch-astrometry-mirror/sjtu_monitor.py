@@ -129,6 +129,7 @@ def plan_rows(path):
             c = inventory[row["region"]]
             c["expected"] += 1
             kind = row["action"]
+            c[kind + "_files"] += 1
             if kind in ("raw", "bright", "incoming"):
                 c[kind] += int(row["bytes"])
                 c["files"] += 1
@@ -147,6 +148,7 @@ def index_rows(path):
                 if Path(file).is_relative_to(path.parent.parent / "raw")
                 else "bright"
             )
+            data[kind + "_files"] += 1
             data[kind] += int(sig.split(":")[2])
             data["files"] += 1
     return data
@@ -156,6 +158,7 @@ class Monitor:
     def __init__(self, root, live=True):
         self.root = Path(root).expanduser().resolve()
         self.live = live
+        self.sample_interval = 30
         self.cache = {}
         self.next_probe = 0
         self.probe_error = None
@@ -178,6 +181,15 @@ class Monitor:
         if trial and region and epoch(report.get("started_utc")) >= cutoff / 1e9:
             known[region] = Counter({k: v[1] for k, v in trial.items()})
             known[region]["files"] = sum(v[0] for v in trial.values())
+            known[region].update({k + "_files": v[0] for k, v in trial.items()})
+        self.indexed = set()
+        self.batch = read(self.root / ".mirror" / "batch-phase.json")
+        if self.batch.get("at_ns", 0) < max(
+            cutoff, epoch(report.get("started_utc")) * 1e9
+        ):
+            self.batch = {}
+        for r, stats in self.batch.get("regions", {}).items():
+            known[r] = Counter(stats)
         ready = 0
         for p in (self.root / "index").glob("*.sqlite"):
             try:
@@ -192,6 +204,8 @@ class Monitor:
             else:
                 known[p.stem] = counts
             ready += 1
+            self.indexed.add(p.stem)
+        self.regions = known
         sums = Counter()
         for c in known.values():
             sums.update(c)
@@ -352,6 +366,7 @@ class Monitor:
                 eta = local_time(now + duration)
         return dict(
             observed_at=local_time(now),
+            sample_interval=self.sample_interval,
             stage=stage,
             failed_at=report.get("failed_at"),
             run=report.get("started_utc"),
@@ -498,6 +513,28 @@ def alarm(folder, s):
     atomic(statefile, dict(key=key, attempt=now, sent=sent, configured=bool(to)))
 
 
+def record_sample(folder, s):
+    """Keep one total counter per sampling instant, up to seven days."""
+    t = int(epoch(s["observed_at"]))
+    with closing(sqlite3.connect(folder / "speed.sqlite", timeout=2)) as db:
+        db.execute(
+            "CREATE TABLE IF NOT EXISTS samples(t INTEGER PRIMARY KEY, run TEXT, n INTEGER, avg REAL, fault INTEGER)"
+        )
+        tr = s["globus"]
+        db.execute(
+            "INSERT OR REPLACE INTO samples VALUES (?,?,?,?,?)",
+            (
+                t,
+                s.get("run"),
+                tr["transferred_bytes"],
+                tr["avg_Bps"],
+                int(bool(s["alert"])),
+            ),
+        )
+        db.execute("DELETE FROM samples WHERE t<?", (t - 7 * 86400,))
+        db.commit()
+
+
 def publish(root, s):
     folder = root / "monitor"
     if folder.is_symlink():
@@ -510,6 +547,10 @@ def publish(root, s):
             return
         atomic(path, s)
         alarm(folder, s)
+        try:
+            record_sample(folder, s)
+        except sqlite3.Error as exc:
+            print("速度历史写入失败", type(exc).__name__, file=sys.stderr)
 
 
 def tick(monitor, *, once=False, as_json=False):
@@ -536,6 +577,7 @@ def follow(root):
     """Auto mode reads the downloader's atomic task snapshots, without extra CLI calls."""
     monitor = Monitor(root, live=False)
     delay = interval(os.getenv("DR4_MONITOR_SECONDS", "30"))
+    monitor.sample_interval = delay
     stop = threading.Event()
 
     def safe_tick():
@@ -597,6 +639,7 @@ def main(argv=None):
     if not a.root or not Path(a.root).expanduser().is_dir():
         p.error("请设置 ROOT 或 --root，指向已挂载的镜像目录")
     monitor = Monitor(a.root, live=not a.local)
+    monitor.sample_interval = a.interval
     once = a.once or a.json
     while True:
         try:

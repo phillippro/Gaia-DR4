@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Gaia DR4 ｜ 全天镜像监控</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="shell mast">
+        <svg
+          class="logo"
+          viewBox="0 0 40 40"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          aria-hidden="true"
+        >
+          <circle cx="20" cy="20" r="14" />
+          <ellipse
+            cx="20"
+            cy="20"
+            rx="8"
+            ry="14"
+            transform="rotate(28 20 20)"
+          />
+          <ellipse
+            cx="20"
+            cy="20"
+            rx="19"
+            ry="6"
+            transform="rotate(-29 20 20)"
+          />
+          <circle fill="currentColor" cx="34" cy="11" r="2" />
+        </svg>
+        <h1>Gaia DR4 <span>逐历元天测镜像</span></h1>
+        <div class="mastInfo">
+          <span id="flag">连接中</span><time id="time"></time
+          ><button id="reload" title="手动刷新" aria-label="手动刷新">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M21 11A9 9 0 1 0 19 18 M21 3V11H13" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <section id="auth" hidden class="box">
+      <h2>打开只读监控</h2>
+      <p>请使用传输节点上的查看口令。此页面不需要 Globus 密码。</p>
+      <form id="login">
+        <input
+          id="token"
+          type="password"
+          required
+          autocomplete="off"
+          aria-label="查看口令"
+          placeholder="查看口令"
+        /><button>进入监控</button>
+      </form>
+      <p id="err" role="alert"></p>
+    </section>
+    <main class="shell" id="dash" hidden>
+      <div id="warn" role="alert" hidden></div>
+      <section class="metrics">
+        <article>
+          <div class="label"><i></i>分片验收进度</div>
+          <strong id="pct">—</strong>
+          <div id="prog"></div>
+        </article>
+        <article>
+          <div class="label"><i></i>Globus 累计实传</div>
+          <strong id="total">—</strong>
+          <div id="speed"></div>
+        </article>
+        <article>
+          <div class="label"><i></i>亮星原片复用</div>
+          <strong id="reuse">—</strong>
+          <div id="nReuse"></div>
+        </article>
+        <article>
+          <div class="label"><i></i>预计完成 · 北京时间</div>
+          <strong id="eta">—</strong>
+          <div id="left"></div>
+        </article>
+      </section>
+      <div class="grid">
+        <section class="box sky">
+          <div class="top">
+            <h2>全天分区 <small>HEALPix</small></h2>
+            <div class="switch" id="modes">
+              <button data-m="state" class="on">综合</button
+              ><button data-m="raw">下载</button
+              ><button data-m="bright">复用</button
+              ><button data-m="check">校验</button
+              ><button data-m="index">索引</button>
+            </div>
+          </div>
+          <div id="mapArea">
+            <svg
+              id="map"
+              role="img"
+              aria-label="ICRS 赤道坐标系 HEALPix 全天图，点击查看天区"
+              viewBox="-26 -22 1052 544"
+              preserveAspectRatio="xMidYMid meet"
+            >
+              <ellipse cx="500" cy="250" rx="500" ry="250" fill="#233349" />
+              <g id="tiles"></g>
+              <g id="graticule"></g>
+              <path id="selected" />
+              <circle
+                id="pin"
+                r="7"
+                fill="none"
+                stroke="white"
+                stroke-width="1.8"
+              />
+            </svg>
+            <div id="tip" hidden></div>
+            <div class="zoom">
+              <button id="minus" aria-label="缩小">−</button
+              ><button id="reset">1×</button
+              ><button id="plus" aria-label="放大">+</button>
+            </div>
+            <div class="coords">ICRS　·　赤经向左递增</div>
+          </div>
+          <div id="legend"></div>
+        </section>
+        <aside class="box detail">
+          <div class="top">
+            <h2>天区详情</h2>
+            <form id="search">
+              <input
+                id="region"
+                list="regions"
+                aria-label="搜索分区编码"
+                placeholder="输入分区编码"
+                autocomplete="off"
+                maxlength="7"
+              /><datalist id="regions"></datalist
+              ><button title="定位分区">定位</button>
+            </form>
+          </div>
+          <div id="searchErr" role="alert" hidden>
+            此编码不在清单，请保留开头的 0。
+          </div>
+          <div class="sel"><b id="rid"></b><span id="status"></span></div>
+          <div class="geo" id="geo"></div>
+          <div class="bars" id="bars"></div>
+          <div id="note"></div>
+          <div class="jump">
+            <div class="top">
+              <h3>关注天区</h3>
+              <span id="focusCount"></span>
+            </div>
+            <div id="list"></div>
+          </div>
+        </aside>
+        <section class="box chart">
+          <div class="top">
+            <h2>下载速度 <small>MB/s</small></h2>
+            <div id="spans" class="switch">
+              <button data-span="3600" class="on">1 小时</button
+              ><button data-span="21600">6 小时</button
+              ><button data-span="86400">24 小时</button>
+            </div>
+          </div>
+          <div id="chartlabels"></div>
+          <div id="plot">
+            <svg id="curve" role="img" aria-label="Globus 下载速度曲线"></svg>
+            <div id="cross" hidden></div>
+            <div id="empty" hidden></div>
+          </div>
+        </section>
+        <section class="box storage">
+          <div class="top">
+            <h2>磁盘使用量</h2>
+            <span class="muted">镜像所在卷</span>
+          </div>
+          <div class="disk">
+            <div id="ring"><b id="ratio"></b></div>
+            <div id="space"></div>
+          </div>
+          <div id="reserve"></div>
+        </section>
+      </div>
+      <footer>
+        <span id="stage"></span><span id="fresh"></span
+        ><button id="logout" hidden>清除本页口令</button>
+      </footer>
+    </main>
+    <noscript>请开启 JavaScript 以查看实时进度。</noscript>
+  </body>
+</html>

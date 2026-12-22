@@ -2,6 +2,8 @@
 
 监控脚本不会提交、重启或取消下载，也不修改原始分片、下载器的锁或任务回执。使用与下载作业相同的 Linux 用户、Globus 配置和 `ROOT`。请在同一接收卷上检查结果。
 
+需要查看全天分区和下载曲线时，请在另一窗口运行 `bash run_sjtu.sh --web`，按[网页接入指南](WEB.md)连接。网页独立于监控与邮件进程。
+
 ## 一分钟上手
 
 **新版一键流程**自动启动监控。按 [SJTU.md](SJTU.md) 设置好四个参数并登录后，若需要个人邮箱提醒，请先按下文配置并试发。下列启动命令只运行一次，监控随作业退出，退出前再更新一次。
@@ -33,6 +35,7 @@ python3 -u sjtu_monitor.py --root "$ROOT" --interval 30
 | `bash run_sjtu.sh --monitor --once --local` | 仅查看本地快照，不调用 Globus，不写文件，不发送通知 |
 | `bash run_sjtu.sh --monitor --json` | 一次性读取 JSON，可供脚本解析。默认查询 Globus |
 | `bash run_sjtu.sh --monitor --interval 60` | 每 60 秒持续刷新，5–3,600 秒可选。新旧任务均可用 |
+| `$ROOT/monitor/speed.sqlite` | 速度计数历史，保留 7 天，供网页绘图 |
 | `$ROOT/monitor/progress.json` | 最新快照，原子替换。先看 observed_at，确认采样时间 |
 | `$ROOT/monitor/alerts.jsonl` | 有告警时创建，每行一个事件。mail 字段记录发信状态 |
 | `$ROOT/monitor/alarm-state.json` | 同一异常去重状态。修复后再次出现会重新提醒 |

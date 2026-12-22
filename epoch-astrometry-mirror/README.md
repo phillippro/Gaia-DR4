@@ -1,6 +1,6 @@
 # Gaia DR4 逐历元天测镜像 · 80 TB 方案
 
-**交大节点请从[一键试跑说明](SJTU.md)开始。** PDF 第 1–4 页是操作步骤，第 5–6 页是容量和工期，第 7 页是验收和恢复，第 8–9 页是实时监控与自动告警。建议单独解压到新目录。已经运行的亮星任务无需改动。
+**交大节点请从[一键试跑说明](SJTU.md)开始。** PDF 第 1–4 页是操作步骤，第 5–6 页是容量和工期，第 7 页是验收和恢复，第 8–9 页是实时监控与自动告警，第 10–11 页是网页部署和全天图。建议单独解压到新目录。已经运行的亮星任务无需改动。
 
 [中文操作指南](Gaia_DR4_Faint_Epoch_CN.pdf) · [主程序](dr4_mirror.py) · [试区验证记录](mirror_validation.json)
 
@@ -10,7 +10,7 @@
 
 | 目的 | 命令 |
 |---|---|
-| 运行 32 项离线检查 | `bash run_sjtu.sh --offline` |
+| 运行 43 项离线检查 | `bash run_sjtu.sh --offline` |
 | 仅实测一个天区 | `bash run_sjtu.sh` |
 | 通过后直接开始全天同步 | `bash run_sjtu.sh --start-all` |
 | 查看本次验收单 | `cat "$ROOT/sjtu-preflight.json"` |
@@ -24,6 +24,14 @@
 - 查看一次进度用 `bash run_sjtu.sh --monitor --once`。
 - 旧版任务正在运行时，在另一目录使用 [sjtu_monitor.py](sjtu_monitor.py)，执行 `python3 sjtu_monitor.py --root "$ROOT" --interval 30`，无需重启下载。
 - 授权失效或任务失败会在终端和 `$ROOT/monitor/alerts.jsonl` 留下告警。新版 Globus 任务请求失败和停用时的原生通知。要在提交前登录失败时也收到个人邮件，请先按说明设置 DR4_ALERT_TO 和邮件服务，再用 `bash run_sjtu.sh --monitor --test-alert` 确认收件。
+
+## HEALPix 网页监控
+
+在传输节点另开终端，沿用下载作业的 `ROOT`，运行 `bash run_sjtu.sh --web`。按[网页接入指南](WEB.md)建立 SSH 隧道并获取只读查看口令。已有任务可直接接入，无需再次启动全天下载。
+
+网页每 10 秒刷新，支持缩放和定位 1,788 个天区，可切换下载、复用、MD5 和索引图层。下方显示最近 1、6 或 24 小时的速度曲线、卷使用量与预计完成时间。以下截图采用演示数据。
+
+[![HEALPix 全天监控演示](dashboard_demo.png)](WEB.md)
 
 ## 获取工具
 

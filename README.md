@@ -18,6 +18,8 @@
 
 [下载监控与告警](epoch-astrometry-mirror/MONITOR.md)随一键流程自动启动。用 `bash run_sjtu.sh --monitor --once` 查看累计传输、亮星复用、平均速度、可用空间和北京时间预计完成时间。已有任务可以单独运行[监控脚本](epoch-astrometry-mirror/sjtu_monitor.py)。
 
+[HEALPix 网页监控](epoch-astrometry-mirror/WEB.md) · [演示截图](epoch-astrometry-mirror/dashboard_demo.png) · [中文手册第 10–11 页](epoch-astrometry-mirror/Gaia_DR4_Faint_Epoch_CN.pdf)。在传输节点设置同一 `ROOT`，另开终端运行 `bash run_sjtu.sh --web`，通过 SSH 隧道与查看口令访问。可按天区查看下载、亮星复用、校验和索引，追踪速度曲线、磁盘使用量及预计完成时间。
+
 ## 已有代码与报告
 
 | 课题 | 研究问题与方法 | 报告 |

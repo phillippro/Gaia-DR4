@@ -16,3 +16,4 @@ sjtu-bright.csv
 sjtu-preflight.json
 plan.csv
 monitor/
+*.key
