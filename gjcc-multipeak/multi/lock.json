@@ -1,0 +1,67 @@
+{
+  "cut": 2.2930992356920163,
+  "cal_fp": 5,
+  "cal_negative": 32138,
+  "train_rows": 135724,
+  "seed": 271229,
+  "development": {
+    "phase": "development",
+    "inputs": 200000,
+    "routed": 75214,
+    "hosts": 6144,
+    "fits": 902568,
+    "keys": [
+      "refit_raw",
+      "refit_clean",
+      "independent_2",
+      "independent_3",
+      "half",
+      "double",
+      "annual_plus",
+      "annual_minus",
+      "long_1",
+      "long_2",
+      "long_3",
+      "long_4"
+    ],
+    "fields": [
+      "period",
+      "ecc",
+      "rchi",
+      "gain",
+      "cvgain",
+      "sigp",
+      "robust",
+      "boundary",
+      "phasegap",
+      "vmax",
+      "cond",
+      "outlier",
+      "gap",
+      "snr",
+      "seed",
+      "clean"
+    ],
+    "features": "1088b08db4356f0fa8c6109cf20e166ae11002d93d580505c0b87b404e460ab4",
+    "native": "3249568e2a7a7fb6d344e8564cd20bc181725ffcf1a7cfcac73be6006595c566",
+    "orbit": "b1c112d9c255d7d5fc9f7711d7ab4f2ac60e19c160969cce6ddb4ffb1e54f9a3"
+  },
+  "sha": {
+    "frozen.joblib": "69f7ad0af8b5e898b73a1d2d813721892c611fc2cdb36009775e75fc4078efb9",
+    "design.json": "4089216689d752ed3f81504086f72e0acde96d0438c5239c2c506bcf3ddad1ea",
+    "learn.py": "0beaf6185846879e6d2cef13e3a223336f51efac19e355594910eba96fb64542",
+    "peaks.py": "e3d4effb3c4b643104567bcd0afa008d1dc95ebb600e92db3f40fc0140c663dc",
+    "refine.py": "104c7be5234d37e05afe548ef6b6c6a2a0286ac65afaf65199aa9a382966424a",
+    "refine.cpp": "79303d21eda5345e9e254ad5630bb0750bf33d4dd752c2921c20be3bb6575cb9",
+    "../hybrid/lock.json": "bd501ece9266ff81f4072c774973b5de3b7133d60016f423ebe02746782bae43",
+    "../science/inject.py": "795593b471838848fbf296e88fb1bb037ba284478d257b7a2b5e8fb3cac84e58",
+    "evaluation5.py": "9329f747f76671580769a7d433e148c3e6f3083be6c4250d280252ac886a92ed"
+  },
+  "original_lock_sha256": "3242ae2bbef172deea55e8e468778c162e4207515e02a73fc3e0039759b040d9",
+  "excluded_for_inference": {
+    "calibration.parquet": "9d914e33ae1b17856b7d5d68649a4cfc403fc8279e360d52b9d68560c4392d7c",
+    "../science/run_field.py": "0f12cb54c4c819cbe660f2755d0dd687436869afcdeb071258cd6f3d088ab9f4",
+    "external_trials.py": "98c7fd7d298690d3305c9aadc0ed5addf032bc2f270312bc7568176f56559443",
+    "cases4590.csv": "8f6eec5a00c2a56cf0ea5c366c84454e15b95d7c2e8943a34a36000abf481b88"
+  }
+}

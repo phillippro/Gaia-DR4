@@ -1,0 +1,5 @@
+-r requirements.txt
+gaiamock==1.1.0
+astropy==8.0.3
+healpy==1.20.1
+weasyprint==70.0

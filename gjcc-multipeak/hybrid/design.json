@@ -1,0 +1,11 @@
+{
+  "train_regions": ["1332", "2211", "430", "623", "710201", "80102", "801032", "A20011", "B030"],
+  "cal_regions": ["03221", "3011", "51202", "92112"],
+  "external_regions": ["03212", "2212", "4332", "633", "92120"],
+  "external_cell_geometries":250,
+  "test_shuffle":271224,
+  "design": "The original 13 regions are development only. External samples are completely different Gaia IDs and sky regions. Both polarities and all trials from a host remain together. New run includes dark injections and paired controls only.",
+  "metrics": "Test against all injected companions. Detection and detection with |Pfit/Ptrue-1|<0.05. Secondary tolerance 0.01. Controlled and empirical backgrounds weighted equally. Keep exact native OpenOrbit in_catalog. All pipelines use the exact same trial vectors and IDs.",
+  "thresholds": "Deploy by calibrating each score to the OpenOrbit calibration FP count; also report test matched empirical FP using only negative scores and the test OpenOrbit FP budget. No test positive used to calibrate. No model changes after the freeze.",
+  "model": "ML4 proposal, local Kepler at raw and cleaned peak, unthresholded public OpenOrbit orbital-fit quantities, separate reliability scores, training with measured residuals and hard negatives. Exclude OO in_catalog, first_pass, rule_A, truth, noise type, source and sky labels and original-field-only residual statistics as predictive features."
+}
