@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Run from the downloaded Git directory or extracted ZIP on a Linux transfer host.
+set -euo pipefail
+here="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+(cd "$here" && sha256sum --quiet --check SHA256SUMS.txt)
+if [[ -n "${SJTU_PYTHON:-}" ]]; then
+    py="$SJTU_PYTHON"
+else
+    envdir="$here/.venv-sjtu"
+    [[ -x "$envdir/bin/python" ]] || python3 -m venv "$envdir"
+    py="$envdir/bin/python"
+    export PATH="$envdir/bin:$PATH"
+    deps="$(sha256sum "$here/requirements.txt" | cut -d' ' -f1)"
+    if [[ ! -f "$envdir/.deps" ]] || [[ "$(cat "$envdir/.deps")" != "$deps" ]] || [[ ! -x "$envdir/bin/globus" ]]; then
+        "$py" -m pip install -r "$here/requirements.txt"
+        printf '%s\n' "$deps" > "$envdir/.deps"
+    fi
+fi
+if [[ "${1:-}" == "--login-only" && "$#" -eq 1 ]]; then
+    exec globus login --no-local-server
+fi
+if [[ "${1:-}" == "--offline" && "$#" -eq 1 ]]; then
+    cd "$here"
+    exec "$py" -m unittest -v test_dr4_mirror test_sjtu_preflight
+fi
+exec "$py" -u "$here/sjtu_preflight.py" "$@"

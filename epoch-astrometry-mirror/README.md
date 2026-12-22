@@ -1,8 +1,21 @@
 # Gaia DR4 逐历元天测镜像 · 80 TB 方案
 
-请使用本目录的 `dr4_mirror.py`。PDF 第 1–4 页是操作步骤，第 5–6 页是容量和工期，第 7 页是验收和恢复。建议单独解压到新目录。已经运行的亮星任务无需改动。
+**交大节点请从[一键试跑说明](SJTU.md)开始。** PDF 第 1–4 页是操作步骤，第 5–6 页是容量和工期，第 7 页是验收和恢复。建议单独解压到新目录。已经运行的亮星任务无需改动。
 
 [中文操作指南](Gaia_DR4_Faint_Epoch_CN.pdf) · [主程序](dr4_mirror.py) · [试区验证记录](mirror_validation.json)
+
+## 一键试跑与全天启动
+
+在可访问接收集合的节点上，按照 [SJTU.md](SJTU.md) 配置 `BRIGHT`、`ROOT`、`DST` 和 `DPATH`，并用 `bash run_sjtu.sh --login-only` 完成首次登录。下载完整工具包或更新整个目录，避免混用新旧脚本。
+
+| 目的 | 命令 |
+|---|---|
+| 运行 16 项离线检查 | `bash run_sjtu.sh --offline` |
+| 仅实测一个天区 | `bash run_sjtu.sh` |
+| 通过后直接开始全天同步 | `bash run_sjtu.sh --start-all` |
+| 查看本次验收单 | `cat "$ROOT/sjtu-preflight.json"` |
+
+[启动器](run_sjtu.sh) 自动准备独立 Python 环境。[验收程序](sjtu_preflight.py) 优先试跑 801032，按可复用亮星天测原片和实际缺口自动选区。实传后从 Globus 任务核对字节数和耗时，使用一颗平均 G > 16 的源比对索引查询和独立扫描。没有原片可复用、没有实传、校验或查询失败时均不启动全天下载。同一接收端在 24 小时内可复核原试区回执。全天另有容量检查，实际配额请在接收节点确认。直接调用 Python 时先激活虚拟环境，启动器默认环境为 `.venv-sjtu`。
 
 ## 获取工具
 
@@ -10,7 +23,9 @@
 - 如果已经克隆仓库，进入 `epoch-astrometry-mirror/` 即可运行本页命令。为避免重复存储大清单，直接从 Git 目录运行时，首次 `init` 会获取并校验两张表的 MD5 清单。无法从服务器访问清单时可将完整 ZIP 解压到新目录运行。
 - 只读盘点从 `plan` 开始。先核对本地亮星目录和新存储卷，确认可复用的分片数量，再提交传输任务。请把本地镜像和查询结果放在 Git 仓库外。
 
-## 1. 安装与盘点
+## 1. 手工诊断与只读盘点
+
+下列命令供逐步排错。使用上面的一键流程时，无需先用 HTTPS 补齐 801032，否则该区没有可测速的缺口。
 
 Linux，推荐 Python 3.11 或 3.12。脚本使用 POSIX 文件锁、同文件系统原子移动、SQLite 以及查询结果目录上的硬链接。建议先在实际共享文件系统上跑试区。
 
@@ -60,26 +75,17 @@ print(table.num_rows)
 
 支持十进制字符串、整数和整数列表。--ids-file 接受空白符或逗号分隔的数字，可有 # 注释，无标题。请勿用电子表格改写源号。相同源号在一次请求中只读一次。无法找到天区、源号不在已验收分片或开启 --faint-only 后任一目标不满足平均 G>16 时，整批报错，防止静默漏源。--columns 用逗号分隔，自动带上 source_id、transit_id。返回结果按这两列排序并校验唯一性，需要按观测时间排序时请使用对应时间字段。单批结果在内存中组合，大清单请分批。
 
-## 3. 全天
+## 3. 全天同步
+
+先检查接收端配额和 80 TB 规划。请在 tmux 或长时作业中按 [SJTU.md](SJTU.md) 运行以下命令。此命令自动执行单区实传和交叉核对，只有通过后才会盘点全天并开始补缺。
 
 ```bash
-python dr4_mirror.py plan --root "$ROOT" --all
-cat "$ROOT/plan.json"
-globus login --no-local-server
-export DST="填写接收集合UUID"
-export DPATH="/填写接收集合内指向新盘的路径/incoming"
-python dr4_mirror.py probe --root "$ROOT" --dest-id "$DST" --dest-path "$DPATH"
-python dr4_mirror.py sync --root "$ROOT" --via globus --regions 801032 801123 --batch 1 --dest-id "$DST" --dest-path "$DPATH"
+bash run_sjtu.sh --start-all --batch 4 --reserve-gb 1000 >> "$ROOT/sjtu.log" 2>&1
 ```
 
-probe 使用本地 incoming 下生成的唯一标记检查路径映射，不能代替接收端的写权限。核对配额与首批作业后，在 tmux 或调度作业中执行全天同步。
+`dr4_mirror.py` 的底层 sync 不执行一键验收。仅使用 probe 也无法检查数据写入和实际吞吐量。
 
-```bash
-python -u dr4_mirror.py sync --root "$ROOT" --all --via globus --batch 4 --reserve-gb 1000 \
-  --dest-id "$DST" --dest-path "$DPATH" >> "$ROOT/sync.log" 2>&1
-```
-
---reserve-gb 是每批检查时要求的额外空闲磁盘，默认 10 GB。另按每个缺失文件 0.5 GB 和 0.5 GB 临时空间做粗略估算，显式复制的外部原件另按真实大小计入。它无法识别集群用户配额，也不保证单个文件一定小于 0.5 GB。规划时按 80 TB 可用空间留余量。区域文件与索引目录必须保持相同挂载位置。
+一键流程的 --reserve-gb 默认保留 1,000 GB。底层 sync 单独调用时默认保留 10 GB。另按每个缺失文件 0.5 GB 和 0.5 GB 临时空间做粗略估算，显式复制的外部原件另按真实大小计入。它无法识别集群用户配额，也不保证单个文件一定小于 0.5 GB。规划时按 80 TB 可用空间留余量。区域文件与索引目录必须保持相同挂载位置。
 
 ## 4. 故障恢复
 
@@ -92,7 +98,7 @@ python -u dr4_mirror.py sync --root "$ROOT" --all --via globus --batch 4 --reser
 
 ## 测试与文件
 
-pilot_801032 存放离线测试使用的真实样例，完整试区验收记录随 ZIP 提供。mirror_validation.json 存放本版单区补缺、逐源对照和计时结果。五项离线单元测试涵盖改名原件、忙碌文件、重新运行、跨组查询、陈旧索引、HTTP 续传、模拟 Globus 丢失提交回执及真实样例验证。Globus 端点登录和实际传输需在接收端验证。
+pilot_801032 存放离线测试使用的真实样例，完整试区验收记录随 ZIP 提供。mirror_validation.json 存放本版单区补缺、逐源对照和计时结果。下载器原有五项离线单元测试涵盖改名原件、忙碌文件、重新运行、跨组查询、陈旧索引、HTTP 续传、模拟 Globus 丢失提交回执及真实样例验证。另有十一项试跑与启动测试，涵盖授权失败、传输异常、切换天区、容量不足和中断恢复。Globus 端点登录和实际速度需在接收端验证。
 
 capacity.py 及 capacity 子目录用于容量和带宽估算。ZIP 内的 gaia_dr4.py、select_faint.py、check_pilot.py 保留供上一版流程使用。不要把旧工具指向本版 ROOT。
 

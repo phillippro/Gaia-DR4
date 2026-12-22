@@ -228,7 +228,8 @@ def find_root(source_root):
     return base
 
 
-def wait_job(root, state, poll):
+def wait_job(root, state, poll, *, timeout=None):
+    started = time.monotonic()
     job = json.loads(state.read_text())
     if not job.get("task_id"):
         # Persist a submission ID BEFORE sending so a lost acknowledgement cannot start a duplicate.
@@ -269,6 +270,9 @@ def wait_job(root, state, poll):
                 bytes_transferred=task.get("bytes_transferred"),
                 files_skipped=task.get("files_skipped"),
             )
+            if job.get("pilot") and status == "SUCCEEDED":
+                # Keep the receipt across a crash between transfer and indexing.
+                dump(state.parent / "pilot-transfer.json", job)
             dump(state, job)
             history = state.parent / (tid + ".json")
             os.replace(state, history)
@@ -276,21 +280,27 @@ def wait_job(root, state, poll):
                 raise RuntimeError(
                     f"Inspect globus task show {tid} and rerun to retry missing/corrupt files"
                 )
-            return
+            return job
         if status != "ACTIVE":
             raise RuntimeError(
                 f"Task {tid}: {status}. Inspect globus task show before resuming."
             )
+        if timeout is not None and time.monotonic() - started >= timeout:
+            raise TimeoutError(
+                f"Globus task {tid} still active. Rerun to resume, do not resubmit."
+            )
         time.sleep(poll)
 
 
-def submit(root, entries, src, dest, poll):
+def submit(
+    root, entries, src, dest, poll, *, pilot=None, timeout=None, approved_pilot=None
+):
     state = root / ".mirror" / "pending.json"
     if state.exists():
         raise RuntimeError("Unresolved previous submission")
     batch = state.with_suffix(".txt")
     atomic(batch, "".join(f"{e.rel} {e.rel}\n" for e in entries))
-    sid = globus("task", "generate-submission-id")
+    sid = globus("task", "generate-submission-id", "--format", "text")
     if not re.fullmatch(r"[0-9a-zA-Z_-]+", sid):
         raise ValueError("Invalid submission id")
     dump(
@@ -300,11 +310,13 @@ def submit(root, entries, src, dest, poll):
             destination=dest,
             label="GaiaDR4-" + entries[0].region + "-" + entries[-1].region,
             submission_id=sid,
+            pilot=pilot,
+            approved_pilot=approved_pilot,
             sha256=digest(batch, "sha256"),
             created_utc=utc(),
         ),
     )
-    wait_job(root, state, poll)
+    return wait_job(root, state, poll, timeout=timeout)
 
 
 # Manifest fingerprints verified with the 2026-12 Flatiron copy. No guessed filenames.
@@ -485,7 +497,7 @@ class Scan:
                 self.active.add(nominal.rel)
             return "changing", nominal.rel if nominal else "", ""
 
-    def run(self, bright, report):
+    def run(self, bright, report, *, skip_names=()):
         # All checks are read-only. Follow ordinary file links, not directory trees of symlinks.
         for e in self.expected.values():
             for sub in ("raw", "incoming"):
@@ -507,6 +519,8 @@ class Scan:
                         "",
                         name,
                     )
+                    if key in skip_names:
+                        continue
                     nominal = self.byname.get(key)
                     if key != name:
                         if nominal:
@@ -1129,13 +1143,21 @@ def execute(root, groups, regs, bright, scan, a):
                     not q.is_symlink() and not Path(str(q) + ".part").is_symlink(),
                     "Unsafe stage file",
                 )
+                q.parent.mkdir(parents=True, exist_ok=True)
             event(state="request", via=a.via, files=[e.rel for e in todo])
             if a.via == "globus":
                 if dest is None:
                     dest = dest_for(root, a)
                 if src is None:
                     src = find_root(a.source_root)
-                submit(root, todo, src, dest, a.poll)
+                submit(
+                    root,
+                    todo,
+                    src,
+                    dest,
+                    a.poll,
+                    approved_pilot=getattr(a, "approved_pilot", None),
+                )
             elif a.via == "https":
                 for e in todo:
                     get_file(e, root / "incoming" / e.rel)
