@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Gaia DR4 ｜ 全天镜像监控</title>
     <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/query.css" />
     <script defer src="/app.js"></script>
+    <script defer src="/query.js"></script>
   </head>
   <body>
     <header>
@@ -54,143 +56,284 @@
       </div>
     </header>
     <section id="auth" hidden class="box">
-      <h2>打开只读监控</h2>
-      <p>请使用传输节点上的查看口令。此页面不需要 Globus 密码。</p>
+      <h2>打开镜像服务</h2>
+      <p>输入传输节点的查询口令或监控口令，无需输入 Globus 密码。</p>
       <form id="login">
         <input
           id="token"
           type="password"
           required
           autocomplete="off"
-          aria-label="查看口令"
-          placeholder="查看口令"
-        /><button>进入监控</button>
+          aria-label="查询或监控口令"
+          placeholder="查询或监控口令"
+        /><button>进入</button>
       </form>
       <p id="err" role="alert"></p>
     </section>
     <main class="shell" id="dash" hidden>
-      <div id="warn" role="alert" hidden></div>
-      <section class="metrics">
-        <article>
-          <div class="label"><i></i>分片验收进度</div>
-          <strong id="pct">—</strong>
-          <div id="prog"></div>
-        </article>
-        <article>
-          <div class="label"><i></i>Globus 累计实传</div>
-          <strong id="total">—</strong>
-          <div id="speed"></div>
-        </article>
-        <article>
-          <div class="label"><i></i>亮星原片复用</div>
-          <strong id="reuse">—</strong>
-          <div id="nReuse"></div>
-        </article>
-        <article>
-          <div class="label"><i></i>预计完成 · 北京时间</div>
-          <strong id="eta">—</strong>
-          <div id="left"></div>
-        </article>
-      </section>
-      <div class="grid">
-        <section class="box sky">
+      <nav id="views" hidden aria-label="工作区">
+        <button id="targetTab">逐源查询</button
+        ><button id="skyTab">全天监控</button><span id="coverage"></span>
+      </nav>
+      <section id="targets" hidden>
+        <section id="finder" class="box">
           <div class="top">
-            <h2>全天分区 <small>HEALPix</small></h2>
-            <div class="switch" id="modes">
-              <button data-m="state" class="on">综合</button
-              ><button data-m="raw">下载</button
-              ><button data-m="bright">复用</button
-              ><button data-m="check">校验</button
-              ><button data-m="index">索引</button>
+            <h2>查找天体 <small>Gaia DR4</small></h2>
+            <div class="switch" id="method">
+              <button id="byId" class="on">source_id</button
+              ><button id="byCone">天球坐标</button>
             </div>
           </div>
-          <div id="mapArea">
-            <svg
-              id="map"
-              role="img"
-              aria-label="ICRS 赤道坐标系 HEALPix 全天图，点击查看天区"
-              viewBox="-26 -22 1052 544"
-              preserveAspectRatio="xMidYMid meet"
-            >
-              <ellipse cx="500" cy="250" rx="500" ry="250" fill="#233349" />
-              <g id="tiles"></g>
-              <g id="graticule"></g>
-              <path id="selected" />
-              <circle
-                id="pin"
-                r="7"
-                fill="none"
-                stroke="white"
-                stroke-width="1.8"
-              />
-            </svg>
-            <div id="tip" hidden></div>
-            <div class="zoom">
-              <button id="minus" aria-label="缩小">−</button
-              ><button id="reset">1×</button
-              ><button id="plus" aria-label="放大">+</button>
-            </div>
-            <div class="coords">ICRS　·　赤经向左递增</div>
-          </div>
-          <div id="legend"></div>
-        </section>
-        <aside class="box detail">
-          <div class="top">
-            <h2>天区详情</h2>
-            <form id="search">
-              <input
-                id="region"
-                list="regions"
-                aria-label="搜索分区编码"
-                placeholder="输入分区编码"
+          <form id="targetForm">
+            <label id="idInput"
+              >DR4 source_id<input
+                type="text"
+                inputmode="numeric"
                 autocomplete="off"
-                maxlength="7"
-              /><datalist id="regions"></datalist
-              ><button title="定位分区">定位</button>
-            </form>
+                id="sid"
+                placeholder="输入完整的十进制编号"
+                maxlength="32"
+            /></label>
+            <div id="position" hidden>
+              <label
+                >赤经 RA<input
+                  id="ra"
+                  placeholder="度或 hh:mm:ss"
+                  autocomplete="off"
+                  maxlength="36" /></label
+              ><label
+                >赤纬 Dec<input
+                  id="dec"
+                  placeholder="度或 ±dd:mm:ss"
+                  autocomplete="off"
+                  maxlength="36" /></label
+              ><label
+                >半径（角秒）<input
+                  id="radius"
+                  type="number"
+                  value="5"
+                  min="0.01"
+                  max="60"
+                  step="any"
+              /></label>
+            </div>
+            <button id="example" type="button">填入示例</button
+            ><button class="go" id="submitQ">查询</button>
+          </form>
+          <p id="qHint"></p>
+          <div id="qMsg" hidden role="status"></div>
+          <details id="matches" hidden>
+            <summary id="summary"></summary>
+            <p id="incomplete" hidden></p>
+            <div id="scrollTable">
+              <table>
+                <thead>
+                  <tr>
+                    <th>source_id</th>
+                    <th>角距 ″</th>
+                    <th>赤经 °</th>
+                    <th>赤纬 °</th>
+                    <th>平均 G</th>
+                    <th>过境数</th>
+                    <th>分区</th>
+                  </tr>
+                </thead>
+                <tbody id="results"></tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+        <section id="introQ" class="box">
+          <h2>开始一次查询</h2>
+          <div id="steps">
+            <div>
+              <b>01　确认目标</b>
+              <p>
+                输入 DR4
+                编号，或在天球坐标附近查找候选源。高自行源请先把坐标归算到相应参考历元。
+              </p>
+            </div>
+            <div>
+              <b>02　查看沿扫描方向的位置</b>
+              <p>
+                按 CCD 查看测量值和误差，或切换到每次过境的中位数。可单独查看
+                AGIS 采用的观测。
+              </p>
+            </div>
+            <div>
+              <b>03　下载单源数据</b>
+              <p>
+                Parquet 保留原始数组和全部字段。CSV 按 CCD 展开，方便用 Python
+                或其他工具检查。
+              </p>
+            </div>
           </div>
-          <div id="searchErr" role="alert" hidden>
-            此编码不在清单，请保留开头的 0。
+        </section>
+        <section class="box" id="star" hidden>
+          <div class="top" id="starHead">
+            <div>
+              <span id="regionId"></span>
+              <h2 id="sourceNum"></h2>
+            </div>
+            <div id="exports">
+              <button data-export="parquet">↓ 原始 Parquet</button
+              ><button data-export="csv">↓ CCD CSV</button
+              ><button id="imageQ">↓ 时序图 PNG</button>
+            </div>
           </div>
-          <div class="sel"><b id="rid"></b><span id="status"></span></div>
-          <div class="geo" id="geo"></div>
-          <div class="bars" id="bars"></div>
-          <div id="note"></div>
-          <div class="jump">
+          <div id="facts"></div>
+          <div class="top" id="plotHead">
+            <h2>沿扫描方向位置 <small>AL · mas</small></h2>
+            <div class="qcontrols">
+              <label><input id="usedQ" type="checkbox" />仅 AGIS 采用</label
+              ><label
+                ><input id="uncertQ" type="checkbox" checked />误差棒</label
+              >
+              <div class="switch">
+                <button id="perCcd" class="on">逐 CCD</button
+                ><button id="perTransit">过境中位数</button>
+              </div>
+            </div>
+          </div>
+          <div id="scatter">
+            <canvas
+              id="alPlot"
+              role="img"
+              aria-label="沿扫描方向位置随 TCB 时间的变化"
+            ></canvas>
+            <div id="pointTip" hidden></div>
+          </div>
+          <div class="top" id="below">
+            <div id="legendQ"></div>
+            <button id="resetQ">重置时间范围</button>
+          </div>
+          <p id="explain"></p>
+        </section>
+      </section>
+      <div id="monitorPanel">
+        <div id="warn" role="alert" hidden></div>
+        <section class="metrics">
+          <article>
+            <div class="label"><i></i>分片验收进度</div>
+            <strong id="pct">—</strong>
+            <div id="prog"></div>
+          </article>
+          <article>
+            <div class="label"><i></i>Globus 累计实传</div>
+            <strong id="total">—</strong>
+            <div id="speed"></div>
+          </article>
+          <article>
+            <div class="label"><i></i>亮星原片复用</div>
+            <strong id="reuse">—</strong>
+            <div id="nReuse"></div>
+          </article>
+          <article>
+            <div class="label"><i></i>预计完成 · 北京时间</div>
+            <strong id="eta">—</strong>
+            <div id="left"></div>
+          </article>
+        </section>
+        <div class="grid">
+          <section class="box sky">
             <div class="top">
-              <h3>关注天区</h3>
-              <span id="focusCount"></span>
+              <h2>全天分区 <small>HEALPix</small></h2>
+              <div class="switch" id="modes">
+                <button data-m="state" class="on">综合</button
+                ><button data-m="raw">下载</button
+                ><button data-m="bright">复用</button
+                ><button data-m="check">校验</button
+                ><button data-m="index">索引</button>
+              </div>
             </div>
-            <div id="list"></div>
-          </div>
-        </aside>
-        <section class="box chart">
-          <div class="top">
-            <h2>下载速度 <small>MB/s</small></h2>
-            <div id="spans" class="switch">
-              <button data-span="3600" class="on">1 小时</button
-              ><button data-span="21600">6 小时</button
-              ><button data-span="86400">24 小时</button>
+            <div id="mapArea">
+              <svg
+                id="map"
+                role="img"
+                aria-label="ICRS 赤道坐标系 HEALPix 全天图，点击查看天区"
+                viewBox="-26 -22 1052 544"
+                preserveAspectRatio="xMidYMid meet"
+              >
+                <ellipse cx="500" cy="250" rx="500" ry="250" fill="#233349" />
+                <g id="tiles"></g>
+                <g id="graticule"></g>
+                <path id="selected" />
+                <circle
+                  id="pin"
+                  r="7"
+                  fill="none"
+                  stroke="white"
+                  stroke-width="1.8"
+                />
+              </svg>
+              <div id="tip" hidden></div>
+              <div class="zoom">
+                <button id="minus" aria-label="缩小">−</button
+                ><button id="reset">1×</button
+                ><button id="plus" aria-label="放大">+</button>
+              </div>
+              <div class="coords">ICRS　·　赤经向左递增</div>
             </div>
-          </div>
-          <div id="chartlabels"></div>
-          <div id="plot">
-            <svg id="curve" role="img" aria-label="Globus 下载速度曲线"></svg>
-            <div id="cross" hidden></div>
-            <div id="empty" hidden></div>
-          </div>
-        </section>
-        <section class="box storage">
-          <div class="top">
-            <h2>磁盘使用量</h2>
-            <span class="muted">镜像所在卷</span>
-          </div>
-          <div class="disk">
-            <div id="ring"><b id="ratio"></b></div>
-            <div id="space"></div>
-          </div>
-          <div id="reserve"></div>
-        </section>
+            <div id="legend"></div>
+          </section>
+          <aside class="box detail">
+            <div class="top">
+              <h2>天区详情</h2>
+              <form id="search">
+                <input
+                  id="region"
+                  list="regions"
+                  aria-label="搜索分区编码"
+                  placeholder="输入分区编码"
+                  autocomplete="off"
+                  maxlength="7"
+                /><datalist id="regions"></datalist
+                ><button title="定位分区">定位</button>
+              </form>
+            </div>
+            <div id="searchErr" role="alert" hidden>
+              此编码不在清单，请保留开头的 0。
+            </div>
+            <div class="sel"><b id="rid"></b><span id="status"></span></div>
+            <div class="geo" id="geo"></div>
+            <div class="bars" id="bars"></div>
+            <div id="note"></div>
+            <div class="jump">
+              <div class="top">
+                <h3>关注天区</h3>
+                <span id="focusCount"></span>
+              </div>
+              <div id="list"></div>
+            </div>
+          </aside>
+          <section class="box chart">
+            <div class="top">
+              <h2>下载速度 <small>MB/s</small></h2>
+              <div id="spans" class="switch">
+                <button data-span="3600" class="on">1 小时</button
+                ><button data-span="21600">6 小时</button
+                ><button data-span="86400">24 小时</button>
+              </div>
+            </div>
+            <div id="chartlabels"></div>
+            <div id="plot">
+              <svg id="curve" role="img" aria-label="Globus 下载速度曲线"></svg>
+              <div id="cross" hidden></div>
+              <div id="empty" hidden></div>
+            </div>
+          </section>
+          <section class="box storage">
+            <div class="top">
+              <h2>磁盘使用量</h2>
+              <span class="muted">镜像所在卷</span>
+            </div>
+            <div class="disk">
+              <div id="ring"><b id="ratio"></b></div>
+              <div id="space"></div>
+            </div>
+            <div id="reserve"></div>
+          </section>
+        </div>
       </div>
       <footer>
         <span id="stage"></span><span id="fresh"></span

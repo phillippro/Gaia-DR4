@@ -1,8 +1,18 @@
 # Gaia DR4 逐历元天测镜像 · 80 TB 方案
 
-**交大节点请从[一键试跑说明](SJTU.md)开始。** PDF 第 1–4 页是操作步骤，第 5–6 页是容量和工期，第 7 页是验收和恢复，第 8–9 页是实时监控与自动告警，第 10–11 页是网页部署和全天图。建议单独解压到新目录。已经运行的亮星任务无需改动。
+**交大节点请从[一键试跑说明](SJTU.md)开始。** PDF 第 1–4 页是操作步骤，第 5–6 页是容量和工期，第 7 页是验收和恢复，第 8–9 页是实时监控与自动告警，第 10–11 页是网页部署和全天图，第 12–13 页是逐源查询、读图和下载。建议单独解压到新目录。已经运行的亮星任务无需改动。
 
 [中文操作指南](Gaia_DR4_Faint_Epoch_CN.pdf) · [主程序](dr4_mirror.py) · [试区验证记录](mirror_validation.json)
+
+## 学生网页查询
+
+[查星与下载指南](QUERY.md) · [坐标候选表](cone_preview.png) · [网页服务](sjtu_web.py) · [查询实现](sjtu_query.py)
+
+管理员使用原镜像的 `ROOT`，执行 `bash run_sjtu.sh --web --query`。在服务器另一个私人终端执行 `bash run_sjtu.sh --web --query --link`，向获准组员提供独立查询口令。原监控口令没有下载权限。新旧分区索引均可使用，不必重启下载。
+
+学生通过 SSH 隧道访问，输入 DR4 `source_id` 或赤经、赤纬，在已建索引的天区查看沿扫描位置时序，按 CCD 或过境中位数显示，保存 Parquet、CCD CSV 和 PNG。下图使用 801032 区真实原片。
+
+[![DR4 逐源天测查询](query_preview.png)](QUERY.md)
 
 ## 一键试跑与全天启动
 
@@ -10,7 +20,7 @@
 
 | 目的 | 命令 |
 |---|---|
-| 运行 43 项离线检查 | `bash run_sjtu.sh --offline` |
+| 运行 52 项离线检查 | `bash run_sjtu.sh --offline` |
 | 仅实测一个天区 | `bash run_sjtu.sh` |
 | 通过后直接开始全天同步 | `bash run_sjtu.sh --start-all` |
 | 查看本次验收单 | `cat "$ROOT/sjtu-preflight.json"` |

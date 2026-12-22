@@ -705,6 +705,7 @@ async function refresh() {
       signal: AbortSignal.timeout(12000),
     });
     if (r.status === 401) {
+      window.epochViewer?.role(false);
       data = null;
       $("dash").hidden = true;
       $("auth").hidden = false;
@@ -716,6 +717,7 @@ async function refresh() {
     }
     if (!r.ok) throw Error();
     const next = await r.json();
+    next.query = r.headers.get("X-DR4-Query") === "1";
     if (!geo) {
       const g = await fetch("/sky.json", {
         signal: AbortSignal.timeout(20000),
@@ -727,6 +729,7 @@ async function refresh() {
     data = next;
     $("auth").hidden = true;
     $("dash").hidden = false;
+    window.epochViewer?.role(data.query);
     stats();
     paint();
     attention();

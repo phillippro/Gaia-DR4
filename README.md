@@ -20,6 +20,8 @@
 
 [HEALPix 网页监控](epoch-astrometry-mirror/WEB.md) · [演示截图](epoch-astrometry-mirror/dashboard_demo.png) · [中文手册第 10–11 页](epoch-astrometry-mirror/Gaia_DR4_Faint_Epoch_CN.pdf)。在传输节点设置同一 `ROOT`，另开终端运行 `bash run_sjtu.sh --web`，通过 SSH 隧道与查看口令访问。可按天区查看下载、亮星复用、校验和索引，追踪速度曲线、磁盘使用量及预计完成时间。
 
+[逐源查询与学生指南](epoch-astrometry-mirror/QUERY.md) · [坐标检索预览](epoch-astrometry-mirror/cone_preview.png) · [天测时序图预览](epoch-astrometry-mirror/query_preview.png)。管理员可用 `bash run_sjtu.sh --web --query` 开启查询。学生通过独立查询口令，按 DR4 `source_id` 或天球坐标查找已索引源，在线查看 AL 时序并导出 Parquet、CCD CSV 或 PNG。详见中文手册第 12–13 页。
+
 ## 已有代码与报告
 
 | 课题 | 研究问题与方法 | 报告 |

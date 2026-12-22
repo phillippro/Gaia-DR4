@@ -28,6 +28,8 @@ ASSETS = {
     "/": ("index.html", "text/html; charset=utf-8"),
     "/app.js": ("app.js", "text/javascript; charset=utf-8"),
     "/style.css": ("style.css", "text/css; charset=utf-8"),
+    "/query.js": ("query.js", "text/javascript; charset=utf-8"),
+    "/query.css": ("query.css", "text/css; charset=utf-8"),
     "/sky.json": ("sky.json", "application/json"),
 }
 STAGES = {
@@ -337,11 +339,16 @@ class Feed:
     def __init__(self, source):
         self.source = source
         self.payload = None
+        self.ready = frozenset()
         self.stop = threading.Event()
 
     def refresh(self):
         try:
-            data = encode(self.source.sample())
+            status = self.source.sample()
+            self.ready = frozenset(
+                r for r, v in status["tiles"].items() if v[6] and v[0] == "ready"
+            )
+            data = encode(status)
             self.payload = (data, gzip.compress(data, compresslevel=2))
         except Exception as e:
             self.payload = None
@@ -370,7 +377,14 @@ def get_key(path):
     return key
 
 
-def make_server(port, feed, key):
+def make_server(port, feed, key, query_key=None):
+    archive = None
+    if query_key:
+        if not key or key == query_key or not isinstance(feed.source, Source):
+            raise ValueError("查询服务要求单独的查询口令与真实镜像")
+        import sjtu_query
+
+        archive = sjtu_query.Archive(feed.source.root)
     files = {}
     for path, (filename, mime) in ASSETS.items():
         raw = (HERE / "web" / filename).read_bytes()
@@ -388,7 +402,13 @@ def make_server(port, feed, key):
             pass
 
         def reply(
-            self, code, body=b"", mime="text/plain; charset=utf-8", compressed=False
+            self,
+            code,
+            body=b"",
+            mime="text/plain; charset=utf-8",
+            compressed=False,
+            filename=None,
+            can_query=False,
         ):
             self.send_response(code)
             self.send_header("Content-Type", mime)
@@ -399,6 +419,12 @@ def make_server(port, feed, key):
                 "Content-Security-Policy",
                 "default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
             )
+            if can_query:
+                self.send_header("X-DR4-Query", "1")
+            if filename:
+                self.send_header(
+                    "Content-Disposition", f'attachment; filename="{filename}"'
+                )
             if compressed:
                 self.send_header("Content-Encoding", "gzip")
             self.send_header("Content-Length", str(len(body)))
@@ -413,16 +439,55 @@ def make_server(port, feed, key):
             ):
                 return self.reply(403)
             zip_ok = "gzip" in self.headers.get("Accept-Encoding", "")
-            if self.path == "/api/status":
-                if key and not secrets.compare_digest(
-                    self.headers.get("Authorization", "").encode(),
-                    ("Bearer " + key).encode(),
+            route, _, query = self.path.partition("?")
+            if self.path == "/api/status" or route in ("/api/cone", "/api/epochs"):
+                auth = self.headers.get("Authorization", "").encode()
+                can_query = bool(
+                    query_key
+                    and secrets.compare_digest(auth, ("Bearer " + query_key).encode())
+                )
+                if (
+                    key
+                    and not can_query
+                    and not secrets.compare_digest(auth, ("Bearer " + key).encode())
                 ):
                     return self.reply(401)
-                payload = feed.payload
-                if payload is None:
+                if self.path == "/api/status":
+                    payload = feed.payload
+                    if payload is None:
+                        return self.reply(503)
+                    return self.reply(
+                        200,
+                        payload[int(zip_ok)],
+                        "application/json",
+                        zip_ok,
+                        can_query=can_query,
+                    )
+                if not can_query or archive is None:
+                    return self.reply(403)
+                if feed.payload is None:
                     return self.reply(503)
-                return self.reply(200, payload[int(zip_ok)], "application/json", zip_ok)
+                try:
+                    res = archive.request(route, query, feed.ready)
+                    if isinstance(res, dict):
+                        raw = encode(res)
+                        if zip_ok:
+                            raw = gzip.compress(raw, compresslevel=2)
+                except sjtu_query.Problem as exc:
+                    return self.reply(
+                        exc.code, encode({"error": str(exc)}), "application/json"
+                    )
+                except Exception as exc:
+                    print("查询失败", type(exc).__name__, file=sys.stderr, flush=True)
+                    return self.reply(
+                        500,
+                        encode({"error": "查询失败，请检查索引及服务日志。"}),
+                        "application/json",
+                    )
+                if isinstance(res, dict):
+                    return self.reply(200, raw, "application/json", zip_ok)
+                raw, mime, filename = res
+                return self.reply(200, raw, mime, filename=filename)
             if self.path not in files:
                 return self.reply(404)
             item, mime = files[self.path]
@@ -439,6 +504,14 @@ def main(argv=None):
     p.add_argument(
         "--key-file", type=Path, default=Path("~/.config/gaia-dr4/viewer.key")
     )
+    p.add_argument(
+        "--query",
+        action="store_true",
+        help="Enable student access with a separate query key, or print its link with --link",
+    )
+    p.add_argument(
+        "--query-key-file", type=Path, default=Path("~/.config/gaia-dr4/query.key")
+    )
     group = p.add_mutually_exclusive_group()
     group.add_argument(
         "--demo",
@@ -454,16 +527,24 @@ def main(argv=None):
     if not 1024 <= a.port < 65536:
         p.error("端口应为 1024 至 65535")
     url = f"http://127.0.0.1:{a.port}/"
+    if a.query and a.demo:
+        p.error("演示模式没有镜像访问权限。")
     key = None if a.demo else get_key(a.key_file)
+    qkey = get_key(a.query_key_file) if a.query else None
+    if qkey and qkey == key:
+        p.error("查询与监控需使用不同口令。")
     if a.link:
-        print(url + "#" + key)
+        print(url + "#" + (qkey or key))
         return 0
     if not a.demo and (not a.root or not Path(a.root).expanduser().is_dir()):
         p.error("请指定已有的 ROOT 目录")
     feed = Feed(Demo(a.interval) if a.demo else Source(a.root, a.interval))
-    with make_server(a.port, feed, key) as server:
+    with make_server(a.port, feed, key, qkey) as server:
         print(
-            "演示数据" if a.demo else "只读监控", url, "Ctrl+C 停止网页服务", flush=True
+            "演示数据" if a.demo else "只读监控与逐源查询" if a.query else "只读监控",
+            url,
+            "Ctrl+C 停止网页服务",
+            flush=True,
         )
         t = threading.Thread(target=feed.loop, daemon=True)
         t.start()

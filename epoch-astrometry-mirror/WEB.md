@@ -1,6 +1,8 @@
 # 只读网页监控 · Gaia DR4 逐历元天测镜像
 
-**下载已经开始时，保持原作业运行。** 把新版完整工具包解压到独立目录，或使用最新的 `epoch-astrometry-mirror/`。以下命令在工具目录执行。网页仅使用 Python 3.10+ 标准库和包内资源，无需图形桌面、外部地图服务或新的 Globus 授权。没有提交、重试、删除、目录浏览、源表查询接口。首次部署下载器请看[试区流程](SJTU.md)。
+**下载已经开始时，保持原作业运行。** 把新版完整工具包解压到独立目录，或使用最新的 `epoch-astrometry-mirror/`。以下命令在工具目录执行。仅监控模式使用 Python 3.10+ 标准库和包内资源，无需图形桌面、外部地图服务或新的 Globus 授权。监控模式不提供原片读取、传输控制或目录浏览。首次部署下载器请看[试区流程](SJTU.md)。
+
+**同时给学生开放逐源查询时**，用 `bash run_sjtu.sh --web --query` 启动，按[学生查询指南](QUERY.md)取独立查询口令。学生可以用 DR4 编号或坐标查看 AL 时序、下载单源 Parquet、CCD CSV 和图像。以下为仅监控模式。
 
 ![网页预览，图中传输数据均为模拟值](dashboard_demo.png)
 
@@ -56,6 +58,6 @@ bash run_sjtu.sh --web --link
 | 授权、任务或磁盘告警 | 参见[监控与自动提醒](MONITOR.md)。查看原任务、接收卷与日志，解决后再按原命令恢复。网页自身不发邮件 |
 | 验收进度高于索引覆盖率 | 两者分母不同。天区分片数不同，已校验的文件也可能仍在等待建索引 |
 
-网页只读取本地元数据，包括 `plan.csv`、任务回执、`.mirror/batch-phase.json`、已发布索引的 files 表和监控快照。不会重新扫描数十 TB 原片。监控器将历史写入 `$ROOT/monitor/speed.sqlite`，滚动保留 7 天。网页只读取最近 24 小时并预读一个差分区间。旧版缺少历史时，从可用快照开始在内存积累。网页只返回汇总字段，不返回本地路径、任务号、日志正文或凭据。
+仅监控模式读取本地元数据，包括 `plan.csv`、任务回执、`.mirror/batch-phase.json`、已发布索引的 files 表和监控快照。不会重新扫描数十 TB 原片。监控器将历史写入 `$ROOT/monitor/speed.sqlite`，滚动保留 7 天。网页只读取最近 24 小时并预读一个差分区间。旧版缺少历史时，从可用快照开始在内存积累。网页只返回汇总字段，不返回本地路径、任务号、日志正文或凭据。
 
 运行 `bash run_sjtu.sh --offline` 验证工具包。开发者需要重建地图时，可在单独环境中安装 healpy、numpy 后运行 `python3 build_sky.py`，使用 [HEALPix NESTED 分层](https://healpix.sourceforge.io/doc/html/intro_Geometric_Algebraic_Propert.htm) 和 [healpy.boundaries](https://healpy.readthedocs.io/en/latest/generated/healpy.boundaries.html) 生成投影边界。普通部署直接使用打包的 web/sky.json。
