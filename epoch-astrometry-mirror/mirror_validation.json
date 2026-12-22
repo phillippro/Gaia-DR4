@@ -1,0 +1,120 @@
+{
+  "run": "2026-12-22",
+  "environment": "Local isolated pilot, not the destination server",
+  "region_summary": {
+    "epoch_sources": 288210,
+    "transit_rows": 10760551,
+    "finite_g": 190283,
+    "g_gt_16": 187489,
+    "g_gt_16_transit_rows": 10294114,
+    "g_eq_16": 0,
+    "unmatched": 97927,
+    "region": "801032",
+    "version": 2,
+    "created_utc": "2026-12-22T03:23:20+00:00",
+    "fingerprint": "697cd3f9663971b4b5cf57128d5dee597f6a9271650e4c8284aac4a7d06ef9b7",
+    "gaia_source_rows": 191292,
+    "md5_verified_files": 19,
+    "raw_bytes": 4998312546,
+    "unknown_g": 97927,
+    "index_bytes": 11608064
+  },
+  "checksum_plan": {
+    "as_of": "2026-12-22T03:18:11+00:00",
+    "counts": {
+      "bright": 18,
+      "missing": 1
+    },
+    "verified_bytes_by_location": {
+      "bright": 4942131409,
+      "missing": 0
+    },
+    "files": 19,
+    "need": 1,
+    "defer": 0
+  },
+  "rechecked_plan": {
+    "as_of": "2026-12-22T03:23:22+00:00",
+    "counts": {
+      "bright": 18,
+      "raw": 1
+    },
+    "verified_bytes_by_location": {
+      "bright": 4942131409,
+      "raw": 56181137
+    },
+    "verified_bytes": 4998312546,
+    "candidate_counts": {
+      "not_original": 1,
+      "verified_bright": 18
+    },
+    "files": 19,
+    "need": 0,
+    "defer": 0
+  },
+  "events": [
+    {
+      "utc": "2026-12-22T03:16:50+00:00",
+      "region": "801032",
+      "state": "deferred",
+      "busy": 2,
+      "need": 4
+    },
+    {
+      "utc": "2026-12-22T03:18:12+00:00",
+      "state": "request",
+      "via": "https",
+      "files": [
+        "GaiaSource/data/region=801032/sector_001/GaiaSource_801032_001_001.parquet"
+      ]
+    },
+    {
+      "utc": "2026-12-22T03:18:23+00:00",
+      "region": "801032",
+      "state": "ready",
+      "fingerprint": "697cd3f9663971b4b5cf57128d5dee597f6a9271650e4c8284aac4a7d06ef9b7",
+      "transit_rows": 10760551,
+      "g_gt_16": 187489
+    },
+    {
+      "utc": "2026-12-22T03:18:25+00:00",
+      "region": "801032",
+      "state": "ready",
+      "fingerprint": "697cd3f9663971b4b5cf57128d5dee597f6a9271650e4c8284aac4a7d06ef9b7",
+      "transit_rows": 10760551,
+      "g_gt_16": 187489
+    },
+    {
+      "utc": "2026-12-22T03:23:20+00:00",
+      "region": "801032",
+      "state": "ready",
+      "fingerprint": "697cd3f9663971b4b5cf57128d5dee597f6a9271650e4c8284aac4a7d06ef9b7",
+      "transit_rows": 10760551,
+      "g_gt_16": 187489
+    },
+    {
+      "utc": "2026-12-22T03:23:22+00:00",
+      "region": "801032",
+      "state": "ready",
+      "fingerprint": "697cd3f9663971b4b5cf57128d5dee597f6a9271650e4c8284aac4a7d06ef9b7",
+      "transit_rows": 10760551,
+      "g_gt_16": 187489
+    }
+  ],
+  "real_transfer": "HTTPS. Missing GaiaSource shard only. Separate restart test from offset 55132561 passed MD5.",
+  "globus": "CLI 3.45 syntax checked. Mock submission/recovery only; no authenticated transfer.",
+  "comparison": {
+    "tile": "801032",
+    "direct_check_n_sources": 55,
+    "direct_check_transits": 3608,
+    "straddling_ids": 34,
+    "full_sample_rows": 1242,
+    "full_sample_columns": 37,
+    "n_query_targets": 40,
+    "median_locate_ms": 0.7197825002549507,
+    "median_all_columns_ms": 257.3613380000097,
+    "p90_all_columns_ms": 419.92304320028785
+  },
+  "verification": "Direct scan of all 18 raw files vs indexed lookup on 55 IDs including all 34 split IDs. Count and aggregate hashes on ID pair and three CCD columns agree. All 37 columns checked on the packaged 19-source sample.",
+  "benchmark": "40 random source IDs from tile 801032, seed 20261222. Python lookup in same process. No output serialization. Cache may be warm. Performance on network storage can differ."
+}

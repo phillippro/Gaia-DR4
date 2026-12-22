@@ -1,0 +1,102 @@
+# Gaia DR4 逐历元天测镜像 · 80 TB 方案
+
+请使用本目录的 `dr4_mirror.py`。PDF 第 1–4 页是操作步骤，第 5–6 页是容量和工期，第 7 页是验收和恢复。建议单独解压到新目录。已经运行的亮星任务无需改动。
+
+[中文操作指南](Gaia_DR4_Faint_Epoch_CN.pdf) · [主程序](dr4_mirror.py) · [试区验证记录](mirror_validation.json)
+
+## 获取工具
+
+- [下载完整工具包](https://github.com/phillippro/Gaia-DR4/raw/refs/heads/main/epoch-astrometry-mirror/Gaia_DR4_Faint.zip)。解压后进入 `Gaia_DR4_Faint/`，内含两张表的 MD5 清单、离线样例和旧版兼容工具。
+- 如果已经克隆仓库，进入 `epoch-astrometry-mirror/` 即可运行本页命令。为避免重复存储大清单，直接从 Git 目录运行时，首次 `init` 会获取并校验两张表的 MD5 清单。无法从服务器访问清单时可将完整 ZIP 解压到新目录运行。
+- 只读盘点从 `plan` 开始。先核对本地亮星目录和新存储卷，确认可复用的分片数量，再提交传输任务。请把本地镜像和查询结果放在 Git 仓库外。
+
+## 1. 安装与盘点
+
+Linux，推荐 Python 3.11 或 3.12。脚本使用 POSIX 文件锁、同文件系统原子移动、SQLite 以及查询结果目录上的硬链接。建议先在实际共享文件系统上跑试区。
+
+```bash
+sha256sum --quiet -c SHA256SUMS.txt
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python test_dr4_mirror.py
+export BRIGHT=/data/gaia_dr4_bright
+export ROOT=/data/gaia_dr4_mirror
+mkdir -p "$ROOT"
+df -h "$BRIGHT" "$ROOT"
+python dr4_mirror.py init --root "$ROOT"
+python dr4_mirror.py plan --root "$ROOT" --regions 801032 --bright "$BRIGHT"
+cat "$ROOT/plan.json"
+```
+
+只有单文件时，安装 `python -m pip install 'numpy>=1.26,<3' 'pyarrow>=17' 'requests>=2.32,<3' 'globus-cli>=3.45,<4'`，执行 init 获取并核验清单。离线测试需要 ZIP 内的样本。直接使用脚本时只需相应的 Python 依赖，无需运行旧版下载器。
+
+默认在候选目录递归读取 Parquet、PQ 和 PARQ 文件，不跟随软链接子目录。文件可以改名或复制到别处，MD5 必须与两份发布清单之一匹配。只存了 G<16 的表、重新编码的分片、FITS、CSV、DataLink 单星文件等不能填充原始分片。未命中不代表文件损坏，请继续保留亮星产品。计划报告中，bright / raw / incoming 分别为外部原件、镜像原件、已收完整待移入的原件。missing 和 bad 需补缺，busy 暂缓。bright_audit.csv 中的 outside_selection 是其他天区原件。
+
+首次检查需读取候选文件内容，可能持续数小时至数天。多次运行会缓存已验证文件的路径、设备、inode、长度和纳秒级修改时间及状态变更时间。定期用 --rehash 复查。仅当可确保原名未变时才适合加 --named-only，否则可能漏掉改名原件。--bright 可重复，后续沿用之前登记的根目录。盘点若发现挂载异常、意外零命中或大量缺失，请先确认实际目录。
+
+## 2. 单区补齐和查询
+
+```bash
+python dr4_mirror.py sync --root "$ROOT" --regions 801032 --via https
+python dr4_mirror.py status --root "$ROOT"
+python dr4_mirror.py locate --root "$ROOT" --ids 4655607114211172096
+python dr4_mirror.py query --root "$ROOT" --ids 4655596290893910272 4655607114211172096 --faint-only --out two_stars.parquet
+```
+
+预计 168 行、37 列。重复执行前请换用新的输出文件名。默认 sync 使用 local，不访问网络。--via https 仅支持一个试区。--via globus 用于批量传输。全部复用时，即使指定了网络方式，也不会提交下载任务。脚本不自动移除亮星数据，不会为全天创建第二份逐历元表。
+
+```python
+import os
+from dr4_mirror import locate, lookup
+
+root = os.environ["ROOT"]
+ids = ["4655596290893910272", "4655607114211172096"]
+print(locate(root, ids))
+table = lookup(root, ids, columns=["obs_time_tcb", "centroid_pos_al"],
+               faint_only=True)
+print(table.num_rows)
+```
+
+支持十进制字符串、整数和整数列表。--ids-file 接受空白符或逗号分隔的数字，可有 # 注释，无标题。请勿用电子表格改写源号。相同源号在一次请求中只读一次。无法找到天区、源号不在已验收分片或开启 --faint-only 后任一目标不满足平均 G>16 时，整批报错，防止静默漏源。--columns 用逗号分隔，自动带上 source_id、transit_id。返回结果按这两列排序并校验唯一性，需要按观测时间排序时请使用对应时间字段。单批结果在内存中组合，大清单请分批。
+
+## 3. 全天
+
+```bash
+python dr4_mirror.py plan --root "$ROOT" --all
+cat "$ROOT/plan.json"
+globus login --no-local-server
+export DST="填写接收集合UUID"
+export DPATH="/填写接收集合内指向新盘的路径/incoming"
+python dr4_mirror.py probe --root "$ROOT" --dest-id "$DST" --dest-path "$DPATH"
+python dr4_mirror.py sync --root "$ROOT" --via globus --regions 801032 801123 --batch 1 --dest-id "$DST" --dest-path "$DPATH"
+```
+
+probe 使用本地 incoming 下生成的唯一标记检查路径映射，不能代替接收端的写权限。核对配额与首批作业后，在 tmux 或调度作业中执行全天同步。
+
+```bash
+python -u dr4_mirror.py sync --root "$ROOT" --all --via globus --batch 4 --reserve-gb 1000 \
+  --dest-id "$DST" --dest-path "$DPATH" >> "$ROOT/sync.log" 2>&1
+```
+
+--reserve-gb 是每批检查时要求的额外空闲磁盘，默认 10 GB。另按每个缺失文件 0.5 GB 和 0.5 GB 临时空间做粗略估算，显式复制的外部原件另按真实大小计入。它无法识别集群用户配额，也不保证单个文件一定小于 0.5 GB。规划时按 80 TB 可用空间留余量。区域文件与索引目录必须保持相同挂载位置。
+
+## 4. 故障恢复
+
+- 中断后重新设置环境变量并重跑原命令。不要移除 .mirror、incoming 目录。Globus 提交前保存 submission ID 和批次哈希，之后保存 task ID，重试时优先恢复同一任务。若失败需按日志检查权限和存储，再重新运行。传输已完成的文件按 MD5 复核，失败任务中的未完成文件可能整份重传。HTTPS 使用 .part 和 Range，服务器不支持时重新下载该文件。
+- 活跃亮星文件默认等待 1,800 秒，可用 --busy-seconds 调节。一个天区存在活跃原件时，本轮不会给该区提交下载。已排队但尚未开始的外部任务无法自动获知。并行作业尽量分开天区。正在盘点时新出现或改名的文件在后续重新盘点时发现。
+- 若亮星盘将下线，先执行 `python dr4_mirror.py sync --root "$ROOT" --all --via local --copy-reused`。它只处理文件齐备的区。确认状态无暂缓、plan 中该范围不再依赖 bright，再移除登记。新盘要能容纳复制的全部文件。保持原盘在线直至迁移验收。
+- `--reset-bright` 仅清除登记列表，和新的 --bright 选项一起使用。新的根目录需要与镜像目录分开。已发布索引的路径将在下一次成功 sync 时更新。在此之前不应移动原件。
+- `status` 以已发布的 SQLite 索引为准。每个分区包含 files 文件表、phot 平均星等表、spans 连续行段表、metadata 汇总。每行段记录源号、文件号、行组、组内起点和长度。建索引不展开 CCD 数据，读取时只解压必要的行组及列。status 检查文件状态，强制 MD5 复核和重建可用 `sync --via local --rehash --rebuild` 并提供 --root 和区域范围。
+- 正常退出为 0。退出 3 表示 sync 有暂缓分区或 status 有路径失效，1 表示程序或传输错误，2 为命令行参数错误，130 为人工中断。plan 即使发现缺口也可正常退出。status 只检查已建分区，全天验收应核对 totals.ready 为 1788，totals.md5_verified_files 为 214103，stale 为空且 pending 为 false。
+
+## 测试与文件
+
+pilot_801032 存放离线测试使用的真实样例，完整试区验收记录随 ZIP 提供。mirror_validation.json 存放本版单区补缺、逐源对照和计时结果。五项离线单元测试涵盖改名原件、忙碌文件、重新运行、跨组查询、陈旧索引、HTTP 续传、模拟 Globus 丢失提交回执及真实样例验证。Globus 端点登录和实际传输需在接收端验证。
+
+capacity.py 及 capacity 子目录用于容量和带宽估算。ZIP 内的 gaia_dr4.py、select_faint.py、check_pilot.py 保留供上一版流程使用。不要把旧工具指向本版 ROOT。
+
+数据来自 ESA Gaia DR4 和 Flatiron Institute。使用数据发表成果时，请按 [ESA 致谢说明](https://www.cosmos.esa.int/web/gaia-users/credits) 和 [Flatiron 镜像说明](https://users.flatironinstitute.org/~gaia/) 引用。
+
+
+This work has made use of data from the European Space Agency (ESA) mission Gaia, processed by the Gaia Data Processing and Analysis Consortium (DPAC). The validation sample was obtained from the Gaia DR4 mirror hosted by the Flatiron Institute, a division of the Simons Foundation. See the [Gaia data licence](https://www.cosmos.esa.int/web/gaia-users/license) and [Gaia credits](https://www.cosmos.esa.int/web/gaia-users/credits).

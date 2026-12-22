@@ -8,6 +8,14 @@
 
 推荐从 [τ Ceti 复验说明](tau-ceti/) 和 [近周年信号研究简报](tau-ceti/study.pdf) 开始。先运行离线自检，再比较 CCD 权重、视差简并和逐组删除的影响。涉及真实档案的 12 个实践课题另见[数据指南](DATA.md)。
 
+## 共用工具 · Gaia DR4 逐历元天测镜像
+
+[使用说明](epoch-astrometry-mirror/) · [中文 PDF](epoch-astrometry-mirror/Gaia_DR4_Faint_Epoch_CN.pdf) · [Python 主程序](epoch-astrometry-mirror/dr4_mirror.py) · [下载完整工具包](https://github.com/phillippro/Gaia-DR4/raw/refs/heads/main/epoch-astrometry-mirror/Gaia_DR4_Faint.zip)
+
+按约 80 TB 可用容量规划，保留一套原始天测和主表，按 `source_id` 查询过境记录。程序只读盘点已有目录，按发布方 MD5 复用完整分片，通过 Globus 补齐缺口，并在每个天区建立 SQLite 索引。严格筛选平均 G > 16 的目标时使用 `--faint-only`。
+
+建议先在 801032 天区试跑。该区已完成 HTTPS 补缺和索引查询验证，Globus 授权传输需在接收服务器上验证。
+
 ## 已有代码与报告
 
 | 课题 | 研究问题与方法 | 报告 |

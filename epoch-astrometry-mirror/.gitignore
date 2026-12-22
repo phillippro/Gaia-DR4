@@ -1,0 +1,13 @@
+__pycache__/
+.venv/
+.mirror/
+raw/
+incoming/
+index/
+*.sqlite*
+*.part
+*.log
+plan.json
+bright_audit.csv
+*.parquet
+!pilot_801032/sample_*.parquet
