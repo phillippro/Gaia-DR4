@@ -35,6 +35,8 @@ df -h "$BRIGHT" "$ROOT"
 
 ## 2　一条命令运行
 
+新版启动器自动开启监控。**需要个人邮件时，先配置再启动。** [监控和告警说明](MONITOR.md) 包含 sendmail 与 SMTP 两种配置、试发命令和异常恢复步骤。
+
 **希望通过后直接开始全天补缺**，请在长时作业中运行以下命令。默认每批 4 区，给磁盘保留 1,000 GB。保持传输节点和接收集合在线。
 
 ```bash
@@ -63,6 +65,15 @@ cat "$ROOT/sjtu-preflight.json"
 自动选区先按标准文件名排序，再用 MD5 确认。遇到改名文件或无法靠名称定位时，可能需要完整只读盘点，首次耗时较长。已验证原件按文件身份、大小和时间戳缓存。一次试跑只提交一个天区。801032 共 19 个原片，约 5.00 GB。其他天区大小不同。若所有天区都完整，查看 `dr4_mirror.py status`，无需为了测速删除数据。
 
 ## 4　监控和恢复
+
+内置监控每 30 秒更新一次，启动前可设置 `DR4_MONITOR_SECONDS`。授权失效、任务失败、容量不足等异常写入 `$ROOT/monitor/alerts.jsonl`。在另一窗口设置同一 ROOT，运行以下命令查看实时统计。
+
+```bash
+bash run_sjtu.sh --monitor --once
+cat "$ROOT/monitor/progress.json"
+```
+
+旧版正在传输时，不需要重新运行 --start-all。在新版工具目录下运行 `python3 sjtu_monitor.py --root "$ROOT" --interval 30` 接入。请保留原 CLI 登录环境。详见 [MONITOR.md](MONITOR.md)。
 
 ```bash
 tail -n 40 "$ROOT/sjtu.log"

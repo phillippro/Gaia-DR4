@@ -21,6 +21,10 @@ if [[ "${1:-}" == "--login-only" && "$#" -eq 1 ]]; then
 fi
 if [[ "${1:-}" == "--offline" && "$#" -eq 1 ]]; then
     cd "$here"
-    exec "$py" -m unittest -v test_dr4_mirror test_sjtu_preflight
+    exec "$py" -m unittest -v test_dr4_mirror test_sjtu_preflight test_sjtu_monitor
 fi
-exec "$py" -u "$here/sjtu_preflight.py" "$@"
+if [[ "${1:-}" == "--monitor" ]]; then
+    shift
+    exec "$py" -u "$here/sjtu_monitor.py" "$@"
+fi
+exec "$py" -u "$here/sjtu_preflight.py" --watch "$@"

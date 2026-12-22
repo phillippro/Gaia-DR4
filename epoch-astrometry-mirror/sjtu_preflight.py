@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import csv
 import datetime as dt
+import errno
 import fcntl
 import io
 import json
@@ -19,7 +20,7 @@ import shutil
 import sqlite3
 import sys
 import time
-from contextlib import closing, redirect_stdout
+from contextlib import ExitStack, closing, redirect_stdout
 from pathlib import Path
 
 import pyarrow.compute as pc
@@ -81,6 +82,9 @@ def options(argv=None):
         help="pilot polling timeout, task remains resumable",
     )
     p.add_argument("--busy-seconds", type=int, default=1800)
+    p.add_argument(
+        "--watch", action="store_true", help="write progress and alert on errors"
+    )
     a = p.parse_args(argv)
     if not a.bright and os.getenv("BRIGHT"):
         a.bright = [Path(os.environ["BRIGHT"])]
@@ -404,6 +408,17 @@ def run_pilot(a, groups, bright, cache, src, dest, report):
         files=len(rows),
         bright_epoch_files=len(reused),
         bright_epoch_bytes=sum(scan.found[e.rel][0].stat().st_size for e in reused),
+        pilot_inventory={
+            k: [
+                sum(scan.state(e) == k for e in rows),
+                sum(
+                    int(scan.found[e.rel][1].split(":")[2])
+                    for e in rows
+                    if scan.state(e) == k
+                ),
+            ]
+            for k in ("raw", "incoming", "bright")
+        },
         missing_now=len(need),
         reused_receipt=replay,
         stage="pilot_transfer",
@@ -570,7 +585,7 @@ def run(a):
             (root / sub).stat().st_dev == root.stat().st_dev,
             "incoming、raw、index 请使用同一文件系统",
         )
-    with (config / "lock").open("a+") as lock:
+    with (config / "lock").open("a+") as lock, ExitStack() as stack:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         report = dict(
             started_utc=m.utc(),
@@ -582,6 +597,10 @@ def run(a):
         )
         m.dump(root / REPORT, report)
         try:
+            if a.watch:
+                from sjtu_monitor import follow
+
+                stack.enter_context(follow(root))
             src, dest = check_endpoints(a)
             report.update(authorization=True, stage="manifests")
             groups = m.manifests(root, True)
@@ -597,6 +616,14 @@ def run(a):
                     return 0
                 return bulk(a, groups, bright, cache, src, dest, report, pilot)
         except BaseException as exc:
+            if (
+                (isinstance(exc, OSError) and exc.errno in (errno.ENOSPC, errno.EDQUOT))
+                or "Paused before batch" in str(exc)
+                or "可用空间" in str(exc)
+            ):
+                report["disk_error"] = True
+            if isinstance(exc, m.GlobusError):
+                report["globus_exit_code"] = exc.code
             pending = config / "pending.json"
             if pending.exists():
                 try:

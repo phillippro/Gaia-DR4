@@ -1,6 +1,6 @@
 # Gaia DR4 逐历元天测镜像 · 80 TB 方案
 
-**交大节点请从[一键试跑说明](SJTU.md)开始。** PDF 第 1–4 页是操作步骤，第 5–6 页是容量和工期，第 7 页是验收和恢复。建议单独解压到新目录。已经运行的亮星任务无需改动。
+**交大节点请从[一键试跑说明](SJTU.md)开始。** PDF 第 1–4 页是操作步骤，第 5–6 页是容量和工期，第 7 页是验收和恢复，第 8–9 页是实时监控与自动告警。建议单独解压到新目录。已经运行的亮星任务无需改动。
 
 [中文操作指南](Gaia_DR4_Faint_Epoch_CN.pdf) · [主程序](dr4_mirror.py) · [试区验证记录](mirror_validation.json)
 
@@ -10,12 +10,20 @@
 
 | 目的 | 命令 |
 |---|---|
-| 运行 16 项离线检查 | `bash run_sjtu.sh --offline` |
+| 运行 32 项离线检查 | `bash run_sjtu.sh --offline` |
 | 仅实测一个天区 | `bash run_sjtu.sh` |
 | 通过后直接开始全天同步 | `bash run_sjtu.sh --start-all` |
 | 查看本次验收单 | `cat "$ROOT/sjtu-preflight.json"` |
 
 [启动器](run_sjtu.sh) 自动准备独立 Python 环境。[验收程序](sjtu_preflight.py) 优先试跑 801032，按可复用亮星天测原片和实际缺口自动选区。实传后从 Globus 任务核对字节数和耗时，使用一颗平均 G > 16 的源比对索引查询和独立扫描。没有原片可复用、没有实传、校验或查询失败时均不启动全天下载。同一接收端在 24 小时内可复核原试区回执。全天另有容量检查，实际配额请在接收节点确认。直接调用 Python 时先激活虚拟环境，启动器默认环境为 `.venv-sjtu`。
+
+## 下载进度和自动提醒
+
+新版一键流程默认每 30 秒更新 `$ROOT/monitor/progress.json`，显示已核验原片、累计实传、亮星复用、平均速度、磁盘可用量和北京时间预计完成时间。[监控与邮件设置](MONITOR.md) 说明统计口径、告警去重及恢复方式。
+
+- 查看一次进度用 `bash run_sjtu.sh --monitor --once`。
+- 旧版任务正在运行时，在另一目录使用 [sjtu_monitor.py](sjtu_monitor.py)，执行 `python3 sjtu_monitor.py --root "$ROOT" --interval 30`，无需重启下载。
+- 授权失效或任务失败会在终端和 `$ROOT/monitor/alerts.jsonl` 留下告警。新版 Globus 任务请求失败和停用时的原生通知。要在提交前登录失败时也收到个人邮件，请先按说明设置 DR4_ALERT_TO 和邮件服务，再用 `bash run_sjtu.sh --monitor --test-alert` 确认收件。
 
 ## 获取工具
 
@@ -98,7 +106,7 @@ bash run_sjtu.sh --start-all --batch 4 --reserve-gb 1000 >> "$ROOT/sjtu.log" 2>&
 
 ## 测试与文件
 
-pilot_801032 存放离线测试使用的真实样例，完整试区验收记录随 ZIP 提供。mirror_validation.json 存放本版单区补缺、逐源对照和计时结果。下载器原有五项离线单元测试涵盖改名原件、忙碌文件、重新运行、跨组查询、陈旧索引、HTTP 续传、模拟 Globus 丢失提交回执及真实样例验证。另有十一项试跑与启动测试，涵盖授权失败、传输异常、切换天区、容量不足和中断恢复。Globus 端点登录和实际速度需在接收端验证。
+pilot_801032 存放离线测试使用的真实样例，完整试区验收记录随 ZIP 提供。mirror_validation.json 存放本版单区补缺、逐源对照和计时结果。下载器原有五项离线单元测试涵盖改名原件、忙碌文件、重新运行、跨组查询、陈旧索引、HTTP 续传、模拟 Globus 丢失提交回执及真实样例验证。另有十一项试跑与启动测试，涵盖授权失败、传输异常、切换天区、容量不足和中断恢复。另有十六项监控测试，覆盖去重、估时、权限失效、邮件和异常恢复。Globus 端点登录、实际速度及收件需在接收端验证。
 
 capacity.py 及 capacity 子目录用于容量和带宽估算。ZIP 内的 gaia_dr4.py、select_faint.py、check_pilot.py 保留供上一版流程使用。不要把旧工具指向本版 ROOT。
 

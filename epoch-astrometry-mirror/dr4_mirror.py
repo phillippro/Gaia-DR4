@@ -182,14 +182,21 @@ def region_info(r):
     )
 
 
+class GlobusError(RuntimeError):
+    def __init__(self, code, message):
+        super().__init__(message)
+        self.code = code
+
+
 def globus(*args):
     cmd = ["globus", *args]
     res = subprocess.run(
         cmd, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=240
     )
     if res.returncode:
-        raise RuntimeError(
-            f"Globus CLI ({' '.join(cmd[:3])}) failed: {res.stderr.strip()} {res.stdout.strip()}"
+        raise GlobusError(
+            res.returncode,
+            f"Globus CLI ({' '.join(cmd[:3])}) failed: {res.stderr.strip()} {res.stdout.strip()}",
         )
     return res.stdout.strip()
 
@@ -249,6 +256,8 @@ def wait_job(root, state, poll, *, timeout=None):
             "--sync-level",
             "checksum",
             "--verify-checksum",
+            "--notify",
+            "failed,inactive",
             "--label",
             job["label"],
         )
@@ -259,6 +268,26 @@ def wait_job(root, state, poll, *, timeout=None):
     while True:
         task = gjson("task", "show", tid)
         status = task["status"]
+        # Persist only task counters and timestamps, never CLI credentials or event text.
+        job.update(
+            {
+                key: task.get(key)
+                for key in (
+                    "status",
+                    "nice_status",
+                    "nice_status_expires_in",
+                    "is_paused",
+                    "bytes_transferred",
+                    "request_time",
+                    "completion_time",
+                    "files_transferred",
+                    "total_estimated_bytes",
+                )
+            }
+        )
+        job["observed_utc"] = utc()
+        if status not in ("SUCCEEDED", "FAILED", "CANCELED", "CANCELLED"):
+            dump(state, job)
         detail = f"{tid} {status} {task.get('nice_status', '')} bytes={task.get('bytes_transferred', '?')}"
         if last != detail:
             log(detail)

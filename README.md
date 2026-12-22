@@ -16,6 +16,8 @@
 
 交大传输节点请先看[一键试跑说明](epoch-astrometry-mirror/SJTU.md)。配置后运行 `bash run_sjtu.sh` 实测一个天区。加 `--start-all` 后，只有 Globus 实传、亮星复用、原片校验、暗星逐源核对和空间检查全部通过才会启动全天同步。
 
+[下载监控与告警](epoch-astrometry-mirror/MONITOR.md)随一键流程自动启动。用 `bash run_sjtu.sh --monitor --once` 查看累计传输、亮星复用、平均速度、可用空间和北京时间预计完成时间。已有任务可以单独运行[监控脚本](epoch-astrometry-mirror/sjtu_monitor.py)。
+
 ## 已有代码与报告
 
 | 课题 | 研究问题与方法 | 报告 |
