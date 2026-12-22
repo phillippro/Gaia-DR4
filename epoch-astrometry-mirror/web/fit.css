@@ -1,0 +1,302 @@
+.sampleA,
+.fitSave,
+#peaksA,
+.keyA,
+.holdOption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.sampleA {
+  justify-content: space-between;
+}
+#orbitSample,
+#fitDefault {
+  color: var(--blue);
+  font-size: 13px;
+  padding: 3px 7px;
+  border-color: transparent;
+  background: none;
+}
+#orbitSample:hover,
+#fitDefault:hover {
+  text-decoration: underline;
+}
+#targets #analysis {
+  scroll-margin-top: 10px;
+}
+#targets #fitSid {
+  letter-spacing: 0.4px;
+  font-family: monospace;
+  color: var(--green);
+  font-size: 14px;
+}
+#fitForm {
+  margin: 15px 0 10px;
+  display: grid;
+  grid-template-columns: 1.5fr 1.35fr 0.85fr 1.1fr 1.1fr 1.1fr 1.1fr 1fr;
+  align-items: end;
+  gap: 10px;
+}
+#fitForm label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+#fitForm input,
+#fitForm select,
+#fitForm button {
+  min-width: 0;
+  width: 100%;
+  height: 38px;
+  color: var(--fg);
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+  background: #0b1623;
+  border: 1px solid #304458;
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+#targets #fitForm #runFit {
+  padding: 0 5px;
+}
+#fitForm input {
+  cursor: text;
+}
+#fitForm input:disabled {
+  opacity: 0.5;
+}
+#analysis .fitNote,
+#sampleInfo,
+#orbitDesc {
+  font-size: 12px;
+  line-height: 1.65;
+}
+#analysis .holdOption {
+  white-space: nowrap;
+  color: var(--fg);
+  gap: 6px;
+}
+#holdout {
+  margin: 0;
+  accent-color: var(--green);
+  height: 14px;
+  width: 14px;
+}
+#fitNumbers,
+#kepVals,
+.fitGrid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 14px 0;
+}
+#fitNumbers > div,
+#kepVals > div {
+  display: grid;
+  font-size: 12px;
+  gap: 2px;
+  color: var(--muted);
+}
+#fitNumbers {
+  padding: 13px 0;
+  border-block: 1px solid var(--line);
+}
+#analysis b {
+  font-size: 19px;
+  font-weight: 550;
+  color: var(--fg);
+}
+#fitNumbers > div:last-child b,
+#kepVals > div:first-child b {
+  color: var(--green);
+}
+.fitGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.fitPane {
+  padding: 14px;
+  background: #0b1624;
+  border: 1px solid #23374c;
+  border-radius: 9px;
+  min-width: 0;
+}
+#analysis h3 {
+  font-size: 15px;
+}
+#analysis table {
+  margin: 9px 0 6px;
+}
+#analysis :is(th, td) {
+  font-size: 12px;
+  padding: 3px 6px;
+  font-variant-numeric: tabular-nums;
+}
+#analysis th {
+  position: static;
+  background: transparent;
+}
+#analysis td:first-child {
+  color: #aac7dd;
+}
+#kepVals {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+#kepVals b {
+  font-size: 17px;
+}
+#progressA,
+#predictionA,
+#flagsA {
+  padding: 9px 12px;
+  background: #123337;
+  border-radius: 6px;
+  color: #9df9dc;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-top: 12px;
+}
+#bic {
+  color: var(--green);
+  font-size: 13px;
+}
+#analysis #flagsA,
+#analysis .caution {
+  background: #352b22;
+  color: #ffce91;
+}
+#analysis #bic.caution {
+  background: none;
+}
+#flagsA:empty {
+  display: none;
+}
+.graphA {
+  position: relative;
+}
+.graphA svg {
+  display: block;
+  width: 100%;
+  height: 258px;
+  cursor: crosshair;
+}
+#tipP,
+#tipR {
+  pointer-events: none;
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  max-width: 95%;
+  font-size: 12px;
+  color: var(--fg);
+  background: #06101ef2;
+  border: 1px solid #36516d;
+  padding: 7px 11px;
+  white-space: pre-line;
+  border-radius: 7px;
+}
+.keyA {
+  font-size: 12px;
+  color: #b1c8dc;
+  gap: 16px;
+  min-height: 28px;
+}
+.keyA span:before {
+  content: "";
+  display: inline-block;
+  vertical-align: 1px;
+  width: 7px;
+  height: 7px;
+  border-radius: 7px;
+  margin-right: 6px;
+  background: var(--blue);
+}
+.keyA span:nth-child(2):before {
+  background: var(--green);
+}
+.keyA span:nth-child(3):before {
+  background: var(--gold);
+}
+#peaksA {
+  gap: 6px;
+}
+#peaksA button {
+  font-size: 12px;
+  color: #b5d9f6;
+  padding: 3px 8px;
+}
+#peaksA button:first-child {
+  color: var(--green);
+}
+#orbitDetail {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  font-size: 13px;
+  color: #adc5d9;
+  overflow-wrap: anywhere;
+}
+#orbitDetail summary {
+  cursor: pointer;
+  color: var(--blue);
+}
+#outlierList,
+#altPeriods {
+  white-space: pre-line;
+  margin-top: 10px;
+}
+.fitSave {
+  margin-top: 14px;
+  gap: 8px;
+}
+.fitSave button {
+  font-size: 12px;
+  color: #c2dbed;
+}
+@media (max-width: 1100px) {
+  #fitForm {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .fitGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #analysis b {
+    font-size: 16px;
+  }
+}
+@media (max-width: 680px) {
+  #fitForm,
+  #fitNumbers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #analysis :is(th, td) {
+    font-size: 11px;
+    padding: 4px 1px;
+  }
+  #targets #analysis :is(td, th):first-child {
+    white-space: normal;
+  }
+  #analysis .fitPane {
+    padding: 10px;
+  }
+  #analysis #fitSid {
+    display: block;
+    margin: 3px 0 0;
+  }
+  #kepVals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #analysis #kepVals b {
+    font-size: 15px;
+  }
+  .graphA svg {
+    height: 230px;
+  }
+  .fitSave button {
+    padding: 6px 8px;
+  }
+}

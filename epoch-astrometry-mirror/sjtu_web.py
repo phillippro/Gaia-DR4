@@ -28,6 +28,8 @@ ASSETS = {
     "/": ("index.html", "text/html; charset=utf-8"),
     "/app.js": ("app.js", "text/javascript; charset=utf-8"),
     "/style.css": ("style.css", "text/css; charset=utf-8"),
+    "/fit.js": ("fit.js", "text/javascript; charset=utf-8"),
+    "/fit.css": ("fit.css", "text/css; charset=utf-8"),
     "/query.js": ("query.js", "text/javascript; charset=utf-8"),
     "/query.css": ("query.css", "text/css; charset=utf-8"),
     "/sky.json": ("sky.json", "application/json"),
@@ -440,7 +442,11 @@ def make_server(port, feed, key, query_key=None):
                 return self.reply(403)
             zip_ok = "gzip" in self.headers.get("Accept-Encoding", "")
             route, _, query = self.path.partition("?")
-            if self.path == "/api/status" or route in ("/api/cone", "/api/epochs"):
+            if self.path == "/api/status" or route in (
+                "/api/cone",
+                "/api/epochs",
+                "/api/analyze",
+            ):
                 auth = self.headers.get("Authorization", "").encode()
                 can_query = bool(
                     query_key

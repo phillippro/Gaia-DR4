@@ -72,7 +72,7 @@ class QueryTests(unittest.TestCase):
     def request(self, url, token=None, **extra):
         h = {"Authorization": "Bearer " + token} if token else {}
         with closing(
-            http.client.HTTPConnection(*self.server.server_address, timeout=10)
+            http.client.HTTPConnection(*self.server.server_address, timeout=45)
         ) as conn:
             conn.request("GET", url, headers={**h, **extra})
             r = conn.getresponse()
@@ -246,6 +246,24 @@ class QueryTests(unittest.TestCase):
             "ra=1&dec=2&radius=5&file=raw",
         ]:
             self.assertEqual(self.request("/api/cone?" + qs, self.student)[0], 400)
+
+    def test_analysis_api(self):
+        url = "/api/analyze?source_id=" + SID
+        self.assertEqual(self.request(url)[0], 401)
+        self.assertEqual(self.request(url, self.viewer)[0], 403)
+        self.assertEqual(self.request(url + "&threshold=nan", self.student)[0], 422)
+        self.assertEqual(self.request(url + "&predict=x", self.student)[0], 400)
+        self.assertEqual(self.request(url + "&path=raw", self.student)[0], 400)
+        with self.archive.fitting, self.assertRaises(q.Problem) as exc:
+            self.archive.request("/api/analyze", "source_id=" + SID, self.ready)
+        self.assertEqual(exc.exception.code, 429)
+        status, body, _ = self.request(url + "&predict=1", self.student)
+        self.assertEqual(status, 200)
+        d = json.loads(body)
+        self.assertEqual(d["source_id"], SID)
+        self.assertEqual(d["n"], 69)
+        self.assertEqual(d["holdout"]["n_train"], 51)
+        self.assertNotIn(str(self.root).encode(), body)
 
     def test_unpublished_stale_and_concurrency(self):
         url = "/api/epochs?source_id="

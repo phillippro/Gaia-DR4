@@ -22,6 +22,8 @@
 
 [逐源查询与学生指南](epoch-astrometry-mirror/QUERY.md) · [坐标检索预览](epoch-astrometry-mirror/cone_preview.png) · [天测时序图预览](epoch-astrometry-mirror/query_preview.png)。管理员可用 `bash run_sjtu.sh --web --query` 开启查询。学生通过独立查询口令，按 DR4 `source_id` 或天球坐标查找已索引源，在线查看 AL 时序并导出 Parquet、CCD CSV 或 PNG。详见中文手册第 12–13 页。
 
+[在线天测分析](epoch-astrometry-mirror/ANALYSIS.md) · [网页实测截图](epoch-astrometry-mirror/analysis_preview.png) · [216 个源的检查结果](epoch-astrometry-mirror/validation_801032.csv)。从查询页进入，拟合五参数、检查离群过境和残差、比较两种 Lomb–Scargle 周期图，初拟光心轨道并检验后段预测。中文手册第 14–16 页含两个真实 DR4 示例。
+
 ## 已有代码与报告
 
 | 课题 | 研究问题与方法 | 报告 |

@@ -39,6 +39,7 @@
       if (!role) {
         epoch++;
         target = null;
+        window.fitViewer?.reset();
         $("results").replaceChildren();
         $("matches").hidden = true;
         $("star").hidden = true;
@@ -174,6 +175,7 @@
     }
   }
   function clearTarget() {
+    window.fitViewer?.reset();
     target = null;
     $("star").hidden = true;
     $("introQ").hidden = false;
@@ -208,6 +210,7 @@
       const t = await get("epochs", { source_id: sid });
       return () => {
         target = t;
+        window.fitViewer?.select(t.source_id);
         $("sid").value = t.source_id;
         $("matches").open = false;
         $("star").hidden = false;
@@ -543,6 +546,12 @@
       }
     }
     png.toBlob((blob) => save(blob, "GaiaDR4_" + id + "_AL.png"));
+  };
+  $("orbitSample").onclick = () => {
+    if (busy) return;
+    method(false);
+    $("sid").value = "4655804854508423296";
+    loadTarget($("sid").value);
   };
   if (data) window.epochViewer.role(data.query);
 })();

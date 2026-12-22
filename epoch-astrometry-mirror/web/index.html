@@ -3,11 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Gaia DR4 ｜ 全天镜像监控</title>
+    <title>Gaia DR4 ｜ 镜像监控与天测分析</title>
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="/query.css" />
     <script defer src="/app.js"></script>
+    <link rel="stylesheet" href="/fit.css" />
     <script defer src="/query.js"></script>
+    <script defer src="/fit.js"></script>
   </head>
   <body>
     <header>
@@ -120,7 +122,10 @@
             <button id="example" type="button">填入示例</button
             ><button class="go" id="submitQ">查询</button>
           </form>
-          <p id="qHint"></p>
+          <div class="sampleA">
+            <p id="qHint"></p>
+            <button type="button" id="orbitSample">加载 NSS 示例</button>
+          </div>
           <div id="qMsg" hidden role="status"></div>
           <details id="matches" hidden>
             <summary id="summary"></summary>
@@ -176,6 +181,7 @@
               <h2 id="sourceNum"></h2>
             </div>
             <div id="exports">
+              <button id="jumpToFit">在线分析 ↓</button>
               <button data-export="parquet">↓ 原始 Parquet</button
               ><button data-export="csv">↓ CCD CSV</button
               ><button id="imageQ">↓ 时序图 PNG</button>
@@ -208,6 +214,167 @@
             <button id="resetQ">重置时间范围</button>
           </div>
           <p id="explain"></p>
+        </section>
+        <section id="analysis" hidden class="box">
+          <div class="top fitLead">
+            <h2>在线天测分析 <small id="fitSid"></small></h2>
+            <button id="fitDefault">恢复默认值</button>
+          </div>
+          <form id="fitForm">
+            <label
+              >参与拟合的 AF 数据<select name="selection" id="fitSel">
+                <option value="agis">AGIS 采用</option>
+                <option value="af">全部有效 AF</option>
+              </select></label
+            >
+            <label
+              >离群过境处理<select name="method" id="fitMode">
+                <option value="huber">Huber 降权</option>
+                <option value="clip">迭代剔除</option>
+                <option value="none">不处理</option>
+              </select></label
+            >
+            <label
+              >阈值 k<input
+                name="threshold"
+                value="2.5"
+                min="1.5"
+                max="10"
+                step="any"
+                required
+                type="number"
+            /></label>
+            <label
+              >附加噪声 · mas<input
+                name="floor"
+                value="0.10"
+                min="0"
+                max="10"
+                step="any"
+                type="number"
+                required
+            /></label>
+            <label
+              >最短周期 · 天<input
+                name="pmin"
+                value="20"
+                min="2"
+                max="5000"
+                type="number"
+                step="any"
+                required
+            /></label>
+            <label
+              >最长周期 · 天<input
+                name="pmax"
+                value="2000"
+                min="2"
+                max="5000"
+                type="number"
+                step="any"
+                required
+            /></label>
+            <label
+              >轨道初值 · 天<input
+                id="startP"
+                name="seed"
+                type="number"
+                step="any"
+                placeholder="自动多峰"
+                min="2"
+                max="5000"
+            /></label>
+            <button id="runFit" class="go">运行分析</button>
+          </form>
+          <div class="top">
+            <label class="holdOption"
+              ><input type="checkbox" id="holdout" checked /> 留出最后 25%
+              过境检验预测</label
+            >
+            <p class="fitNote">
+              每次过境合并为一个沿扫描测量点。使用此处的设置，独立于上方原始图的显示筛选。留空初值将比较多个峰，指定初值将局部搜索。
+            </p>
+          </div>
+          <p id="progressA" aria-live="polite" hidden></p>
+          <div id="fitResults" hidden>
+            <div id="fitNumbers"></div>
+            <div class="fitGrid">
+              <section class="fitPane">
+                <h3>五参数解 <small>J2017.5 · TCB</small></h3>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>参数</th>
+                      <th>单星解</th>
+                      <th>形式误差</th>
+                      <th>含轨道解</th>
+                    </tr>
+                  </thead>
+                  <tbody id="paramA"></tbody>
+                </table>
+                <p class="fitNote" id="sampleInfo"></p>
+              </section>
+              <section class="fitPane">
+                <div class="top">
+                  <h3>初步开普勒轨道</h3>
+                  <span id="bic"></span>
+                </div>
+                <div id="kepVals"></div>
+                <p class="fitNote" id="orbitDesc"></p>
+              </section>
+            </div>
+            <div id="predictionA" hidden></div>
+            <div id="flagsA"></div>
+            <div class="fitGrid">
+              <section class="fitPane chartA">
+                <div class="top">
+                  <h3>过境残差 <small>AL · mas</small></h3>
+                  <div class="switch">
+                    <button id="resBoth" class="on">对比</button
+                    ><button id="resK">仅轨道残差</button>
+                  </div>
+                </div>
+                <div class="graphA">
+                  <svg id="rGraph" role="img" aria-label="过境残差与时间"></svg>
+                  <div hidden id="tipR"></div>
+                </div>
+                <div class="keyA" id="keyResid">
+                  <span>五参数</span><span>含轨道</span><span>降权或剔除</span>
+                </div>
+              </section>
+              <section class="fitPane chartA" id="pgSection">
+                <div class="top">
+                  <h3>Lomb–Scargle <small>相对功率</small></h3>
+                  <div class="switch">
+                    <button class="on" id="projP">天测投影</button
+                    ><button id="classicP">标量残差</button>
+                  </div>
+                </div>
+                <div class="graphA">
+                  <svg
+                    id="pGraph"
+                    role="img"
+                    aria-label="Lomb–Scargle 周期图"
+                  ></svg>
+                  <div hidden id="tipP"></div>
+                </div>
+                <div id="peaksA"></div>
+              </section>
+            </div>
+            <p class="fitNote" id="fitInterpret"></p>
+            <details id="orbitDetail">
+              <summary>查看离群过境与备选周期</summary>
+              <div id="outlierList"></div>
+              <div id="altPeriods"></div>
+            </details>
+            <div class="fitSave">
+              <button id="saveFit">↓ 完整结果 JSON</button
+              ><button id="saveRes">↓ 残差 CSV</button
+              ><button id="savePower">↓ 周期图 CSV</button
+              ><button id="svgR">↓ 残差图 SVG</button
+              ><button id="svgP">↓ 周期图 SVG</button>
+            </div>
+          </div>
         </section>
       </section>
       <div id="monitorPanel">

@@ -38,7 +38,7 @@ if [[ "${1:-}" == "--login-only" && "$#" -eq 1 ]]; then
 fi
 if [[ "${1:-}" == "--offline" && "$#" -eq 1 ]]; then
     cd "$here"
-    exec "$py" -m unittest -v test_dr4_mirror test_sjtu_preflight test_sjtu_monitor test_sjtu_web test_sjtu_query
+    exec "$py" -m unittest -v test_dr4_mirror test_sjtu_preflight test_sjtu_monitor test_sjtu_web test_sjtu_query test_astrometry
 fi
 if [[ "${1:-}" == "--monitor" ]]; then
     shift

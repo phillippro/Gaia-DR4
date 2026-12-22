@@ -16,6 +16,7 @@ import numpy as np
 import pyarrow as pa
 import pyarrow.parquet as pq
 
+import astrometry as astro
 import dr4_mirror as mirror
 
 # Upper bounds in degrees, rounded up from healpy.max_pixrad at each NSIDE.
@@ -254,6 +255,7 @@ class Archive:
         self.names = list(geo)
         self.coords = np.array(list(self.centres.values())).T
         self.slots = threading.BoundedSemaphore(2)
+        self.fitting = threading.BoundedSemaphore(1)
 
     def nearby(self, ra, dec, radius):
         a, d, cap = self.coords
@@ -331,7 +333,7 @@ class Archive:
             scanned=done,
         )
 
-    def epochs(self, params, ready):
+    def epochs(self, params, ready, options=None, predict=False):
         fmt = params.get("format", "json")
         if fmt not in {"json", "parquet", "csv"}:
             raise Problem(400, "不支持此格式。")
@@ -348,6 +350,16 @@ class Archive:
             spans = mirror.locate(self.root, [sid])
             if sum(h["rows"] for h in spans) > MAX_ROWS:
                 raise Problem(413, "超过网页单源上限，请使用命令行查询。")
+            if options is not None:
+                if sum(h["rows"] for h in spans) > 1500:
+                    raise Problem(413, "超过在线拟合的 1500 次过境上限。")
+                t = mirror.read_hits(spans, columns=astro.COLS)
+                series = astro.collapse(t, options)
+                result = astro.analyze(series, options)
+                if predict and result["orbit"]:
+                    result["holdout"] = astro.predictive_check(series, options)
+                result["region"] = r
+                return result
             t = mirror.read_hits(spans)
             return result_for(t, str(sid), r, spans[0]["phot_g_mean_mag"], fmt)
         except LookupError as exc:
@@ -362,7 +374,7 @@ class Archive:
             raise Problem(400, "参数过长。")
         try:
             items = parse_qsl(
-                query, keep_blank_values=True, strict_parsing=True, max_num_fields=3
+                query, keep_blank_values=True, strict_parsing=True, max_num_fields=9
             )
         except ValueError:
             raise Problem(400, "参数格式错误。") from None
@@ -372,16 +384,36 @@ class Archive:
             and params.keys() == {"ra", "dec", "radius"}
             or route == "/api/epochs"
             and params.keys() in ({"source_id"}, {"source_id", "format"})
+            or route == "/api/analyze"
+            and "source_id" in params
+            and set(params) <= {"source_id", "predict", *astro.settings({})}
         ):
             raise Problem(400, "缺少必要参数或含有不支持的参数。")
         if not self.slots.acquire(blocking=False):
             raise Problem(429, "查询繁忙，请稍后重试。")
         try:
+            if route == "/api/analyze":
+                predict = params.pop("predict", "0")
+                if predict not in ("0", "1"):
+                    raise Problem(400, "留出检验选项无效。")
+                options = astro.settings(
+                    {k: v for k, v in params.items() if k != "source_id"}
+                )
+                if not self.fitting.acquire(blocking=False):
+                    raise Problem(429, "另一位用户正在拟合，请稍后重试。")
+                try:
+                    return self.epochs(params, ready, options, predict == "1")
+                finally:
+                    self.fitting.release()
             return (
                 self.cone(params, ready)
                 if route == "/api/cone"
                 else self.epochs(params, ready)
             )
+        except astro.FitError as exc:
+            raise Problem(422, str(exc)) from None
+        except (np.linalg.LinAlgError, FloatingPointError):
+            raise Problem(422, "数值求解失败，请核对选点或调整周期范围。") from None
         except (OSError, ValueError, sqlite3.Error, pa.ArrowException, KeyError):
             raise Problem(409, "原片或索引已变化，请检查挂载并重新验收。") from None
         finally:
