@@ -1,0 +1,10 @@
+group,n,v5,v6,gained,lost,v6_detected_correct,grade_A,grade_B,grade_C
+all,1617,259,306,89,42,305,14,92,1500
+constrained_only,1361,212,256,75,31,256,6,79,1272
+unrestricted_hit,224,38,41,13,10,40,8,13,197
+neither,32,9,9,1,1,9,0,0,31
+edge_only,1460,234,282,80,32,281,9,84,1358
+interior,157,25,24,9,10,24,5,8,142
+precise_interior,24,3,3,1,1,3,4,6,12
+partial,1449,251,299,87,39,298,3,45,1399
+complete,168,8,7,2,3,7,11,47,101

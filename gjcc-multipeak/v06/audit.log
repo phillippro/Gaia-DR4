@@ -1,0 +1,16 @@
+Disjoint host IDs, HEALPix, G, allocation OK. Regions, hosts: 12 6221
+Frozen calibration cuts and reliability OK: {'v5': 2.2930992356920163, 'v6': 2.45754867941314}
+Committed scores, candidate membership, frozen grades, coverage OK: 2000000
+Four repeated control draws, all within host. No repeated injections.
+Native inputs, domains, paired geometry, hashes OK. Explicit failures: 21
+matched_oo FP TP P5 P1 211 237868 205550 155672
+deploy_oo FP TP P5 P1 211 237868 205550 155672
+matched_v5 FP TP P5 P1 211 391647 288565 201981
+deploy_v5 FP TP P5 P1 267 397101 291161 203409
+matched_v6 FP TP P5 P1 211 395433 287919 200846
+deploy_v6 FP TP P5 P1 302 403397 292362 203352
+Per-row flags OK: 21 x 2000000
+All summary rows OK: 954 Venn counts checked: True
+AL hashes regenerated: 2000000 direct OpenOrbit replays: 277 random sample: 256 seed: 281231 failed rows included: 21
+Peak RSS (MiB): 833.5
+All requested checks passed

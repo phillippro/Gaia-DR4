@@ -1,0 +1,14 @@
+group,grade,oo,n
+both_agree,A,0,60
+both_agree,A,1,191
+both_agree,B,0,45
+both_agree,B,1,44
+both_agree,C,0,225
+both_agree,C,1,64
+both_disagree,C,0,59
+both_disagree,C,1,11
+neither,N,0,5508
+oo_only,N,1,1
+v5_only,N,0,6
+v6_only,B,0,2
+v6_only,C,0,28

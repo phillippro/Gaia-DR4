@@ -42,7 +42,7 @@
 
 | 课题目录 | 研究内容 | 材料 |
 |---|---|---|
-| [GJCC 0.5 · 多峰开普勒伴星搜寻](gjcc-multipeak/) | 在 5 个独立天区完成 10 万次暗伴星注入及等量对照，同假阳性率比较 0.5、0.4 与原版 OpenOrbit。含冻结模型、实测示例与逐行评估数据。 | [中文报告](gjcc-multipeak/GJCC_ML_Pilot_CN.pdf) · [离线复验](gjcc-multipeak/recheck.py) · [结果表](gjcc-multipeak/multi/results/summary.csv) |
+| [GJCC 0.6 · 多峰开普勒伴星搜寻](gjcc-multipeak/) | 12 个独立天区、100 万次暗伴星注入及等量对照。按同一假阳性率比较 0.6、0.5 和原版 OpenOrbit，分开评估候选排序、检出与周期可靠性。 | [中文报告](gjcc-multipeak/GJCC_ML_Pilot_CN.pdf) · [离线复验](gjcc-multipeak/v06/compact.py) · [结果表](gjcc-multipeak/v06/results/summary.csv) |
 | [hat-p-7](hat-p-7/) | HAT-P-7 的伴星轨道与热木星迁移实验 | [报告](hat-p-7/hat-p-7-cascade/postdoc/HAT-P-7_Postdoc_EN.pdf) |
 | [hd20794](hd20794/) | HD 20794 的冷行星质量、倾角及外伴星约束 | [中文研究简报](hd20794/study.pdf) · [复验说明](hd20794/) |
 | [hd41004](hd41004/) | HD 41004 的双星混光、图像拟合和行星信号恢复 | [报告](hd41004/HD41004-Gaia-DR4/HD41004_Gaia_DR4_Student.pdf) |

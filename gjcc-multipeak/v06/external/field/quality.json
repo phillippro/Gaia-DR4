@@ -1,0 +1,36 @@
+{
+  "region": "all",
+  "bin": "all",
+  "n_parent": 6566,
+  "n_Glt6": 0,
+  "n_no_epoch": 11,
+  "n_no_usable": 202,
+  "n_cadence": 6244,
+  "n_pi5": 5948,
+  "n_good_pi5": 5666,
+  "n_missing_bp_rp": 67,
+  "n_raw": 614710,
+  "n_unique": 614710,
+  "n_usable": 506046,
+  "n_median": 69.0,
+  "b_deg_med": -1.802,
+  "l_deg_med": 200.851,
+  "n_regions": 12,
+  "nbytes": 6955996726,
+  "unique_transit_outcomes": {
+    "accepted": 506046,
+    "fewer_than_3_agis_af": 73986,
+    "fewer_than_3_after_validity_cosmetic": 5554,
+    "multipeak": 17204,
+    "fewer_than_3_after_clip": 526,
+    "blended": 11042,
+    "blended_and_multipeak": 352
+  },
+  "k_origins": {
+    "8": 6496,
+    "11": 3,
+    "9": 67
+  },
+  "n_min": 0,
+  "n_max": 190
+}

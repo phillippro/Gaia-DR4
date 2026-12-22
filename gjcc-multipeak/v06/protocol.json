@@ -1,0 +1,7 @@
+{
+  "version":"GJCC 0.6", "fields":["02312","1230","2030","31211","53013","612","7021103","8132","90320","A03021","B2211","731013"],
+  "per_cell":5000, "layout_seed":281229,
+  "geometry":"500000 distinct draws, each with two independently generated noise backgrounds, one signal and one null for each. True dark companion. Keep the four G bins and the five period and five mass bins of 0.5.",
+  "primary":"One million signals and one million controls. Retain public OpenOrbit decisions. Use all 1M test controls to match empirical FP exactly for frozen 0.5 and 0.6 scores. Report frozen deployment separately. Correct requires detection and |Pfit/Pin-1|<0.05, secondary 0.01.",
+  "development":"9 original training fields only fit ranking and detection, 4 calibration fields only calibrate thresholds and reliability. 5+5 old fields are diagnostic, never used to fit. New 12 fields for final scoring only."
+}
