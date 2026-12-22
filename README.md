@@ -26,6 +26,8 @@
 
 [NSS 与 OpenOrbit 自动对照](epoch-astrometry-mirror/CATALOGS.md) · [197 源逐源结果](epoch-astrometry-mirror/orbit_comparison_197.csv) · [轨道偏差图](epoch-astrometry-mirror/orbit_precision.png)。网页按 DR4 编号匹配星表，显示周期、偏心率、光心角半长轴和倾角的差值。中文手册第 17–20 页含更新、对照和案例复查步骤。
 
+[OpenOrbit 白矮星与 NSS 加速度解](wd-openorbit/README.md) · [中文报告](wd-openorbit/WD_OpenOrbit_DR4_CN.pdf) · [153 个两表均无天测轨道的加速度源](wd-openorbit/data/acceleration_no_orbit.csv)
+
 ## 已有代码与报告
 
 | 课题 | 研究问题与方法 | 报告 |
