@@ -24,6 +24,8 @@
 
 [在线天测分析](epoch-astrometry-mirror/ANALYSIS.md) · [网页实测截图](epoch-astrometry-mirror/analysis_preview.png) · [216 个源的检查结果](epoch-astrometry-mirror/validation_801032.csv)。从查询页进入，拟合五参数、检查离群过境和残差、比较两种 Lomb–Scargle 周期图，初拟光心轨道并检验后段预测。中文手册第 14–16 页含两个真实 DR4 示例。
 
+[NSS 与 OpenOrbit 自动对照](epoch-astrometry-mirror/CATALOGS.md) · [197 源逐源结果](epoch-astrometry-mirror/orbit_comparison_197.csv) · [轨道偏差图](epoch-astrometry-mirror/orbit_precision.png)。网页按 DR4 编号匹配星表，显示周期、偏心率、光心角半长轴和倾角的差值。中文手册第 17–20 页含更新、对照和案例复查步骤。
+
 ## 已有代码与报告
 
 | 课题 | 研究问题与方法 | 报告 |

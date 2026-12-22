@@ -1,6 +1,6 @@
 # Gaia DR4 逐历元天测镜像 · 80 TB 方案
 
-**交大节点请从[一键试跑说明](SJTU.md)开始。** PDF 第 1–4 页是操作步骤，第 5–6 页是容量和工期，第 7 页是验收和恢复，第 8–9 页是实时监控与自动告警，第 10–11 页是网页部署和全天图，第 12–13 页是逐源查询、读图和下载，第 14–16 页是在线天测分析与验证。建议单独解压到新目录。已经运行的亮星任务无需改动。
+**交大节点请从[一键试跑说明](SJTU.md)开始。** PDF 第 1–4 页是操作步骤，第 5–6 页是容量和工期，第 7 页是验收和恢复，第 8–9 页是实时监控与自动告警，第 10–11 页是网页部署和全天图，第 12–13 页是逐源查询、读图和下载，第 14–16 页是在线天测分析与验证，第 17–20 页是星表对照与偏差分析。建议单独解压到新目录。已经运行的亮星任务无需改动。
 
 [中文操作指南](Gaia_DR4_Faint_Epoch_CN.pdf) · [主程序](dr4_mirror.py) · [试区验证记录](mirror_validation.json)
 
@@ -24,13 +24,21 @@
 
 [![网页分析示例](analysis_preview.png)](ANALYSIS.md)
 
+## 自动对照 Gaia DR4 NSS 与 OpenOrbit v2.4
+
+[星表更新和使用说明](CATALOGS.md) · [197 源逐项对照](orbit_comparison_197.csv) · [统计与分位数](orbit_metrics.csv) · [偏差图](orbit_precision.png)
+
+在查询页运行分析后，点“星表对照 ↓”可看本次解和星表参数，下载带符号差值。已打包 801032 试区星表。其他已建索引天区由管理员执行 `bash run_sjtu.sh --catalog --root "$ROOT" --all-indexed` 获取本地快照。星表缓存按区更新，不会修改原片和索引。只需要试区时无需同步全天。
+
+[![网页星表对照](orbit_preview.png)](CATALOGS.md)
+
 ## 一键试跑与全天启动
 
 在可访问接收集合的节点上，按照 [SJTU.md](SJTU.md) 配置 `BRIGHT`、`ROOT`、`DST` 和 `DPATH`，并用 `bash run_sjtu.sh --login-only` 完成首次登录。下载完整工具包或更新整个目录，避免混用新旧脚本。
 
 | 目的 | 命令 |
 |---|---|
-| 运行 64 项离线检查 | `bash run_sjtu.sh --offline` |
+| 运行 74 项离线检查 | `bash run_sjtu.sh --offline` |
 | 仅实测一个天区 | `bash run_sjtu.sh` |
 | 通过后直接开始全天同步 | `bash run_sjtu.sh --start-all` |
 | 查看本次验收单 | `cat "$ROOT/sjtu-preflight.json"` |

@@ -16,6 +16,7 @@
   function clear() {
     result = null;
     $("fitResults").hidden = true;
+    $("compareJump").hidden = true;
     if (inFlight) {
       inFlight.abort();
       inFlight = null;
@@ -194,6 +195,7 @@
     $("savePower").disabled = $("svgP").disabled = !d.periodogram.length;
     $("fitInterpret").textContent =
       "ΔBIC = BIC₅ − BIC轨道，仅用于初筛。过境权重固定，不含搜索试次或完整相关噪声校正。天测投影谱联合重拟合五参数，标量谱用于对照。点选峰值可填入轨道初值，重新运行后生效。";
+    renderCatalogs(d);
     const flagged = d.rows.filter((r) => r[5] < 0.999999);
     $("outlierList").textContent = flagged.length
       ? flagged
@@ -262,6 +264,238 @@
         new XMLSerializer().serializeToString($(k.toLowerCase() + "Graph")),
         "image/svg+xml",
       );
+  const quantities = [
+    ["period_d", "周期 P", "天", 4, true],
+    ["ecc", "偏心率 e", "", 4, false],
+    ["a_mas", "光心半长轴 a₀", "mas", 4, true],
+    ["i_deg", "倾角 i", "°", 3, false],
+  ];
+  function part(root, tag, str, cls) {
+    const n = document.createElement(tag);
+    n.textContent = str;
+    if (cls) n.className = cls;
+    root.append(n);
+    return n;
+  }
+  function displayDiff(v, unit, relative) {
+    if (v == null) return "—";
+    return (
+      (v > 0 ? "+" : "") + v.toFixed(relative ? 3 : 4) + (relative ? "%" : unit)
+    );
+  }
+  $("compareJump").onclick = () =>
+    $("compareBox").scrollIntoView({ block: "start" });
+  function renderCatalogs(d) {
+    $("compareJump").hidden = false;
+    const m = d.catalogs,
+      grid = $("compareGrid"),
+      more = $("catDetail"),
+      actions = $("compareActions");
+    grid.replaceChildren();
+    more.replaceChildren();
+    actions.replaceChildren();
+    $("catExtra").open = false;
+    $("compareSource").textContent = "DR4 " + d.source_id;
+    $("compareContent").hidden = $("saveCompare").disabled =
+      m?.status !== "covered";
+    const status = $("compareStatus");
+    if (m?.status !== "covered") {
+      status.textContent =
+        m?.status === "error"
+          ? "星表缓存损坏或版本不符，请管理员重新同步。本次拟合仍可使用。"
+          : "本区未缓存星表。请管理员同步 " + d.region + " 区后重新运行分析。";
+      return;
+    }
+    status.textContent =
+      "按 source_id 精确匹配　·　" +
+      m.date +
+      "　·　NSS " +
+      (m.nss
+        ? m.nss.type + (m.nss.table === "supp" ? "（补充表）" : "")
+        : m.ambiguous
+          ? "多个主解，未自动选择"
+          : "无可比天测主解") +
+      "　·　OpenOrbit v2.4 " +
+      (m.oo ? "flag_bits = " + m.oo.flag_bits : "未收录") +
+      "　·　" +
+      (d.config.seed ? "指定初值" : "自动多峰");
+    const types = [
+      ["nss", "NSS"],
+      ["oo", "OpenOrbit"],
+    ];
+    const notes = [];
+    if (!d.orbit) notes.push("本次未得到轨道，仅列参考值。");
+    if (d.config.seed) notes.push("使用了指定初值，不计入自动搜索的恢复率。");
+    if (m.oo?.flag_bits) notes.push("OpenOrbit 有质量标记，需查阅原表。");
+    if (m.nss?.type === "OrbitalPoorlyConstrained")
+      notes.push("NSS 标记为约束不足。");
+    for (const [field, title, unit, dec, rel] of quantities) {
+      const card = part(grid, "div", "", "catField");
+      part(card, "span", title + (unit ? " · " + unit : ""), "catLabel");
+      part(card, "b", fixed(d.orbit?.[field], dec), "catMain");
+      for (const [k, label] of types) {
+        const item = part(card, "div", "", "catRow");
+        part(item, "span", label);
+        part(item, "strong", fixed(m[k]?.[field], dec));
+        const delta = m[k + "_diff"]?.[field];
+        const bad =
+          delta != null &&
+          Math.abs(delta) >
+            { period_d: 5, ecc: 0.1, a_mas: 10, i_deg: 5 }[field];
+        part(
+          item,
+          "span",
+          displayDiff(delta, unit, rel),
+          bad ? "catBad" : "catChange",
+        );
+      }
+    }
+    for (const [k, name] of types) {
+      const ref = m[k];
+      if (!ref) continue;
+      const P = ref.period_d,
+        delta = m[k + "_diff"]?.period_d;
+      if (P && (P > d.config.pmax || P < d.config.pmin))
+        notes.push(name + " 周期超出搜索范围。");
+      if (P && d.span_d / P < 2)
+        notes.push(name + " 仅覆盖 " + fixed(d.span_d / P, 2) + " 个周期。");
+      if (delta != null && Math.abs(delta) > 5)
+        notes.push("与 " + name + " 的周期差超过 5%。");
+      const dif = m[k + "_diff"];
+      if (
+        dif &&
+        delta != null &&
+        Math.abs(delta) <= 5 &&
+        (Math.abs(dif.ecc) > 0.1 ||
+          Math.abs(dif.a_mas) > 10 ||
+          Math.abs(dif.i_deg) > 5)
+      )
+        notes.push("与 " + name + " 周期相近，仍需检查橙色轨道参数。");
+      if (P && P >= d.config.pmin && P <= d.config.pmax) {
+        const b = part(actions, "button", "填入 " + name + " 周期");
+        b.onclick = () => seed(P);
+      }
+      part(
+        more,
+        "div",
+        name +
+          " 形式误差　" +
+          quantities
+            .map(
+              ([field, title, unit, dec], i) =>
+                title + " " + fixed(ref.sigma[i], dec) + unit,
+            )
+            .join("　"),
+      );
+    }
+    if (d.config.pmax < 5000) {
+      const expand = part(actions, "button", "扩大至 5,000 天并重拟");
+      expand.onclick = () => {
+        form.elements.pmax.value = "5000";
+        $("startP").value = "";
+        form.requestSubmit();
+      };
+    }
+    if (m.oo_vs_nss) {
+      part(
+        more,
+        "div",
+        "OpenOrbit 相对 NSS　" +
+          quantities
+            .map(
+              ([field, title, unit, dec, rel]) =>
+                title + " " + displayDiff(m.oo_vs_nss[field], unit, rel),
+            )
+            .join("　"),
+      );
+    }
+    for (const r of m.other)
+      part(
+        more,
+        "div",
+        "另列 " +
+          r.type +
+          "　P = " +
+          fixed(r.period_d, 4) +
+          " 天　" +
+          (r.table === "main" ? "主表" : "补充表") +
+          "，不参与主解对比。",
+      );
+    part(
+      more,
+      "div",
+      "差值按本次拟合减星表计算。周期和光心半长轴除以星表值，偏心率与倾角直接相减。倾角保留 0–180°。橙色差值表示超过本次复查阈值（5%、0.10、10%、5°）。三个解共享 Gaia 观测，差异不能解释为独立误差。",
+    );
+    part(
+      actions,
+      "span",
+      "大号数字为本次解。右列为相对星表的差值。",
+      "fitNote",
+    );
+    if (m.oo_vs_nss && Math.abs(m.oo_vs_nss.period_d) > 5)
+      notes.push("两份星表的周期差也超过 5%。");
+    $("catNotes").textContent = notes.join(" ");
+  }
+  $("saveCompare").onclick = () => {
+    const d = result,
+      m = d?.catalogs;
+    if (!m || m.status !== "covered") return;
+    const fields = [
+      "source_id",
+      "catalog_date",
+      "catalog",
+      "status",
+      "solution_type",
+      "flag_bits",
+      "seed_d",
+      "pmin_d",
+      "pmax_d",
+      "method",
+      "floor_mas",
+      "selection",
+      "threshold",
+      "span_d",
+      "n_used",
+    ];
+    for (const [key] of quantities)
+      fields.push("fit_" + key, "cat_" + key, "sigma_" + key);
+    fields.push("delta_period_pct", "delta_e", "delta_a_pct", "delta_i_deg");
+    const rows = ["nss", "oo"].map((k) => {
+      const c = m[k],
+        cfg = d.config,
+        delta = m[k + "_diff"];
+      const row = [
+        d.source_id,
+        m.date,
+        k === "nss" ? "NSS_DR4" : "OpenOrbit_v2.4",
+        c
+          ? "matched"
+          : k === "oo"
+            ? "not_listed"
+            : m.ambiguous
+              ? "multiple"
+              : "no_primary",
+        c?.type,
+        c?.flag_bits,
+        cfg.seed,
+        cfg.pmin,
+        cfg.pmax,
+        cfg.method,
+        cfg.floor,
+        cfg.selection,
+        cfg.threshold,
+        d.span_d,
+        d.used,
+      ];
+      quantities.forEach(([key], j) =>
+        row.push(d.orbit?.[key], c?.[key], c?.sigma[j]),
+      );
+      for (const [key] of quantities) row.push(delta?.[key]);
+      return row;
+    });
+    csv("orbit_comparison.csv", fields, rows);
+  };
+
   function seed(p) {
     $("startP").value = p.toFixed(6);
     state(

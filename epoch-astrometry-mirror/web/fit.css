@@ -300,3 +300,132 @@
     padding: 6px 8px;
   }
 }
+
+#catMini {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #8bd8cd;
+  padding-bottom: 12px;
+}
+#compareBox {
+  margin: 16px 0;
+  scroll-margin-top: 14px;
+}
+#compareBox small {
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--muted);
+  margin-left: 8px;
+  display: inline-block;
+}
+#compareBox #compareStatus {
+  margin-top: 8px;
+}
+.compareGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.catField {
+  border: 1px solid #284053;
+  border-radius: 8px;
+  padding: 13px;
+  background: #0e1c2b;
+  font-variant-numeric: tabular-nums;
+}
+.catLabel,
+.catRow,
+.catRow strong {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 400;
+}
+#analysis .catMain {
+  display: block;
+  font-size: 21px;
+  line-height: 1.5;
+  color: var(--green);
+  margin: 3px 0 8px;
+}
+.catRow {
+  display: grid;
+  grid-template-columns: 1fr auto minmax(62px, auto);
+  gap: 6px;
+  text-align: right;
+  padding: 6px 0;
+  border-top: 1px solid #203244;
+}
+.catRow span:first-child {
+  text-align: left;
+}
+.catRow strong {
+  color: var(--fg);
+}
+.catChange {
+  color: #96caf7;
+}
+.catBad {
+  color: #ffc577;
+}
+#catNotes:not(:empty) {
+  font-size: 13px;
+  line-height: 1.65;
+  padding: 8px 11px;
+  color: #ffcc91;
+  background: #352b22;
+  border-radius: 6px;
+  margin: 10px 0;
+}
+#catExtra {
+  margin-top: 12px;
+  color: var(--blue);
+  font-size: 13px;
+}
+#catDetail {
+  color: var(--muted);
+  line-height: 1.85;
+  margin-top: 6px;
+}
+#catExtra summary {
+  cursor: pointer;
+}
+#longSample,
+#eccSample,
+#weakSample,
+#compareJump,
+#compareActions button,
+#saveCompare {
+  padding: 6px 9px;
+  color: #a5d7f9;
+  background: #132738;
+  border: 1px solid #294458;
+  border-radius: 6px;
+  font-size: 12px;
+}
+#compareActions button:hover,
+#compareJump:hover,
+#saveCompare:hover,
+#eccSample:hover,
+#weakSample:hover,
+#longSample:hover {
+  border-color: var(--green);
+}
+@media (max-width: 1160px) {
+  .compareGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 620px) {
+  .compareGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #compareBox .top {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  #compareBox small {
+    display: block;
+    margin: 5px 0 0;
+  }
+}

@@ -38,7 +38,11 @@ if [[ "${1:-}" == "--login-only" && "$#" -eq 1 ]]; then
 fi
 if [[ "${1:-}" == "--offline" && "$#" -eq 1 ]]; then
     cd "$here"
-    exec "$py" -m unittest -v test_dr4_mirror test_sjtu_preflight test_sjtu_monitor test_sjtu_web test_sjtu_query test_astrometry
+    exec "$py" -m unittest -v test_dr4_mirror test_sjtu_preflight test_sjtu_monitor test_sjtu_web test_sjtu_query test_astrometry test_orbit_catalog
+fi
+if [[ "${1:-}" == "--catalog" ]]; then
+    shift
+    exec "$py" -u "$here/orbit_catalog.py" "$@"
 fi
 if [[ "${1:-}" == "--monitor" ]]; then
     shift

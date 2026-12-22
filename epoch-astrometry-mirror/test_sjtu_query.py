@@ -262,6 +262,8 @@ class QueryTests(unittest.TestCase):
         d = json.loads(body)
         self.assertEqual(d["source_id"], SID)
         self.assertEqual(d["n"], 69)
+        self.assertEqual(d["catalogs"]["status"], "covered")
+        self.assertIsNone(d["catalogs"]["oo"])
         self.assertEqual(d["holdout"]["n_train"], 51)
         self.assertNotIn(str(self.root).encode(), body)
 

@@ -18,6 +18,7 @@ import pyarrow.parquet as pq
 
 import astrometry as astro
 import dr4_mirror as mirror
+import orbit_catalog as catalog
 
 # Upper bounds in degrees, rounded up from healpy.max_pixrad at each NSIDE.
 CAP = {4: 14.573, 8: 7.473, 16: 3.783, 32: 1.903, 64: 0.955}
@@ -358,10 +359,14 @@ class Archive:
                 result = astro.analyze(series, options)
                 if predict and result["orbit"]:
                     result["holdout"] = astro.predictive_check(series, options)
+                result["catalogs"] = catalog.compare(self.root, r, sid, result["orbit"])
                 result["region"] = r
                 return result
             t = mirror.read_hits(spans)
-            return result_for(t, str(sid), r, spans[0]["phot_g_mean_mag"], fmt)
+            result = result_for(t, str(sid), r, spans[0]["phot_g_mean_mag"], fmt)
+            if fmt == "json":
+                result["catalogs"] = catalog.compare(self.root, r, sid, None)
+            return result
         except LookupError as exc:
             if "no epoch rows" in str(exc):
                 raise Problem(

@@ -216,6 +216,19 @@
         $("star").hidden = false;
         $("introQ").hidden = true;
         $("sourceNum").textContent = t.source_id;
+        const cat = t.catalogs;
+        const mini = (x) =>
+          x?.period_d ? x.period_d.toFixed(4) + " 天" : "无可比解";
+        $("catMini").textContent =
+          cat?.status === "covered"
+            ? "DR4 编号精确匹配　·　NSS  " +
+              (cat.ambiguous ? "多解" : mini(cat.nss)) +
+              "　·　OpenOrbit v2.4  " +
+              (cat.oo ? mini(cat.oo) : "未收录") +
+              "　｜　运行分析后对照轨道"
+            : cat?.status === "error"
+              ? "星表缓存异常，原始时序仍可用。"
+              : "本区星表尚未缓存。";
         $("regionId").textContent = "GAIA DR4  /  " + t.region;
         $("facts").replaceChildren();
         for (const [k, v] of [
@@ -547,11 +560,15 @@
     }
     png.toBlob((blob) => save(blob, "GaiaDR4_" + id + "_AL.png"));
   };
-  $("orbitSample").onclick = () => {
+  function exampleOrbit(id) {
     if (busy) return;
     method(false);
-    $("sid").value = "4655804854508423296";
+    $("sid").value = id;
     loadTarget($("sid").value);
-  };
+  }
+  $("orbitSample").onclick = () => exampleOrbit("4655804854508423296");
+  $("longSample").onclick = () => exampleOrbit("4656003281991828608");
+  $("eccSample").onclick = () => exampleOrbit("4655675936766730624");
+  $("weakSample").onclick = () => exampleOrbit("4656012937078289280");
   if (data) window.epochViewer.role(data.query);
 })();

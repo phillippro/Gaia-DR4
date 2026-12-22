@@ -66,7 +66,7 @@ cat "$ROOT/sjtu-preflight.json"
 
 ## 4　监控和恢复
 
-[只读网页](WEB.md)可直接接入已有镜像。另开终端，设置相同的 ROOT 并执行 `bash run_sjtu.sh --web`，按说明用 SSH 隧道和查看口令连接。中文 PDF 第 10–11 页含图例与连接示例。若要同时开放[逐源查询与下载](QUERY.md)，使用 `bash run_sjtu.sh --web --query`，按第 12–13 页设置独立查询口令。第 14–16 页介绍[在线拟合与验证](ANALYSIS.md)。升级后请先执行 `bash run_sjtu.sh --offline` 检查新依赖与示例。
+[只读网页](WEB.md)可直接接入已有镜像。另开终端，设置相同的 ROOT 并执行 `bash run_sjtu.sh --web`，按说明用 SSH 隧道和查看口令连接。中文 PDF 第 10–11 页含图例与连接示例。若要同时开放[逐源查询与下载](QUERY.md)，使用 `bash run_sjtu.sh --web --query`，按第 12–13 页设置独立查询口令。第 14–16 页介绍[在线拟合与验证](ANALYSIS.md)。第 17–20 页介绍[NSS 和 OpenOrbit 缓存及轨道对照](CATALOGS.md)。升级后请先执行 `bash run_sjtu.sh --offline` 检查新依赖与示例。
 
 内置监控每 30 秒更新一次，启动前可设置 `DR4_MONITOR_SECONDS`。授权失效、任务失败、容量不足等异常写入 `$ROOT/monitor/alerts.jsonl`。在另一窗口设置同一 ROOT，运行以下命令查看实时统计。
 

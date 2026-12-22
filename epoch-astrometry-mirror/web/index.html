@@ -124,7 +124,12 @@
           </form>
           <div class="sampleA">
             <p id="qHint"></p>
-            <button type="button" id="orbitSample">加载 NSS 示例</button>
+            <div class="sampleA">
+              <button type="button" id="orbitSample">加载 NSS 示例</button>
+              <button type="button" id="longSample">长周期示例</button
+              ><button type="button" id="weakSample">竞争峰示例</button
+              ><button type="button" id="eccSample">高偏心率示例</button>
+            </div>
           </div>
           <div id="qMsg" hidden role="status"></div>
           <details id="matches" hidden>
@@ -188,6 +193,7 @@
             </div>
           </div>
           <div id="facts"></div>
+          <div id="catMini" aria-live="polite"></div>
           <div class="top" id="plotHead">
             <h2>沿扫描方向位置 <small>AL · mas</small></h2>
             <div class="qcontrols">
@@ -218,7 +224,10 @@
         <section id="analysis" hidden class="box">
           <div class="top fitLead">
             <h2>在线天测分析 <small id="fitSid"></small></h2>
-            <button id="fitDefault">恢复默认值</button>
+            <div class="sampleA">
+              <button id="compareJump" hidden>星表对照 ↓</button
+              ><button id="fitDefault">恢复默认值</button>
+            </div>
           </div>
           <form id="fitForm">
             <label
@@ -361,6 +370,22 @@
                 <div id="peaksA"></div>
               </section>
             </div>
+            <section id="compareBox" class="fitPane">
+              <div class="top">
+                <h3>轨道与星表对照 <small id="compareSource"></small></h3>
+                <button id="saveCompare">↓ 对照 CSV</button>
+              </div>
+              <p class="fitNote" id="compareStatus"></p>
+              <div id="compareContent">
+                <div class="compareGrid" id="compareGrid"></div>
+                <div id="catNotes"></div>
+                <div id="compareActions" class="sampleA"></div>
+                <details id="catExtra">
+                  <summary>星表误差、其他解与差值定义</summary>
+                  <div id="catDetail"></div>
+                </details>
+              </div>
+            </section>
             <p class="fitNote" id="fitInterpret"></p>
             <details id="orbitDetail">
               <summary>查看离群过境与备选周期</summary>
