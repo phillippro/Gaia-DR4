@@ -1,4 +1,4 @@
-"""Rebuild the English research note from the committed screening outputs."""
+"""Rebuild the English research note for the giant-pair and Solar System study."""
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.lib.colors import HexColor
 from reportlab.platypus import Paragraph
@@ -9,7 +9,7 @@ import numpy as np
 
 file = "Gaia_DR4_Mutual_Inclinations.pdf"
 c = Canvas(file, pagesize=(595, 842), invariant=1)
-c.setTitle("Does inner planet mass predict orbital alignment?")
+c.setTitle("How unusual is the Jupiter-Saturn alignment?")
 c.setAuthor("Gaia DR4 mutual inclinations project")
 ink = "#132F47"
 teal = "#006E69"
@@ -18,12 +18,6 @@ orange = "#AF4927"
 pale = "#E7F3F1"
 light = "#F2F6F9"
 line = "#C2D6DB"
-stats = pd.read_csv("hierarchy.csv", index_col="case")
-obs = pd.read_csv("orbit_screen.csv", index_col="host")
-cov = pd.read_csv("coverage.csv", index_col="host", dtype=str).fillna("")
-inp = pd.read_csv("constraints.csv", index_col="host")
-assert obs.ngaia.sum() == 0 and len(obs) == 49 and obs.e.count() == 26
-assert stats.loc["primary", "n"] == 28 and stats.loc["mass_dex", "n"] == 22
 
 
 def label(x, y, t, z=10, col=ink, font="Helvetica"):
@@ -46,11 +40,11 @@ def page(i, topic, title):
     label(43, 798, "GAIA DR4    /    PLANETARY ARCHITECTURE", 9, teal, "Helvetica-Bold")
     label(552 - stringWidth(topic, "Helvetica", 9), 798, topic, 9, gray)
     box(43, 785, 509, 1, teal)
-    label(43, 742, title, 24.5, ink, "Times-Bold")
+    label(43, 742, title, 23.5, ink, "Times-Bold")
     y = 718
     box(43, 48, 509, 1, line)
     label(43, 30, "RESEARCH NOTE     /     22 DECEMBER 2026", 8, gray)
-    label(511, 30, "0%d   /   06" % i, 9, teal)
+    label(511, 30, "0%d   /   07" % i, 9, teal)
     c.bookmarkPage(str(i))
     c.addOutlineEntry(title, str(i))
 
@@ -91,20 +85,6 @@ def table(rows, xs, dy=24, sz=9.5):
     y -= 12
 
 
-def interval(r):
-    return "%.2f   [%.2f, %.2f]" % (r["median"], r.lo, r.hi)
-
-
-def stat_table(cases):
-    rows = ["Model or sample|N|Ratio and 95% CrI|P(ratio < 1)|d ln Z"]
-    for code, title in cases:
-        r = stats.loc[code]
-        rows.append(
-            f"{title}|{int(r.n)}|{interval(r)}|{r.p_negative:.1%}|{r.dlogZ:+.2f}"
-        )
-    table(rows, [51, 236, 270, 396, 489])
-
-
 def call(head, text):
     global y
     box(43, y - 65, 509, 65, pale)
@@ -126,322 +106,397 @@ def call(head, text):
     y -= 79
 
 
-page(1, "01     /     MAIN RESULT", "Does inner planet mass predict alignment?")
-p(
-    "<b>The current data do not establish an independent mass trend.</b> A continuous model mildly favors a narrower distribution for more massive inner planets. A split at 0.3 Jupiter masses shows no clear ordering. Both results allow a substantial change in either direction.",
-    12,
-)
-y -= 3
-for j, (n, a, b) in enumerate(
-    [
-        ("49", "hosts reviewed", "three source lists"),
-        ("26", "RV orbit fits", "10 with Hipparcos"),
-        ("28", "DR4 summaries", "22 nominal masses"),
-        ("0", "DR4 epoch refits", "in this analysis"),
+from solar_population import cdf, published
+from solar_recovery import THETA
+
+pub = published()
+pop = pd.read_csv("common_models.csv")
+res = pd.read_csv("recovery.csv")
+base = res[res["mode"] == "base"]
+b5 = base.iloc[0]
+cad = pd.read_csv("cadences.csv")
+ori = pd.read_csv("orientations.csv")
+pos = pd.read_csv("positive_control.csv")
+assert len(base) == 6 and b5.pc == 5 and b5.n == 2048
+assert cad.nhip.sum() == 860 and cad.ngaia.sum() == 544 and cad.nrv.sum() == 931
+assert round(b5.tilt_p * b5.n) == 90 and round(b5.flat_p * b5.n) == 91
+assert round(THETA, 5) == 1.25187
+
+
+def models(key="KHL", prior="flat", tail="normal"):
+    return pop[
+        (pop["sample"] == key) & (pop["prior"] == prior) & (pop["tail"] == tail)
+    ].set_index("model")
+
+
+def rule(x1, y1, x2, y2, col=line, w=0.55):
+    c.setLineWidth(w)
+    c.setStrokeColor(HexColor(col))
+    c.line(x1, y1, x2, y2)
+
+
+def cdf_plot():
+    global y
+    colors = [teal, orange, "#455A9D"]
+    t = np.linspace(0, 20, 301)
+    lines = [
+        0.71 * cdf("Rayleigh", t, 1.7) + 0.29 * cdf("Rayleigh", t, 20.3),
+        cdf("Gaussian", t, 15),
+        cdf("Fisher", t, 9.6),
     ]
-):
-    x = 43 + 129 * j
-    box(x, y - 81, 122, 81, light if j != 3 else "#FBF0EB")
-    label(x + 10, y - 32, n, 25, teal if j != 3 else orange, "Helvetica-Bold")
-    label(x + 10, y - 51, a, 9.8, ink, "Helvetica-Bold")
-    label(x + 10, y - 67, b, 9, gray)
-y -= 97
-p(
-    "The counts overlap. No target-level Gaia DR4 along-scan time series could be retrieved for this run. The population analysis uses published DR4 constraints [2, 3] with five eccentricities from local RV fits. It cannot establish what a homogeneous joint epoch analysis would find.",
-    10.5,
-    gray,
-)
-h("Mass at fixed period, multiplicity and outer eccentricity")
-stat_table(
-    [
-        ("mass_dex", "Mass multiplied by ten"),
-        ("known_mass_split", "Giant / small, nominal masses"),
-        ("primary", "Giant / small, proxies allowed"),
-    ]
-)
-p(
-    "Ratios compare the angular scale of the outer orbit about the inner orbit. Intervals enclose the central 95% of posterior probability. The last column is the log evidence for adding mass to the same controls. A positive value favors including mass.",
-    10,
-    gray,
-)
-r = stats.loc["mass_dex"]
-p(
-    f"For the 22 systems with nominal masses, the fitted power-law exponent is <b>{r.alpha:.2f} [{np.log10(r.lo):.2f}, +{np.log10(r.hi):.2f}]</b>. The Bayes factor is {np.exp(r.dlogZ):.2f} for a mass term. A negative slope has {r.p_negative:.1%} posterior probability, yet the data give the two models nearly equal support."
-)
-h("How this changes the interpretation of Xiao et al.")
-p(
-    "Xiao et al. [1] inferred Rayleigh scales of 6.7° and 18.1° for giants and smaller planets in 19 systems. Their probability of a narrower giant distribution was 95.2%, with a log evidence gain of 0.45. That test concerned minimum inclinations. Here the sample, geometry and conditioning variables all change. The original and current samples overlap."
-)
-call(
-    "The main limitation is sample overlap",
-    "All 11 giant hosts are singles under our classification. All eight compact multis are in the low-mass group. No direct mass comparison is possible within the multis.",
-)
-page(2, "02     /     ORBIT DIAGNOSTICS", "What the time series constrain")
-p(
-    "The local archive supplied <b>6,628 RV measurements in 26 fitted systems</b> and <b>1,072 Hipparcos-2 abscissae in ten</b> of those systems. Seventeen fits passed the initial checks. Six cover less than a full reference orbit and three hit a boundary or failed to converge."
-)
-h("Five fits with a published Gaia inclination")
-rows = ["Host|RV|Hip|Period (d)|e|K (m/s)|Outer i (deg), 68%"]
-for host in ["pi Men", "HD50554", "TOI-1736", "HD137496", "Kepler-94"]:
-    a = obs.loc[host]
-    rows.append(
-        f"{host}|{int(a.nrv)}|{int(a.nhip)}|{a.P_days:.1f}|{a.e:.3f}|{a.K_mps:.1f}|{a.i50:.1f}  [{a.i16:.1f}, {a.i84:.1f}]"
+    left = 81
+    w = 456
+    bot = y - 171
+    for i, txt in enumerate(
+        ["H    Two Rayleigh scales", "L    Half-normal", "K    Fisher"]
+    ):
+        u = [75, 260, 417][i]
+        rule(u, y - 6, u + 17, y - 6, colors[i], 2.6)
+        label(u + 23, y - 9, txt, 9.5, colors[i], "Helvetica-Bold")
+    for j in [0, 0.25, 0.5, 0.75, 1]:
+        a = bot + 133 * j
+        rule(left, a, left + w, a)
+        label(45, a - 3, f"{j:.0%}", 8.3, gray)
+    for j in range(0, 21, 5):
+        label(left + w * j / 20 - 4, bot - 13, str(j) + "°", 8.8, gray)
+    x = left + w * 1.25 / 20
+    c.setDash(2, 2)
+    rule(x, bot, x, bot + 133, gray, 1)
+    c.setDash()
+    label(x + 6, bot + 120, "Jupiter and Saturn   1.25°", 8.7, gray)
+    for color, v in zip(colors, lines):
+        path = c.beginPath()
+        path.moveTo(left, bot)
+        for a, b in zip(t, v):
+            path.lineTo(left + a * w / 20, bot + 133 * b)
+        c.setStrokeColor(HexColor(color))
+        c.setLineWidth(2.1)
+        c.drawPath(path)
+        c.setFillColor(HexColor(color))
+        c.circle(x, bot + 133 * np.interp(1.25, t, v), 2.65, stroke=0, fill=1)
+    label(
+        208, bot - 29, "Upper limit on mutual inclination", 9.2, gray, "Helvetica-Bold"
     )
-table(rows, [50, 137, 178, 214, 286, 333, 394], 25, 9.4)
+    y = bot - 40
+
+
+page(
+    1,
+    "01     /     SOLAR SYSTEM BENCHMARK",
+    "How unusual is the Jupiter-Saturn alignment?",
+)
 p(
-    "The last column is a conditional posterior using the Gaia catalogue inclination [2] and a sin i prior. Only pi Men and HD 50554 also have Hipparcos in these five fits. For the other three, the angular information comes exclusively from the catalogue. These are line-of-sight inclinations.",
-    10,
+    "<b>Current Gaia DR4 studies do not establish that the Solar System is exceptional.</b> The same published sample can put Jupiter and Saturn near the first percentile or far above it. The decisive uncertainty is the shape of the distribution within a few degrees of exact alignment.",
+    11.7,
+)
+h("Fraction of giant-planet pairs below a given tilt")
+cdf_plot()
+p(
+    "Curves use the reported central parameters from Handley et al. (H), Lammers et al. (L) and Kalinowski &amp; Albrecht (K). They illustrate the fitted distributions. The authors did not each measure a frequency at 1.25°.",
+    9.6,
     gray,
-)
-h("Orbit model and checks")
-p(
-    "A stellar Keplerian shares period, eccentricity, mean anomaly, argument of periastron and velocity amplitude across datasets. Inclination and node set the projected orbit. The stellar semimajor axis follows from K P sqrt(1 - e²) / (2 pi sin i), converted to angle at fixed parallax."
-)
-p(
-    "The search uses a ±30% period window, instrument offsets and fixed inner-period harmonics. Linear nuisance terms are removed by weighted least squares before a soft-L1 fit. The RV error floor is the larger of 3 m/s and the median formal error. Hipparcos uses a 2.16 mas floor with position, motion and parallax corrections projected out."
-)
-p(
-    "<b>TOI-1736 illustrates the risk of an omitted trend.</b> Allowing a linear drift changes the fitted period from about 562 to 570.3 days and e from 0.318 to 0.362. A linear drift is also included for HAT-P-13. These checks do not resolve long-period aliases or stellar activity."
-)
-call(
-    "How the Hipparcos fits enter the population check",
-    "Replacing the two relevant catalogue terms with node-marginalized conditional likelihoods changes P(giant scale &lt; small scale) from 47.86% to 47.83%. Each host enters once.",
-)
-p(
-    "The pipeline does not tie the two missions to a single calibrated position and proper motion over three decades. The conditional grids fix the spectroscopic solution. Full joint posteriors and their selection corrections remain outstanding.",
-    10,
-    gray,
-)
-page(3, "03     /     POPULATION MODEL", "From sky inclinations to a mass slope")
-p(
-    "The transit fixes the inner inclination much more precisely than its sky node. The angle between orbital poles therefore remains latent. A line-of-sight offset can place a lower bound on the tilt even when the angle itself is poorly constrained."
-)
-h("Geometry and likelihood")
-p(
-    "<b>cos Phi = cos i<sub>in</sub> cos i<sub>out</sub> + sin i<sub>in</sub> sin i<sub>out</sub> cos (Omega<sub>out</sub> - Omega<sub>in</sub>)</b>",
-    11,
-)
-p(
-    "At each host, the outer pole follows an axisymmetric von Mises-Fisher distribution about the inner pole. Concentration k = 1/s² uses s in radians. The scale approaches the Rayleigh width for small tilts. The sky-node integral gives a density in cos i<sub>out</sub> proportional to"
-)
-p(
-    "<b>exp(k cos i<sub>in</sub> cos i<sub>out</sub>) I<sub>0</sub>(k sin i<sub>in</sub> sin i<sub>out</sub>).</b> The code normalizes the density, folds the sign ambiguity and integrates over the latent inclination. A symmetric retrograde population cannot be distinguished with these folded summaries."
-)
-p(
-    "For Masuda [2] the observable is |i<sub>out</sub> - 90°|. For Dai et al. [3] the plotted minimum is approximated by the absolute difference between the two unsigned departures from 90°. We convolve the signed outer inclination with Gaussian noise before folding. Unavailable inner offsets are fixed to zero."
-)
-h("Regression and regularization")
-p(
-    "The response is ln s in degrees. The following predictors enter additively. Each coefficient has an independent normal prior. Both models fit the same controls on the same hosts."
 )
 table(
-    [
-        "Parameter|Predictor or reference|Prior mean|Prior SD",
-        "Intercept|Reference scale in degrees|ln 15|0.85",
-        "Mass, continuous|log10 (M / 0.1 Jupiter masses)|0|0.70",
-        "Mass, alternative split|Indicator for M > 0.3, minus 0.5|0|1.00",
-        "Inner period|log10 (P / 10 days)|0|0.75",
-        "Multiplicity|Compact multi indicator minus 0.5|0|1.00",
-        "Outer eccentricity|(e - 0.35) / 0.30|0|0.60",
+    ["Threshold|H   Double Rayleigh|L   Half-normal|K   Fisher|H / K"]
+    + [
+        f"{r.degrees:g}°|{r.H:.2%}|{r.L:.2%}|{r.K:.2%}|{r.H/r.K:.2f}x"
+        for r in pub.itertuples()
+        if r.degrees in [1.25, 5, 15, 20]
     ],
-    [51, 196, 397, 483],
-    21.5,
-    9.3,
+    [52, 140, 273, 391, 482],
+    22,
+)
+h("Could an external observer recognize our own pair?")
+p(
+    "For a Sun at 5 pc, a joint Hipparcos, Gaia DR4 and RV test rejected exact alignment in <b>90 of 2,048</b> trials with the real tilt and <b>91 of 2,048</b> coplanar controls. Moving the Sun out to 100 pc offered no reliable separation. Even the periods and phases were supplied to the fit."
+)
+call(
+    "What the comparison measures",
+    "The target is the 3D angle between two orbital angular momenta. The denominator is selected giant-planet pairs. The frequency of entire eight-planet systems requires a different experiment.",
 )
 p(
-    "For the continuous model, s is proportional to M raised to alpha. The coefficient of log10 M is alpha times ln 10. For the split model, exponentiating the mass coefficient gives the giant-to-small scale ratio. The widths are population parameters, not measured tilts of individual planets.",
-    10.3,
+    "Reading guide      2-3   Population models        4-6   Solar injections and controls        7   Sources and checks",
+    9,
+    gray,
+)
+
+page(2, "02     /     COMPARING THE PAPERS", "Where the factor of twenty comes from")
+p(
+    "Let F(t) be the probability that a selected pair has a mutual inclination at most t, on 0° to 180°. Substituting each paper's central hyperparameters into its cumulative distribution gives a comparable statistic. Nonlinear transformations of marginal medians need not equal a posterior median of F."
+)
+h("Hold the observations fixed within each publication")
+r = pub.iloc[0]
+table(
+    [
+        "Study|Reported model|Scale(s) in degrees|F(1.25°)",
+        "H   14 hosts|Two Rayleigh components|1.7 and 20.3, weight 0.71|%.2f%%"
+        % (100 * r.H),
+        "H   same data|Single Rayleigh|8.1|%.2f%%" % (100 * r.H_single),
+        "L   34 hosts|Half-normal|15|%.2f%%" % (100 * r.L),
+        "L   same data|Single Rayleigh|About 10|%.2f%%" % (100 * r.L_Rayleigh_approx),
+        "K   39 hosts|Fisher|9.6|%.2f%%" % (100 * r.K),
+        "K   same data|Half-normal|15.2|%.2f%%" % (100 * r.K_Gaussian),
+    ],
+    [51, 157, 313, 479],
+    23,
 )
 p(
-    "Integration uses a 0.1° sky grid and 361 log-spaced scales from 0.12° to 700°, clamped at the endpoints. Scrambled Sobol importance sampling uses a Student-t proposal with six degrees of freedom. Two runs of 262,144 draws give split probabilities of 0.4786 and 0.4791.",
+    "<b>H alone changes by a factor of 14.3.</b> The narrow component supplies almost all the probability below 1.25°. With the single Rayleigh fit the gap from K shrinks to a factor of 1.40. K's half-normal fit gives 6.55%, close to L's 6.64%. These comparisons isolate a model change within each sample. Several such changes can account for the gap."
+)
+p(
+    "Near alignment, a smooth density of poles on a sphere gives an angular density proportional to sin(t). The Fisher and single Rayleigh cumulative probabilities therefore grow roughly as t². A half-normal in the angle has finite density at zero and its cumulative probability starts linearly. A narrow Rayleigh component also rises rapidly at 1.25°."
+)
+h("The surveys selected different systems")
+p(
+    "<b>H</b> retained California Legacy Survey pairs with fitted angular uncertainty below 20°. Its 16 measurements include three GJ 876 pairs. The population analysis removed one correlated pair. H preferred its double Rayleigh over a single Rayleigh by 3.8 in log evidence."
+)
+p(
+    "<b>L</b> required a predicted precision better than 40° using a DR3 noise model and RV coverage of the outer orbit. L favored the half-normal over a Rayleigh by a Bayes factor of about 100. The longest of our eight RV templates spans only 20.35 yr, short of Saturn's orbit."
+)
+p(
+    "<b>K</b> started with predicted uncertainty below 1 rad and removed fits above 0.5 rad. Hipparcos contributed to 23 of 39 solutions. K found no preference for its alternative models. The papers share observations, so multiplying their population posteriors would double count evidence."
+)
+p(
+    "Sources    H Tables 2-3 and Section VI   /   L Sections II and V and Fig. 4   /   K Sections 4 and 6 and Fig. 3",
+    9,
+    gray,
+)
+
+page(3, "03     /     COMMON ANALYSIS", "A comparison on the same 44 hosts")
+p(
+    "The three lists share 12 hosts. Pairwise overlaps are 13 for H-L, 13 for H-K and 29 for L-K. We retain one estimate per star, using GJ 876 b-c and matching by host where planet labels are absent. The main sequence takes K first for its coverage, then H and L, giving 39 + 1 + 4 systems."
+)
+h("Inferred fraction at or below 1.25°")
+a = models()
+rows = ["Population family|Median|Central 95% interval|Scale|d ln Z"]
+for k, name in [
+    ("Fisher", "Fisher"),
+    ("Rayleigh", "Rayleigh"),
+    ("Gaussian", "Half-normal"),
+    ("Mixture", "Two Rayleigh scales"),
+]:
+    r = a.loc[k]
+    s = f"{r.width50:.2f}°" if pd.notna(r.width50) else "Two scales"
+    rows.append(f"{name}|{r.F50:.2%}|{r.F025:.2%} to {r.F975:.2%}|{s}|{r.dlnZ:+.2f}")
+table(rows, [51, 194, 267, 406, 495], 23)
+p(
+    "These are approximate Bayesian intervals conditional on each family and the selected systems. Log evidence is relative to Fisher within this reconstruction. The half-normal fits well here, but evidence from smooth summary fits cannot settle the different model rankings in the papers.",
     9.8,
     gray,
 )
-page(4, "04     /     SENSITIVITY", "Which assumptions move the result?")
-p(
-    "Each row compares giant and low-mass hosts. The point marks the median and the line spans the central 95% posterior interval. The vertical reference marks equal widths. Ratios below one indicate tighter alignment of giant hosts."
-)
-cases = [
-    ("primary", "Baseline split"),
-    ("conditional_orbits", "Two conditional orbit grids"),
-    ("known_mass_split", "Nominal masses only"),
-    ("transit_only", "Strict transit multiplicity"),
-    ("no_multis", "Singles only"),
-    ("short_singles", "Singles, P up to 10 d"),
-    ("source_shift", "Fit source offset"),
-    ("prefer_D", "Prefer Dai for six overlaps"),
-    ("Dai_only", "Dai sample only"),
-    ("all_literature", "Include six Xiao hosts"),
-    ("eccentricity_error", "Propagate approximate e errors"),
-    ("omit_three_WASP", "Remove three tilted WASPs"),
-]
-
-
-def X(v):
-    return 233 + 213 * np.log(v / 0.1) / np.log(80)
-
-
-for x0, t in [
-    (49, "Comparison"),
-    (203, "N"),
-    (249, "Giant / small scale, log axis"),
-    (466, "P(ratio < 1)"),
+h("How stable is the low-angle tail?")
+rows = ["Change to the analysis|N|Fisher|Half-normal|Mixture"]
+for name, k, t, pr in [
+    ("Same 12 hosts, H summaries", "H_common", "normal", "flat"),
+    ("Same 12 hosts, L summaries", "L_common", "normal", "flat"),
+    ("Same 12 hosts, K summaries", "K_common", "normal", "flat"),
+    ("H first, then L and K", "HLK", "normal", "flat"),
+    ("L first, then K and H", "LKH", "normal", "flat"),
+    ("Log-uniform widths", "KHL", "normal", "log"),
+    ("Student t likelihood, 4 df", "KHL", "t4", "flat"),
+    ("Remove four near 2 to 1", "KHL_nores", "normal", "flat"),
+    ("Omit three poor reconstructions", "KHL_audit", "normal", "flat"),
 ]:
-    label(x0, y - 10, t, 9, teal, "Helvetica-Bold")
-y -= 21
-for j, (key, name) in enumerate(cases):
-    r = stats.loc[key]
-    if j % 2 == 0:
-        box(43, y - 22, 509, 22, light)
-    for v in [0.2, 0.5, 1, 2, 5]:
-        box(X(v), y - 22, 1 if v == 1 else 0.35, 22, gray if v == 1 else line)
-    col = orange if j == len(cases) - 1 else teal
-    label(49, y - 14, name, 9.1, ink)
-    label(203, y - 14, str(int(r.n)), 9.2)
-    label(477, y - 14, f"{r.p_negative:.1%}", 9.5, col, "Helvetica-Bold")
-    box(X(r.lo), y - 11.7, X(r.hi) - X(r.lo), 1.4, col)
-    c.setFillColor(HexColor(col))
-    c.circle(X(r["median"]), y - 11, 3.4, stroke=0, fill=1)
-    y -= 22
-for v in [0.2, 0.5, 1, 2, 5]:
-    label(X(v) - 4, y - 13, str(v), 8.5, gray)
-y -= 27
+    m = models(k, pr, t)
+    rows.append(
+        f"{name}|{m.n.iloc[0]}|"
+        + "|".join(f'{m.loc[j,"F50"]:.2%}' for j in ["Fisher", "Gaussian", "Mixture"])
+    )
+table(rows, [51, 254, 303, 376, 485], 20.4)
 p(
-    "<b>Source dependence is large.</b> All giants enter via Dai et al. The other source supplies 13 low-mass systems. Changing the preferred source for six overlapping hosts moves the probability from 48% to 73%. Restricting the sample to Dai et al. raises it to 92%. All intervals include unity."
+    "<b>Sample composition also matters.</b> Using the same mixture and priors, H's 14 hosts give a median of 22.88% and K's 39 give 1.45%. Removing GJ 876, HD 82943, HD 128311 and HD 37124 from the union lowers the mixture median to 0.84%. Their proximity to the 2 to 1 resonance motivates a separate analysis of nonresonant pairs."
 )
 p(
-    "<b>Angular errors are approximate.</b> The 15 Dai-only entries use rounded figure labels and an assumed 5° error. Using 2°, 10° or 15° gives split probabilities of 57%, 53% or 76%. Treating eccentricities as uncertain with truncated normal errors gives 51%."
+    "We approximate individual likelihoods from three quantiles. No orbit chains or survey selection corrections enter these numbers. Full details and failure checks are on page 7.",
+    9.8,
+    gray,
+)
+page(4, "04     /     FORWARD MODEL", "Observing the Sun from six distances")
+p(
+    "We transplanted the Solar System into eight observed schedules. Hipparcos-2 abscissa times and directions, Gaia DR4 along-scan epochs, scan angles, parallax factors, formal errors and RV instrument schedules come from the archived targets below. All celestial signals and noise realizations are simulated."
+)
+h("Observed sampling retained after quality cuts")
+rows = ["Template|Hip-2|Gaia CCDs|Transits|RVs|RV years|Gaia error"]
+for r in cad.itertuples():
+    rows.append(
+        f"{r.host}|{r.nhip}|{r.nccd}|{r.ngaia}|{r.nrv}|{r.rv_years:.2f}|{1000*r.gaia_formal_mas:.1f}"
+    )
+rows.append("Total|860|4,782|544|931| | ")
+table(rows, [51, 145, 200, 279, 348, 396, 473], 20.8)
+p(
+    "The final column gives the median formal error per Gaia transit in microarcseconds. We average valid AGIS-used CCDs within a transit. The eight schedules are independent of the 44-host population comparison.",
+    9.5,
+    gray,
+)
+h("Two planets for the test and eight for the stress check")
+p(
+    f"JPL J2000 elements give <b>{THETA:.6f}°</b> between the orbital poles. The 0° and 10° controls rotate Saturn's orbital frame about the intersection of the two planes. We shift the initial mean anomalies by 0, 7, 17 or 26 yr and apply 128 isotropic 3D rotations per phase and template. Distance takes values of 5, 10, 20, 30, 50 and 100 pc."
 )
 p(
-    "<b>Influence checks.</b> Removing one host at a time gives 34% to 61% for a narrower giant distribution. Removing WASP-81, WASP-34 and WASP-67 together gives 93%. They were chosen for their large tilts, so this last comparison is a diagnostic only."
+    "For the two-planet signal we use Keplerian stellar reflex positions and line-of-sight velocities. The eight-planet injection uses REBOUND IAS15 with a barycentric Sun. We treat approximate mean elements as initial osculating elements, with the Earth-Moon barycentre as one body. The recovery model still fits only Jupiter and Saturn."
 )
-h("Continuous mass within the period overlap")
+h("What the noise model assumes")
 p(
-    "Among 12 singles with nominal masses and P up to 10 days, the per-decade ratio is 0.70 [0.24, 2.18] and P(alpha &lt; 0) is 78.7%. Across 22 single-host deletions in the full mass sample this probability ranges from 72.7% to 89.0%. Adding a source indicator gives 92.5%, with a 95% interval of 0.27 to 1.28 for the ratio.",
-    10.4,
+    "Independent Gaussian errors add floors of 2.16 mas for Hipparcos, 0.05 mas per Gaia transit and 1 m/s for RV in quadrature with formal errors. A joint linear fit absorbs two sky positions, two proper motions, parallax, a Gaia colour coefficient and one offset per RV data set. Noise-weighted QR compression preserves signal distances and likelihood differences."
 )
-page(5, "05     /     INPUT LEDGER", "Data coverage for all 49 systems")
 p(
-    "RV and H give the numbers of RVs and Hipparcos abscissae used in a fit. A dash means no fit. The last column gives the angle source. No host has new Gaia epoch measurements in this run.",
+    "<b>Scope.</b> We hold errors and cadence fixed with distance. These eight sky locations do not reproduce the magnitude response of a solar twin, bright-star saturation, correlated calibration errors, stellar activity or survey completeness. We did not add artificial orbits to measured residuals.",
     10,
-)
-labels = {
-    "screen": "Fit",
-    "boundary or convergence": "Limit",
-    "partial orbit": "Partial",
-    "no RV input": "No RV",
-    "short arc": "Short",
-    "unseeded or sparse": "No seed",
-}
-top = y
-for side in range(2):
-    x = 43 + 259 * side
-    y = top
-    for j, host in enumerate(["Host"] + list(obs.index[side * 25 : (side + 1) * 25])):
-        if j:
-            r = obs.loc[host]
-            f = pd.notna(r.P_days)
-            row = [
-                host,
-                str(int(r.nrv)) if f else "-",
-                str(int(r.nhip)) if r.nhip else "-",
-                labels[r.status],
-                inp.loc[host, "source"] if host in inp.index else "-",
-            ]
-        else:
-            row = ["Host", "RV", "H", "Orbit", "Src"]
-        y -= 19.2
-        box(x, y, 250, 19.2, ink if not j else [light, pale][j % 2])
-        for k, (dx, t) in enumerate(zip([6, 93, 126, 154, 222], row)):
-            color = "#FFFFFF" if not j else (teal if k == 4 and t != "-" else ink)
-            label(
-                x + dx,
-                y + 6,
-                t,
-                8.6,
-                color,
-                "Helvetica-Bold" if (not j or k == 4) else "Helvetica",
-            )
-y = top - 26 * 19.2 - 13
-p(
-    "<b>Fit</b> means the screen passed. <b>Partial</b> means less than one reference orbit, <b>Limit</b> a boundary or convergence flag, and <b>Short</b> less than 0.35 cycles. <b>No RV</b> means no accepted local RV input under the canonical name. <b>No seed</b> means no adopted search period. A missing local input says nothing about data availability elsewhere.",
-    9.7,
-)
-p(
-    "<b>M</b> uses Masuda Table 1 (13). <b>D</b> uses Dai et al. Figure 1 for 15 additional hosts. <b>X</b> uses Xiao et al. Table E1 for six more systems in a separate sensitivity test. The remaining 15 hosts have no adopted angular likelihood. The public CSV tables give identifiers and numerical inputs.",
-    9.7,
     gray,
 )
-page(6, "06     /     REPRODUCIBILITY", "What would make the test decisive?")
-p(
-    "<b>First priority is to measure comparable systems in both mass groups.</b> The mass trend is poorly identified among compact multis. Within singles, several of the longest periods occur only in the giant group. A larger catalogue alone will not fix this imbalance.",
-    11.4,
-)
-h("From the present screen to a joint analysis")
-for num, title, body in [
-    (
-        "1",
-        "Verify the epoch data",
-        "Confirm the unique DR3 to DR4 crossmatch for each target, including aliases and possible blends. Retrieve AF along-scan data and check time scales, parallax factors, colour and transit covariance. Validate pi Men and HD 50554 first, then the three high-tilt WASP systems.",
-    ),
-    (
-        "2",
-        "Carry orbit uncertainty into the hierarchy",
-        "Tie Hipparcos and Gaia reference frames, model perspective acceleration and fit instrument noise. Allow additional companions, aliases and alternate nodes. Integrate the joint posterior in e and inclination after dividing out the interim prior. Handle missing Hipparcos explicitly.",
-    ),
-    (
-        "3",
-        "Model the sample selection",
-        "Use the parent transit list and injection recovery through the Gaia and RV cuts. Model mass errors, radius-only objects, stellar contamination and transit multiplicity. Compare the mass and null models over the shared period range and test a distinct high-tilt component.",
-    ),
-]:
-    h(num + "    " + title)
-    p(body, 10.3)
-h("Input choices and reproducibility")
-p(
-    "We use the innermost transiting planet. Six radius or upper-limit cases enter only the extended split. Strict transit multiplicity removes the extra candidate in TIC 390586021 and the RV companion of HD 73344 from the multi count. Mass errors are held fixed.",
-    10.2,
+
+page(
+    5, "05     /     INJECTION AND RECOVERY", "The 1.25° signal tracks the false alarms"
 )
 p(
-    "Tables and code reproduce this report. Orbit fits require the original archive. A separate DR4 file tested the converter. Three-instrument recovery used synthetic data only.",
-    10.2,
+    "<b>Detection means rejecting a common prograde orbital pole.</b> We compare the reduction in chi-square when each planet can have its own pole. At each distance we calibrate the threshold on 2,048 coplanar trials at the 95th percentile, then evaluate 2,048 held-out cases per injection. A useful measurement should reject exact alignment well above this background."
 )
+h("Held-out rejection rates for the same directions and noise")
+rows = ["Distance|0° control|1.252°|10°|Eight planets|Changed|Within 1°"]
+for r in base.itertuples():
+    rows.append(
+        f"{r.pc} pc|{r.flat_p:.2%}|{r.tilt_p:.2%}|{r.wide_p:.2%}|{r.eight_p:.2%}|{r.gain+r.loss}|{r.tilt_hit:.2%}"
+    )
+table(rows, [51, 128, 200, 265, 321, 411, 481], 23)
 p(
-    "Additional inner masses in Earth units come from WASP-132 c (6.26, arXiv 2406.15986), TOI-1533 b (28.1, arXiv 2606.30799) and TOI-756 b (9.8, arXiv 2510.14927). HD 50554 c and HD 73344 b have only upper bounds in the adopted sources.",
-    9.3,
+    "Changed counts the paired trials that switched decision between 0° and 1.252°. Within 1° gives the fraction whose best-fit tilt lies within 1° of 1.252°. The eight-planet column measures rejection under a mismatched two-planet fit. It cannot identify which body caused a rejection.",
+    9.6,
     gray,
 )
-h("Sources and data credits")
-for title, url in [
-    (
-        "[1] Xiao et al. 2026, ApJL 1009, L6. Tables A1 and E1, Section 5.",
-        "https://doi.org/10.3847/2041-8213/aea15e",
-    ),
-    (
-        "[2] Masuda 2026, arXiv 2612.07913. Tables 1 and 2.",
-        "https://arxiv.org/abs/2612.07913",
-    ),
-    (
-        "[3] Dai, Wang and Li 2026, arXiv 2612.10883. Figure 1.",
-        "https://arxiv.org/abs/2612.10883",
-    ),
-    (
-        "[4] Heidari et al. 2025. TOI-2295 and TOI-2537, Table 7.",
-        "https://www.aanda.org/articles/aa/pdf/2025/02/aa51519-24.pdf",
-    ),
-    (
-        "Code, tables and run instructions on GitHub",
-        "https://github.com/phillippro/gaia-dr4-mutual-inclinations",
-    ),
-]:
-    label(43, y - 10, title, 9.6, teal)
-    c.linkURL(url, (43, y - 13, 529, y + 1), relative=0)
-    y -= 16
-y -= 7
 p(
-    "Data sources include ESA Gaia and DPAC, the Hipparcos new reduction, the NASA Exoplanet Archive, NASA Science, The Extrasolar Planets Encyclopaedia and archived RV time series. The 49-host compilation is a literature union with heterogeneous selection.",
-    9.3,
+    "At 5 pc a single pair gained a detection and two lost one. At all six distances the absolute difference in rates stayed below 0.15 percentage points. A single 5% rate has a Monte Carlo standard error near 0.48 percentage points for a fixed threshold. The paired design controls most of this fluctuation."
+)
+h("How viewing angle affects recovery at 5 pc")
+rows = ["Viewing direction|Absolute cos i|Tests|0° control|1.252°|Median D"]
+for desc, r in zip(
+    ["Near edge-on", "Intermediate", "Near face-on"], ori[ori.pc == 5].itertuples()
+):
+    rows.append(
+        f"{desc}|{r.cos_min:.2f} to {r.cos_max:.2f}|{r.n}|{r.flat_p:.2%}|{r.tilt_p:.2%}|{r.near50:.3f}"
+    )
+table(rows, [51, 168, 272, 334, 413, 480], 22)
+p(
+    "The angle i is Jupiter's inclination to the sky plane. Each bin has its own calibration. D is the distance to a refitted coplanar signal in noise units (page 6). No bin separates the two populations. The most informative individual schedule by median fixed-model distance is HD 216437.",
+    9.8,
     gray,
 )
-print(6, round(y))
+call(
+    "Why a best-fit angle can mislead",
+    "At 5 pc, the median fitted angle is about 66° for both 0° and 1.252° inputs. Weak constraints allow very different poles to fit the same noise. A positive angle on its own provides little evidence.",
+)
+
+page(6, "06     /     IDENTIFIABILITY", "How closely can a flat system mimic ours?")
+p(
+    "For each noise-free tilted signal we fit a second, exactly coplanar system. <b>D</b> is the Euclidean distance between their predicted data after division by the errors and removal of the linear nuisance terms. Even an imperfect fit supplies one feasible competitor. A better optimizer could find a still closer one."
+)
+p(
+    "For two fully specified Gaussian signals at distance D, the optimal test at a 5% false-alarm rate has power equal to the standard normal CDF at D minus 1.645. It needs D = 2.49 for 80% power. This is a pointwise diagnostic. The rejection test on page 5 instead calibrates a single threshold over many geometries."
+)
+h("At 5 pc the coplanar alternative fits almost as well")
+rows = ["Experiment|D fixed|D refit|95th D refit|0° control|1.252°"]
+for name, r in zip(
+    ["Baseline", "Omit Hipparcos", "Gaia floor 0.10 mas", "Add 40 years of RV"],
+    res[res.pc == 5].itertuples(),
+):
+    rows.append(
+        f"{name}|{r.sep50:.3f}|{r.near50:.3f}|{r.near95:.3f}|{r.flat_p:.2%}|{r.tilt_p:.2%}"
+    )
+table(rows, [51, 197, 263, 331, 414, 491], 23)
+p(
+    "D fixed compares matched configurations where only Saturn's tilt changes. D refit allows the common pole, periapses and both amplitudes to move. The first two D columns are medians. The 95th percentile describes variation over the held-out directions, phases and templates.",
+    9.6,
+    gray,
+)
+p(
+    "At 5 pc, even the largest baseline refitted D among 2,048 trials is only 0.142. Removing Hipparcos cuts the median from 0.019 to 0.0018. The long time baseline helps constrain curvature, but at 5 pc Saturn's roughly 0.55 mas stellar reflex orbit changes by only about 12 microarcseconds at a 1.25° rotation before fitting nuisance parameters."
+)
+p(
+    "The extra RV series uses 480 ideal monthly visits at 0.3 m/s over 40 years with an independent offset. It helps when all other parameters are known. Free amplitudes absorb much of the change in projected speed, and RV alone does not measure the sky node."
+)
+h("Positive control with artificially small errors")
+rows = ["All errors divided by|0° control|1.252°|Median fitted tilt|Within 1°"]
+for r in pos.itertuples():
+    rows.append(
+        f"{r.error_divisor:,}|{r.flat_p:.2%}|{r.tilt_p:.2%}|{r.tilt_median:.3f}°|{r.tilt_hit:.2%}"
+    )
+table(rows, [51, 192, 273, 350, 482], 21.6)
+p(
+    "This numerical check reduces every channel's uncertainty together. It tests the estimator under high signal-to-noise conditions. It does not set an instrumental precision requirement.",
+    9.8,
+    gray,
+)
+
+page(7, "07     /     METHODS AND SOURCES", "What would support a rarity claim?")
+call(
+    "Measure the population tail with a calibrated selection function",
+    "Fit the original posterior samples with a common orbit prior. Inject both flat and tilted systems into the parent target list and repeat each survey's selection, including its RV baseline requirement.",
+)
+h("Population likelihood and numerical checks")
+p(
+    "For each retained summary, we fit a two-sided normal likelihood on 0° to 180°. We multiply it by the interim density, proportional to sin(angle) for H and K or constant for L, before matching the 16th, 50th and 84th percentiles. We then integrate the likelihood against each candidate population and multiply once per host. A four-degree-of-freedom Student t shape probes tail sensitivity."
+)
+p(
+    "For the main sample, HD 204313, HD 66428 and HD 37605 have maximum quantile probability errors above 0.03. Dropping them gives the last row on page 3. Quantiles can hide multiple modes, angle-mass correlations and restrictions from dynamics. Even small reconstruction errors can alter a narrow tail."
+)
+p(
+    "We integrate normalized densities over 3,050 angular cells. The scale prior is uniform from 0.1° to 60° with 140 logarithmically spaced cells. For the mixture we order two independent scales and integrate a uniform weight using 26 Gauss-Legendre nodes. The Fisher concentration is the inverse squared width in radians."
+)
+h("Recovery is conditional on a known orbital ephemeris")
+p(
+    "Periods, eccentricities, mean anomalies and distance are fixed. The amplitude of each orbit can vary from 0.05 to 20 times its injected value. Both fits allow free periapses. A damped local optimizer starts near the true common geometry with 0.15 rad scatter per rotation component. The independent-pole fit starts at the fitted common pole. Each receives 40 updates. This test omits a blind planet search."
+)
+p(
+    "The baseline and three variants total 245,760 noisy data sets, reusing geometries and pairing noise within each configuration. The positive controls add 16,384. Independent information comes from eight schedules. A survey forecast requires a larger set spanning magnitude, sky position and residual covariance.",
+    10.1,
+)
+h("Sources and reproducibility")
+
+
+def ref(url, a, b):
+    global y
+    label(44, y - 11, a, 9.4, teal, "Helvetica-Bold")
+    c.linkURL(
+        url, (43, y - 14, 43 + stringWidth(a, "Helvetica-Bold", 9.4), y + 2), relative=0
+    )
+    label(239, y - 11, b, 9.4, gray)
+    y -= 19
+
+
+ref(
+    "https://arxiv.org/abs/2612.06266",
+    "H   Handley et al.   2612.06266",
+    "CLS-Gaia II, Tables 2 and 3",
+)
+ref(
+    "https://arxiv.org/abs/2612.06296",
+    "L   Lammers et al.   2612.06296",
+    "Figure 4, Sections II and V",
+)
+ref(
+    "https://arxiv.org/abs/2612.15394",
+    "K   Kalinowski & Albrecht   2612.15394",
+    "Figure 3, Sections 4 and 6",
+)
+ref(
+    "https://ssd.jpl.nasa.gov/planets/approx_pos.html",
+    "NASA / JPL   Planetary elements",
+    "Table 1, J2000 reference values for 1800-2050",
+)
+ref(
+    "https://ssd.jpl.nasa.gov/astro_par.html",
+    "NASA / JPL   Mass parameters",
+    "Solar and planetary system gravitational parameters",
+)
+ref(
+    "https://github.com/phillippro/gaia-dr4-mutual-inclinations",
+    "Analysis repository",
+    "Scripts, input summaries, compressed designs and CSV results",
+)
+y -= 5
+p(
+    "Data credits    ESA Gaia and DPAC, Hipparcos-2, archival RV observers and JPL. The separate Mass_Study.pdf retains the earlier 49-host transit analysis. It has a different target population.",
+    9.6,
+    gray,
+)
+print(7, round(y))
 c.save()
