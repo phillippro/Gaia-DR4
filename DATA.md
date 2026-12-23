@@ -17,6 +17,8 @@ python verify_results.py --run joint_fit
 
 Luhman 16 的 [联合程序](luhman-16/run_joint.py) 从原始历元表和 CCD 表读取两个分量，选取每次过境至少 4 个 AGIS 采用的 CCD，保留单分量过境。首次运行另下载 [Bedin 等（2017）预印本](https://www.media.inaf.it/wp-content/uploads/2017/06/preprint_MEDIA-INAF.pdf)，在 `observed/bedin2017.pdf` 校验 SHA-256 并读取表 7。主拟合使用 F814W，F606W 用于滤镜对照。已有两个归档的本地缓存后，可在 `download.py` 和 `run_joint.py` 命令后分别加 `--offline` 重放。
 
+[逐次重拟合实验](luhman-16/refit/README.md) 使用同一批输入文件，在每块 CCD 和每次 HST 曝光的时刻注入信号，重新汇总并拟合双星轨道及噪声。完整计算还需 C++17 编译器和 Make。核对已发布的质量上限表只需在 `luhman-16/` 下执行 `python refit/verify.py`。详见[复现步骤](luhman-16/refit/REPRODUCE.md)。
+
 原有 `python analysis.py --input observed/input.csv --out real_fit` 仍可运行一维先导实验。联合拟合的分量标识、过境筛选和模拟假设见[实测报告](luhman-16/RESULTS.md)。
 
 ## 选择项目

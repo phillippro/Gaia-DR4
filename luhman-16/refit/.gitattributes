@@ -1,0 +1,9 @@
+# Keep source and output digests portable. Empty final TSV fields are intentional.
+*.py text eol=lf
+*.cpp text eol=lf
+*.hpp text eol=lf
+*.sh text eol=lf
+*.slurm text eol=lf
+*.json text eol=lf
+*.tsv text eol=lf whitespace=-blank-at-eol
+*.png binary

@@ -5,6 +5,7 @@ import numpy as np
 from fitter import DIR, TARGET, VAR, LL, WIDTH, fit, scan, hc2, masses, scale
 from reduce import MIN_POWER, threshold, crossing, estimate, quantiles, wilson
 from simulate import Injection, noise, geometry
+from expected import invert, distribution, count_below
 sys.path.insert(0, str(DIR.parent))
 from test_joint import fixture
 import orbit
@@ -85,6 +86,19 @@ class SyntheticTests(unittest.TestCase):
 
 
 class InversionTests(unittest.TestCase):
+    def test_repeated_limit_inversion(self):
+        rng = np.random.default_rng(4231)
+        mass = np.arange(.02,.60,.02)
+        scores = np.sort(mass[:,None]*100 + rng.normal(0,3,(len(mass),1500)), axis=1)
+        # Include a tie, an unbracketed upper tail and values below the power floor.
+        x = np.r_[-1e5, 0., 1., 20., 30., 45., scores[10,120], 1e5]
+        actual = invert(mass, scores, x, 0.)
+        direct = [crossing(mass, (scores>max(val,0.)).mean(axis=1), .95)[0] for val in x]
+        np.testing.assert_array_equal(actual, direct)
+        self.assertEqual(distribution(actual)['above_grid'], 1)
+        self.assertEqual(count_below(actual, actual[1]), 0)
+        self.assertEqual(count_below(actual, .5), 7)
+
     def test_last_crossing_and_bounds(self):
         x = [.1, .2, .3, .4]
         z = crossing(x, [[.7,.96,.94,.98], [.96,.97,.98,.99], [0,.4,.98,.93]], .95)
