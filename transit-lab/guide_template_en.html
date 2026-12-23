@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><meta charset="UTF-8"><title>Finding repeat transits with Gaia DR4 | Student guide</title>
+<style>
+@page{size:A4;margin:0}*{box-sizing:border-box}body{font:10.9pt/1.34 "Liberation Sans",Arial,sans-serif;color:#193748;margin:0;font-variant-numeric:tabular-nums}
+section{width:210mm;height:296.6mm;padding:13.5mm 17mm 15mm;position:relative;break-after:page}section:last-child{break-after:auto}
+header,footer{display:flex;justify-content:space-between;font-size:9.2pt;color:#496679;letter-spacing:.4px}header{border-bottom:2px solid #0a837d;padding-bottom:9px;font-weight:bold;letter-spacing:1px}
+footer{position:absolute;left:17mm;right:17mm;bottom:11mm;border-top:1px solid #abc2ce;padding-top:7px;font-size:9pt}
+h1{font-size:25pt;line-height:1.15;letter-spacing:-.65px;margin:20px 0 10px;color:#102f48}h2{font-size:14.5pt;color:#006f68;line-height:1.2;margin:15px 0 6px}p{margin:5px 0 8px}b{color:#123550}.lead{font-size:12pt;line-height:1.35}
+table{border-collapse:collapse;font-size:10.4pt;width:100%;margin:10px 0}td,th{padding:5px 8px;border-bottom:1px solid #d8e4e9;text-align:right;white-space:nowrap}th{color:white;background:#173956;font-weight:600}tr:nth-child(odd) td{background:#f1f6f8}td:first-child,th:first-child,td:last-child,th:last-child{text-align:left}td:first-child{font-weight:600}
+aside{background:#eaf6f4;border-left:3px solid #07837b;padding:10px 13px;margin:11px 0;font-size:10.5pt}
+code{font-family:"Liberation Mono",monospace;font-size:10pt;color:#125965}
+pre{background:#142f48;color:#f4fbff;font:10.2pt/1.45 "Liberation Mono",monospace;padding:10px 13px;margin:9px 0}
+small{display:block;color:#456278;font-size:9.9pt;line-height:1.33}a{color:#006d67;text-decoration:none;border-bottom:1px solid #76b6af}.brief{font-size:10.8pt;line-height:1.36}sub{font-size:74%;line-height:0}
+</style>
+<section><header><span>GAIA DR4 &nbsp; / &nbsp; STUDENT GUIDE</span><span>01 &nbsp; CHOOSE A TARGET</span></header>
+<article>
+<h1>Finding repeat transits with Gaia DR4</h1>
+<p class="lead">Start with a transit seen by TESS or Kepler. When could it have happened again? Check when Gaia observed the star, then look for a dip at those times.</p>
+<h2>Start with the 17 practice targets</h2>
+<p>Open <code>Gaia_Transit_Explorer_EN.html</code> offline. <b>First exercise</b> lists six TESS duos, six TESS monos and five Kepler monos. <b>Main sample</b> lists all 610 search signals. Search by ID across all groups.</p>
+<table><tr><th>Mission</th><th>Mono</th><th>Duo</th><th>Stars</th><th>Usable G visits</th><th>Suggested first task</th></tr>
+<tr><td>TESS</td><td>468</td><td>62</td><td>525</td><td>37,888</td><td>Test periods for duotransits</td></tr>
+<tr><td>Kepler</td><td>68</td><td>12</td><td>80</td><td>6,688</td><td>Look for deep single events</td></tr>
+<tr><td>Total</td><td>536</td><td>74</td><td>605</td><td>44,576</td><td>Count each star’s visits once</td></tr></table>
+<small>Mono and duo describe the one or two events used to start the search. Later observations may exist. Five stars have two separate signals each. Keep them separate unless the light curves support a common origin. The full archive also includes 70 controls, 127 records for review and 33 excluded signals.</small>
+<h2>Try TIC 224279805</h2>
+<p>The TESS events are 735.48630 days apart. The estimated transit duration is 5.93 hours. If <i>n</i> orbits elapsed between them, the period is 735.48630 / <i>n</i> days. In <b>Cycle count n</b>, try 1, 10 and 40. You should find zero, one and two orbital cycles sampled by Gaia, respectively.</p>
+<!--plot-->
+<small>Each bar is one trial period. Gaia sampled 24 of 42 options, but they select only 14 distinct sets of visits. The bars show timing alone. Check the flux and other TESS sectors before drawing conclusions.</small>
+<aside><b>Why start with TESS?</b> Gaia sampled a possible repeat for 50 of 62 TESS duotransits. For the 12 Kepler duotransits, we set aside periods predicting an extra well-sampled Kepler event. Gaia missed all 14 remaining nominal windows. The selection rules differ by mission.</aside>
+<h2>Choose a second target</h2>
+<table><tr><th>Target</th><th>G visits</th><th>Depth (ppt)</th><th>Hours</th><th>Question to test</th></tr>
+<tr><td>TIC 265465927</td><td>134</td><td>8.699</td><td>6.05</td><td>Do later sectors rule out short periods?</td></tr>
+<tr><td>TIC 161686293</td><td>88</td><td>13.764</td><td>14.53</td><td>Can two periods explain the same dip?</td></tr>
+<tr><td>KIC 11709124</td><td>88</td><td>≈ 8.6</td><td>≈ 18</td><td>Can you refine the Kepler duration?</td></tr></table>
+<small>One part per thousand (ppt) equals 0.1%. The original and Gaia depths may differ because of bandpass and blending. The KIC 11709124 estimates come from a published figure. Refit the light curve before precision work.</small>
+</article><footer><span>TESS &amp; Kepler &nbsp; / &nbsp; 23 December 2026</span><span>01 / 02</span></footer></section>
+<section><header><span>GAIA DR4 &nbsp; / &nbsp; STUDENT GUIDE</span><span>02 &nbsp; TEST A PERIOD</span></header>
+<article><h1>Does the dimming repeat?</h1>
+<h2>1 &nbsp; Check the star and the time system</h2>
+<p>Use <code>signal</code> for the event and <code>gaia_dr4</code> for the star. Keep IDs as text. Resolve any <code>hold</code> flag before assigning a dip to a star. Check neighbors, centroids and Gaia binary solutions.</p>
+<p>The table uses full BJD. For raw data only, add 2,454,833 to Kepler BKJD or 2,457,000 to TESS BTJD. For Gaia, add 2,455,197.5 to <code>g_obs_time</code>, then convert TCB to TDB. Check each community submission’s time scale. Blank errors are unknown.</p>
+<h2>2 &nbsp; Predict independent repeat windows</h2>
+<p><b>Two events.</b> Assuming both are the same kind of transit, test <i>P</i> = (<i>T</i>₂ − <i>T</i>₁) / <i>n</i> for positive integers <i>n</i>. Each possible period is an alias. Also consider primary and secondary eclipses in an eccentric binary, where their separation can differ from half an orbit.</p>
+<p><b>One event.</b> Click a faint Gaia point at <i>t</i><sub>G</sub>. Try <i>P</i> ≈ |<i>t</i><sub>G</sub> − <i>T</i>₁| / <i>n</i>. The point can fall anywhere within the transit. For duration <i>W</i> in days, allow at least ±<i>W</i> / (2<i>n</i>) around each trial period and propagate timing errors. Use other visits to test the prediction.</p>
+<p><b>Count cycles.</b> Round (<i>t</i> − <i>T</i>₁) / <i>P</i> to the nearest integer <i>k</i>. A visit is in the window if |<i>t</i> − <i>T</i>₁ − <i>kP</i>| ≤ <i>W</i> / 2. Exclude the original events. Count distinct <i>k</i> values separately from field-of-view visits. G, BP and RP from one visit share the same event.</p>
+<h2>3 &nbsp; Reproduce two controls, then search a target</h2>
+<p>Unzip the lab package and open a terminal in the folder containing <code>search.py</code>. Run these commands with Python 3. The search runs offline after installation.</p>
+<pre>python -m pip install -r requirements.txt
+python search.py TIC384159646-01 --n 10
+python search.py KIC7204722-01 --n 1
+python search.py TIC224279805-01 --test 200 --save</pre>
+<p class="brief"><b>TOI-1895.01</b> should give two Gaia visits in one transit. Use TESS sectors 12 and 39 as anchors and reserve sector 100 for an independent check. <b>KIC 7204722</b> should give three visits in two eclipses. This eclipsing binary shows why recurrence alone cannot establish a planet.</p>
+<h2>4 &nbsp; Report the evidence</h2>
+<p class="brief">Submit a G light curve, a table of trial periods and missed windows, and checks of BP/RP, CCD flags and neighbors. The 200 trials test one star. Calibrate false alarms separately across the survey.</p>
+<aside><b>Use three outcomes.</b> With no coverage, report “untested.” If the flux is normal, ask whether the expected dip was detectable. If dimming repeats, test binary, blending and instrumental explanations before identifying the companion.</aside>
+<small>Sources &nbsp; Chauhan et al. v9, Tables 7, 8, 11 and 12 &nbsp;·&nbsp; <a href="https://arxiv.org/abs/1904.04980">Kawahara &amp; Masuda</a> &nbsp;·&nbsp; <a href="https://arxiv.org/abs/2310.17268">Hawthorn et al.</a> &nbsp;·&nbsp; <a href="https://arxiv.org/abs/2610.24882v2">Salinas et al.</a><br><a href="https://exofop.ipac.caltech.edu/tess/">ExoFOP-TESS</a> &nbsp;·&nbsp; <a href="https://doi.org/10.3847/2515-5172/aec2b9">McBee</a> &nbsp;·&nbsp; <a href="https://gaia-kepler.fun/">Bedell</a> &nbsp;·&nbsp; <a href="https://gea.esac.esa.int/archive/documentation/GDR4/">ESA / Gaia / DPAC</a> &nbsp;·&nbsp; <a href="https://gaia.aip.de/cms/services/data-delivery-service">Gaia@AIP</a> &nbsp;·&nbsp; MAST</small>
+</article><footer><span>See README_EN.md in the lab package for selection rules and data fields.</span><span>02 / 02</span></footer></section></html>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gaia DR4 · Repeat Transit Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#17354b;background:#f3f6f8;font:15px/1.55 system-ui,Arial,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#0c2c44;color:white;border-bottom:4px solid #23b4a1;padding:19px 4%;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}h1,h2,h3,p{margin:0}header h1{font-size:24px;letter-spacing:.4px}header b{font-weight:500;font-size:13px;color:#a6d6e3}
+main{display:grid;grid-template-columns:333px minmax(0,1fr);gap:18px;max-width:1480px;margin:18px auto;padding:0 2.4%}aside,section{background:white;border:1px solid #d6e1e8;border-radius:10px;overflow:hidden}
+section{padding:20px;margin-bottom:14px}aside{align-self:start;position:sticky;top:9px}input,button,select{font:inherit;font-size:14px;color:inherit;background:white;border:1px solid #b9cbd7;border-radius:6px;padding:8px;max-width:100%}select{height:40px;line-height:32px;padding:2px 24px 2px 8px;font-family:Arial,sans-serif;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#21485a 50%),linear-gradient(135deg,#21485a 50%,transparent 50%);background-position:calc(100% - 13px) 17px,calc(100% - 8px) 17px;background-size:5px 5px;background-repeat:no-repeat}button,select,summary{cursor:pointer}button:hover,button:focus{background:#e5f5f4}input:focus,select:focus{outline:2px solid #18a698}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:15px}.wide{grid-column:1/-1}#list{height:calc(100vh - 351px);min-height:245px;overflow:auto}#list button{border:0;border-radius:0;border-top:1px solid #e5edf2;padding:10px 15px;display:block;width:100%;text-align:left}#list button.on{background:#e3f5f1;box-shadow:inset 4px 0 #00877c}#list button small{display:block}small,.sub{color:#506a7c;font-size:13px}h2{font-size:25px;line-height:1.3}h3{font-size:17px}strong{color:#006e68}.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.row.sep{justify-content:space-between}a{color:#007871}#nums{display:grid;grid-template-columns:repeat(4,1fr);background:#f1f6f8;padding:12px;border-radius:7px;margin:15px 0;gap:8px}#nums b{display:block;font-size:19px}#explain{background:#eef7f6;border-left:3px solid #00877c;padding:8px 12px;font-size:14px;margin:13px 0 0}.alert{color:#98430b}
+.chart{width:100%;display:block;margin-top:8px;touch-action:pan-y;cursor:crosshair}#tip{min-height:26px;color:#006e68;font-size:13px}#trial{margin-top:10px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}#trial label{font-size:13px}#alias{max-width:100%;min-width:0}#source,#caution,#tip,#anchors,#sum,#name,#badge{overflow-wrap:anywhere}.controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.controls input,.controls select{min-width:0}#list button small{font-size:12px}#list button{overflow-wrap:anywhere}.tag{max-width:100%}#trial input{width:135px}#trial input#n{width:72px}
+#obs{overflow:auto;max-height:225px}table{font-size:13px;white-space:nowrap;width:100%;border-collapse:collapse;text-align:right}th,td{padding:7px 9px;border-bottom:1px solid #dfe9ee}th{background:#eaf2f5}td:first-child,th:first-child{text-align:left}
+.tag{background:#e6f4f0;color:#006b65;border-radius:5px;padding:3px 7px;font-size:13px}.teal{color:#007970}.orange{color:#be521b}
+details{font-size:14px}details p{margin:9px 0}summary{font-weight:600}#caution{font-size:13px;color:#965015}#sum{padding:10px 0;font-weight:600}
+@media(max-width:880px){main{display:block;margin:10px auto}aside{position:static;margin-bottom:12px}#list{min-height:0;height:138px}section{padding:14px}#nums{grid-template-columns:repeat(2,1fr)}header h1{font-size:20px}h2{font-size:22px}.controls{padding:10px}}
+
+header{padding-block:15px;gap:8px 22px}
+header nav{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;font-weight:550;font-size:14px}
+header nav a{color:#e1f8ff;text-underline-offset:4px;text-decoration-color:#6b98a9;padding:5px 0}
+header nav a:hover,header nav a:focus-visible{color:#7ef1d4;text-decoration-color:currentColor}
+header nav a[hidden]{display:none}header nav a#lang{border:1px solid #65cdbc;border-radius:6px;text-decoration:none;padding:4px 11px;color:#b4ffed}
+header b{display:block;padding-top:3px}
+@media(max-width:510px){header nav{font-size:13px;gap:4px 12px}}
+</style>
+<header><div><h1>Gaia DR4 · Repeat Transit Lab</h1><b>TESS &nbsp; / &nbsp; Kepler &nbsp; · &nbsp; 23 Dec 2026</b></div>
+<nav aria-label="Lab resources"><a id="lang" href="Gaia_Transit_Explorer.html" hreflang="zh-CN">中文</a>
+<a href="Gaia_Transit_Guide_EN.pdf" target="_blank" rel="noopener">Guide (PDF)</a>
+<a href="Gaia_Transit_Student_Catalog.csv" download>Catalog (CSV)</a>
+<a href="https://github.com/phillippro/Gaia-DR4/blob/main/transit-lab/README_EN.md" target="_blank" rel="noopener">Code & data</a><a id="offline" hidden href="download.html" target="_blank" rel="noopener">Offline ZIP</a></nav></header>
+<main><aside><div class="controls">
+<select id="pool" class="wide" aria-label="Sample"><option value="top">First exercise</option><option value="search">Main sample</option><option value="control">Controls and known repeats</option><option value="review">Needs review</option><option value="veto">Excluded by authors</option><option value="">All records</option></select>
+<select id="mission" aria-label="Mission"><option value="">Both missions</option><option>TESS</option><option>Kepler</option></select>
+<select id="kind" aria-label="Event type"><option value="">Both types</option><option value="mono">Monotransit</option><option value="duo">Duotransit</option></select>
+<input class="wide" id="q" placeholder="Search all TIC, KIC, TOI or Gaia IDs" aria-label="Search all TIC, KIC, TOI or Gaia IDs">
+<div class="wide row sep"><small id="count"></small><button id="reset">Reset</button></div></div>
+<div id="list"></div></aside>
+<div style="min-width:0" id="content">
+<section><div class="row sep"><h2 id="name"></h2><div id="badge" class="tag"></div></div><div class="sub" id="source"></div>
+<div id="nums"></div><div id="anchors"></div><div id="caution"></div><p id="explain"></p></section>
+<section><div class="row sep"><h3>Gaia G-band light curve</h3><small><span class="teal">● Passed quality cuts</span> &nbsp; <span class="orange">● In trial window</span></small></div>
+<canvas class="chart" id="plot" aria-label="G-band flux loss, with dimming shown downward"></canvas><div id="tip"></div>
+<div id="trial">
+<select id="alias" aria-label="Period alias"></select>
+<label>Cycle count n <input id="n" type="number" min="1" step="1" value="1"></label>
+<label>Trial period (days) <input id="period" type="number" min=".01" step="any"></label>
+<button id="clear">Clear trial</button></div>
+<div id="sum"></div><div id="obs"></div>
+<p class="sub" style="margin-top:8px">The horizontal axis shows BJD − 2457000. The table gives full BJD in TDB. Positive flux loss points downward. All depths are in parts per thousand (ppt). The G uncertainty uses the larger of the corrected error and the robust scatter. BP and RP appear only when they pass their own quality cuts.</p>
+</section>
+<section><details open><summary>How to assess a possible repeat</summary>
+<p><b>Duotransit.</b> Divide the time between the two events by a positive integer n. The menu counts Gaia visits outside the two known events. Recheck the original light curves for aliases marked “below limit” or “extra windows”. A manually entered period must account for both observed times.</p>
+<p><b>Monotransit.</b> Select a faint Gaia measurement and vary the cycle count. You used this point to set the period, so exclude it from independent checks. Look for dimming in other cycles and for visits at normal brightness during predicted transits.</p>
+<p><b>Checks.</b> Inspect the BP and RP measurements from the same visit, CCD flags, neighboring sources and gaps in TESS or Kepler coverage. Count distinct orbital cycles. An empty window leaves the period untested. Repeated dips may arise from an eclipsing binary. These trials hold transit times and durations fixed and omit ephemeris uncertainties.</p>
+<p><b>Practice.</b> Search for TOI-1895 or KIC 7204722. The Python scripts in the lab package retain multiple period aliases and support block permutations and injection tests.</p>
+</details></section>
+</div></main>
+<script>
+const [data,vis,aliases,toplist]=/*PAYLOAD*/;
+const $=x=>document.getElementById(x),txt=(x,v)=>$(x).textContent=v,fmt=(x,k=2)=>x==null?'—':Number(x).toFixed(k);
+let idx=-1,rows=[],trialP=0,points=[],picked=null,allids=[];
+const plural=(n,label)=>n+' '+label+(n===1?'':'s');
+const statusName={search:'Main sample',control:'Control',review:'Needs review',veto:'Excluded'};
+function filter(){
+ let word=$('q').value.trim().toLowerCase().replaceAll(' ','');
+ allids=data.map((r,k)=>k).filter(k=>{let r=data[k];return word?[r.signal,r.gaia_dr4,r.other_id,r.reason].join(' ').toLowerCase().replaceAll(' ','').includes(word): (!$('pool').value||($('pool').value==='top'?toplist.includes(r.signal):r.pool===$('pool').value))&&(!$('mission').value||$('mission').value===r.mission)&&(!$('kind').value||$('kind').value===r.kind)});
+ txt('count',plural(allids.length,'signal')+(word?' · all records':''));$('list').replaceChildren();$('content').hidden=!allids.length;
+ for(let k of allids){let r=data[k],b=document.createElement('button'),t=document.createElement('b'),s=document.createElement('small');b.id='b'+k;t.textContent=r.host+(r.host_signals>1?' · '+r.signal.slice(-2):'');s.textContent=(r.kind==='duo'?'Duo':'Mono')+'  ·  '+plural(r.n_good,'visit')+'  ·  '+fmt(r.depth_ppt)+' ppt  ·  '+statusName[r.pool];b.append(t,s);b.onclick=()=>select(k);$('list').append(b)}
+ $('list').scrollTop=0;if(allids.length)select(allids[0])
+}
+function select(k){
+ if($('b'+idx))$('b'+idx).classList.remove('on');idx=k;$('b'+k).classList.add('on');let r=data[k];rows=vis[r.gaia_dr4]||[];picked=null;
+ txt('name',r.host+(r.host_signals>1?' · Signal '+r.signal.slice(-2):''));txt('badge',r.mission+'  /  '+(r.kind==='duo'?'Duotransit':'Monotransit')+'  /  '+statusName[r.pool]);
+ txt('source',[r.gaia_dr4||'No secure match',r.other_id,r.source,'G = '+fmt(r.G_mag)].filter(Boolean).join('   ·   '));
+ $('nums').replaceChildren();
+ for(let a of [['Catalog depth (ppt)',fmt(r.depth_ppt)],['Duration (h)',fmt(r.duration_h)],['G visits kept / total',r.n_good+' / '+r.n_all],['Visit noise (ppt)',fmt(r.sigma_ppt)]]){let d=document.createElement('div'),s=document.createElement('small'),b=document.createElement('b');s.innerText=a[0];b.innerText=a[1];d.append(s,b);$('nums').append(d)}
+ txt('anchors','T₁  '+fmt(r.t1_bjd,6)+(r.t2_bjd?'     ·     T₂  '+fmt(r.t2_bjd,6)+'     ·     ΔT  '+fmt(r.spacing_d,6)+' days':'')+'   ·   '+r.epoch_note);
+ txt('caution',[r.match_status==='hold'?'Host identification on hold':r.neighbor_alert?'Check nearby stars':null,r.host_signals>1?'Analyze signals on this star separately':null,r.dr4_orbit?'Check whether the DR4 orbit explains this signal':null,r.flags,r.reason].filter(Boolean).join('  ·  '));
+ txt('explain',r.kind==='duo'?'Choose a period alias or enter the cycle count n. The trial period is ΔT / n. Each window spans half a duration on either side of the predicted transit center.':'Select a Gaia measurement on the plot. The time between that visit and the known transit sets a trial period. Change the cycle count n to test whether other Gaia visits support it.');
+ let a=$('alias');a.hidden=r.kind==='mono';a.replaceChildren(new Option('Choose an alias (period in days)',''));
+ for(let [n,p,ns,nc,low,ex] of aliases[r.signal]||[])a.add(new Option('n='+n+'  ·  '+fmt(p,5)+' d  ·  '+plural(ns,'visit')+' / '+plural(nc,'cycle')+(low?'  · below limit':'')+(ex?' · '+plural(ex,'extra window'):''),String(n)));
+ $('n').value=1;clearTrial()
+}
+function manualN(){
+ let r=data[idx],n=Math.max(1,Math.round(+$('n').value));$('n').value=n;if(!r.t2_bjd&&picked==null)return;
+ trialP=Math.abs((r.t2_bjd||rows[picked][0])-r.t1_bjd)/n;$('period').value=fmt(trialP,9);$('alias').value=String(n);draw()
+}
+function clearTrial(){trialP=0;picked=null;$('period').value='';$('alias').value='';$('n').value=1;draw()}
+// Share a selected target, including the cycle count for a double transit.
+if(location.protocol==='https:'||location.protocol==='http:')$('offline').hidden=false;
+const langPage=$('lang').getAttribute('href');
+function linkTarget(){
+ let r=data[idx],p=new URLSearchParams({signal:r.signal});
+ if(r.kind==='duo'&&trialP>0&&Number.isSafeInteger(+$('n').value)&&+$('n').value>0)p.set('n',$('n').value);
+ $('lang').href=langPage+'?'+p;
+ if(location.protocol==='https:'||location.protocol==='http:'){
+  let q=(!trialP&&!$('q').value&&$('pool').value==='top'&&!$('kind').value&&!$('mission').value&&idx===allids[0])?'':'?'+p;
+  if(q!==location.search)history.replaceState(null,'',location.pathname+q);
+ }
+}
+function draw(){
+ if(idx<0||$('content').hidden)return;linkTarget();
+ let r=data[idx],c=$('plot'),w=Math.max(240,c.clientWidth),h=240,s=window.devicePixelRatio||1;c.width=w*s;c.height=h*s;c.style.height=h+'px';let ctx=c.getContext('2d');ctx.scale(s,s);
+ points=[];let L=53,R=w-15,T=30,B=h-35;ctx.font='12px system-ui';let lo=Math.min(-1,...rows.map(u=>u[1]-u[2])),hi=Math.max(1,...rows.map(u=>u[1]+u[2]));let x=t=>L+(t-2456800)/2100*(R-L),y=g=>T+(g-lo)/(hi-lo)*(B-T);
+ ctx.fillStyle='#486077';ctx.fillText('Flux loss (ppt)  ↓',4,14);ctx.textAlign='right';ctx.fillText('BJD − 2457000',R,h-2);
+ for(let j=0;j<=4;j++){let z=lo+(hi-lo)*j/4;ctx.fillText(fmt(z,1),L-8,y(z)+4);ctx.fillStyle='#e4edf1';ctx.fillRect(L,y(z),R-L,1);ctx.fillStyle='#486077'}
+ ctx.fillStyle='#9db3be';ctx.fillRect(L,y(0),R-L,1);ctx.textAlign='center';ctx.fillStyle='#486077';for(let j=0;j<2000;j+=w<500?600:300)ctx.fillText(j,x(j+2457000),B+17);
+ let sel=[],cs=new Set(),p=trialP>0?trialP:0;
+ rows.forEach((u,i)=>{let cyc=p?Math.round((u[0]-r.t1_bjd)/p):0,dt=24*(u[0]-r.t1_bjd-p*cyc),inside=p&&cyc!==0&&Math.abs(dt)<=r.duration_h/2&&(!r.t2_bjd||Math.abs(u[0]-r.t2_bjd)>r.duration_h/48);let X=x(u[0]),Y=y(u[1]);points.push([X,Y]);if(inside){sel.push([u,i,cyc,dt]);cs.add(cyc)}
+ ctx.fillStyle=inside?'#d35b19':'#007b7b';ctx.globalAlpha=.43;ctx.fillRect(X-.7,y(u[1]-u[2]),1.4,y(u[1]+u[2])-y(u[1]-u[2]));ctx.globalAlpha=1;ctx.beginPath();ctx.arc(X,Y,inside?5:3.3,0,Math.PI*2);ctx.fill();if(i===picked){ctx.strokeStyle='#142635';ctx.lineWidth=2;ctx.stroke()}});
+ txt('tip',rows.length?'Hover over or tap a point to see its time and depth.':'No usable G visits for this target.');$('obs').replaceChildren();
+ if(!p){txt('sum','');return}
+ let mismatch=r.t2_bjd&&Math.abs(r.spacing_d-Math.round(r.spacing_d/p)*p)>r.duration_h/48;
+ txt('sum',plural(sel.length,'FoV visit')+'  ·  '+plural(cs.size,'orbital cycle')+(picked!=null?'  ·  Includes the selected anchor':'')+(mismatch?'  ·  Period misses the second event':'')+(!sel.length?'  ·  No coverage':''));
+ if(!sel.length)return;
+ let tab=document.createElement('table'),tr=tab.insertRow();for(let v of ['BJD TDB','Cycle','Offset (h)','G ± σ','BP','RP','AF outliers']){let th=document.createElement('th');th.innerText=v;tr.append(th)}
+ for(let [u,i,cyc,dt] of sel){let tr=tab.insertRow();for(let s of [fmt(u[0],6),cyc,fmt(dt),fmt(u[1])+' ± '+fmt(u[2]),u[8]?fmt(u[3]):'—',u[9]?fmt(u[4]):'—',u[6]])tr.insertCell().innerText=s}
+ $('obs').append(tab)
+}
+function nearest(ev){let rect=$('plot').getBoundingClientRect(),best=16,hit=null;points.forEach(([x,y],i)=>{let u=Math.hypot(x-ev.clientX+rect.left,y-ev.clientY+rect.top);if(u<best){hit=i;best=u}});return hit}
+$('plot').onpointermove=e=>{let i=nearest(e);if(i!=null){let u=rows[i];txt('tip',fmt(u[0],7)+'  ·  '+fmt(u[1])+' ± '+fmt(u[2])+' ppt  ·  '+u[5]+' · AF outliers '+u[6])}};
+$('plot').onclick=e=>{let i=nearest(e);if(i==null)return;let u=rows[i];if(data[idx].kind==='mono'){picked=i;manualN()}txt('tip',fmt(u[0],7)+'  ·  '+fmt(u[1])+' ± '+fmt(u[2])+' ppt  ·  '+u[5])};
+$('alias').onchange=()=>{if(!$('alias').value)return clearTrial();$('n').value=$('alias').value;manualN()};$('n').onchange=manualN;
+$('period').oninput=()=>{picked=null;trialP=+$('period').value;$('alias').value='';$('n').value='';draw()};
+$('clear').onclick=clearTrial;$('q').oninput=filter;for(let id of ['kind','mission','pool'])$(id).onchange=()=>{$('q').value='';filter()};$('reset').onclick=()=>{$('q').value=$('kind').value=$('mission').value='';$('pool').value='top';filter()};window.addEventListener('resize',draw);
+const params=new URLSearchParams(location.search);
+const requested=data.find(r=>r.signal===params.get('signal'));
+if(requested)$('q').value=requested.signal;
+filter();
+const cycles=Number(params.get('n'));
+if(requested?.kind==='duo'&&Number.isSafeInteger(cycles)&&cycles>0&&cycles<=100000){
+ $('n').value=cycles;manualN()
+}
+</script></html>

@@ -1,10 +1,14 @@
 # Gaia DR4 研究项目 · Research projects
 
-共 **49 个课题**，每个目录均提供代码和说明。点击目录名查看各课题的使用说明。代码包含先导分析、模拟和后随观测工具。各项目的观测数据、运行环境及验证程度不同，解读结果前请核对相应说明。
+共 **50 个课题**，每个目录均提供代码和说明。点击目录名查看各课题的使用说明。代码包含先导分析、模拟和后随观测工具。各项目的观测数据、运行环境及验证程度不同，解读结果前请核对相应说明。
 
 ## 学生如何开始
 
-49 个课题均可从下表进入报告。新增的 21 份中文研究简报按原分析记录整理，说明数据、对照实验和验收标准。历史数值没有在本次更新中重新测定。另有 9 项在原报告旁补充复验任务。完整观测和受限输入需按项目说明准备。
+**TESS / Kepler 重复凌星实验**　[中文在线实验](https://phillippro.github.io/Gaia-DR4/transit-lab/) · [English lab](https://phillippro.github.io/Gaia-DR4/transit-lab/en.html) · [中英文说明与代码](transit-lab/) · [离线包](https://phillippro.github.io/Gaia-DR4/transit-lab/download.html)
+
+从 17 条练习信号开始，在 Gaia DR4 测光中寻找重复凌星。打开 [TOI-1895.01](https://phillippro.github.io/Gaia-DR4/transit-lab/?signal=TIC384159646-01&n=10) 和 [KIC 7204722](https://phillippro.github.io/Gaia-DR4/transit-lab/?signal=KIC7204722-01&n=1)，比较测光点数和独立轨道周次。在线版无需安装。
+
+50 个课题的报告或指南见下表。新增的 21 份中文研究简报按原分析记录整理，说明数据、对照实验和验收标准。历史数值没有在本次更新中重新测定。另有 9 项在原报告旁补充复验任务。完整观测和受限输入需按项目说明准备。
 
 推荐从 [τ Ceti 复验说明](tau-ceti/) 和 [近周年信号研究简报](tau-ceti/study.pdf) 开始。先运行离线自检，再比较 CCD 权重、视差简并和逐组删除的影响。涉及真实档案的 12 个实践课题另见[数据指南](DATA.md)。
 
@@ -53,6 +57,7 @@
 | [proxima](proxima/) | 比邻星 c 的参考星校准及视向速度检验 | [中文研究简报](proxima/study.pdf) · [复验说明](proxima/) |
 | [sirius](sirius/) | 天狼星 AB 的多任务天测轨道 | [报告](sirius/Sirius-AB/docs/Sirius_AB_HST_CN.pdf) |
 | [τ Ceti · HD 10700](tau-ceti/) | τ Ceti 周围参考星的天测系统误差检验 | [中文研究简报](tau-ceti/study.pdf) · [复验说明](tau-ceti/) |
+| [transit-lab](transit-lab/) | 用 Gaia DR4 测光检验 TESS 和 Kepler 的 536 条单次、74 条双次凌星信号 | [中文指南](transit-lab/Gaia_Transit_Guide_CN.pdf) · [English guide](transit-lab/Gaia_Transit_Guide_EN.pdf) · [星表](transit-lab/Gaia_Transit_Student_Catalog.csv) · [在线实验](https://phillippro.github.io/Gaia-DR4/transit-lab/) |
 | [transit-followup](transit-followup/) | 利用轨道后验样本筛选凌星后随目标 | [中文研究简报](transit-followup/study.pdf) · [复验说明](transit-followup/) |
 | [v3101-cyg](v3101-cyg/) | V3101 Cyg 双星轨道联合分析 | [中文研究简报](v3101-cyg/study.pdf) · [复验说明](v3101-cyg/) |
 | [brown-dwarfs](brown-dwarfs/) | 已分辨褐矮星的伴星候选筛选与假阳性检查 | [中文研究简报](brown-dwarfs/study.pdf) · [复验说明](brown-dwarfs/) |

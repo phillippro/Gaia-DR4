@@ -1,0 +1,511 @@
+tic,CTOI,t1_bjd,mcbee_class,gaia_binary_flag,image_source,n_repeats,context
+160363,160363.01,2458604.904,single,False,inconclusive,0.0,single_in_recheck
+768070,768070.01,2459176.2933,unchecked,,,,no_overlap
+1042868,1042868.01,2458891.665,unchecked,,,,no_overlap
+1461133,1461133.01,2459220.1427,event-not-recovered,False,inconclusive,0.0,historical_or_control
+2236662,2236662.01,2458825.2328,single,False,inconclusive,0.0,single_in_recheck
+3181884,3181884.01,2459212.6444,event-not-recovered,False,inconclusive,0.0,historical_or_control
+3892209,3892209.01,2459123.041,single,False,inconclusive,0.0,single_in_recheck
+4299199,4299199.01,2458850.05,single,False,inconclusive,0.0,single_in_recheck
+4689632,4689632.01,2459207.149,event-not-recovered,False,inconclusive,0.0,historical_or_control
+5364106,5364106.01,2459259.215,unchecked,,,,no_overlap
+5616170,5616170.01,2459884.8283,unchecked,,,,no_overlap
+5636329,5636329.01,2459886.2642,single,False,on-target,0.0,single_in_recheck
+6121688,6121688.01,2459693.657085,event-not-recovered,False,on-target,7.0,historical_or_control
+6242388,6242388.01,2459484.972,unchecked,,,,no_overlap
+6610653,6610653.01,2459235.438251,off-target-EB,False,off-target (firm),4.0,historical_or_control
+7429035,7429035.01,2459239.2374,unchecked,,,,no_overlap
+7984988,7984988.01,2459275.0523,single,False,inconclusive,0.0,single_in_recheck
+8051892,8051892.01,2458544.914016,single,False,inconclusive,0.0,single_in_recheck
+9099764,9099764.01,2458462.6283,single,False,inconclusive,0.0,single_in_recheck
+9176290,9176290.01,2458443.2704,single,False,inconclusive,0.0,single_in_recheck
+9252368,9252368.01,2459362.702647,single,False,inconclusive,0.0,single_in_recheck
+9376051,9376051.01,2458875.006,single,False,inconclusive,0.0,single_in_recheck
+12631674,12631674.01,2459168.112,single,False,inconclusive,0.0,single_in_recheck
+13073396,13073396.01,2458374.1524,single,False,inconclusive,0.0,single_in_recheck
+13945287,13945287.01,2459915.8637,unchecked,,,,no_overlap
+14611330,14611330.01,2459220.1427,single,False,inconclusive,0.0,single_in_recheck
+14767026,14767026.01,2460256.4279,unchecked,,,,no_overlap
+16326602,16326602.01,2458507.2485,single,False,inconclusive,0.0,single_in_recheck
+16488877,16488877.01,2460255.282,unchecked,,,,no_overlap
+18068144,18068144.01,2460375.6551,unchecked,,,,no_overlap
+19026420,19026420.01,2458493.9554,single,False,inconclusive,0.0,single_in_recheck
+21725734,21725734.01,2459225.9035,unchecked,,,,no_overlap
+22442522,22442522.01,2460019.898,unchecked,,,,no_overlap
+22642772,22642772.01,2459207.7091,off-target-EB,False,off-target (firm),2.0,historical_or_control
+22712495,22712495.01,2459900.6833,unchecked,,,,no_overlap
+24115048,24115048.01,2460337.1402,unchecked,,,,no_overlap
+24795168,24795168.01,2458764.885,single,False,inconclusive,0.0,single_in_recheck
+25227021,25227021.01,2459080.521,unchecked,,,,no_overlap
+25621958,25621958.01,2460398.4192,unchecked,,,,no_overlap
+26532226,26532226.01,2460213.603,unchecked,,,,no_overlap
+27541714,27541714.01,2459520.083,single,False,inconclusive,0.0,single_in_recheck
+27549827,27549827.01,2459501.853,unchecked,,,,no_overlap
+27550937,27550937.01,2459563.268,single,False,off-target (possible),0.0,single_in_recheck
+30836645,30836645.01,2458604.6035,EB-on-target (Gaia),True,on-target,1.0,historical_or_control
+33743172,33743172.01,2459211.0925,unchecked,,,,no_overlap
+33973338,33973338.01,2459259.7387,unchecked,,,,no_overlap
+34579330,34579330.01,2460226.172,unchecked,,,,no_overlap
+34785149,34785149.01,2460243.836,unchecked,,,,no_overlap
+36887038,36887038.01,2459701.669,event-not-recovered,False,off-target (possible),0.0,historical_or_control
+37652870,37652870.01,2459450.113,single,False,inconclusive,0.0,single_in_recheck
+38005437,38005437.01,2459989.642033,event-not-recovered,False,off-target (possible),4.0,historical_or_control
+41840228,41840228.01,2460334.7859,unchecked,,,,no_overlap
+44024153,44024153.01,2459844.9099,unchecked,,,,no_overlap
+47142025,47142025.01,2458526.3122,single,False,inconclusive,0.0,single_in_recheck
+47894327,47894327.01,2459964.9844,unchecked,,,,no_overlap
+48477974,48477974.01,2460010.9305,unchecked,,,,no_overlap
+48882295,48882295.01,2459217.5508,off-target-EB,False,off-target (firm),2.0,historical_or_control
+51079186,51079186.01,2458658.706312,duotransit / narrowed,False,inconclusive,2.0,historical_or_control
+53309262,53309262.01,2458863.1,single,False,on-target,0.0,single_in_recheck
+53843023,53843023.01,2458328.04,unchecked,,,,no_overlap
+53952541,53952541.01,2458346.3097,single,False,inconclusive,0.0,single_in_recheck
+55100435,55100435.01,2459999.1785,unchecked,,,,no_overlap
+55454149,55454149.01,2458539.8394,repeats-inconsistent,False,mixed,8.0,historical_or_control
+56099207,56099207.01,2459191.092,single,False,inconclusive,0.0,single_in_recheck
+56550510,56550510.01,2460210.801,unchecked,,,,no_overlap
+57352825,57352825.01,2460025.6117,unchecked,,,,no_overlap
+57522531,57522531.01,2460252.02,unchecked,,,,no_overlap
+58843267,58843267.01,2459496.472,single,False,inconclusive,0.0,single_in_recheck
+58946313,58946313.01,2459533.132,duotransit / narrowed,False,on-target,1.0,historical_or_control
+59942318,59942318.01,2459220.4718,single,False,inconclusive,0.0,single_in_recheck
+60369879,60369879.01,2458326.9662,single,False,inconclusive,0.0,single_in_recheck
+60479865,60479865.01,2459208.9464,unchecked,,,,no_overlap
+60958874,60958874.01,2459479.641,single,False,inconclusive,0.0,single_in_recheck
+61024636,61024636.01,2459054.3089,unchecked,,,,no_overlap
+61126715,61126715.01,2459570.191,single,True,inconclusive,0.0,single_in_recheck
+64254425,64254425.01,2458492.739036,event-not-recovered,False,inconclusive,0.0,historical_or_control
+64549889,64549889.01,2459251.6878,periodic-on-target,False,on-target,3.0,historical_or_control
+65290698,65290698.01,2458396.413315,event-not-recovered,True,on-target,0.0,historical_or_control
+65910228,65910228.01,2459209.2284,unchecked,,,,no_overlap
+66013259,66013259.01,2459910.848755,event-not-recovered,False,inconclusive,0.0,historical_or_control
+67047661,67047661.01,2458755.3669,unchecked,,,,no_overlap
+67651371,67651371.01,2458888.703,single,False,inconclusive,0.0,single_in_recheck
+68326706,68326706.01,2458630.537,single,False,inconclusive,0.0,single_in_recheck
+69745398,69745398.01,2459083.162,duotransit / narrowed,False,on-target,1.0,historical_or_control
+71154005,71154005.01,2459979.4429,unchecked,,,,no_overlap
+72669209,72669209.01,2458392.2197,single,True,inconclusive,0.0,single_in_recheck
+74395164,74395164.01,2460251.5586,unchecked,,,,no_overlap
+76140400,76140400.01,2459012.829,repeats-inconsistent,False,inconclusive,2.0,historical_or_control
+76804724,76804724.01,2459362.20911,repeats-inconsistent,False,inconclusive,13.0,historical_or_control
+77560191,77560191.01,2459259.4397,single,False,inconclusive,0.0,single_in_recheck
+77670980,77670980.01,2459189.3517,unchecked,,,,no_overlap
+80435273,80435273.01,2458768.0083,unchecked,,,,no_overlap
+80704216,80704216.01,2459233.8841,unchecked,,,,no_overlap
+81331641,81331641.01,2459497.029992,single,False,inconclusive,0.0,single_in_recheck
+82204651,82204651.01,2459534.26,single,False,on-target,0.0,single_in_recheck
+82223761,82223761.01,2458875.662649,single,False,inconclusive,0.0,single_in_recheck
+82550215,82550215.01,2459712.686,EB-on-target (Gaia),True,on-target,1.0,historical_or_control
+83384234,83384234.01,2459475.545967,repeats-inconsistent,False,off-target (possible),20.0,historical_or_control
+83524788,83524788.01,2459884.018141,event-not-recovered,False,off-target (possible),0.0,historical_or_control
+83580723,83580723.01,2460100.145911,off-target-EB,False,off-target (firm),8.0,historical_or_control
+84051792,84051792.01,2460236.391,unchecked,,,,no_overlap
+85293053,85293053.02,2459618.70764,unchecked,,,,no_overlap
+85668557,85668557.01,2459920.3445,unchecked,,,,no_overlap
+86119201,86119201.01,2459518.394,single,False,inconclusive,0.0,single_in_recheck
+86202456,86202456.01,2460340.341012,EB-on-target (Gaia),True,on-target,11.0,historical_or_control
+87949211,87949211.01,2459529.801529,event-not-recovered,False,inconclusive,1.0,historical_or_control
+88212067,88212067.01,2459940.550113,event-not-recovered,False,off-target (firm),9.0,historical_or_control
+88467632,88467632.01,2459777.832712,event-not-recovered,False,off-target (firm),2.0,historical_or_control
+89258104,89258104.01,2458342.7734,single,False,inconclusive,0.0,single_in_recheck
+89288586,89288586.01,2459212.8606,single,False,inconclusive,0.0,single_in_recheck
+89330719,89330719.01,2459070.333,single,False,off-target (possible),0.0,single_in_recheck
+89620053,89620053.01,2459263.8611,repeats-inconsistent,False,mixed,11.0,historical_or_control
+91987487,91987487.01,2458879.358,single,False,inconclusive,0.0,single_in_recheck
+92709947,92709947.01,2458327.590752,event-not-recovered,False,inconclusive,1.0,historical_or_control
+95768667,95768667.01,2458818.35,event-not-recovered,False,inconclusive,0.0,historical_or_control
+95857505,95857505.01,2458918.377,single,False,inconclusive,0.0,single_in_recheck
+97255991,97255991.01,2459587.787,single,False,inconclusive,0.0,single_in_recheck
+98794593,98794593.01,2459169.317,single,False,inconclusive,0.0,single_in_recheck
+99673151,99673151.01,2458346.8153,single,False,inconclusive,0.0,single_in_recheck
+100665013,100665013.01,2459178.59,single,False,inconclusive,0.0,single_in_recheck
+100776118,100776118.01,2459219.653,EB-on-target (Gaia),True,on-target,1.0,historical_or_control
+101103807,101103807.01,2459145.6633,unchecked,,,,no_overlap
+103629155,103629155.01,2458593.91719772,single,False,on-target,0.0,single_in_recheck
+103633672,103633672.01,2458850.35,unchecked,,,,no_overlap
+105850602,105850602.01,2459007.421,single,True,inconclusive,0.0,single_in_recheck
+110642204,110642204.01,2460482.139,single,False,inconclusive,0.0,single_in_recheck
+113645244,113645244.01,2460144.458,unchecked,,,,no_overlap
+113918063,113918063.01,2459521.949,single,False,inconclusive,0.0,single_in_recheck
+115171750,115171750.01,2458986.43,repeats-inconsistent,False,on-target,5.0,historical_or_control
+119362383,119362383.01,2459202.5992,unchecked,,,,no_overlap
+121389437,121389437.01,2459231.4283,unchecked,,,,no_overlap
+121636363,121636363.01,2459184.357,off-target-EB,False,off-target (firm),3.0,historical_or_control
+121724183,121724183.01,2458621.2428,single,False,inconclusive,0.0,single_in_recheck
+123664207,123664207.01,2459225.8061,unchecked,,,,no_overlap
+125489144,125489144.01,2458787.6524,unchecked,,,,no_overlap
+126278294,126278294.01,2459570.23,single,False,inconclusive,0.0,single_in_recheck
+126984335,126984335.01,2459490.366,single,False,inconclusive,0.0,single_in_recheck
+127495746,127495746.01,2459968.1572,unchecked,,,,no_overlap
+128703021,128703021.01,2458601.85,unchecked,,,,no_overlap
+130370378,130370378.01,2459231.752,single,False,inconclusive,0.0,single_in_recheck
+136519753,136519753.01,2459829.8669,unchecked,,,,no_overlap
+136798415,136798415.01,2459468.626,single,False,inconclusive,0.0,single_in_recheck
+138351298,138351298.01,2459445.057,unchecked,,,,no_overlap
+138707225,138707225.01,2458369.6527,single,False,off-target (possible),0.0,single_in_recheck
+139270665,139270665.01,2459592.365,unchecked,,,,no_overlap
+139690362,139690362.01,2459250.0224,unchecked,,,,no_overlap
+139726266,139726266.01,2459180.861,duotransit / narrowed,False,inconclusive,1.0,historical_or_control
+140215502,140215502.01,2459194.45,repeats-inconsistent,False,on-target,3.0,historical_or_control
+140298355,140298355.01,2459260.7852,repeats-inconsistent,False,mixed,5.0,historical_or_control
+140777703,140777703.01,2459015.2129,unchecked,,,,no_overlap
+141280342,141280342.01,2460098.6328,unchecked,,,,no_overlap
+141428309,141428309.01,2459040.899,unchecked,,,,no_overlap
+141522677,141522677.01,2459410.614,unchecked,,,,no_overlap
+144168803,144168803.01,2460017.2647,unchecked,,,,no_overlap
+145601161,145601161.01,2458566.086,single,False,on-target,0.0,single_in_recheck
+147035057,147035057.01,2459224.0568,EB-on-target (Gaia),True,mixed,1.0,secondary_eclipse_37.315d
+147561732,147561732.01,2459391.968,unchecked,,,,no_overlap
+147855066,147855066.01,2458475.6817,single,False,inconclusive,0.0,single_in_recheck
+149673484,149673484.01,2459240.0901,unchecked,,,,no_overlap
+149990098,149990098.01,2459234.672,EB-on-target (Gaia),True,on-target,2.0,historical_or_control
+150986109,150986109.01,2459494.322,single,False,inconclusive,0.0,single_in_recheck
+151241521,151241521.01,2459209.6871,unchecked,,,,no_overlap
+152359413,152359413.01,2458398.6004,single,False,inconclusive,0.0,single_in_recheck
+152406952,152406952.01,2459252.9988,single,False,off-target (possible),0.0,single_in_recheck
+154568734,154568734.01,2458722.414,unchecked,,,,no_overlap
+158209498,158209498.01,2459038.078,repeats-inconsistent,False,inconclusive,3.0,historical_or_control
+159159904,159159904.01,2458918.61,single,False,inconclusive,0.0,single_in_recheck
+159614322,159614322.01,2459423.542,duotransit / narrowed,False,on-target,1.0,published_duo_candidate
+159730525,159730525.01,2460175.5765,unchecked,,,,no_overlap
+159980812,159980812.01,2460444.2526,unchecked,,,,no_overlap
+160041500,160041500.01,2458729.799,off-target-EB,False,off-target (firm),6.0,historical_or_control
+161924841,161924841.01,2458759.0778,unchecked,,,,no_overlap
+162031311,162031311.01,2459830.0019,repeats-inconsistent,False,on-target,2.0,historical_or_control
+162305348,162305348.01,2460018.8395,unchecked,,,,no_overlap
+164365027,164365027.01,2458999.103,single,False,inconclusive,0.0,single_in_recheck
+165602000,165602000.01,2458714.593,unchecked,,,,no_overlap
+167456277,167456277.01,2459124.944,single,False,inconclusive,0.0,single_in_recheck
+167653919,167653919.01,2459260.7917,single,False,on-target,0.0,single_in_recheck
+168702709,168702709.01,2459152.357,duotransit / narrowed,False,on-target,1.0,historical_or_control
+169251938,169251938.01,2458566.8774,event-not-recovered,False,off-target (possible),2.0,historical_or_control
+170692379,170692379.01,2460113.5944,unchecked,,,,no_overlap
+173639849,173639849.01,2459234.5912,single,False,off-target (possible),0.0,single_in_recheck
+174302697,174302697.01,2458743.727,unchecked,,,,no_overlap
+176366125,176366125.01,2459191.169,single,True,inconclusive,0.0,single_in_recheck
+177019236,177019236.01,2460106.0404,unchecked,,,,no_overlap
+177077475,177077475.01,2459043.0303,unchecked,,,,no_overlap
+178472673,178472673.01,2458496.7091,single,False,inconclusive,0.0,single_in_recheck
+188377183,188377183.01,2459600.99,single,False,inconclusive,0.0,single_in_recheck
+188835620,188835620.01,2459712.395,repeats-inconsistent,False,on-target,6.0,historical_or_control
+188902169,188902169.01,2459840.3507,EB-on-target (Gaia),True,off-target (possible),1.0,historical_or_control
+190989264,190989264.01,2459263.1502,off-target-EB,False,off-target (firm),1.0,historical_or_control
+193759514,193759514.01,2458726.5766,unchecked,,,,no_overlap
+196601989,196601989.01,2459261.8682,unchecked,,,,no_overlap
+197064067,197064067.01,2460291.6026,unchecked,,,,no_overlap
+197596346,197596346.01,2458348.4871,single,False,inconclusive,0.0,single_in_recheck
+197736350,197736350.01,2458342.8024,periodic (source off-target (possible)),False,off-target (possible),2.0,historical_or_control
+198182313,198182313.01,2460377.1897,unchecked,,,,no_overlap
+198212539,198212539.01,2459891.9487,unchecked,,,,no_overlap
+198307071,198307071.01,2460440.5968,unchecked,,,,no_overlap
+198357385,198357385.01,2459915.1771,unchecked,,,,no_overlap
+199616650,199616650.01,2459931.8233,unchecked,,,,no_overlap
+202712304,202712304.01,2458779.843,single,False,off-target (possible),0.0,single_in_recheck
+206561817,206561817.01,2459077.601,single,False,inconclusive,0.0,single_in_recheck
+206588321,206588321.01,2459082.565,single,False,inconclusive,0.0,single_in_recheck
+206666063,206666063.01,2459065.002,EB-on-target (Gaia),True,mixed,2.0,historical_or_control
+209217764,209217764.01,2460128.938982,event-not-recovered,False,on-target,3.0,historical_or_control
+209218292,209218292.01,2460127.008067,single,True,off-target (possible),0.0,single_in_recheck
+212254974,212254974.01,2460149.2566,unchecked,,,,no_overlap
+212359877,212359877.01,2458405.1994,unchecked,,,,no_overlap
+212378056,212378056.01,2458393.2217,single,False,inconclusive,0.0,single_in_recheck
+218430451,218430451.01,2460112.3244,unchecked,,,,no_overlap
+219018744,219018744.01,2459441.395,unchecked,,,,no_overlap
+219244541,219244541.01,2459181.6206,unchecked,,,,no_overlap
+219466784,219466784.01,2458872.7,unchecked,,,,no_overlap
+219641816,219641816.01,2459296.108,single,False,on-target,0.0,single_in_recheck
+219898294,219898294.01,2459406.91,unchecked,,,,no_overlap
+222078568,222078568.01,2458646.719,single,False,inconclusive,0.0,single_in_recheck
+224279805,224279805.01,2459105.228,unchecked,,,,no_overlap
+228463329,228463329.01,2458371.6318,single,False,inconclusive,0.0,single_in_recheck
+229055790,229055790.01,2458337.87,duotransit / narrowed,False,on-target,1.0,published_duo_candidate
+229076808,229076808.01,2458459.4277,single,False,inconclusive,0.0,single_in_recheck
+229184365,229184365.01,2460044.063,single,True,inconclusive,0.0,single_in_recheck
+229556468,229556468.01,2458988.19,unchecked,,,,no_overlap
+229556468,229556468.02,2459001.49,single,False,inconclusive,0.0,single_in_recheck
+229608594,229608594.01,2458960.032,unchecked,,,,no_overlap
+230130556,230130556.01,2459645.138,EB-on-target (Gaia),True,on-target,33.0,historical_or_control
+231637303,231637303.01,2459038.1313,unchecked,,,,no_overlap
+231682442,231682442.01,2458647.2468,unchecked,,,,no_overlap
+231969683,231969683.01,2459184.688,EB-on-target (Gaia),True,on-target,4.0,historical_or_control
+232643392,232643392.01,2460298.7551,unchecked,,,,no_overlap
+233056078,233056078.01,2459901.7241,unchecked,,,,no_overlap
+233190203,233190203.01,2458722.6689,unchecked,,,,no_overlap
+233194447,233194447.01,2458770.49,unchecked,,,,no_overlap
+233267414,233267414.01,2459425.344,EB-on-target (Gaia),True,mixed,10.0,historical_or_control
+234442708,234442708.01,2460281.9672,unchecked,,,,no_overlap
+235052077,235052077.01,2459052.3421,unchecked,,,,no_overlap
+235060821,235060821.01,2458507.5,repeats-inconsistent,False,on-target,6.0,historical_or_control
+235996401,235996401.01,2460399.2466,unchecked,,,,no_overlap
+236770234,236770234.01,2458890.99,repeats-inconsistent,False,on-target,4.0,historical_or_control
+237200979,237200979.01,2459886.0631,unchecked,,,,no_overlap
+237597612,237597612.01,2459222.0952,single,False,inconclusive,0.0,single_in_recheck
+238605434,238605434.01,2459528.995,single,False,inconclusive,0.0,single_in_recheck
+239142212,239142212.01,2458846.301,single,False,inconclusive,0.0,single_in_recheck
+239190192,239190192.01,2458863.457,unchecked,,,,no_overlap
+239922003,239922003.01,2460270.0105,unchecked,,,,no_overlap
+240101705,240101705.01,2458850.652,single,False,inconclusive,0.0,single_in_recheck
+242347787,242347787.01,2459841.232,single,False,on-target,0.0,single_in_recheck
+243417115,243417115.01,2458614.49,unchecked,,,,no_overlap
+244247384,244247384.01,2459179.714,single,False,inconclusive,0.0,single_in_recheck
+245750473,245750473.01,2459907.1435,unchecked,,,,no_overlap
+246058802,246058802.01,2460101.686519,single,False,off-target (possible),0.0,single_in_recheck
+246976997,246976997.01,2459482.722,single,False,inconclusive,0.0,single_in_recheck
+247638719,247638719.01,2460263.415,unchecked,,,,no_overlap
+248620873,248620873.01,2459189.6557,unchecked,,,,no_overlap
+248687282,248687282.01,2459183.833,single,True,inconclusive,0.0,single_in_recheck
+248957032,248957032.01,2459491.317,single,False,inconclusive,0.0,single_in_recheck
+248959076,248959076.01,2458388.7248,single,True,inconclusive,0.0,single_in_recheck
+248960573,248960573.01,2458404.8971,repeats-inconsistent,False,on-target,2.0,historical_or_control
+250103631,250103631.01,2459448.830762,event-not-recovered,False,inconclusive,1.0,historical_or_control
+250187388,250187388.01,2459191.449,single,False,inconclusive,0.0,single_in_recheck
+250492521,250492521.01,2459223.4323,single,False,off-target (possible),0.0,single_in_recheck
+250492521,250492521.02,2459204.649,unchecked,,,,no_overlap
+250595513,250595513.01,2459220.715,unchecked,,,,no_overlap
+251083502,251083502.01,2459161.8329,unchecked,,,,no_overlap
+252803603,252803603.02,2458895.585,unchecked,,,,no_overlap
+252908198,252908198.01,2458862.742,single,True,inconclusive,0.0,single_in_recheck
+253040591,253040591.01,2458886.634,unchecked,,,,no_overlap
+253553257,253553257.01,2458679.433,duotransit / narrowed,False,off-target (possible),1.0,historical_or_control
+253917513,253917513.01,2460130.6218,single,False,off-target (possible),0.0,single_in_recheck
+254158364,254158364.01,2459056.7836,unchecked,,,,no_overlap
+255687874,255687874.01,2459239.6398,unchecked,,,,no_overlap
+255989063,255989063.01,2458667.225,event-not-recovered,False,inconclusive,0.0,historical_or_control
+256160376,256160376.01,2458642.6649,unchecked,,,,no_overlap
+256429408,256429408.01,2458962.16,unchecked,,,,no_overlap
+257217518,257217518.01,2460278.852,unchecked,,,,no_overlap
+257300241,257300241.01,2458510.4205,unchecked,,,,no_overlap
+257430997,257430997.01,2459495.529,single,False,inconclusive,0.0,single_in_recheck
+257554718,257554718.01,2458418.206,unchecked,,,,no_overlap
+257803459,257803459.01,2459494.251,single,False,inconclusive,0.0,single_in_recheck
+258617228,258617228.01,2459467.0366206104,single,True,on-target,0.0,single_in_recheck
+258799245,258799245.01,2459660.408,EB-on-target (Gaia),True,mixed,27.0,historical_or_control
+258918831,258918831.01,2459895.4609,unchecked,,,,no_overlap
+260132330,260132330.01,2459077.5237,unchecked,,,,no_overlap
+260703820,260703820.01,2458730.6475,unchecked,,,,no_overlap
+260749385,260749385.01,2460169.8523,unchecked,,,,no_overlap
+261155038,261155038.01,2460171.841,single,True,on-target,0.0,single_in_recheck
+262725099,262725099.01,2459463.541,single,False,inconclusive,0.0,single_in_recheck
+263001560,263001560.01,2460144.0825,unchecked,,,,no_overlap
+264333501,264333501.01,2459402.716,EB-on-target (Gaia),True,on-target,8.0,historical_or_control
+264544388,264544388.01,2458824.8,unchecked,,,,no_overlap
+264766922,264766922.01,2458538.6951,EB-on-target (Gaia),True,mixed,3.0,historical_or_control
+265135454,265135454.01,2459230.8619,single,False,inconclusive,0.0,single_in_recheck
+265340681,265340681.01,2459248.6711,unchecked,,,,no_overlap
+265453074,265453074.01,2458481.6177,off-target-EB,False,off-target (firm),1.0,historical_or_control
+265527315,265527315.01,2459057.4145,unchecked,,,,no_overlap
+266680498,266680498.01,2459121.7296,unchecked,,,,no_overlap
+266813717,266813717.01,2459232.9175,single,False,inconclusive,0.0,single_in_recheck
+267034895,267034895.01,2458743.1717,unchecked,,,,no_overlap
+267539525,267539525.01,2459028.056,unchecked,,,,no_overlap
+267608606,267608606.01,2458546.813,unchecked,,,,no_overlap
+268534931,268534931.01,2459139.101,duotransit / narrowed,False,mixed,2.0,historical_or_control
+268751095,268751095.01,2459139.361,single,False,inconclusive,0.0,single_in_recheck
+269033446,269033446.01,2458713.905,unchecked,,,,no_overlap
+269527403,269527403.01,2460130.4557,single,False,on-target,0.0,single_in_recheck
+270260727,270260727.01,2458328.8087,unchecked,,,,no_overlap
+270344835,270344835.01,2459168.1856,unchecked,,,,no_overlap
+270450687,270450687.01,2458965.91,unchecked,,,,no_overlap
+270651953,270651953.01,2459246.8092,single,False,inconclusive,0.0,single_in_recheck
+271369421,271369421.01,2458507.2512,single,False,inconclusive,0.0,single_in_recheck
+274150793,274150793.01,2459165.52,single,False,off-target (possible),0.0,single_in_recheck
+275179540,275179540.01,2459274.1397,single,True,inconclusive,0.0,single_in_recheck
+275361674,275361674.01,2459883.5134,unchecked,,,,no_overlap
+276915898,276915898.01,2458759.457,unchecked,,,,no_overlap
+277802975,277802975.01,2459081.9894,unchecked,,,,no_overlap
+278990954,278990954.01,2458650.02,unchecked,,,,no_overlap
+279401253,279401253.01,2459151.042,unchecked,,,,no_overlap
+280031353,280031353.03,2459398.736,unchecked,,,,no_overlap
+283222856,283222856.01,2459827.6515,repeats-inconsistent,False,on-target,1.0,historical_or_control
+283786459,283786459.01,2459560.776,single,False,inconclusive,0.0,single_in_recheck
+284124227,284124227.01,2458502.3246,unchecked,,,,no_overlap
+284677262,284677262.01,2459188.734,single,False,inconclusive,0.0,single_in_recheck
+285248964,285248964.01,2459932.7518,single,False,on-target,0.0,single_in_recheck
+286097964,286097964.01,2459544.105,single,False,inconclusive,0.0,single_in_recheck
+286969201,286969201.01,2459018.742,unchecked,,,,no_overlap
+289624436,289624436.01,2459093.72,unchecked,,,,no_overlap
+289718679,289718679.01,2459633.276,single,False,inconclusive,0.0,single_in_recheck
+289949453,289949453.01,2460324.1173,unchecked,,,,no_overlap
+290596726,290596726.01,2459044.251,single,False,inconclusive,0.0,single_in_recheck
+290596728,290596728.01,2459044.217,single,False,inconclusive,0.0,single_in_recheck
+290686569,290686569.01,2459427.316,off-target-EB,False,off-target (firm),3.0,historical_or_control
+290948843,290948843.01,2460282.5536,unchecked,,,,no_overlap
+293649602,293649602.01,2458511.2,unchecked,,,,no_overlap
+293845053,293845053.01,2459259.6591,repeats-inconsistent,False,off-target (possible),1.0,historical_or_control
+293893405,293893405.01,2459184.343,single,False,inconclusive,0.0,single_in_recheck
+293942033,293942033.01,2460249.347,unchecked,,,,no_overlap
+294216479,294216479.01,2459219.6426,off-target-EB,False,off-target (firm),3.0,historical_or_control
+294501647,294501647.01,2459237.2552,single,False,inconclusive,0.0,single_in_recheck
+296859112,296859112.01,2458548.5051,single,False,inconclusive,0.0,single_in_recheck
+298164596,298164596.01,2460421.3639,unchecked,,,,no_overlap
+299739645,299739645.01,2458513.0134,single,False,inconclusive,0.0,single_in_recheck
+300202855,300202855.01,2459193.0781,unchecked,,,,no_overlap
+301558096,301558096.01,2459162.68,single,False,inconclusive,0.0,single_in_recheck
+301940341,301940341.01,2459081.977,unchecked,,,,no_overlap
+302207444,302207444.01,2460244.536,unchecked,,,,no_overlap
+302926645,302926645.01,2458474.3207,single,False,inconclusive,0.0,single_in_recheck
+303050301,303050301.01,2458366.12,single,False,on-target,0.0,single_in_recheck
+308403559,308403559.01,2459154.4078,unchecked,,,,no_overlap
+308466959,308466959.01,2460064.1145,unchecked,,,,no_overlap
+311550369,311550369.01,2460213.6362,unchecked,,,,no_overlap
+312757036,312757036.01,2459886.8139,unchecked,,,,no_overlap
+313327244,313327244.01,2459848.3922,repeats-inconsistent,False,mixed,3.0,historical_or_control
+316340057,316340057.01,2458662.246,single,False,inconclusive,0.0,single_in_recheck
+317107805,317107805.01,2460316.8292,unchecked,,,,no_overlap
+317843247,317843247.01,2459899.3432,unchecked,,,,no_overlap
+318188400,318188400.01,2459212.6444,single,False,inconclusive,0.0,single_in_recheck
+318753114,318753114.01,2459152.641,single,False,inconclusive,0.0,single_in_recheck
+318803484,318803484.01,2459161.3614,unchecked,,,,no_overlap
+318812447,318812447.01,2459147.13422,unchecked,,,,no_overlap
+320261550,320261550.01,2458674.2475,unchecked,,,,no_overlap
+321080321,321080321.01,2459252.2505,unchecked,,,,no_overlap
+324609409,324609409.01,2459378.419,unchecked,,,,no_overlap
+326053539,326053539.01,2460484.294,single,False,on-target,0.0,single_in_recheck
+328162246,328162246.01,2459165.252,single,False,inconclusive,0.0,single_in_recheck
+329064084,329064084.01,2459335.9133,event-not-recovered,False,off-target (firm),25.0,historical_or_control
+331644554,331644554.01,2458757.03,unchecked,,,,no_overlap
+331751821,331751821.01,2458998.8607,unchecked,,,,no_overlap
+333136751,333136751.01,2458778.821,single,False,inconclusive,0.0,single_in_recheck
+333792947,333792947.01,2459605.441,single,False,inconclusive,0.0,single_in_recheck
+336892053,336892053.01,2459495.867,single,False,inconclusive,0.0,single_in_recheck
+337665591,337665591.01,2460098.5657,duotransit / narrowed,False,mixed,1.0,historical_or_control
+339767079,339767079.01,2459981.589,unchecked,,,,no_overlap
+341179881,341179881.01,2460129.6479,unchecked,,,,no_overlap
+342004815,342004815.01,2459286.573,off-target-EB,True,off-target (firm),9.0,historical_or_control
+343870806,343870806.01,2459855.7218,single,False,off-target (possible),0.0,single_in_recheck
+344143611,344143611.01,2459829.0868,unchecked,,,,no_overlap
+344713453,344713453.01,2459490.965,single,False,inconclusive,0.0,single_in_recheck
+346477717,346477717.01,2459858.6412,single,False,on-target,0.0,single_in_recheck
+348952772,348952772.01,2460238.956,unchecked,,,,no_overlap
+349096525,349096525.01,2459260.81,unchecked,,,,no_overlap
+349793830,349793830.01,2458874.769,single,False,inconclusive,0.0,single_in_recheck
+350274116,350274116.01,2458343.8004,off-target-EB,False,off-target (firm),3.0,historical_or_control
+350517548,350517548.01,2459569.972,single,False,inconclusive,0.0,single_in_recheck
+354032501,354032501.01,2460340.542488,event-not-recovered,False,mixed,2.0,historical_or_control
+355095316,355095316.01,2459037.018013,event-not-recovered,True,inconclusive,0.0,historical_or_control
+355881602,355881602.01,2459302.925,unchecked,,,,no_overlap
+356199125,356199125.01,2459888.6396,unchecked,,,,no_overlap
+356240333,356240333.01,2459029.586,event-not-recovered,False,on-target,2.0,historical_or_control
+356700488,356700488.01,2458756.65,unchecked,,,,no_overlap
+356868485,356868485.01,2459441.776,off-target-EB,False,off-target (firm),23.0,historical_or_control
+357033670,357033670.01,2458783.9752,unchecked,,,,no_overlap
+357098189,357098189.01,2460319.6562,unchecked,,,,no_overlap
+357786383,357786383.01,2458760.1759,unchecked,,,,no_overlap
+358658763,358658763.01,2459536.931,single,False,inconclusive,0.0,single_in_recheck
+359683436,359683436.01,2458608.9573,off-target-EB,False,off-target (firm),2.0,historical_or_control
+359819459,359819459.01,2458558.0,event-not-recovered,False,off-target (possible),4.0,historical_or_control
+361983224,361983224.01,2458863.427,single,False,inconclusive,0.0,single_in_recheck
+362104293,362104293.01,2459701.259,unchecked,,,,no_overlap
+365250897,365250897.01,2459146.245,duotransit / narrowed,False,inconclusive,1.0,historical_or_control
+365463946,365463946.01,2459195.462,single,False,inconclusive,0.0,single_in_recheck
+367914364,367914364.01,2460470.0456,unchecked,,,,no_overlap
+369476686,369476686.01,2459462.362,single,False,inconclusive,0.0,single_in_recheck
+369770419,369770419.01,2460128.0322,unchecked,,,,no_overlap
+369779127,369779127.01,2458643.95,unchecked,,,,no_overlap
+371596256,371596256.01,2458590.6684,unchecked,,,,no_overlap
+371958425,371958425.01,2459842.1114,unchecked,,,,no_overlap
+373026096,373026096.01,2459190.843,single,False,inconclusive,0.0,single_in_recheck
+374268399,374268399.01,2459276.873,single,False,inconclusive,0.0,single_in_recheck
+374314492,374314492.01,2460266.16,unchecked,,,,no_overlap
+376457352,376457352.01,2459479.652,single,False,inconclusive,0.0,single_in_recheck
+376537276,376537276.01,2459656.146,single,False,inconclusive,0.0,single_in_recheck
+377020459,377020459.01,2459496.677,duotransit / narrowed,False,off-target (possible),1.0,historical_or_control
+381459932,381459932.01,2459885.0298,unchecked,,,,no_overlap
+382513740,382513740.01,2459063.3216,unchecked,,,,no_overlap
+384882500,384882500.01,2459464.843,EB-on-target (Gaia),True,on-target,5.0,historical_or_control
+386140797,386140797.01,2459232.2264,unchecked,,,,no_overlap
+386484325,386484325.01,2459207.1134,single,False,inconclusive,0.0,single_in_recheck
+387541380,387541380.01,2459168.195,single,False,inconclusive,0.0,single_in_recheck
+387610076,387610076.01,2459151.402,single,False,inconclusive,0.0,single_in_recheck
+387679084,387679084.01,2459920.8327,unchecked,,,,no_overlap
+388134787,388134787.01,2458811.05,single,False,inconclusive,0.0,single_in_recheck
+388803989,388803989.01,2459574.316,single,True,inconclusive,0.0,single_in_recheck
+389041242,389041242.01,2459561.165,single,False,on-target,0.0,single_in_recheck
+389724536,389724536.01,2459075.7079,unchecked,,,,no_overlap
+389968073,389968073.01,2459886.1786,unchecked,,,,no_overlap
+393546540,393546540.03,2460284.71387,unchecked,,,,no_overlap
+393565707,393565707.01,2459545.913,single,True,on-target,0.0,single_in_recheck
+393944148,393944148.01,2460376.8997,unchecked,,,,no_overlap
+396935226,396935226.01,2459193.977,single,False,inconclusive,0.0,single_in_recheck
+397483270,397483270.01,2459642.506,single,False,inconclusive,0.0,single_in_recheck
+397487633,397487633.01,2459661.752,single,False,inconclusive,0.0,single_in_recheck
+397678193,397678193.01,2458754.6747,unchecked,,,,no_overlap
+399784500,399784500.01,2459198.931,single,False,inconclusive,0.0,single_in_recheck
+400048856,400048856.01,2458786.1219,unchecked,,,,no_overlap
+401913803,401913803.01,2460114.5386,unchecked,,,,no_overlap
+403113935,403113935.01,2459891.8453,unchecked,,,,no_overlap
+403139386,403139386.01,2459912.349,EB-on-target (Gaia),True,on-target,1.0,historical_or_control
+404346622,404346622.01,2460128.032,unchecked,,,,no_overlap
+406115330,406115330.01,2460143.388,unchecked,,,,no_overlap
+407663579,407663579.01,2459260.7752,repeats-inconsistent,False,mixed,2.0,historical_or_control
+408254149,408254149.01,2459468.389,single,False,inconclusive,0.0,single_in_recheck
+408337304,408337304.01,2459837.6766,unchecked,,,,no_overlap
+408412817,408412817.01,2459836.5028,unchecked,,,,no_overlap
+409473377,409473377.01,2458508.3335,repeats-inconsistent,False,off-target (possible),7.0,historical_or_control
+409696823,409696823.01,2460142.3725,unchecked,,,,no_overlap
+409697956,409697956.01,2459081.3986,unchecked,,,,no_overlap
+410320609,410320609.01,2460008.3941,unchecked,,,,no_overlap
+411340162,411340162.01,2459843.9061,unchecked,,,,no_overlap
+411528853,411528853.01,2459862.3627,unchecked,,,,no_overlap
+412119488,412119488.01,2459860.347,unchecked,,,,no_overlap
+412200591,412200591.01,2459182.374,single,False,inconclusive,0.0,single_in_recheck
+418036300,418036300.01,2459715.069,single,False,off-target (possible),0.0,single_in_recheck
+420031102,420031102.01,2459162.263,single,False,inconclusive,0.0,single_in_recheck
+421331604,421331604.01,2458757.282,unchecked,,,,no_overlap
+421472503,421472503.01,2459614.08,unchecked,,,,no_overlap
+422082582,422082582.01,2459463.292,single,False,off-target (possible),0.0,single_in_recheck
+422484720,422484720.01,2459465.009,single,False,inconclusive,0.0,single_in_recheck
+424697634,424697634.01,2459876.2174,unchecked,,,,no_overlap
+424730711,424730711.01,2458694.891,unchecked,,,,no_overlap
+425585592,425585592.01,2458618.405,event-not-recovered,False,inconclusive,0.0,historical_or_control
+427344083,427344083.01,2458961.897,off-target-EB,False,off-target (firm),2.0,historical_or_control
+427459423,427459423.01,2459192.126,event-not-recovered,False,on-target,1.0,historical_or_control
+430746529,430746529.01,2459826.2055,unchecked,,,,no_overlap
+431945694,431945694.01,2459966.945,event-not-recovered,False,off-target (possible),2.0,historical_or_control
+434095530,434095530.01,2459466.3683629287,single,False,inconclusive,0.0,single_in_recheck
+434105091,434105091.01,2458364.9639,single,False,inconclusive,0.0,single_in_recheck
+434217306,434217306.01,2459491.047,single,True,inconclusive,0.0,single_in_recheck
+434307868,434307868.01,2459225.0591,single,False,inconclusive,0.0,single_in_recheck
+435842142,435842142.01,2459829.0682,unchecked,,,,no_overlap
+435904852,435904852.01,2459507.768,single,True,inconclusive,0.0,single_in_recheck
+436663419,436663419.01,2459176.691,single,False,off-target (possible),0.0,single_in_recheck
+436774928,436774928.01,2459844.1307,unchecked,,,,no_overlap
+437234869,437234869.01,2458562.0064,single,True,inconclusive,0.0,single_in_recheck
+437935628,437935628.01,2459205.5663,single,False,inconclusive,0.0,single_in_recheck
+438225366,438225366.01,2459221.511,unchecked,,,,no_overlap
+439406850,439406850.01,2459125.334,repeats-inconsistent,False,mixed,7.0,historical_or_control
+439468243,439468243.01,2459131.7151,unchecked,,,,no_overlap
+440826588,440826588.01,2460280.411,unchecked,,,,no_overlap
+441017467,441017467.01,2458343.8015,single,False,inconclusive,0.0,single_in_recheck
+441056242,441056242.01,2458376.1096,repeats-inconsistent,False,off-target (possible),2.0,historical_or_control
+441119027,441119027.01,2459067.9161,unchecked,,,,no_overlap
+441131943,441131943.01,2459146.109,single,False,inconclusive,0.0,single_in_recheck
+441199415,441199415.01,2458344.4429,single,True,inconclusive,0.0,single_in_recheck
+441297232,441297232.01,2460147.654,unchecked,,,,no_overlap
+441705792,441705792.01,2459684.598,single,False,on-target,0.0,single_in_recheck
+443616612,443616612.01,2459533.349,unchecked,,,,no_overlap
+443666343,443666343.02,2460056.69335,unchecked,,,,no_overlap
+443994883,443994883.01,2459519.671,single,False,inconclusive,0.0,single_in_recheck
+444041825,444041825.01,2459239.6621,single,False,inconclusive,0.0,single_in_recheck
+445260697,445260697.01,2458483.3349,unchecked,,,,no_overlap
+446044800,446044800.01,2459492.462,single,True,on-target,0.0,single_in_recheck
+448471716,448471716.01,2460022.361,unchecked,,,,no_overlap
+451134562,451134562.01,2460063.7651,unchecked,,,,no_overlap
+452783043,452783043.01,2459179.4216,unchecked,,,,no_overlap
+452920657,452920657.01,2458810.57,unchecked,,,,no_overlap
+454142943,454142943.01,2459191.088,single,False,inconclusive,0.0,single_in_recheck
+456302722,456302722.01,2459605.066,single,False,inconclusive,0.0,single_in_recheck
+456769317,456769317.01,2459243.9515,unchecked,,,,no_overlap
+457351794,457351794.01,2460088.3783,unchecked,,,,no_overlap
+458382304,458382304.01,2459562.711,single,False,inconclusive,0.0,single_in_recheck
+458419988,458419988.01,2459619.956,EB-on-target (Gaia),True,on-target,1.0,historical_or_control
+458451774,458451774.01,2458917.19,single,False,inconclusive,0.0,single_in_recheck
+458645327,458645327.01,2459236.2482,single,False,inconclusive,0.0,single_in_recheck
+458647366,458647366.01,2459245.1884,single,False,inconclusive,0.0,single_in_recheck
+467785319,467785319.01,2458824.725,single,False,inconclusive,0.0,single_in_recheck
+468888472,468888472.01,2458442.3945,duotransit / narrowed,False,off-target (possible),1.0,historical_or_control
+468910725,468910725.01,2458456.5305,single,False,off-target (possible),0.0,single_in_recheck
+468914031,468914031.01,2459984.1821,unchecked,,,,no_overlap
+468963200,468963200.01,2459207.149,single,False,inconclusive,0.0,single_in_recheck
+470981906,470981906.01,2459588.907,single,False,inconclusive,0.0,single_in_recheck
+814205011,814205011.01,2459265.4742,off-target-EB,False,off-target (firm),1.0,historical_or_control

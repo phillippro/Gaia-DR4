@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gaia DR4 · Offline lab | 离线实验包</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f7;color:#17354b;font:16px/1.6 system-ui,sans-serif}
+header{background:#0c2c44;border-bottom:4px solid #23b4a1;padding:18px 5%;color:white;font-size:18px;font-weight:650}
+main{width:min(92%,660px);margin:5vh auto;background:white;border:1px solid #d6e1e8;border-radius:12px;padding:clamp(18px,4vw,32px)}
+h1{font-size:clamp(20px,4vw,28px);margin:0}p{margin:12px 0}a{color:#006760;text-underline-offset:3px}
+#save{display:inline-block;padding:10px 19px;background:#006c63;color:white;text-decoration:none;border-radius:6px;font-weight:600}
+#save[hidden]{display:none}#status{font-size:15px;color:#006760}hr{border:0;border-top:1px solid #dde5ec;margin:22px 0}
+code{overflow-wrap:anywhere;font-size:13px}small{color:#516978}
+</style>
+<header>Gaia DR4 &nbsp; · &nbsp; TESS / Kepler</header>
+<main>
+<h1>离线实验包 &nbsp; <span lang="en">Offline lab</span></h1>
+<p>包括双语网页、指南、星表、Gaia 测光和 Python 代码。解压后打开 Gaia_Transit_Explorer.html。</p>
+<p lang="en">This ZIP includes both guides, explorers, the catalog, Gaia photometry and Python scripts. Extract it and open Gaia_Transit_Explorer_EN.html in your browser.</p>
+<noscript>请启用 JavaScript 或使用下方源码链接。 Enable JavaScript or use the source link below.</noscript>
+<p role="status" id="status">正在准备文件 · Preparing the archive…</p>
+<a id="save" hidden download="Gaia_Transit_Lab_Bilingual.zip">保存 ZIP · Save ZIP (__MB__ MB)</a>
+<hr>
+<p><a href="./">中文实验</a> &nbsp; · &nbsp; <a href="en.html">English lab</a> &nbsp; · &nbsp; <a href="https://github.com/phillippro/Gaia-DR4/tree/main/transit-lab">GitHub</a></p>
+<details><summary>文件校验 · File integrity</summary><small>SHA-256</small><br><code>__SHA__</code></details>
+</main>
+<script>
+const info=document.getElementById('status'), save=document.getElementById('save');
+async function prepare(){
+ try{
+  const parts=await Promise.all(__PARTS__.map(async name=>{
+   const response=await fetch(name);
+   if(!response.ok)throw Error('HTTP '+response.status);
+   return response.arrayBuffer();
+  }));
+  const file=new Blob(parts,{type:'application/zip'});
+  const hash=await crypto.subtle.digest('SHA-256',await file.arrayBuffer());
+  const hex=Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,'0')).join('');
+  if(hex!=='__SHA__')throw Error('Checksum mismatch');
+  save.href=URL.createObjectURL(file);save.hidden=false;
+  info.textContent='校验通过，可以下载。 Archive verified and ready.';
+ }catch(e){
+  info.textContent='文件未通过下载或校验，请刷新重试。 Refresh to retry or use GitHub. ('+e.message+')';
+ }
+}
+prepare();
+</script></html>

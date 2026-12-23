@@ -1,0 +1,17 @@
+# TESS community single-event sample
+
+Data retrieved 2026-12-23. ExoFOP-TESS Community Planet Candidates, DOI 10.26134/ExoFOP5. The NASA Exoplanet Archive TOI table is used only to check later promotions and other signals on the same star. Data source URLs and query are in `extract_ctoi.py`. Coordinates are in degrees as served by ExoFOP. Each row retains a CTOI suffix, since distinct events on one star can have different origins. A CTOI may refer to a stellar eclipse, an instrumental feature or a planet.
+
+## Reconstruction
+
+Use Python 3 with pandas and requests in this directory. Run `python extract_ctoi.py` and then `python mcbee.py`. This reconstructs the historical list and cross-check from the reduced input snapshot `ctoi_slice.csv` and the archived McBee classifications. The latter can be fetched automatically at the pinned revision. The optional command `python extract_ctoi.py --refresh` replaces the snapshot using live catalogs. Keep a backup before refreshing. Live counts will change.
+
+Of 5,139 community objects, 724 had TESS as discovery data source, empty or zero period and an explicit single-transit or mono-transit string in the notes, including references to a single-transit search algorithm. Of these, 510 passed the teaching sample cuts. The selection is reproducible, incomplete and deliberately conservative. The first exclusion for each row appears in `ctoi_audit.csv`. Exclusions cover invalid epochs, dispositions other than PC or unassigned follow-up status, linked TOIs with measured periods, potential catalog conflicts and selected ambiguous notes. They also cover missing durations, durations outside 0.5–30 h, and depths outside 1–30,000 ppm. These ranges are practical screening choices. See the code for exact logic.
+
+Times are the submitted Transit Epoch (BJD) field in full days. No time offset has been added. Check original light-curve headers and refine times before precision phasing. Durations are in hours and depth in parts per thousand equals original ppm divided by 1000. Error columns, when present, are submitted values. A zero or missing uncertainty should be treated as unknown. In the reduced input table the proper-motion fields use mas/yr. The date in the updated field is the record modification date.
+
+## Later recheck
+
+See Jon McBee (2026), Research Notes of the AAS, DOI 10.3847/2515-5172/aec2b9. `mcbee.py` checks CTOI suffix and TIC against the archived project table at [the paper revision](https://github.com/coracle-us/duo-transits/blob/608118a8520f80d72d1b75a04f6926a73bb55031/singles/results/final_classification_2026-10-11_rnaas.csv). The output `mcbee.csv` matches 282 of the 510 retained entries. For exercises to look for an unknown repeat, prefer the 186 with class single. Another 228 have no match and need separate checks. The remaining 96 have a repeat, possible contaminant, doubtful original detection or other complication. The classification names describe a search pipeline. They do not convey a validation probability. The Gaia binary flag comes from the author's earlier DR3 work.
+
+For a comparison exercise, TIC 147035057 contains a secondary eclipse of a 37.315 d binary. In the published paper TIC 159614322 and TIC 229055790 are two-transit candidates. Only the first has a third partial transit. The names reflect their historical selection, and the two later candidates have no second time in the original single-event catalog. Check the published fitted ephemerides before follow-up.

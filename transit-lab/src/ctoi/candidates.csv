@@ -1,0 +1,511 @@
+tic,ra,dec,t1_bjd,t2_bjd,duration_h,depth_ppt,source,notes
+160363,223.743901,-29.543332,2458604.904,,3.144,2.92333,ExoFOP CTOI,CTOI 160363.01 | Found with our in-house single transit finder
+768070,74.762139,-28.891712,2459176.2933,,8.2,3.422,ExoFOP CTOI,CTOI 768070.01 | single transit event from the TSTPC working group
+1042868,154.116687,28.682071,2458891.665,,21.792,0.26,ExoFOP CTOI,CTOI 1042868.01 | Found with our in-house single transit finder; transit finder output attached under 'Files'; close to MD
+1461133,246.100971,-51.001197,2459220.1427,,4.6,1.27403,ExoFOP CTOI,CTOI 1461133.01 | Found with our in-house single transit finder
+2236662,79.637965,34.065528,2458825.2328,,8.25,29.6,ExoFOP CTOI,CTOI 2236662.01 | Single transit hosted by a very active M dwarf
+3181884,246.241351,-50.894596,2459212.6444,,1.6,4.09306,ExoFOP CTOI,CTOI 3181884.01 | Found with our in-house single transit finder
+3892209,11.083123,-7.923376,2459123.041,,3.408,2.3,ExoFOP CTOI,CTOI 3892209.01 | Found with our in-house single transit finder; transit finder output attached under 'Files'
+4299199,115.707401,30.337055,2458850.05,,3.864,1.92,ExoFOP CTOI,CTOI 4299199.01 | Found with our in-house single transit finder; Sector 20
+4689632,281.009573,-19.544855,2459207.149,,2.4,4.96,ExoFOP CTOI,CTOI 4689632.01 | Found with our in-house single transit finder
+5364106,139.231123,-20.676234,2459259.215,,6.4,1.6,ExoFOP CTOI,CTOI 5364106.01 / TOI 6890.01 | PHT candidate. Single transit event.
+5616170,32.100737,28.309497,2459884.8283,,8.9,5.906,ExoFOP CTOI,CTOI 5616170.01 | single transit event from the TSTPC working group
+5636329,32.175165,26.287046,2459886.2642,,5.84,5.672,ExoFOP CTOI,"CTOI 5636329.01 | Mono-transit candidate found by UBC planet search, in prep."
+6121688,215.197947,-7.609356,2459693.657085,,3.1,13.856,ExoFOP CTOI,CTOI 6121688.01 | ExoMAST. single transit event detected from the UAN working group
+6242388,80.006785,19.415556,2459484.972,,2.867,9.23,ExoFOP CTOI,CTOI 6242388.01 | Found with our in-house single transit finder; Sector 43
+6610653,112.842635,-11.004902,2459235.438251,,5.77,6.338,ExoFOP CTOI,CTOI 6610653.01 | ExoMAST. single transit event detected from the UAN working group
+7429035,114.112197,-9.92071,2459239.2374,,10.5,1.633,ExoFOP CTOI,CTOI 7429035.01 | single transit event from the TSTPC working group
+7984988,157.19097,-4.136618,2459275.0523,,5.8,2.80931,ExoFOP CTOI,CTOI 7984988.01 | Found with our in-house single transit finder
+8051892,157.757322,-4.087177,2458544.914016,,11.55,1.022,ExoFOP CTOI,CTOI 8051892.01 | ExoMAST. single transit event detected from the UAN working group
+9099764,60.140476,-5.576599,2458462.6283,,11.87,0.67464,ExoFOP CTOI,CTOI 9099764.01 | Found with our in-house single transit finder
+9176290,62.270417,-3.861213,2458443.2704,,2.13,3.67138,ExoFOP CTOI,CTOI 9176290.01 | Found with our in-house single transit finder
+9252368,247.011218,-48.616085,2459362.702647,,2.69,1.161,ExoFOP CTOI,CTOI 9252368.01 | ExoMAST single transit event from the UAN working group
+9376051,150.924045,39.005047,2458875.006,,6.864,1.63,ExoFOP CTOI,CTOI 9376051.01 | Found with our in-house single transit finder; transit finder output attached under 'Files'
+12631674,53.161433,-7.247842,2459168.112,,2.28,1.83,ExoFOP CTOI,CTOI 12631674.01 | Found with our in-house single transit finder; Sector 31
+13073396,348.068661,-27.352971,2458374.1524,,2.27,13.34303,ExoFOP CTOI,CTOI 13073396.01 | Found with our in-house single transit finder
+13945287,37.961291,63.271216,2459915.8637,,11.5,3.887,ExoFOP CTOI,CTOI 13945287.01 | single transit event from the TSTPC working group
+14611330,111.482632,14.086301,2459220.1427,,4.6,1.27403,ExoFOP CTOI,CTOI 14611330.01 | Found with our in-house single transit finder
+14767026,113.753839,13.328169,2460256.4279,,5.6,1.84,ExoFOP CTOI,CTOI 14767026.01 | single transit event from the TSTPC working group
+16326602,116.042586,12.35313,2458507.2485,,3.73,14.82372,ExoFOP CTOI,CTOI 16326602.01 | Found with our in-house single transit finder
+16488877,116.91526,14.795312,2460255.282,,7.4,4.214,ExoFOP CTOI,CTOI 16488877.01 | single transit event from the TSTPC working group
+18068144,184.949413,39.409589,2460375.6551,,8.2,5.217,ExoFOP CTOI,CTOI 18068144.01 | single transit event from the TSTPC working group
+19026420,119.603625,11.927282,2458493.9554,,5.2,1.69419,ExoFOP CTOI,CTOI 19026420.01 | Found with our in-house single transit finder
+21725734,88.084245,-40.017729,2459225.9035,,8.8,2.612,ExoFOP CTOI,CTOI 21725734.01 | single transit event from the TSTPC working group
+22442522,186.289348,-22.757401,2460019.898,,5.3,15.219,ExoFOP CTOI,CTOI 22442522.01 | single transit event from the TSTPC working group
+22642772,108.399552,-36.969429,2459207.7091,,2.67,1.01756,ExoFOP CTOI,CTOI 22642772.01 | Found with our in-house single transit finder
+22712495,37.880829,27.910349,2459900.6833,,5.9,11.447,ExoFOP CTOI,CTOI 22712495.01 | single transit event from the TSTPC working group
+24115048,276.85689,34.634895,2460337.1402,,10.8,4.438,ExoFOP CTOI,CTOI 24115048.01 | single transit event from the TSTPC working group
+24795168,350.168842,48.764353,2458764.885,,5.7,0.866,ExoFOP CTOI,CTOI 24795168.01 | PHT candidate. Single transit event. We caution that the event is close to a momentum dump.
+25227021,326.953733,-19.954167,2459080.521,,10.992,9.02,ExoFOP CTOI,CTOI 25227021.01 | Found with our in-house single transit finder; transit finder output attached under 'Files'
+25621958,352.236583,52.2578,2460398.4192,,5.0,9.085,ExoFOP CTOI,CTOI 25621958.01 | single transit event from the TSTPC working group
+26532226,57.308995,31.734506,2460213.603,,6.3,5.998,ExoFOP CTOI,CTOI 26532226.01 | single transit event from the TSTPC working group
+27541714,122.624046,14.191105,2459520.083,,5.601,6.12,ExoFOP CTOI,CTOI 27541714.01 | Found with our in-house single transit finder; Sector 44
+27549827,123.022658,16.902957,2459501.853,,6.334,17.34,ExoFOP CTOI,CTOI 27549827.01 | Found with our in-house single transit finder; Sector 44
+27550937,123.140253,16.023193,2459563.268,,3.8,16.64,ExoFOP CTOI,CTOI 27550937.01 | Found with our in-house single transit finder; Sector 46
+30836645,200.386035,-38.543973,2458604.6035,,3.93,16.72397,ExoFOP CTOI,CTOI 30836645.01 | Found with our in-house single transit finder
+33743172,93.206601,-17.577668,2459211.0925,,16.8,4.25,ExoFOP CTOI,CTOI 33743172.01 | single transit event from the TSTPC working group
+33973338,145.952837,-45.24672,2459259.7387,,6.6,3.086,ExoFOP CTOI,CTOI 33973338.01 | single transit event from the TSTPC working group
+34579330,44.633551,26.653892,2460226.172,,6.7,14.772,ExoFOP CTOI,CTOI 34579330.01 | single transit event from the TSTPC working group
+34785149,46.382299,24.340893,2460243.836,,12.8,2.316,ExoFOP CTOI,CTOI 34785149.01 | single transit event from the TSTPC working group
+36887038,229.996024,-6.298759,2459701.669,,3.7,4.0,ExoFOP CTOI,CTOI 36887038.01 | Single transit event from the XESP working group. Details at: http://xjltp.china-vo.org/xesp.html
+37652870,2.198134,-7.864098,2459450.113,,3.2,3.49,ExoFOP CTOI,CTOI 37652870.01 | Found with our in-house single transit finder; Sector 42
+38005437,136.595675,-27.674038,2459989.642033,,3.82,2.141,ExoFOP CTOI,CTOI 38005437.01 | ExoMAST single transit event from the UAN working group
+41840228,285.646854,32.332913,2460334.7859,,7.3,5.724,ExoFOP CTOI,CTOI 41840228.01 | single transit event from the TSTPC working group
+44024153,344.107201,34.570636,2459844.9099,,3.7,2.918,ExoFOP CTOI,CTOI 44024153.01 | single transit event from the TSTPC working group
+47142025,144.859058,-6.397553,2458526.3122,,2.67,3.1695,ExoFOP CTOI,CTOI 47142025.01 | Found with our in-house single transit finder
+47894327,129.482637,-30.797486,2459964.9844,,8.5,0.651,ExoFOP CTOI,CTOI 47894327.01 | single transit event from the TSTPC working group
+48477974,150.099707,-33.415354,2460010.9305,,11.6,2.202,ExoFOP CTOI,CTOI 48477974.01 | single transit event from the TSTPC working group
+48882295,100.702552,-22.104755,2459217.5508,,6.73,7.60384,ExoFOP CTOI,CTOI 48882295.01 | Found with our in-house single transit finder
+51079186,276.110675,-29.532738,2458658.706312,,2.8,0.681,ExoFOP CTOI,CTOI 51079186.01 | ExoMAST. Single transit event from the UAN working group
+53309262,116.975483,57.698454,2458863.1,,6.5,20.0,ExoFOP CTOI,CTOI 53309262.01 | PHT candidate. Single Transit event.
+53843023,327.638875,-26.556512,2458328.04,,3.8,2.0,ExoFOP CTOI,CTOI 53843023.01 / TOI 6671.01 | PHT candidate. Single transit event.
+53952541,328.895325,-28.050963,2458346.3097,,2.0,5.6079,ExoFOP CTOI,CTOI 53952541.01 | Found with our in-house single transit finder
+55100435,162.058149,-9.458808,2459999.1785,,7.0,1.684,ExoFOP CTOI,CTOI 55100435.01 | single transit event from the TSTPC working group
+55454149,70.852451,-63.162794,2458539.8394,,16.33,0.38823,ExoFOP CTOI,CTOI 55454149.01 | Found with our in-house single transit finder
+56099207,70.327611,-6.524007,2459191.092,,4.464,1.07,ExoFOP CTOI,CTOI 56099207.01 | Found with our in-house single transit finder; Sector 32
+56550510,63.285036,29.937733,2460210.801,,8.6,3.671,ExoFOP CTOI,CTOI 56550510.01 | single transit event from the TSTPC working group
+57352825,171.730214,-34.479878,2460025.6117,,4.6,2.92,ExoFOP CTOI,CTOI 57352825.01 | single transit event from the TSTPC working group
+57522531,102.925348,23.243438,2460252.02,,11.9,1.194,ExoFOP CTOI,CTOI 57522531.01 | single transit event from the TSTPC working group
+58843267,19.586448,15.89291,2459496.472,,4.2,2.99,ExoFOP CTOI,CTOI 58843267.01 | Found with our in-house single transit finder; Sector 43
+58946313,104.703283,19.192954,2459533.132,,3.0,7.23,ExoFOP CTOI,CTOI 58946313.01 | Found with our in-house single transit finder; Sector 45
+59942318,105.822328,12.433398,2459220.4718,,1.73,12.42201,ExoFOP CTOI,CTOI 59942318.01 | Found with our in-house single transit finder
+60369879,333.897626,-31.781231,2458326.9662,,5.87,1.48399,ExoFOP CTOI,CTOI 60369879.01 | Found with our in-house single transit finder
+60479865,96.254922,-21.117024,2459208.9464,,20.2,10.119,ExoFOP CTOI,CTOI 60479865.01 | single transit event from the TSTPC working group
+60958874,29.13354,18.776458,2459479.641,,6.5,6.0,ExoFOP CTOI,"CTOI 60958874.01 | newCTOI, single transit"
+61024636,286.294792,-42.222332,2459054.3089,,5.4,11.422,ExoFOP CTOI,CTOI 61024636.01 | single transit event from the TSTPC working group
+61126715,154.760632,16.718563,2459570.191,,12.934,2.02,ExoFOP CTOI,CTOI 61126715.01 | Found with our in-house single transit finder; Sector 46
+64254425,111.139855,-0.826372,2458492.739036,,2.23,15.833,ExoFOP CTOI,CTOI 64254425.01 | ExoMAST. single transit event detected from the UAN working group
+64549889,107.006898,-24.141984,2459251.6878,,3.67,3.94898,ExoFOP CTOI,CTOI 64549889.01 | Found with our in-house single transit finder
+65290698,38.275441,-26.186879,2458396.413315,,8.95,2.243,ExoFOP CTOI,CTOI 65290698.01 | ExoMAST. single transit event detected from the UAN working group
+65910228,108.714754,-29.430622,2459209.2284,,14.6,2.507,ExoFOP CTOI,CTOI 65910228.01 | single transit event from the TSTPC working group
+66013259,69.809837,62.552692,2459910.848755,,1.77,6.735,ExoFOP CTOI,CTOI 66013259.01 | ExoMAST. single transit event detected from the UAN working group
+67047661,342.508358,52.249219,2458755.3669,,5.7,3.569,ExoFOP CTOI,CTOI 67047661.01 | single transit event from the TSTPC working group
+67651371,148.114628,40.167609,2458888.703,,7.608,4.07,ExoFOP CTOI,CTOI 67651371.01 | Found with our in-house single transit finder; transit finder output attached under 'Files'
+68326706,243.18279,-28.644898,2458630.537,,1.944,16.03,ExoFOP CTOI,CTOI 68326706.01 | Found with our in-house single transit finder; Sector 12
+69745398,336.413582,-20.607618,2459083.162,,17.136,1.09,ExoFOP CTOI,CTOI 69745398.01 | Found with our in-house single transit finder; transit finder output attached under 'Files'
+71154005,133.914433,-3.9524,2459979.4429,,4.4,4.673,ExoFOP CTOI,CTOI 71154005.01 | single transit event from the TSTPC working group
+72669209,33.38872,-25.335309,2458392.2197,,6.93,4.06538,ExoFOP CTOI,CTOI 72669209.01 | Found with our in-house single transit finder
+74395164,83.613912,24.04142,2460251.5586,,5.4,29.7,ExoFOP CTOI,CTOI 74395164.01 | single transit event from the TSTPC working group
+76140400,273.228038,36.971494,2459012.829,,13.608,0.91,ExoFOP CTOI,CTOI 76140400.01 | Found with our in-house single transit finder; transit finder output attached under 'Files'
+76804724,270.736635,-59.033834,2459362.20911,,2.07,13.853,ExoFOP CTOI,CTOI 76804724.01 | ExoMAST. single transit event detected from the UAN working group
+77560191,152.69431,-5.125151,2459259.4397,,8.2,4.59198,ExoFOP CTOI,CTOI 77560191.01 | Found with our in-house single transit finder
+77670980,76.196317,-30.047319,2459189.3517,,25.3,4.893,ExoFOP CTOI,CTOI 77670980.01 | single transit event from the TSTPC working group
+80435273,5.159194,28.001887,2458768.0083,,3.7,7.4,ExoFOP CTOI,CTOI 80435273.01 | single transit event from the TSTPC working group
+80704216,105.991013,-23.273273,2459233.8841,,14.1,4.775,ExoFOP CTOI,CTOI 80704216.01 | single transit event from the TSTPC working group
+81331641,92.150698,29.530169,2459497.029992,,6.9,16.11,ExoFOP CTOI,CTOI 81331641.01 | ExoMAST. single transit event detected from the UAN working group
+82204651,148.135139,25.902626,2459534.26,,11.2,4.36,ExoFOP CTOI,CTOI 82204651.01 | PHT candidate. Single transit event.
+82223761,150.88368,25.747961,2458875.662649,,7.5,0.885,ExoFOP CTOI,CTOI 82223761.01 | ExoMAST. single transit event detected from the UAN working group
+82550215,255.573977,36.389453,2459712.686,,7.6,1.534,ExoFOP CTOI,CTOI 82550215.01 | Found with our in-house single transit finder; Sector 51
+83384234,94.573856,25.616611,2459475.545967,,7.25,4.2,ExoFOP CTOI,CTOI 83384234.01 | ExoMAST. single transit event detected from the UAN working group
+83524788,3.197812,63.589249,2459884.018141,,2.58,0.576,ExoFOP CTOI,CTOI 83524788.01 | ExoMAST. single transit event detected from the UAN working group
+83580723,249.424305,-40.240552,2460100.145911,,4.43,5.328,ExoFOP CTOI,CTOI 83580723.01 | ExoMAST single transit event from the UAN working group
+84051792,95.845786,29.784146,2460236.391,,6.9,1.077,ExoFOP CTOI,CTOI 84051792.01 | single transit event from the TSTPC working group
+85293053,156.837704,34.39095,2459618.70764,,5.4,3.04,ExoFOP CTOI,CTOI 85293053.02 / TOI 1772.02 | PHT candidate. Single transit event.
+85668557,57.296125,67.186317,2459920.3445,,3.3,7.15,ExoFOP CTOI,CTOI 85668557.01 | single transit event from the TSTPC working group
+86119201,140.379448,22.868406,2459518.394,,3.6,3.52,ExoFOP CTOI,CTOI 86119201.01 | Found with our in-house single transit finder; Sector 44
+86202456,298.39537,34.861943,2460340.341012,,2.04,5.406,ExoFOP CTOI,CTOI 86202456.01 | ExoMAST single transit event from the UAN working group
+87949211,107.564712,28.732673,2459529.801529,,3.21,5.687,ExoFOP CTOI,CTOI 87949211.01 | ExoMAST. single transit event detected from the UAN working group
+88212067,102.040743,65.032146,2459940.550113,,1.78,6.016,ExoFOP CTOI,CTOI 88212067.01 | ExoMAST. single transit event detected from the UAN working group
+88467632,304.08368,15.837824,2459777.832712,,5.52,3.527,ExoFOP CTOI,CTOI 88467632.01 | ExoMAST. single transit event detected from the UAN working group
+89258104,312.524704,-33.245515,2458342.7734,,6.6,2.14218,ExoFOP CTOI,CTOI 89258104.01 | Found with our in-house single transit finder
+89288586,89.885865,13.762612,2459212.8606,,3.6,1.93284,ExoFOP CTOI,CTOI 89288586.01 | Found with our in-house single transit finder
+89330719,318.709684,-35.063217,2459070.333,,5.4,0.87,ExoFOP CTOI,CTOI 89330719.01 | Found with our in-house single transit finder; transit finder output attached under 'Files'
+89620053,127.476964,-56.92843,2459263.8611,,19.73,0.3898,ExoFOP CTOI,CTOI 89620053.01 | Found with our in-house single transit finder
+91987487,144.528095,22.955251,2458879.358,,6.408,0.85,ExoFOP CTOI,CTOI 91987487.01 | Found with our in-house single transit finder; transit finder output attached under 'Files'; W Shaped
+92709947,316.503516,-33.803627,2458327.590752,,2.41,1.885,ExoFOP CTOI,CTOI 92709947.01 | ExoMAST single transit event from the UAN working group
+95768667,160.589156,21.771246,2458818.35,,4.5,1.0,ExoFOP CTOI,CTOI 95768667.01 | Planet Hunters TESS candidate. Single transit event.
+95857505,162.409097,21.243761,2458918.377,,6.456,5.11,ExoFOP CTOI,CTOI 95857505.01 | Found with our in-house single transit finder; transit finder output attached under 'Files'
+97255991,122.608169,26.776009,2459587.787,,2.333,4.62,ExoFOP CTOI,CTOI 97255991.01 | Found with our in-house single transit finder; Sector 47
+98794593,45.333886,-17.229924,2459169.317,,10.0,0.364,ExoFOP CTOI,CTOI 98794593.01 | PHT candidate. Single transit event.
+99673151,321.616955,-23.643859,2458346.8153,,5.67,24.27637,ExoFOP CTOI,CTOI 99673151.01 | Found with our in-house single transit finder
+100665013,87.324035,-33.783052,2459178.59,,2.333,2.08,ExoFOP CTOI,CTOI 100665013.01 | Found with our in-house single transit finder; Sector 32
+100776118,88.317865,-34.518402,2459219.653,,21.6,12.5,ExoFOP CTOI,CTOI 100776118.01 | Single transit event
+101103807,58.007309,-43.907237,2459145.6633,,6.9,0.723,ExoFOP CTOI,CTOI 101103807.01 | single transit event from the TSTPC working group
+103629155,193.54667,-31.51283,2458593.91719772,,6.571335478777423,10.31818505,ExoFOP CTOI,"CTOI 103629155.01 | High probability mono-transit with RAVEN, Lafarga+2026 https://ui.adsabs.harvard.edu/abs/2026MNRAS.548ag512L/"
+103633672,152.223473,70.394557,2458850.35,,7.0,2.0,ExoFOP CTOI,CTOI 103633672.01 / TOI 2085.01 | PHT candidate. Single transit event.
+105850602,244.326092,16.429035,2459007.421,,0.9,1.7,ExoFOP CTOI,CTOI 105850602.01 | V/U shaped single transit
+110642204,280.89523,4.705229,2460482.139,,3.9,3.397,ExoFOP CTOI,CTOI 110642204.01 | PHT candidate. Single transit event in S80
+113645244,293.70911,-36.225219,2460144.458,,3.8,12.297,ExoFOP CTOI,CTOI 113645244.01 | single transit event from the TSTPC working group
+113918063,54.203409,23.540854,2459521.949,,2.2,5.45,ExoFOP CTOI,CTOI 113918063.01 | Found with our in-house single transit finder; Sector 44
+115171750,248.501311,45.271564,2458986.43,,9.4,1.8,ExoFOP CTOI,CTOI 115171750.01 | single transit
+119362383,97.274244,-41.720221,2459202.5992,,8.6,5.104,ExoFOP CTOI,CTOI 119362383.01 | single transit event from the TSTPC working group
+121389437,129.332312,-4.963503,2459231.4283,,6.5,2.302,ExoFOP CTOI,CTOI 121389437.01 | single transit event from the TSTPC working group
+121636363,70.224713,-23.747608,2459184.357,,10.2,2.2,ExoFOP CTOI,CTOI 121636363.01 | Single transit event
+121724183,226.109021,-36.285318,2458621.2428,,1.73,0.60293,ExoFOP CTOI,CTOI 121724183.01 | Found with our in-house single transit finder
+123664207,89.746248,-21.575094,2459225.8061,,4.0,1.68528,ExoFOP CTOI,CTOI 123664207.01 / TOI 2493.01 | Found with our in-house single transit finder
+125489144,354.933908,40.596381,2458787.6524,,6.4,10.171,ExoFOP CTOI,CTOI 125489144.01 | single transit event from the TSTPC working group
+126278294,134.066369,25.196724,2459570.23,,4.667,1.09,ExoFOP CTOI,CTOI 126278294.01 | Found with our in-house single transit finder; Sector 46
+126984335,24.363431,17.846511,2459490.366,,6.734,1.22,ExoFOP CTOI,CTOI 126984335.01 | Found with our in-house single transit finder; Sector 43
+127495746,117.064495,-25.43756,2459968.1572,,8.3,1.519,ExoFOP CTOI,CTOI 127495746.01 | single transit event from the TSTPC working group
+128703021,219.793951,-46.585398,2458601.85,,7.2,0.6,ExoFOP CTOI,CTOI 128703021.01 | Planet Hunters TESS candidate. Single transit event.
+130370378,104.444296,-44.291157,2459231.752,,6.6,1.6,ExoFOP CTOI,CTOI 130370378.01 | single transit (nominal period: 490 days)
+136519753,317.570029,42.282097,2459829.8669,,3.2,9.511,ExoFOP CTOI,CTOI 136519753.01 | single transit event from the TSTPC working group
+136798415,3.817739,-1.473699,2459468.626,,5.8,2.35,ExoFOP CTOI,CTOI 136798415.01 | Found with our in-house single transit finder; Sector 42
+138351298,293.72412,36.115309,2459445.057,,3.733,8.61,ExoFOP CTOI,CTOI 138351298.01 | Found with our in-house single transit finder; Sector 41
+138707225,0.006708,-14.815108,2458369.6527,,9.4,0.59015,ExoFOP CTOI,CTOI 138707225.01 | Found with our in-house single transit finder
+139270665,124.033897,33.291453,2459592.365,,5.267,4.25,ExoFOP CTOI,CTOI 139270665.01 | Found with our in-house single transit finder; Sector 47
+139690362,126.573342,-45.746643,2459250.0224,,8.2,18.564,ExoFOP CTOI,CTOI 139690362.01 | single transit event from the TSTPC working group
+139726266,66.874212,-19.502269,2459180.861,,5.4,1.21,ExoFOP CTOI,CTOI 139726266.01 | Found with our in-house single transit finder; Sector 32
+140215502,85.150784,-34.766303,2459194.45,,6.936,3.85,ExoFOP CTOI,CTOI 140215502.01 | Found with our in-house single transit finder; Sector 32
+140298355,126.936506,-49.604707,2459260.7852,,11.0,0.49368,ExoFOP CTOI,CTOI 140298355.01 | Found with our in-house single transit finder
+140777703,74.270906,77.481674,2459015.2129,,4.0,13.771,ExoFOP CTOI,CTOI 140777703.01 | single transit event from the TSTPC working group
+141280342,82.7597,-76.662499,2460098.6328,,7.9,5.922,ExoFOP CTOI,CTOI 141280342.01 | single transit event from the TSTPC working group
+141428309,84.678927,-72.812689,2459040.899,,9.6,12.8,ExoFOP CTOI,CTOI 141428309.01 | Found with our in-house single transit finder; transit finder output attached under 'Files'
+141522677,101.546921,78.50475,2459410.614,,4.57,1.67,ExoFOP CTOI,CTOI 141522677.01 / TOI 6675.01 | PHT candidate. Single transit event.
+144168803,177.117947,-9.345299,2460017.2647,,16.3,2.186,ExoFOP CTOI,CTOI 144168803.01 | single transit event from the TSTPC working group
+145601161,132.541535,-50.59111,2458566.086,,3.216,0.7314,ExoFOP CTOI,CTOI 145601161.01 | new CTOI single transit
+147035057,104.274396,-16.478476,2459224.0568,,4.53,2.92272,ExoFOP CTOI,CTOI 147035057.01 | Found with our in-house single transit finder
+147561732,143.137378,69.729484,2459391.968,,17.133,2.18,ExoFOP CTOI,CTOI 147561732.01 / TOI 6664.01 | Found with our in-house single transit finder; Sector 40
+147855066,98.841762,-38.808865,2458475.6817,,8.53,0.29326,ExoFOP CTOI,CTOI 147855066.01 | Found with our in-house single transit finder
+149673484,116.318876,-34.353613,2459240.0901,,3.1,5.56,ExoFOP CTOI,CTOI 149673484.01 | single transit event from the TSTPC working group
+149990098,90.541283,-63.545318,2459234.672,,8.07,0.32095,ExoFOP CTOI,CTOI 149990098.01 | Found with our in-house single transit finder
+150986109,24.26762,19.47949,2459494.322,,7.3,7.0,ExoFOP CTOI,"CTOI 150986109.01 | newCTOI, Single transit"
+151241521,91.181055,16.810339,2459209.6871,,16.2,9.08,ExoFOP CTOI,CTOI 151241521.01 | single transit event from the TSTPC working group
+152359413,44.784052,-40.723714,2458398.6004,,6.8,0.29726,ExoFOP CTOI,CTOI 152359413.01 | Found with our in-house single transit finder
+152406952,119.972435,-33.61732,2459252.9988,,2.6,5.99406,ExoFOP CTOI,CTOI 152406952.01 | Found with our in-house single transit finder
+154568734,191.297899,72.123084,2458722.414,,9.192,0.48,ExoFOP CTOI,"CTOI 154568734.01 / TOI 2436.01 | Found with our in-house single transit finder; found by SPOC, but bad period model"
+158209498,287.141457,-48.800077,2459038.078,,18.53,0.42,ExoFOP CTOI,CTOI 158209498.01 | Found with our in-house single transit finder; transit finder output attached under 'Files'
+159159904,199.253911,57.283724,2458918.61,,14.6,0.5,ExoFOP CTOI,CTOI 159159904.01 | Planet Hunters TESS candidate. Single transit event.
+159614322,220.00977,65.484041,2459423.542,,8.773,3.13,ExoFOP CTOI,CTOI 159614322.01 | Found with our in-house single transit finder; Sector 41
+159730525,318.627443,-39.314469,2460175.5765,,11.8,8.793,ExoFOP CTOI,CTOI 159730525.01 | single transit event from the TSTPC working group
+159980812,241.228615,51.337319,2460444.2526,,5.9,9.06,ExoFOP CTOI,CTOI 159980812.01 | single transit event from the TSTPC working group
+160041500,321.818132,35.36506,2458729.799,,8.544,2.46,ExoFOP CTOI,CTOI 160041500.01 | Found with our in-house single transit finder; transit finder output attached under 'Files'
+161924841,330.334369,33.16961,2458759.0778,,8.8,3.014,ExoFOP CTOI,CTOI 161924841.01 | single transit event from the TSTPC working group
+162031311,330.656788,32.434474,2459830.0019,,6.34,2.619,ExoFOP CTOI,"CTOI 162031311.01 | Mono-transit candidate found by UBC planet search, in prep."
+162305348,169.157742,-44.19444,2460018.8395,,2.8,7.406,ExoFOP CTOI,CTOI 162305348.01 | single transit event from the TSTPC working group
+164365027,265.381949,46.323219,2458999.103,,1.8,0.54,ExoFOP CTOI,"CTOI 164365027.01 | single transit, ostensibly short period"
+165602000,316.747738,38.763411,2458714.593,,4.9,0.37,ExoFOP CTOI,CTOI 165602000.01 | single transit (nominal period: 46 days)
+167456277,17.377909,-14.571747,2459124.944,,6.456,1.79,ExoFOP CTOI,CTOI 167456277.01 | Found with our in-house single transit finder; transit finder output attached under 'Files'
+167653919,102.338838,-64.279328,2459260.7917,,6.87,0.79834,ExoFOP CTOI,CTOI 167653919.01 | Found with our in-house single transit finder
+168702709,61.959926,-32.642307,2459152.357,,3.408,2.07,ExoFOP CTOI,CTOI 168702709.01 | Found with our in-house single transit finder; Sector 31
+169251938,161.123024,-2.338411,2458566.8774,,4.33,1.17684,ExoFOP CTOI,CTOI 169251938.01 | Found with our in-house single transit finder
+170692379,253.480759,-55.072878,2460113.5944,,5.3,7.86,ExoFOP CTOI,CTOI 170692379.01 | single transit event from the TSTPC working group
+173639849,112.485175,-39.554719,2459234.5912,,3.93,3.56433,ExoFOP CTOI,CTOI 173639849.01 | Found with our in-house single transit finder
+174302697,352.17861,47.349521,2458743.727,,5.0,2.0,ExoFOP CTOI,CTOI 174302697.01 / TOI 1896.01 | Planet Hunters TESS candidate. Single transit event.
+176366125,71.956791,-3.004564,2459191.169,,8.467,1.96,ExoFOP CTOI,CTOI 176366125.01 | Found with our in-house single transit finder; Sector 32
+177019236,101.940032,-68.5957,2460106.0404,,8.1,0.996,ExoFOP CTOI,CTOI 177019236.01 | single transit event from the TSTPC working group
+177077475,103.206907,-70.43036,2459043.0303,,2.9,8.55,ExoFOP CTOI,CTOI 177077475.01 | single transit event from the TSTPC working group
+178472673,123.950619,-3.592459,2458496.7091,,2.67,4.89119,ExoFOP CTOI,CTOI 178472673.01 | Found with our in-house single transit finder
+188377183,129.22908,36.149179,2459600.99,,4.933,2.87,ExoFOP CTOI,CTOI 188377183.01 | Found with our in-house single transit finder; Sector 47
+188835620,264.030636,52.122294,2459712.395,,8.2,1.085,ExoFOP CTOI,CTOI 188835620.01 | Found with our in-house single transit finder; Sector 51
+188902169,343.316067,30.79242,2459840.3507,,5.15,5.28,ExoFOP CTOI,"CTOI 188902169.01 | Mono-transit candidate found by UBC planet search, in prep."
+190989264,134.45438,-39.421712,2459263.1502,,11.93,6.43953,ExoFOP CTOI,CTOI 190989264.01 | Found with our in-house single transit finder
+193759514,306.377523,44.713697,2458726.5766,,4.1,6.498,ExoFOP CTOI,CTOI 193759514.01 | single transit event from the TSTPC working group
+196601989,130.051973,-25.977566,2459261.8682,,3.9,15.433,ExoFOP CTOI,CTOI 196601989.01 | single transit event from the TSTPC working group
+197064067,95.951491,40.227508,2460291.6026,,5.4,4.437,ExoFOP CTOI,CTOI 197064067.01 | single transit event from the TSTPC working group
+197596346,327.076023,-37.553973,2458348.4871,,3.93,2.17579,ExoFOP CTOI,CTOI 197596346.01 | Found with our in-house single transit finder
+197736350,330.622305,-37.080894,2458342.8024,,19.27,3.74544,ExoFOP CTOI,CTOI 197736350.01 | Found with our in-house single transit finder
+198182313,245.157623,62.571779,2460377.1897,,5.5,21.902,ExoFOP CTOI,CTOI 198182313.01 | single transit event from the TSTPC working group
+198212539,248.335324,61.233713,2459891.9487,,4.3,2.086,ExoFOP CTOI,CTOI 198212539.01 | single transit event from the TSTPC working group
+198307071,230.325656,39.869304,2460440.5968,,10.9,23.852,ExoFOP CTOI,CTOI 198307071.01 | single transit event from the TSTPC working group
+198357385,256.26384,59.440132,2459915.1771,,6.1,8.193,ExoFOP CTOI,CTOI 198357385.01 | single transit event from the TSTPC working group
+199616650,249.910605,57.729303,2459931.8233,,6.2,3.985,ExoFOP CTOI,CTOI 199616650.01 | single transit event from the TSTPC working group
+202712304,7.902993,50.956966,2458779.843,,7.008,3.1,ExoFOP CTOI,CTOI 202712304.01 | Found with our in-house single transit finder; transit finder output attached under 'Files'
+206561817,333.946976,-19.789903,2459077.601,,6.0,1.49,ExoFOP CTOI,CTOI 206561817.01 | Found with our in-house single transit finder; transit finder output attached under 'Files'
+206588321,334.234991,-19.391508,2459082.565,,4.728,2.3,ExoFOP CTOI,CTOI 206588321.01 | Found with our in-house single transit finder; transit finder output attached under 'Files'
+206666063,343.404203,-31.81912,2459065.002,,8.4,21.13,ExoFOP CTOI,CTOI 206666063.01 | Found with our in-house single transit finder; transit finder output attached under 'Files'
+209217764,299.202336,-29.441995,2460128.938982,,3.32,17.542,ExoFOP CTOI,CTOI 209217764.01 | ExoMAST. single transit event detected from the UAN working group
+209218292,299.305042,-28.960396,2460127.008067,,1.35,2.434,ExoFOP CTOI,CTOI 209218292.01 | ExoMAST single transit event from the UAN working group
+212254974,308.697951,-27.341193,2460149.2566,,4.3,5.301,ExoFOP CTOI,CTOI 212254974.01 | single transit event from the TSTPC working group
+212359877,26.574113,-16.35882,2458405.1994,,6.5,4.968,ExoFOP CTOI,CTOI 212359877.01 | single transit event from the TSTPC working group
+212378056,26.939075,-13.531688,2458393.2217,,3.93,3.136,ExoFOP CTOI,CTOI 212378056.01 | Found with our in-house single transit finder
+218430451,262.658351,-47.146882,2460112.3244,,5.2,7.786,ExoFOP CTOI,CTOI 218430451.01 | single transit event from the TSTPC working group
+219018744,224.066035,65.90344,2459441.395,,2.8,5.63,ExoFOP CTOI,CTOI 219018744.01 | Found with our in-house single transit finder; Sector 41
+219244541,65.273569,-49.0657,2459181.6206,,11.4,17.029,ExoFOP CTOI,CTOI 219244541.01 | single transit event from the TSTPC working group
+219466784,209.858415,74.151228,2458872.7,,9.5,1.0,ExoFOP CTOI,CTOI 219466784.01 / TOI 2007.01 | PHT candidate. Single transit event.
+219641816,175.262765,-18.135658,2459296.108,,4.4,3.6,ExoFOP CTOI,CTOI 219641816.01 | PHT candidate. Single transit event.
+219898294,263.464175,69.077415,2459406.91,,2.867,9.91,ExoFOP CTOI,CTOI 219898294.01 | Found with our in-house single transit finder; Sector 40
+222078568,245.404692,-44.165469,2458646.719,,3.672,4.36,ExoFOP CTOI,CTOI 222078568.01 | Found with our in-house single transit finder; Sector 12
+224279805,355.738475,-40.772227,2459105.228,,5.808,7.21,ExoFOP CTOI,CTOI 224279805.01 | Found with our in-house single transit finder; transit finder output attached under 'Files'
+228463329,357.889069,-17.868995,2458371.6318,,7.53,0.76508,ExoFOP CTOI,CTOI 228463329.01 | Found with our in-house single transit finder
+229055790,331.965824,-34.023835,2458337.87,,6.5,1.1,ExoFOP CTOI,CTOI 229055790.01 | PHT candidate. Single transit event.
+229076808,63.152503,-19.24324,2458459.4277,,5.07,2.15431,ExoFOP CTOI,CTOI 229076808.01 | Found with our in-house single transit finder
+229184365,195.914142,-26.408711,2460044.063,,2.7,3.0,ExoFOP CTOI,CTOI 229184365.01 | Single transit event from the XESP working group. Details at: http://xjltp.china-vo.org/xesp.html
+229556468,239.229858,19.79225,2458988.19,,8.2,1.1,ExoFOP CTOI,CTOI 229556468.01 | single transit (nominal period: 120 days)
+229556468,239.229858,19.79225,2459001.49,,6.0,1.1,ExoFOP CTOI,CTOI 229556468.02 | single transit (nominal period: 50 days)
+229608594,274.512058,74.466535,2458960.032,,6.9,3.4,ExoFOP CTOI,CTOI 229608594.01 / TOI 2298.01 | PHT candidate. Single transit event.
+230130556,251.680542,70.018712,2459645.138,,8.533,11.08,ExoFOP CTOI,CTOI 230130556.01 | Found with our in-house single transit finder; Sector 49
+231637303,317.987498,-59.454132,2459038.1313,,10.0,4.599,ExoFOP CTOI,CTOI 231637303.01 | single transit event from the TSTPC working group
+231682442,249.843207,-44.587476,2458647.2468,,4.8,12.53,ExoFOP CTOI,CTOI 231682442.01 | single transit event from the TSTPC working group
+231969683,95.302092,-43.156636,2459184.688,,2.533,10.83,ExoFOP CTOI,CTOI 231969683.01 | Found with our in-house single transit finder; Sector 32
+232643392,281.614288,54.277007,2460298.7551,,2.9,10.53,ExoFOP CTOI,CTOI 232643392.01 | single transit event from the TSTPC working group
+233056078,269.255527,60.798083,2459901.7241,,14.7,3.998,ExoFOP CTOI,CTOI 233056078.01 | single transit event from the TSTPC working group
+233190203,225.867566,68.551464,2458722.6689,,6.9,5.428,ExoFOP CTOI,CTOI 233190203.01 | single transit event from the TSTPC working group
+233194447,263.949937,66.758971,2458770.49,,24.0,0.5,ExoFOP CTOI,CTOI 233194447.01 / TOI 7399.01 | Planet Hunters TESS candidate. Single transit event.
+233267414,299.893729,54.455847,2459425.344,,14.6,4.89,ExoFOP CTOI,CTOI 233267414.01 | Found with our in-house single transit finder; Sector 41
+234442708,113.681285,11.757254,2460281.9672,,11.4,0.715,ExoFOP CTOI,CTOI 234442708.01 | single transit event from the TSTPC working group
+235052077,82.870886,-52.173381,2459052.3421,,6.0,3.08,ExoFOP CTOI,CTOI 235052077.01 | single transit event from the TSTPC working group
+235060821,83.59229,-51.631563,2458507.5,,14.0,0.4,ExoFOP CTOI,CTOI 235060821.01 | Possible single transit; no centroid movement; clear and not from backgroundt;
+235996401,304.100658,78.216726,2460399.2466,,4.4,6.316,ExoFOP CTOI,CTOI 235996401.01 | single transit event from the TSTPC working group
+236770234,274.088698,68.614858,2458890.99,,14.4,0.53,ExoFOP CTOI,CTOI 236770234.01 | Found with our in-house single transit finder; transit finder output attached under 'Files'
+237200979,292.798489,74.405061,2459886.0631,,4.4,16.563,ExoFOP CTOI,CTOI 237200979.01 | single transit event from the TSTPC working group
+237597612,103.374133,5.538219,2459222.0952,,1.93,6.05079,ExoFOP CTOI,CTOI 237597612.01 | Found with our in-house single transit finder
+238605434,132.564964,22.970452,2459528.995,,2.2,3.17,ExoFOP CTOI,CTOI 238605434.01 | Found with our in-house single transit finder; Sector 45
+239142212,112.605915,34.216731,2458846.301,,3.0,3.45,ExoFOP CTOI,CTOI 239142212.01 | Found with our in-house single transit finder; Sector 20
+239190192,113.844075,32.763069,2458863.457,,6.528,2.23,ExoFOP CTOI,CTOI 239190192.01 | Found with our in-house single transit finder; Sector 20
+239922003,93.72675,30.55163,2460270.0105,,3.9,4.716,ExoFOP CTOI,CTOI 239922003.01 | single transit event from the TSTPC working group
+240101705,100.79283,35.532114,2458850.652,,3.336,2.41,ExoFOP CTOI,CTOI 240101705.01 | Found with our in-house single transit finder; Sector 20
+242347787,338.837312,23.508684,2459841.232,,6.2,4.633,ExoFOP CTOI,"CTOI 242347787.01 | Mono-transit candidate found by UBC planet search, in prep."
+243417115,205.357514,-46.631425,2458614.49,,1.9,2.0,ExoFOP CTOI,CTOI 243417115.01 | PHT candidate. Single transit event.
+244247384,74.11585,-2.58614,2459179.714,,5.368,1.45,ExoFOP CTOI,CTOI 244247384.01 | Found with our in-house single transit finder; Sector 32
+245750473,40.744206,58.197831,2459907.1435,,5.2,2.124,ExoFOP CTOI,CTOI 245750473.01 | single transit event from the TSTPC working group
+246058802,268.111493,-41.084264,2460101.686519,,4.17,2.005,ExoFOP CTOI,CTOI 246058802.01 | ExoMAST. single transit event detected from the UAN working group
+246976997,36.023653,20.69297,2459482.722,,3.467,4.72,ExoFOP CTOI,CTOI 246976997.01 | Found with our in-house single transit finder; Sector 43
+247638719,86.597584,16.117618,2460263.415,,9.9,4.402,ExoFOP CTOI,CTOI 247638719.01 | single transit event from the TSTPC working group
+248620873,66.455884,-1.743561,2459189.6557,,7.3,4.343,ExoFOP CTOI,CTOI 248620873.01 | single transit event from the TSTPC working group
+248687282,68.018798,-1.300078,2459183.833,,3.067,5.96,ExoFOP CTOI,CTOI 248687282.01 | Found with our in-house single transit finder; Sector 32
+248957032,21.596498,-0.869385,2459491.317,,7.333,1.51,ExoFOP CTOI,CTOI 248957032.01 | Found with our in-house single transit finder; Sector 43
+248959076,21.857283,-1.861559,2458388.7248,,6.53,1.08784,ExoFOP CTOI,CTOI 248959076.01 | Found with our in-house single transit finder
+248960573,22.045816,-5.853475,2458404.8971,,13.67,2.45058,ExoFOP CTOI,CTOI 248960573.01 | Found with our in-house single transit finder
+250103631,355.075939,-2.614476,2459448.830762,,4.9,4.241,ExoFOP CTOI,CTOI 250103631.01 | ExoMAST. single transit event detected from the UAN working group
+250187388,64.842087,-0.150468,2459191.449,,4.467,1.97,ExoFOP CTOI,CTOI 250187388.01 | Found with our in-house single transit finder; Sector 32; W Shaped
+250492521,94.336037,-1.130038,2459223.4323,,4.07,0.81375,ExoFOP CTOI,CTOI 250492521.01 | Found with our in-house single transit finder
+250492521,94.336037,-1.130038,2459204.649,,8.8,1.16,ExoFOP CTOI,CTOI 250492521.02 | Found with our in-house single transit finder
+250595513,94.80157,-4.6376,2459220.715,,6.5,5.0,ExoFOP CTOI,CTOI 250595513.01 | Single transit event
+251083502,37.529563,-2.134949,2459161.8329,,2.8,22.665,ExoFOP CTOI,CTOI 251083502.01 | single transit event from the TSTPC working group
+252803603,166.370971,43.526585,2458895.585,,2.0,8.8,ExoFOP CTOI,"CTOI 252803603.02 | very significant single transit, no others in preceding 25 days."
+252908198,104.493123,52.55074,2458862.742,,1.8,2.41,ExoFOP CTOI,CTOI 252908198.01 | Found with our in-house single transit finder; Sector 20
+253040591,159.259329,42.130532,2458886.634,,9.864,2.78,ExoFOP CTOI,CTOI 253040591.01 | Found with our in-house single transit finder; transit finder output attached under 'Files'
+253553257,280.788387,-40.244501,2458679.433,,10.656,1.67,ExoFOP CTOI,CTOI 253553257.01 | Found with our in-house single transit finder; Sector 13
+253917513,284.012986,-38.111207,2460130.6218,,14.2,0.78,ExoFOP CTOI,CTOI 253917513.01 | PHT candidate. Single transit event.
+254158364,286.859724,-41.493215,2459056.7836,,9.5,0.921,ExoFOP CTOI,CTOI 254158364.01 | single transit event from the TSTPC working group
+255687874,98.681781,-50.671504,2459239.6398,,11.6,2.915,ExoFOP CTOI,CTOI 255687874.01 | single transit event from the TSTPC working group
+255989063,264.61215,-72.704751,2458667.225,,3.6,2.0,ExoFOP CTOI,CTOI 255989063.01 | Potential single transit event
+256160376,266.78983,-81.979244,2458642.6649,,7.3,5.05,ExoFOP CTOI,CTOI 256160376.01 | single transit event from the TSTPC working group
+256429408,325.003248,69.086612,2458962.16,,17.1,1.3,ExoFOP CTOI,CTOI 256429408.01 / TOI 6666.01 | PHT candidate. Single transit event.
+257217518,137.144425,14.630783,2460278.852,,6.3,7.183,ExoFOP CTOI,CTOI 257217518.01 | single transit event from the TSTPC working group
+257300241,128.62575,0.874178,2458510.4205,,6.2,13.241,ExoFOP CTOI,CTOI 257300241.01 | single transit event from the TSTPC working group
+257430997,12.746712,0.801117,2459495.529,,5.0,2.88,ExoFOP CTOI,CTOI 257430997.01 | Found with our in-house single transit finder; Sector 43
+257554718,46.325116,-22.002084,2458418.206,,3.4,11.397,ExoFOP CTOI,CTOI 257554718.01 | single transit event from the TSTPC working group
+257803459,16.838261,9.868715,2459494.251,,1.6,2.56,ExoFOP CTOI,CTOI 257803459.01 | Found with our in-house single transit finder; Sector 43
+258617228,355.086671,10.782519,2459467.0366206104,,6.284574628987884,3.6932888,ExoFOP CTOI,"CTOI 258617228.01 | High probability mono-transit with RAVEN, Lafarga+2026 https://ui.adsabs.harvard.edu/abs/2026MNRAS.548ag512L/"
+258799245,286.729574,69.378365,2459660.408,,6.133,2.16,ExoFOP CTOI,CTOI 258799245.01 | Found with our in-house single transit finder; Sector 49
+258918831,288.638423,69.443078,2459895.4609,,3.0,21.501,ExoFOP CTOI,CTOI 258918831.01 | single transit event from the TSTPC working group
+260132330,92.596976,-56.377745,2459077.5237,,6.0,3.849,ExoFOP CTOI,CTOI 260132330.01 | single transit event from the TSTPC working group
+260703820,328.028392,33.37241,2458730.6475,,5.1,3.073,ExoFOP CTOI,CTOI 260703820.01 | single transit event from the TSTPC working group
+260749385,345.9133,-67.783537,2460169.8523,,5.8,0.852,ExoFOP CTOI,CTOI 260749385.01 | single transit event from the TSTPC working group
+261155038,86.651632,-79.170165,2460171.841,,20.64,9.512,ExoFOP CTOI,"CTOI 261155038.01 | Single transit in 26 observed sectors - Sec68 - Tr.Duration >20 hours - Att: slightly v-shaped, astrometric binary star"
+262725099,349.810317,0.282207,2459463.541,,2.533,1.93,ExoFOP CTOI,CTOI 262725099.01 | Found with our in-house single transit finder; Sector 42
+263001560,12.232785,-78.841767,2460144.0825,,4.9,3.562,ExoFOP CTOI,CTOI 263001560.01 | single transit event from the TSTPC working group
+264333501,322.150323,83.069115,2459402.716,,2.333,4.28,ExoFOP CTOI,CTOI 264333501.01 | Found with our in-house single transit finder; Sector 40
+264544388,326.438392,79.613939,2458824.8,,15.0,0.5,ExoFOP CTOI,CTOI 264544388.01 / TOI 1893.01 | Planet Hunters TESS candidate. Single transit event.
+264766922,117.247667,-58.363904,2458538.6951,,2.7,6.3,ExoFOP CTOI,CTOI 264766922.01 | Planet Hunters TESS candidate. Single transit event.
+265135454,127.41913,5.913551,2459230.8619,,3.0,4.04512,ExoFOP CTOI,CTOI 265135454.01 | Found with our in-house single transit finder
+265340681,133.472187,5.712145,2459248.6711,,8.8,4.676,ExoFOP CTOI,CTOI 265340681.01 | single transit event from the TSTPC working group
+265453074,94.490656,0.784283,2458481.6177,,3.2,26.1831,ExoFOP CTOI,CTOI 265453074.01 | Found with our in-house single transit finder
+265527315,322.106066,-64.103075,2459057.4145,,9.7,17.87,ExoFOP CTOI,CTOI 265527315.01 | single transit event from the TSTPC working group
+266680498,28.210661,-19.507396,2459121.7296,,26.9,7.21,ExoFOP CTOI,CTOI 266680498.01 | single transit event from the TSTPC working group
+266813717,116.329614,5.191804,2459232.9175,,2.6,1.92884,ExoFOP CTOI,CTOI 266813717.01 | Found with our in-house single transit finder
+267034895,306.09493,52.995412,2458743.1717,,6.6,18.992,ExoFOP CTOI,CTOI 267034895.01 | single transit event from the TSTPC working group
+267539525,271.08508,16.71197,2459028.056,,4.1,3.265,ExoFOP CTOI,CTOI 267539525.01 | single transit event from the TSTPC working group
+267608606,114.467062,-50.630295,2458546.813,,5.7,2.0,ExoFOP CTOI,CTOI 267608606.01 | Planet Hunters TESS candidate. Single transit event.
+268534931,15.126364,-23.179558,2459139.101,,7.1,4.723,ExoFOP CTOI,CTOI 268534931.01 | PHT candidate. Single transit event.
+268751095,31.55855,-22.513466,2459139.361,,7.464,5.46,ExoFOP CTOI,CTOI 268751095.01 | Found with our in-house single transit finder; transit finder output attached under 'Files'
+269033446,299.742514,46.000151,2458713.905,,4.7,3.988,ExoFOP CTOI,CTOI 269033446.01 | single transit event from the TSTPC working group
+269527403,301.60159,-39.353177,2460130.4557,,4.2,1.9,ExoFOP CTOI,CTOI 269527403.01 | PHT single transit event. Note: low SNR.
+270260727,356.068501,-77.079549,2458328.8087,,2.3,6.635,ExoFOP CTOI,CTOI 270260727.01 | single transit event from the TSTPC working group
+270344835,31.676117,3.2206,2459168.1856,,20.9,3.282,ExoFOP CTOI,CTOI 270344835.01 | single transit event from the TSTPC working group
+270450687,264.290417,47.581733,2458965.91,,7.0,1.5,ExoFOP CTOI,CTOI 270450687.01 | Planet Hunters TESS candidate. Single transit event.
+270651953,137.000738,2.654222,2459246.8092,,5.47,1.62333,ExoFOP CTOI,CTOI 270651953.01 | Found with our in-house single transit finder
+271369421,117.322263,5.066147,2458507.2512,,3.93,16.56858,ExoFOP CTOI,CTOI 271369421.01 | Found with our in-house single transit finder
+274150793,53.83007,5.725132,2459165.52,,1.992,3.41,ExoFOP CTOI,CTOI 274150793.01 | Found with our in-house single transit finder; Sector 31
+275179540,143.423825,2.979728,2459274.1397,,2.87,24.86502,ExoFOP CTOI,CTOI 275179540.01 | Found with our in-house single transit finder
+275361674,11.942141,74.847537,2459883.5134,,4.9,0.707,ExoFOP CTOI,CTOI 275361674.01 | single transit event from the TSTPC working group
+276915898,309.511826,54.948254,2458759.457,,6.5,5.397,ExoFOP CTOI,CTOI 276915898.01 | single transit event from the TSTPC working group
+277802975,344.45958,-71.034265,2459081.9894,,5.4,1.185,ExoFOP CTOI,CTOI 277802975.01 | single transit event from the TSTPC working group
+278990954,102.010404,-58.137496,2458650.02,,10.4,1.5,ExoFOP CTOI,CTOI 278990954.01 | Planet Hunters TESS candidate. Single transit event.
+279401253,57.657228,-15.026225,2459151.042,,4.272,8.78,ExoFOP CTOI,CTOI 279401253.01 | Found with our in-house single transit finder; transit finder output attached under 'Files'
+280031353,297.416187,68.883354,2459398.736,,17.4,9.9,ExoFOP CTOI,CTOI 280031353.03 / TOI 2300.03 | Identified via PHT. Single transit event.
+283222856,328.228416,26.998639,2459827.6515,,9.26,9.697,ExoFOP CTOI,"CTOI 283222856.01 | Mono-transit candidate found by UBC planet search, in prep."
+283786459,134.806235,8.991739,2459560.776,,2.734,3.64,ExoFOP CTOI,CTOI 283786459.01 | Found with our in-house single transit finder; Sector 46
+284124227,108.47022,1.346974,2458502.3246,,4.8,20.122,ExoFOP CTOI,CTOI 284124227.01 | single transit event from the TSTPC working group
+284677262,67.301176,9.384589,2459188.734,,6.894,2.9,ExoFOP CTOI,CTOI 284677262.01 | Found with our in-house single transit finder; Sector 32
+285248964,78.276462,44.19471,2459932.7518,,10.97,1.293,ExoFOP CTOI,"CTOI 285248964.01 | Mono-transit candidate found by UBC planet search, in prep."
+286097964,138.273057,4.506802,2459544.105,,4.6,1.88,ExoFOP CTOI,CTOI 286097964.01 | Found with our in-house single transit finder; Sector 45
+286969201,268.767587,14.468296,2459018.742,,3.8,6.686,ExoFOP CTOI,CTOI 286969201.01 | single transit event from the TSTPC working group
+289624436,2.068109,-14.82454,2459093.72,,4.5,0.31,ExoFOP CTOI,CTOI 289624436.01 | single transit (nominal period: 20 days)
+289718679,159.445074,56.919591,2459633.276,,8.4,0.554,ExoFOP CTOI,CTOI 289718679.01 | PHT candidate. Single transit event.
+289949453,110.902655,79.132395,2460324.1173,,5.3,2.449,ExoFOP CTOI,CTOI 289949453.01 | single transit event from the TSTPC working group
+290596726,306.897285,-40.364594,2459044.251,,4.66,27.83,ExoFOP CTOI,CTOI 290596726.01 | Found with our in-house single transit finder; transit finder output attached under 'Files'
+290596728,306.895908,-40.363517,2459044.217,,6.0,3.07,ExoFOP CTOI,CTOI 290596728.01 | Found with our in-house single transit finder; transit finder output attached under 'Files'
+290686569,309.805748,25.614317,2459427.316,,5.267,5.56,ExoFOP CTOI,CTOI 290686569.01 | Found with our in-house single transit finder; Sector 41
+290948843,168.838687,10.943878,2460282.5536,,5.1,0.54,ExoFOP CTOI,CTOI 290948843.01 | single transit event from the TSTPC working group
+293649602,97.643814,-46.511124,2458511.2,,4.0,2.0,ExoFOP CTOI,CTOI 293649602.01 | PHT candidate. Single transit event.
+293845053,141.559871,-5.77327,2459259.6591,,7.13,2.53076,ExoFOP CTOI,CTOI 293845053.01 | Found with our in-house single transit finder
+293893405,77.793741,16.594315,2459184.343,,6.533,0.94,ExoFOP CTOI,CTOI 293893405.01 | Found with our in-house single transit finder; Sector 32
+293942033,77.916307,12.974353,2460249.347,,6.0,3.873,ExoFOP CTOI,CTOI 293942033.01 | single transit event from the TSTPC working group
+294216479,92.869467,15.597604,2459219.6426,,6.07,2.18779,ExoFOP CTOI,CTOI 294216479.01 | Found with our in-house single transit finder
+294501647,122.244908,13.561811,2459237.2552,,1.8,1.94519,ExoFOP CTOI,CTOI 294501647.01 | Found with our in-house single transit finder
+296859112,158.345851,-15.309344,2458548.5051,,8.93,10.68542,ExoFOP CTOI,CTOI 296859112.01 | Found with our in-house single transit finder
+298164596,219.306838,57.128725,2460421.3639,,9.6,4.359,ExoFOP CTOI,CTOI 298164596.01 | single transit event from the TSTPC working group
+299739645,102.269357,-21.273952,2458513.0134,,1.47,17.27798,ExoFOP CTOI,CTOI 299739645.01 | Found with our in-house single transit finder
+300202855,92.875291,-38.577388,2459193.0781,,5.3,7.204,ExoFOP CTOI,CTOI 300202855.01 | single transit event from the TSTPC working group
+301558096,54.707625,-5.461158,2459162.68,,6.792,1.41,ExoFOP CTOI,CTOI 301558096.01 | Found with our in-house single transit finder; Sector 31
+301940341,329.219482,-21.394989,2459081.977,,13.1,2.711,ExoFOP CTOI,CTOI 301940341.01 | single transit event from the TSTPC working group
+302207444,125.291358,29.748937,2460244.536,,6.7,4.329,ExoFOP CTOI,CTOI 302207444.01 | single transit event from the TSTPC working group
+302926645,94.769243,9.305105,2458474.3207,,1.27,3.17139,ExoFOP CTOI,CTOI 302926645.01 | Found with our in-house single transit finder
+303050301,351.278507,-28.748669,2458366.12,,8.0,3.0,ExoFOP CTOI,CTOI 303050301.01 | PHT candidate. Single transit event.
+308403559,120.399429,-60.270794,2459154.4078,,7.4,6.308,ExoFOP CTOI,CTOI 308403559.01 | single transit event from the TSTPC working group
+308466959,184.089837,-60.320188,2460064.1145,,7.0,2.988,ExoFOP CTOI,CTOI 308466959.01 | single transit event from the TSTPC working group
+311550369,344.027864,0.837332,2460213.6362,,7.7,5.335,ExoFOP CTOI,CTOI 311550369.01 | single transit event from the TSTPC working group
+312757036,13.784381,57.225273,2459886.8139,,9.0,17.975,ExoFOP CTOI,CTOI 312757036.01 | single transit event from the TSTPC working group
+313327244,314.275063,53.245234,2459848.3922,,14.05,11.28,ExoFOP CTOI,"CTOI 313327244.01 | Mono-transit candidate found by UBC planet search, in prep."
+316340057,280.374472,-38.017375,2458662.246,,2.76,2.07,ExoFOP CTOI,CTOI 316340057.01 | Found with our in-house single transit finder; Sector 13
+317107805,280.151254,27.135405,2460316.8292,,3.6,5.251,ExoFOP CTOI,CTOI 317107805.01 | single transit event from the TSTPC working group
+317843247,354.047831,73.918604,2459899.3432,,6.0,2.004,ExoFOP CTOI,CTOI 317843247.01 | single transit event from the TSTPC working group
+318188400,109.529371,-11.004021,2459212.6444,,1.6,4.09306,ExoFOP CTOI,CTOI 318188400.01 | Found with our in-house single transit finder
+318753114,40.157344,2.403511,2459152.641,,2.472,1.11,ExoFOP CTOI,CTOI 318753114.01 | Found with our in-house single transit finder; Sector 31
+318803484,40.795693,1.034241,2459161.3614,,8.7,1.8,ExoFOP CTOI,CTOI 318803484.01 | single transit event from the TSTPC working group
+318812447,41.036551,3.910232,2459147.13422,,4.8,4.2,ExoFOP CTOI,CTOI 318812447.01 / TOI 2634.01 | PHT candidate. Single transit event.
+320261550,295.259744,-54.451434,2458674.2475,,15.8,14.902,ExoFOP CTOI,CTOI 320261550.01 | single transit event from the TSTPC working group
+321080321,113.528149,3.205484,2459252.2505,,13.1,1.925,ExoFOP CTOI,CTOI 321080321.01 | single transit event from the TSTPC working group
+324609409,312.694044,-81.272398,2459378.419,,11.0,6.09,ExoFOP CTOI,CTOI 324609409.01 / TOI 6692.01 | PHT candidate. Single transit event.
+326053539,270.040592,5.542878,2460484.294,,15.8,1.147,ExoFOP CTOI,CTOI 326053539.01 | PHT candidate. Single transit event in S80. Long period
+328162246,39.851253,1.54224,2459165.252,,1.656,3.49,ExoFOP CTOI,CTOI 328162246.01 | Found with our in-house single transit finder; Sector 31
+329064084,211.474067,-62.253775,2459335.9133,,8.15,4.901,ExoFOP CTOI,CTOI 329064084.01 | ExoMAST. single transit event detected from the UAN working group
+331644554,330.55306,47.090352,2458757.03,,8.0,3.0,ExoFOP CTOI,CTOI 331644554.01 / TOI 6672.01 | Planet Hunters TESS candidate. Single transit event.
+331751821,34.179785,78.007832,2458998.8607,,5.7,3.549,ExoFOP CTOI,CTOI 331751821.01 | single transit event from the TSTPC working group
+333136751,11.721535,16.05052,2458778.821,,5.328,0.67,ExoFOP CTOI,CTOI 333136751.01 | Found with our in-house single transit finder; transit finder output attached under 'Files'
+333792947,120.182246,36.784866,2459605.441,,2.733,1.54,ExoFOP CTOI,CTOI 333792947.01 | Found with our in-house single transit finder; Sector 47
+336892053,17.970833,2.62601,2459495.867,,6.7,4.5,ExoFOP CTOI,"CTOI 336892053.01 | newCTOI, Single transit"
+337665591,274.343934,-37.039289,2460098.5657,,6.2,1.58,ExoFOP CTOI,CTOI 337665591.01 | PHT single transit. We note that the field is very crowded.
+339767079,111.08398,-55.014642,2459981.589,,4.5,1.255,ExoFOP CTOI,CTOI 339767079.01 | single transit event from the TSTPC working group
+341179881,313.661285,-64.159503,2460129.6479,,9.4,17.18,ExoFOP CTOI,CTOI 341179881.01 | single transit event from the TSTPC working group
+342004815,122.487012,-58.796533,2459286.573,,10.5,5.0,ExoFOP CTOI,"CTOI 342004815.01 | newCTOI,Single transit event"
+343870806,341.827177,56.464261,2459855.7218,,5.25,1.783,ExoFOP CTOI,"CTOI 343870806.01 | Mono-transit candidate found by UBC planet search, in prep."
+344143611,345.844587,8.024907,2459829.0868,,7.5,5.605,ExoFOP CTOI,CTOI 344143611.01 | single transit event from the TSTPC working group
+344713453,15.52749,2.473854,2459490.965,,3.133,6.35,ExoFOP CTOI,CTOI 344713453.01 | Found with our in-house single transit finder; Sector 43
+346477717,350.921829,38.059205,2459858.6412,,6.84,3.142,ExoFOP CTOI,"CTOI 346477717.01 | Mono-transit candidate found by UBC planet search, in prep."
+348952772,61.797708,29.747866,2460238.956,,5.6,5.794,ExoFOP CTOI,CTOI 348952772.01 | single transit event from the TSTPC working group
+349096525,108.008266,-63.190076,2459260.81,,0.6,0.2302,ExoFOP CTOI,CTOI 349096525.01 | Found with our in-house single transit finder
+349793830,143.455091,24.262646,2458874.769,,5.592,0.7,ExoFOP CTOI,CTOI 349793830.01 | Found with our in-house single transit finder; transit finder output attached under 'Files'
+350274116,356.749815,-64.8165,2458343.8004,,5.07,1.52286,ExoFOP CTOI,CTOI 350274116.01 | Found with our in-house single transit finder
+350517548,177.620052,7.551014,2459569.972,,5.867,7.47,ExoFOP CTOI,CTOI 350517548.01 | Found with our in-house single transit finder; Sector 46
+354032501,168.717849,51.141081,2460340.542488,,2.61,6.341,ExoFOP CTOI,CTOI 354032501.01 | ExoMAST. single transit event detected from the UAN working group
+355095316,314.611657,-37.980629,2459037.018013,,1.15,4.766,ExoFOP CTOI,CTOI 355095316.01 | ExoMAST single transit event from the UAN working group
+355881602,138.146731,-53.531653,2459302.925,,4.2,7.87,ExoFOP CTOI,CTOI 355881602.01 | PHT candidate. Single transit event.
+356199125,266.914469,53.332423,2459888.6396,,4.4,3.254,ExoFOP CTOI,CTOI 356199125.01 | single transit event from the TSTPC working group
+356240333,267.606871,50.187595,2459029.586,,9.744,0.42,ExoFOP CTOI,CTOI 356240333.01 | Found with our in-house single transit finder; transit finder output attached under 'Files'
+356700488,254.455649,68.699581,2458756.65,,9.0,0.4,ExoFOP CTOI,CTOI 356700488.01 / TOI 2098.01 | Planet Hunters TESS candidate. Single transit event.
+356868485,275.82326,69.863323,2459441.776,,9.0,9.19,ExoFOP CTOI,CTOI 356868485.01 | Found with our in-house single transit finder; Sector 41
+357033670,274.099459,55.55383,2458783.9752,,7.8,13.57,ExoFOP CTOI,CTOI 357033670.01 | single transit event from the TSTPC working group
+357098189,274.733588,54.096303,2460319.6562,,5.1,3.446,ExoFOP CTOI,CTOI 357098189.01 | single transit event from the TSTPC working group
+357786383,328.283986,44.801331,2458760.1759,,5.4,6.845,ExoFOP CTOI,CTOI 357786383.01 | single transit event from the TSTPC working group
+358658763,149.256912,16.388123,2459536.931,,2.467,3.52,ExoFOP CTOI,CTOI 358658763.01 | Found with our in-house single transit finder; Sector 45
+359683436,195.641229,-43.960049,2458608.9573,,8.8,1.4434,ExoFOP CTOI,CTOI 359683436.01 | Found with our in-house single transit finder
+359819459,141.220259,-61.145711,2458558.0,,6.24,0.7,ExoFOP CTOI,CTOI 359819459.01 | Possible single transit event; data can easily mask other transits
+361983224,120.32326,34.635312,2458863.427,,1.944,5.11,ExoFOP CTOI,CTOI 361983224.01 | Found with our in-house single transit finder; Sector 20
+362104293,268.208299,68.455122,2459701.259,,1.467,1.515,ExoFOP CTOI,CTOI 362104293.01 | Found with our in-house single transit finder; Sector 51; v-shaped
+365250897,43.898932,5.853722,2459146.245,,3.264,1.76,ExoFOP CTOI,CTOI 365250897.01 | Found with our in-house single transit finder; Sector 31
+365463946,64.783973,9.747266,2459195.462,,6.933,4.09,ExoFOP CTOI,CTOI 365463946.01 | Found with our in-house single transit finder; Sector 32
+367914364,355.410722,75.86293,2460470.0456,,9.1,1.992,ExoFOP CTOI,CTOI 367914364.01 | single transit event from the TSTPC working group
+369476686,15.575683,10.23194,2459462.362,,2.867,2.38,ExoFOP CTOI,CTOI 369476686.01 | Found with our in-house single transit finder; Sector 42
+369770419,145.328462,-88.315277,2460128.0322,,1.9,5.465,ExoFOP CTOI,CTOI 369770419.01 | single transit event from the TSTPC working group
+369779127,147.459326,-85.545248,2458643.95,,6.1,1.25,ExoFOP CTOI,CTOI 369779127.01 | Planet Hunters TESS candidate. Single transit event.
+371596256,147.896399,-67.118368,2458590.6684,,4.9,5.296,ExoFOP CTOI,CTOI 371596256.01 | single transit event from the TSTPC working group
+371958425,327.324032,58.161077,2459842.1114,,5.4,2.675,ExoFOP CTOI,CTOI 371958425.01 | single transit event from the TSTPC working group
+373026096,66.830038,9.226075,2459190.843,,4.067,1.44,ExoFOP CTOI,CTOI 373026096.01 | Found with our in-house single transit finder; Sector 32
+374268399,159.082289,1.230207,2459276.873,,7.0,2.5,ExoFOP CTOI,"CTOI 374268399.01 | newCTOI,Single transit event"
+374314492,160.261874,1.042988,2460266.16,,4.6,13.236,ExoFOP CTOI,CTOI 374314492.01 | single transit event from the TSTPC working group
+376457352,8.302303,7.571506,2459479.652,,1.933,3.09,ExoFOP CTOI,CTOI 376457352.01 | Found with our in-house single transit finder; Sector 43
+376537276,189.105097,24.237486,2459656.146,,8.1,6.4,ExoFOP CTOI,CTOI 376537276.01 | PHT candidate. Single transit event. We caution that high RUWE parameter suggests it could be a stellar companion.
+377020459,29.727263,7.665393,2459496.677,,4.467,2.3,ExoFOP CTOI,CTOI 377020459.01 | Found with our in-house single transit finder; Sector 43
+381459932,37.635107,25.234703,2459885.0298,,8.0,1.231,ExoFOP CTOI,CTOI 381459932.01 | single transit event from the TSTPC working group
+382513740,117.587969,-61.240323,2459063.3216,,7.0,3.618,ExoFOP CTOI,CTOI 382513740.01 | single transit event from the TSTPC working group
+384882500,16.401137,16.886343,2459464.843,,6.067,7.96,ExoFOP CTOI,CTOI 384882500.01 | Found with our in-house single transit finder; Sector 42
+386140797,111.675455,-13.203808,2459232.2264,,4.8,0.014,ExoFOP CTOI,CTOI 386140797.01 | single transit event from the TSTPC working group
+386484325,105.280947,13.947105,2459207.1134,,2.27,6.98871,ExoFOP CTOI,CTOI 386484325.01 | Found with our in-house single transit finder
+387541380,44.031459,7.922355,2459168.195,,4.92,0.93,ExoFOP CTOI,CTOI 387541380.01 | Found with our in-house single transit finder; Sector 31
+387610076,44.95511,9.649778,2459151.402,,2.208,2.42,ExoFOP CTOI,CTOI 387610076.01 | Found with our in-house single transit finder; Sector 31
+387679084,313.708968,71.118006,2459920.8327,,12.7,1.289,ExoFOP CTOI,CTOI 387679084.01 | single transit event from the TSTPC working group
+388134787,318.236934,67.296633,2458811.05,,8.7,0.5,ExoFOP CTOI,CTOI 388134787.01 | Planet Hunters TESS candidate. Single transit event.
+388803989,172.500745,7.104374,2459574.316,,4.6,2.42,ExoFOP CTOI,CTOI 388803989.01 | Found with our in-house single transit finder; Sector 46
+389041242,142.021414,5.818987,2459561.165,,8.401,0.99,ExoFOP CTOI,CTOI 389041242.01 | Found with our in-house single transit finder; Sector 46
+389724536,329.360553,-43.520121,2459075.7079,,7.9,3.195,ExoFOP CTOI,CTOI 389724536.01 | single transit event from the TSTPC working group
+389968073,277.29249,55.31358,2459886.1786,,2.7,13.175,ExoFOP CTOI,CTOI 389968073.01 | single transit event from the TSTPC working group
+393546540,161.156925,6.333475,2460284.71387,,7.3,0.99,ExoFOP CTOI,CTOI 393546540.03 / TOI 5696.03 | PHT target. Additional single transit that has a different transit duration to the single transit in Sector 46.
+393565707,162.366635,10.283474,2459545.913,,5.734,12.07,ExoFOP CTOI,CTOI 393565707.01 | Found with our in-house single transit finder; Sector 45
+393944148,207.872565,45.034423,2460376.8997,,2.9,8.38,ExoFOP CTOI,CTOI 393944148.01 | single transit event from the TSTPC working group
+396935226,63.45156,2.273045,2459193.977,,2.667,2.6,ExoFOP CTOI,CTOI 396935226.01 | Found with our in-house single transit finder; Sector 32
+397483270,181.541384,9.722464,2459642.506,,7.134,1.1,ExoFOP CTOI,CTOI 397483270.01 | Found with our in-house single transit finder; Sector 49
+397487633,182.036566,11.734143,2459661.752,,5.333,2.0,ExoFOP CTOI,CTOI 397487633.01 | Found with our in-house single transit finder; Sector 49
+397678193,338.16738,35.446345,2458754.6747,,6.4,5.082,ExoFOP CTOI,CTOI 397678193.01 | single transit event from the TSTPC working group
+399784500,73.945861,7.389446,2459198.931,,2.933,1.94,ExoFOP CTOI,CTOI 399784500.01 | Found with our in-house single transit finder; Sector 32
+400048856,19.153169,30.3334,2458786.1219,,4.2,5.897,ExoFOP CTOI,CTOI 400048856.01 | single transit event from the TSTPC working group
+401913803,218.351557,-75.978797,2460114.5386,,3.5,1.036,ExoFOP CTOI,CTOI 401913803.01 | single transit event from the TSTPC working group
+403113935,303.665443,66.133573,2459891.8453,,9.9,2.483,ExoFOP CTOI,CTOI 403113935.01 | single transit event from the TSTPC working group
+403139386,73.679258,49.419329,2459912.349,,3.4,4.5,ExoFOP CTOI,CTOI 403139386.01 | Single transit event from the XESP working group. Details at: http://xjltp.china-vo.org/xesp.html
+404346622,320.461632,-73.855516,2460128.032,,11.1,0.402,ExoFOP CTOI,CTOI 404346622.01 | single transit event from the TSTPC working group
+406115330,286.716154,-53.693209,2460143.388,,6.8,3.534,ExoFOP CTOI,CTOI 406115330.01 | single transit event from the TSTPC working group
+407663579,83.077065,-76.3738,2459260.7752,,10.33,2.77206,ExoFOP CTOI,CTOI 407663579.01 | Found with our in-house single transit finder
+408254149,17.707411,14.790719,2459468.389,,6.0,1.02,ExoFOP CTOI,CTOI 408254149.01 | Found with our in-house single transit finder; Sector 42
+408337304,355.87097,10.175784,2459837.6766,,9.3,6.887,ExoFOP CTOI,CTOI 408337304.01 | single transit event from the TSTPC working group
+408412817,357.643583,9.239031,2459836.5028,,11.7,5.579,ExoFOP CTOI,CTOI 408412817.01 | single transit event from the TSTPC working group
+409473377,110.105345,-16.688856,2458508.3335,,10.53,19.10373,ExoFOP CTOI,CTOI 409473377.01 | Found with our in-house single transit finder
+409696823,314.426225,-58.508466,2460142.3725,,2.7,10.749,ExoFOP CTOI,CTOI 409696823.01 | single transit event from the TSTPC working group
+409697956,332.602336,-57.834665,2459081.3986,,6.2,3.46,ExoFOP CTOI,CTOI 409697956.01 | single transit event from the TSTPC working group
+410320609,150.105584,-18.792577,2460008.3941,,3.2,8.686,ExoFOP CTOI,CTOI 410320609.01 | single transit event from the TSTPC working group
+411340162,337.106746,21.713864,2459843.9061,,4.0,8.862,ExoFOP CTOI,CTOI 411340162.01 | single transit event from the TSTPC working group
+411528853,6.596412,18.319178,2459862.3627,,5.1,11.705,ExoFOP CTOI,CTOI 411528853.01 | single transit event from the TSTPC working group
+412119488,329.323645,61.29525,2459860.347,,3.9,11.115,ExoFOP CTOI,CTOI 412119488.01 | single transit event from the TSTPC working group
+412200591,80.37461,13.351806,2459182.374,,11.534,0.32,ExoFOP CTOI,CTOI 412200591.01 | Found with our in-house single transit finder; Sector 32
+418036300,225.823801,14.13703,2459715.069,,4.6,1.5,ExoFOP CTOI,CTOI 418036300.01 | PHT candidate. Single transit event.
+420031102,35.55302,3.147946,2459162.263,,5.328,2.07,ExoFOP CTOI,CTOI 420031102.01 | Found with our in-house single transit finder; Sector 31
+421331604,289.136767,54.111609,2458757.282,,6.0,8.075,ExoFOP CTOI,CTOI 421331604.01 | single transit event from the TSTPC working group
+421472503,219.438751,-67.933219,2459614.08,,5.5,0.3,ExoFOP CTOI,CTOI 421472503.01 | single transit (nominal period: 15 days)
+422082582,342.489697,5.948163,2459463.292,,3.7,1.69,ExoFOP CTOI,CTOI 422082582.01 | PHT candidate. Single transit event.
+422484720,351.365319,2.516217,2459465.009,,5.133,1.61,ExoFOP CTOI,CTOI 422484720.01 | Found with our in-house single transit finder; Sector 42
+424697634,294.115242,58.178671,2459876.2174,,9.3,0.809,ExoFOP CTOI,CTOI 424697634.01 | single transit event from the TSTPC working group
+424730711,255.158868,64.152281,2458694.891,,15.336,0.72,ExoFOP CTOI,CTOI 424730711.01 | Found with our in-house single transit finder; transit finder output attached under 'Files'
+425585592,206.239107,-30.417542,2458618.405,,3.73,1.74676,ExoFOP CTOI,CTOI 425585592.01 | Found with our in-house single transit finder
+427344083,344.15064,70.681074,2458961.897,,2.9,12.0,ExoFOP CTOI,CTOI 427344083.01 | PHT candidate. Single transit event. Likely grazing.
+427459423,84.184968,-0.30202,2459192.126,,19.2,1.1,ExoFOP CTOI,CTOI 427459423.01 | Found with our in-house single transit finder; Sector 32
+430746529,333.647801,48.8206,2459826.2055,,16.0,3.812,ExoFOP CTOI,CTOI 430746529.01 | single transit event from the TSTPC working group
+431945694,120.450307,-22.512565,2459966.945,,9.5,14.0,ExoFOP CTOI,CTOI 431945694.01 | Found with our in-house single transit finder;Sector 61
+434095530,334.585978,-15.199099,2459466.3683629287,,5.791387582866638,6.66705332,ExoFOP CTOI,"CTOI 434095530.01 | High probability mono-transit with RAVEN, Lafarga+2026 https://ui.adsabs.harvard.edu/abs/2026MNRAS.548ag512L/"
+434105091,354.37196,-12.815962,2458364.9639,,4.2,25.24249,ExoFOP CTOI,CTOI 434105091.01 | Found with our in-house single transit finder
+434217306,10.544328,18.160689,2459491.047,,5.5,3.5,ExoFOP CTOI,"CTOI 434217306.01 | newCTOI, Single transit"
+434307868,93.50995,15.159802,2459225.0591,,2.67,8.78202,ExoFOP CTOI,CTOI 434307868.01 | Found with our in-house single transit finder
+435842142,343.238851,21.994233,2459829.0682,,7.1,13.325,ExoFOP CTOI,CTOI 435842142.01 | single transit event from the TSTPC working group
+435904852,64.565648,12.421593,2459507.768,,4.4,1.97,ExoFOP CTOI,CTOI 435904852.01 | Found with our in-house single transit finder; Sector 44
+436663419,73.027628,16.030399,2459176.691,,2.733,7.69,ExoFOP CTOI,"CTOI 436663419.01 | Found with our in-house single transit finder; Sector 32; also sec 5 available, no transit visible there"
+436774928,346.027716,25.983596,2459844.1307,,4.9,8.007,ExoFOP CTOI,CTOI 436774928.01 | single transit event from the TSTPC working group
+437234869,165.073608,-22.533522,2458562.0064,,5.33,3.01903,ExoFOP CTOI,CTOI 437234869.01 | Found with our in-house single transit finder
+437935628,94.380647,14.542182,2459205.5663,,3.33,0.62486,ExoFOP CTOI,CTOI 437935628.01 | Found with our in-house single transit finder
+438225366,96.499419,14.890258,2459221.511,,7.0,0.662,ExoFOP CTOI,CTOI 438225366.01 | Single transit eventI
+439406850,18.703706,-16.23377,2459125.334,,17.472,0.91,ExoFOP CTOI,CTOI 439406850.01 | Found with our in-house single transit finder; transit finder output attached under 'Files'
+439468243,20.68438,-21.426279,2459131.7151,,8.5,1.722,ExoFOP CTOI,CTOI 439468243.01 | single transit event from the TSTPC working group
+440826588,109.473844,16.94372,2460280.411,,4.9,4.666,ExoFOP CTOI,CTOI 440826588.01 | single transit event from the TSTPC working group
+441017467,323.76904,-21.509192,2458343.8015,,6.0,1.34223,ExoFOP CTOI,CTOI 441017467.01 | Found with our in-house single transit finder
+441056242,359.524418,-17.394598,2458376.1096,,12.6,0.73814,ExoFOP CTOI,CTOI 441056242.01 | Found with our in-house single transit finder
+441119027,324.699792,-24.134527,2459067.9161,,12.1,2.42,ExoFOP CTOI,CTOI 441119027.01 | single transit event from the TSTPC working group
+441131943,40.068455,-14.022824,2459146.109,,6.0,2.39,ExoFOP CTOI,CTOI 441131943.01 | Found with our in-house single transit finder; Sector 31
+441199415,335.676959,-28.687358,2458344.4429,,3.8,2.34066,ExoFOP CTOI,CTOI 441199415.01 | Found with our in-house single transit finder
+441297232,308.019056,-33.257058,2460147.654,,3.4,14.761,ExoFOP CTOI,CTOI 441297232.01 | single transit event from the TSTPC working group
+441705792,215.683164,48.120734,2459684.598,,12.7,4.2,ExoFOP CTOI,CTOI 441705792.01 | Planet Hunters TESS candidate. Single transit event.
+443616612,169.117028,-3.975441,2459533.349,,11.201,28.31,ExoFOP CTOI,CTOI 443616612.01 / TOI 5523.01 | Found with our in-house single transit finder; Sector 45. Single transit of a possible additional jupiterlike planet.
+443666343,186.816884,-29.832996,2460056.69335,,8.0,6.9,ExoFOP CTOI,CTOI 443666343.02 / TOI 3500.02 | Planet Hunters TESS single transit event.
+443994883,131.094215,8.07641,2459519.671,,6.534,3.95,ExoFOP CTOI,CTOI 443994883.01 | Found with our in-house single transit finder; Sector 44
+444041825,134.978727,9.639227,2459239.6621,,4.2,2.54264,ExoFOP CTOI,CTOI 444041825.01 | Found with our in-house single transit finder
+445260697,100.864012,-14.734147,2458483.3349,,5.6,8.238,ExoFOP CTOI,CTOI 445260697.01 | single transit event from the TSTPC working group
+446044800,71.46456,31.833758,2459492.462,,8.4,5.0,ExoFOP CTOI,"CTOI 446044800.01 | newCTOI, Single transit"
+448471716,165.717434,-35.303911,2460022.361,,6.4,7.753,ExoFOP CTOI,CTOI 448471716.01 | single transit event from the TSTPC working group
+451134562,187.752786,-61.324214,2460063.7651,,1.8,2.491,ExoFOP CTOI,CTOI 451134562.01 | single transit event from the TSTPC working group
+452783043,68.340785,0.389746,2459179.4216,,6.8,24.369,ExoFOP CTOI,CTOI 452783043.01 | single transit event from the TSTPC working group
+452920657,8.334322,59.109923,2458810.57,,4.5,20.0,ExoFOP CTOI,CTOI 452920657.01 / TOI 6674.01 | PHT candidate. Single transit event.
+454142943,64.950719,3.725668,2459191.088,,7.6,1.91,ExoFOP CTOI,CTOI 454142943.01 | Found with our in-house single transit finder; Sector 32
+456302722,117.455659,68.212552,2459605.066,,5.7,0.76,ExoFOP CTOI,CTOI 456302722.01 | PHT single transit. Note: possible double star system.
+456769317,113.001354,-17.907778,2459243.9515,,4.9,11.351,ExoFOP CTOI,CTOI 456769317.01 | single transit event from the TSTPC working group
+457351794,206.043559,-56.776775,2460088.3783,,11.8,7.0,ExoFOP CTOI,CTOI 457351794.01 | Single transit. Note that the field is very crowded.
+458382304,120.479656,26.3811,2459562.711,,4.6,1.74,ExoFOP CTOI,CTOI 458382304.01 | Found with our in-house single transit finder; Sector 46
+458419988,170.674372,53.61385,2459619.956,,1.8,12.56,ExoFOP CTOI,CTOI 458419988.01 | v-shape; found with our in-house single transit finder; Sector 48
+458451774,193.823807,44.52348,2458917.19,,2.5,6.0,ExoFOP CTOI,CTOI 458451774.01 | Planet Hunters TESS candidate. Single transit event.
+458645327,125.323768,10.994154,2459236.2482,,2.2,4.69475,ExoFOP CTOI,CTOI 458645327.01 | Found with our in-house single transit finder
+458647366,125.329338,6.825608,2459245.1884,,2.33,1.29799,ExoFOP CTOI,CTOI 458647366.01 | Found with our in-house single transit finder
+467785319,62.746363,34.158045,2458824.725,,4.608,2.39,ExoFOP CTOI,CTOI 467785319.01 | Found with our in-house single transit finder; transit finder output attached under 'Files'
+468888472,56.762338,11.691493,2458442.3945,,7.93,3.70889,ExoFOP CTOI,CTOI 468888472.01 | Found with our in-house single transit finder
+468910725,62.741009,11.44133,2458456.5305,,5.47,1.68232,ExoFOP CTOI,CTOI 468910725.01 | Found with our in-house single transit finder
+468914031,118.23279,7.633569,2459984.1821,,4.8,4.109,ExoFOP CTOI,CTOI 468914031.01 | single transit event from the TSTPC working group
+468963200,107.674517,11.840809,2459207.149,,2.4,4.96,ExoFOP CTOI,CTOI 468963200.01 | Found with our in-house single transit finder
+470981906,111.328003,52.372156,2459588.907,,2.2,1.45,ExoFOP CTOI,CTOI 470981906.01 | Found with our in-house single transit finder; Sector 47
+814205011,137.0352,-52.148757,2459265.4742,,4.33,4.26368,ExoFOP CTOI,CTOI 814205011.01 | Found with our in-house single transit finder

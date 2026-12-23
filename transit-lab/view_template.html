@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gaia DR4 · 重复凌星实验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#17354b;background:#f3f6f8;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#0c2c44;color:white;border-bottom:4px solid #23b4a1;padding:19px 4%;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}h1,h2,h3,p{margin:0}header h1{font-size:24px;letter-spacing:.4px}header b{font-weight:500;font-size:13px;color:#a6d6e3}
+main{display:grid;grid-template-columns:315px minmax(0,1fr);gap:18px;max-width:1480px;margin:18px auto;padding:0 2.4%}aside,section{background:white;border:1px solid #d6e1e8;border-radius:10px;overflow:hidden}
+section{padding:20px;margin-bottom:14px}aside{align-self:start;position:sticky;top:9px}input,button,select{font:inherit;font-size:14px;color:inherit;background:white;border:1px solid #b9cbd7;border-radius:6px;padding:8px;max-width:100%}select{height:40px;line-height:32px;padding:2px 24px 2px 8px;font-family:"Noto Sans CJK SC",sans-serif;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#21485a 50%),linear-gradient(135deg,#21485a 50%,transparent 50%);background-position:calc(100% - 13px) 17px,calc(100% - 8px) 17px;background-size:5px 5px;background-repeat:no-repeat}button,select,summary{cursor:pointer}button:hover,button:focus{background:#e5f5f4}input:focus,select:focus{outline:2px solid #18a698}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:15px}.wide{grid-column:1/-1}#list{height:calc(100vh - 351px);min-height:245px;overflow:auto}#list button{border:0;border-radius:0;border-top:1px solid #e5edf2;padding:10px 15px;display:block;width:100%;text-align:left}#list button.on{background:#e3f5f1;box-shadow:inset 4px 0 #00877c}#list button small{display:block}small,.sub{color:#506a7c;font-size:13px}h2{font-size:25px;line-height:1.3}h3{font-size:17px}strong{color:#006e68}.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.row.sep{justify-content:space-between}a{color:#007871}#nums{display:grid;grid-template-columns:repeat(4,1fr);background:#f1f6f8;padding:12px;border-radius:7px;margin:15px 0;gap:8px}#nums b{display:block;font-size:19px}#explain{background:#eef7f6;border-left:3px solid #00877c;padding:8px 12px;font-size:14px;margin:13px 0 0}.alert{color:#98430b}
+.chart{width:100%;display:block;margin-top:8px;touch-action:pan-y;cursor:crosshair}#tip{min-height:26px;color:#006e68;font-size:13px}#trial{margin-top:10px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}#trial label{font-size:13px}#trial input{width:135px}#trial input#n{width:72px}
+#obs{overflow:auto;max-height:225px}table{font-size:13px;white-space:nowrap;width:100%;border-collapse:collapse;text-align:right}th,td{padding:7px 9px;border-bottom:1px solid #dfe9ee}th{background:#eaf2f5}td:first-child,th:first-child{text-align:left}
+.tag{background:#e6f4f0;color:#006b65;border-radius:5px;padding:3px 7px;font-size:13px}.teal{color:#007970}.orange{color:#be521b}
+details{font-size:14px}details p{margin:9px 0}summary{font-weight:600}#caution{font-size:13px;color:#965015}#sum{padding:10px 0;font-weight:600}
+@media(max-width:850px){main{display:block;margin:10px auto}aside{position:static;margin-bottom:12px}#list{min-height:0;height:138px}section{padding:14px}#nums{grid-template-columns:repeat(2,1fr)}header h1{font-size:20px}h2{font-size:22px}.controls{padding:10px}}
+
+header{padding-block:15px;gap:8px 22px}
+header nav{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;font-weight:550;font-size:14px}
+header nav a{color:#e1f8ff;text-underline-offset:4px;text-decoration-color:#6b98a9;padding:5px 0}
+header nav a:hover,header nav a:focus-visible{color:#7ef1d4;text-decoration-color:currentColor}
+header nav a[hidden]{display:none}header nav a#lang{border:1px solid #65cdbc;border-radius:6px;text-decoration:none;padding:4px 11px;color:#b4ffed}
+header b{display:block;padding-top:3px}
+@media(max-width:510px){header nav{font-size:13px;gap:4px 12px}}
+</style>
+<header><div><h1>Gaia DR4 · 重复凌星实验</h1><b>TESS &nbsp; / &nbsp; Kepler &nbsp; · &nbsp; 2026.12.23</b></div>
+<nav aria-label="实验资料"><a id="lang" href="Gaia_Transit_Explorer_EN.html" hreflang="en">English</a>
+<a href="Gaia_Transit_Guide_CN.pdf" target="_blank" rel="noopener">指南 PDF</a>
+<a href="Gaia_Transit_Student_Catalog.csv" download>星表 CSV</a>
+<a href="https://github.com/phillippro/Gaia-DR4/tree/main/transit-lab" target="_blank" rel="noopener">代码与数据</a><a id="offline" hidden href="download.html" target="_blank" rel="noopener">离线包</a></nav></header>
+<main><aside><div class="controls">
+<select id="pool" class="wide" aria-label="分组"><option value="top">第一轮练习</option><option value="search">全部主样本</option><option value="control">对照与后续已知事件</option><option value="review">待复核</option><option value="veto">原稿剔除样本</option><option value="">全部记录</option></select>
+<select id="mission" aria-label="任务"><option value="">两个任务</option><option>TESS</option><option>Kepler</option></select>
+<select id="kind" aria-label="事件类型"><option value="">单次及双次</option><option value="mono">单次</option><option value="duo">双次</option></select>
+<input class="wide" id="q" placeholder="全库查找 TIC、KIC、TOI、Gaia ID" aria-label="全库查找">
+<div class="wide row sep"><small id="count"></small><button id="reset">重置</button></div></div>
+<div id="list"></div></aside>
+<div style="min-width:0" id="content">
+<section><div class="row sep"><h2 id="name"></h2><div id="badge" class="tag"></div></div><div class="sub" id="source"></div>
+<div id="nums"></div><div id="anchors"></div><div id="caution"></div><p id="explain"></p></section>
+<section><div class="row sep"><h3>Gaia G 波段光变</h3><small><span class="teal">● 质控通过</span> &nbsp; <span class="orange">● 试探窗口内</span></small></div>
+<canvas class="chart" id="plot" aria-label="G 波段相对变暗，向下为变暗"></canvas><div id="tip"></div>
+<div id="trial">
+<select id="alias" aria-label="候选周期"></select>
+<label>周期数 <input id="n" type="number" min="1" step="1" value="1"></label>
+<label>试探周期 / 天 <input id="period" type="number" min=".01" step="any"></label>
+<button id="clear">清除试探</button></div>
+<div id="sum"></div><div id="obs"></div>
+<p class="sub" style="margin-top:8px">时间均为完整 BJD。变暗为正，图中向下。表中 G 误差使用修正误差与稳健散度的较大值。BP、RP 仅显示通过单独质控的同次测光。</p>
+</section>
+<section><details open><summary>如何判断一次重复事件</summary>
+<p>双次信号从两次中心时刻差的整数分频开始。下拉框显示独立于已知事件的 Gaia 采样数，标注“短于下限”或“另有窗口”的选项需要回到原光变核对。手动周期若不能解释第二个时刻，不能直接当作周期解。</p>
+<p>单次信号可点选一个 Gaia 低点，再改变周期数。选中的低点已参与定义周期，不能重复用来验证。检查是否还存在其他轨道周次的低点，以及预期凌星窗口内的正常亮度记录。</p>
+<p>先检查同次 BP/RP、各 CCD 标志和近邻，再复查 TESS 或 Kepler 的可观测空窗。统计时按轨道周次计数。没有覆盖时不能排除该周期，出现重复变暗也可能是食双星。表中试探暂用固定中心和时长，未传播星历误差。</p>
+<p>如果需要参考例，清空筛选并搜索 TOI-1895 或 KIC 7204722。ZIP 内的 Python 脚本支持保留多个周期别名、整块置换与注入测试。</p>
+</details></section>
+</div></main>
+<script>
+const [data,vis,aliases,toplist]=/*PAYLOAD*/;
+const $=x=>document.getElementById(x),txt=(x,v)=>$(x).textContent=v,fmt=(x,k=2)=>x==null?'—':Number(x).toFixed(k);
+let idx=-1,rows=[],trialP=0,points=[],picked=null,allids=[];
+const statusName={search:'主样本',control:'对照',review:'待复核',veto:'已剔除'};
+function filter(){
+ let word=$('q').value.trim().toLowerCase().replaceAll(' ','');
+ allids=data.map((r,k)=>k).filter(k=>{let r=data[k];return word?[r.signal,r.gaia_dr4,r.other_id,r.reason].join(' ').toLowerCase().replaceAll(' ','').includes(word): (!$('pool').value||($('pool').value==='top'?toplist.includes(r.signal):r.pool===$('pool').value))&&(!$('mission').value||$('mission').value===r.mission)&&(!$('kind').value||$('kind').value===r.kind)});
+ txt('count',allids.length+' 条信号'+(word?' · 全库搜索':''));$('list').replaceChildren();$('content').hidden=!allids.length;
+ for(let k of allids){let r=data[k],b=document.createElement('button'),t=document.createElement('b'),s=document.createElement('small');b.id='b'+k;t.textContent=r.host+(r.host_signals>1?' · '+r.signal.slice(-2):'');s.textContent=(r.kind==='duo'?'双次':'单次')+'  ·  '+r.n_good+' 次  ·  '+fmt(r.depth_ppt)+' ppt  ·  '+statusName[r.pool];b.append(t,s);b.onclick=()=>select(k);$('list').append(b)}
+ $('list').scrollTop=0;if(allids.length)select(allids[0])
+}
+function select(k){
+ if($('b'+idx))$('b'+idx).classList.remove('on');idx=k;$('b'+k).classList.add('on');let r=data[k];rows=vis[r.gaia_dr4]||[];picked=null;
+ txt('name',r.host+(r.host_signals>1?' · 信号 '+r.signal.slice(-2):''));txt('badge',r.mission+'  /  '+(r.kind==='duo'?'双次':'单次')+'  /  '+statusName[r.pool]);
+ txt('source',[r.gaia_dr4||'无可靠匹配',r.other_id,r.source,'G = '+fmt(r.G_mag)].filter(Boolean).join('   ·   '));
+ $('nums').replaceChildren();
+ for(let a of [['文献深度 / ppt',fmt(r.depth_ppt)],['持续时间 / h',fmt(r.duration_h)],['G 有效 / 全部',r.n_good+' / '+r.n_all],['单次噪声 / ppt',fmt(r.sigma_ppt)]]){let d=document.createElement('div'),s=document.createElement('small'),b=document.createElement('b');s.innerText=a[0];b.innerText=a[1];d.append(s,b);$('nums').append(d)}
+ txt('anchors','T₁  '+fmt(r.t1_bjd,6)+(r.t2_bjd?'     ·     T₂  '+fmt(r.t2_bjd,6)+'     ·     ΔT  '+fmt(r.spacing_d,6)+' 天':'')+'   ·   '+r.epoch_note);
+ txt('caution',[r.match_status==='hold'?'暂缓归属':r.neighbor_alert?'核对近邻':null,r.host_signals>1?'同星多信号，请分别分析':null,r.dr4_orbit?'DR4 轨道解，关联待查':null,r.flags,r.reason].filter(Boolean).join('  ·  '));
+ txt('explain',r.kind==='duo'?'先检查两次凌星间隔的整数分频。用下拉框切换试探周期，或输入周期数 n。每个窗口取中心前后各半个持续时间。':'点选图中的一次 Gaia 测光，用它与已知事件的时间差生成试探周期。改变周期数 n，检查其余 Gaia 记录能否支持该周期。');
+ let a=$('alias');a.hidden=r.kind==='mono';a.replaceChildren(new Option('选择整数分频（周期 / 天）',''));
+ for(let [n,p,ns,nc,low,ex] of aliases[r.signal]||[])a.add(new Option('n='+n+'  ·  '+fmt(p,5)+'  ·  '+ns+' 点 / '+nc+' 周次'+(low?'  · 短于下限':'')+(ex?' · 另有 '+ex+' 窗口':''),String(n)));
+ $('n').value=1;clearTrial()
+}
+function manualN(){
+ let r=data[idx],n=Math.max(1,Math.round(+$('n').value));$('n').value=n;if(!r.t2_bjd&&picked==null)return;
+ trialP=Math.abs((r.t2_bjd||rows[picked][0])-r.t1_bjd)/n;$('period').value=fmt(trialP,9);$('alias').value=String(n);draw()
+}
+function clearTrial(){trialP=0;picked=null;$('period').value='';$('alias').value='';$('n').value=1;draw()}
+// Share a selected target, including the cycle count for a double transit.
+if(location.protocol==='https:'||location.protocol==='http:')$('offline').hidden=false;
+const langPage=$('lang').getAttribute('href');
+function linkTarget(){
+ let r=data[idx],p=new URLSearchParams({signal:r.signal});
+ if(r.kind==='duo'&&trialP>0&&Number.isSafeInteger(+$('n').value)&&+$('n').value>0)p.set('n',$('n').value);
+ $('lang').href=langPage+'?'+p;
+ if(location.protocol==='https:'||location.protocol==='http:'){
+  let q=(!trialP&&!$('q').value&&$('pool').value==='top'&&!$('kind').value&&!$('mission').value&&idx===allids[0])?'':'?'+p;
+  if(q!==location.search)history.replaceState(null,'',location.pathname+q);
+ }
+}
+function draw(){
+ if(idx<0||$('content').hidden)return;linkTarget();
+ let r=data[idx],c=$('plot'),w=Math.max(240,c.clientWidth),h=240,s=window.devicePixelRatio||1;c.width=w*s;c.height=h*s;c.style.height=h+'px';let ctx=c.getContext('2d');ctx.scale(s,s);
+ points=[];let L=53,R=w-15,T=30,B=h-35;ctx.font='12px system-ui';let lo=Math.min(-1,...rows.map(u=>u[1]-u[2])),hi=Math.max(1,...rows.map(u=>u[1]+u[2]));let x=t=>L+(t-2456800)/2100*(R-L),y=g=>T+(g-lo)/(hi-lo)*(B-T);
+ ctx.fillStyle='#486077';ctx.fillText('变暗 / ppt  ↓',4,14);ctx.textAlign='right';ctx.fillText('BJD − 2457000',R,h-2);
+ for(let j=0;j<=4;j++){let z=lo+(hi-lo)*j/4;ctx.fillText(fmt(z,1),L-8,y(z)+4);ctx.fillStyle='#e4edf1';ctx.fillRect(L,y(z),R-L,1);ctx.fillStyle='#486077'}
+ ctx.fillStyle='#9db3be';ctx.fillRect(L,y(0),R-L,1);ctx.textAlign='center';ctx.fillStyle='#486077';for(let j=0;j<2000;j+=w<500?600:300)ctx.fillText(j,x(j+2457000),B+17);
+ let sel=[],cs=new Set(),p=trialP>0?trialP:0;
+ rows.forEach((u,i)=>{let cyc=p?Math.round((u[0]-r.t1_bjd)/p):0,dt=24*(u[0]-r.t1_bjd-p*cyc),inside=p&&cyc!==0&&Math.abs(dt)<=r.duration_h/2&&(!r.t2_bjd||Math.abs(u[0]-r.t2_bjd)>r.duration_h/48);let X=x(u[0]),Y=y(u[1]);points.push([X,Y]);if(inside){sel.push([u,i,cyc,dt]);cs.add(cyc)}
+ ctx.fillStyle=inside?'#d35b19':'#007b7b';ctx.globalAlpha=.43;ctx.fillRect(X-.7,y(u[1]-u[2]),1.4,y(u[1]+u[2])-y(u[1]-u[2]));ctx.globalAlpha=1;ctx.beginPath();ctx.arc(X,Y,inside?5:3.3,0,Math.PI*2);ctx.fill();if(i===picked){ctx.strokeStyle='#142635';ctx.lineWidth=2;ctx.stroke()}});
+ txt('tip',rows.length?'移至测光点查看时刻和深度。':'该目标无可用 G 测光。');$('obs').replaceChildren();
+ if(!p){txt('sum','');return}
+ let mismatch=r.t2_bjd&&Math.abs(r.spacing_d-Math.round(r.spacing_d/p)*p)>r.duration_h/48;
+ txt('sum',sel.length+' 个视场点  ·  '+cs.size+' 个轨道周次'+(picked!=null?'  ·  含选作锚点的观测':'')+(mismatch?'  ·  此周期与第二个时刻不符':'')+(!sel.length?'  ·  无窗口覆盖':''));
+ if(!sel.length)return;
+ let tab=document.createElement('table'),tr=tab.insertRow();for(let v of ['BJD TDB','周次','偏移 h','G ± σ','BP','RP','AF 离群数']){let th=document.createElement('th');th.innerText=v;tr.append(th)}
+ for(let [u,i,cyc,dt] of sel){let tr=tab.insertRow();for(let s of [fmt(u[0],6),cyc,fmt(dt),fmt(u[1])+' ± '+fmt(u[2]),u[8]?fmt(u[3]):'—',u[9]?fmt(u[4]):'—',u[6]])tr.insertCell().innerText=s}
+ $('obs').append(tab)
+}
+function nearest(ev){let rect=$('plot').getBoundingClientRect(),best=16,hit=null;points.forEach(([x,y],i)=>{let u=Math.hypot(x-ev.clientX+rect.left,y-ev.clientY+rect.top);if(u<best){hit=i;best=u}});return hit}
+$('plot').onpointermove=e=>{let i=nearest(e);if(i!=null){let u=rows[i];txt('tip',fmt(u[0],7)+'  ·  '+fmt(u[1])+' ± '+fmt(u[2])+' ppt  ·  '+u[5]+' · AF 离群 '+u[6])}};
+$('plot').onclick=e=>{let i=nearest(e);if(i==null)return;let u=rows[i];if(data[idx].kind==='mono'){picked=i;manualN()}txt('tip',fmt(u[0],7)+'  ·  '+fmt(u[1])+' ± '+fmt(u[2])+' ppt  ·  '+u[5])};
+$('alias').onchange=()=>{if(!$('alias').value)return clearTrial();$('n').value=$('alias').value;manualN()};$('n').onchange=manualN;
+$('period').oninput=()=>{picked=null;trialP=+$('period').value;$('alias').value='';$('n').value='';draw()};
+$('clear').onclick=clearTrial;$('q').oninput=filter;for(let id of ['kind','mission','pool'])$(id).onchange=()=>{$('q').value='';filter()};$('reset').onclick=()=>{$('q').value=$('kind').value=$('mission').value='';$('pool').value='top';filter()};window.addEventListener('resize',draw);
+const params=new URLSearchParams(location.search);
+const requested=data.find(r=>r.signal===params.get('signal'));
+if(requested)$('q').value=requested.signal;
+filter();
+const cycles=Number(params.get('n'));
+if(requested?.kind==='duo'&&Number.isSafeInteger(cycles)&&cycles>0&&cycles<=100000){
+ $('n').value=cycles;manualN()
+}
+</script></html>

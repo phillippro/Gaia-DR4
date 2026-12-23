@@ -1,0 +1,10 @@
+tic,name,status,period_d,epoch_bjd,reference,notes,t1_oc_h,t2_oc_h
+77437543,TOI-2490 b,brown_dwarf,60.33266,2459180.69430,https://academic.oup.com/mnras/article/533/3/2823/7737668,Both events match within half the published duration.,0.0007,-0.049
+118339710,TOI-6695 b,confirmed_planet,80.38900000000,2459249.54713900,https://doi.org/10.3847/1538-3881/adc44e,TTV system. Linear propagation fails for the first transit. Eberhardt et al. identify the Sector 8 event.,-9.5873,-0.0175
+124029677,TOI-5153 b,confirmed_planet,20.33003000000,2458486.12390000,https://exoplanetarchive.ipac.caltech.edu/overview/TOI-5153%20b,Both events match within half the published duration.,-0.072,-0.0214
+157698565,TOI-2589 b,confirmed_planet,61.62770000000,2458494.57900000,https://exoplanetarchive.ipac.caltech.edu/overview/TOI-2589%20b,Both events match within half the published duration.,0.0175,0.0528
+269333648,TOI-2529 b,confirmed_planet,64.59490000000,2458538.51510000,https://exoplanetarchive.ipac.caltech.edu/overview/TOI-2529%20b,Both events match within half the published duration.,0.2182,-0.1162
+303317324,TOI-4310 b,confirmed_planet,29.56660200000,2458365.18230000,https://exoplanetarchive.ipac.caltech.edu/overview/TOI-4310%20b,Both events match within half the published duration.,-0.1555,-0.0955
+333736132,NGTS-35 b,confirmed_planet,25.24119200000,2459334.02963000,https://exoplanetarchive.ipac.caltech.edu/overview/NGTS-35%20b,Both events match within half the published duration.,0.0058,-0.0105
+404518509,HD 21520 b,confirmed_planet,25.12920000000,2459160.01570000,https://exoplanetarchive.ipac.caltech.edu/overview/HD%2021520%20b,Both events match within half the published duration.,-0.066,-0.0854
+466206508,TOI-5542 b,confirmed_planet,75.12375000000,2458679.34760000,https://exoplanetarchive.ipac.caltech.edu/overview/TOI-5542%20b,Both events match within half the published duration.,-0.0442,0.1195
