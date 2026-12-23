@@ -1,0 +1,133 @@
+20909 1957 3670 20909
+astrometric_outcome_transit      1     2
+astrometric_outcome_ccd                 
+1                            11584  1439
+11                            5072   722
+12                               0     1
+32                            1019   219
+35                             213    56
+39                             484   100
+transit_id
+2     981
+1     720
+3     185
+4      31
+5      19
+6       9
+9       3
+7       2
+10      2
+17      1
+8       1
+40      1
+11      1
+23      1
+Name: count, dtype: int64
+g_mag
+1    2072
+0    1598
+Name: count, dtype: int64
+              epoch     epoch_utc  ...  ra_dec_correlation_random         g_mag
+count  20909.000000  20909.000000  ...               20909.000000  13464.000000
+mean    2862.300189   2862.299157  ...                  -0.129050     20.256808
+std      321.192250    321.192245  ...                   0.980467      0.415965
+min     2530.357049   2530.356034  ...                  -0.999992     18.514425
+25%     2597.832519   2597.831491  ...                  -0.999294     20.111803
+50%     2750.342674   2750.341643  ...                  -0.992822     20.383951
+75%     3049.864699   3049.863664  ...                   0.999154     20.552458
+max     3669.738619   3669.737574  ...                   0.999994     20.699424
+
+[8 rows x 6 columns]
+good 11584 1628 2787 transit_id
+1     840
+2     613
+3     111
+4      30
+5      15
+6       7
+9       4
+7       2
+10      2
+15      1
+37      1
+8       1
+21      1
+Name: count, dtype: int64
+count    1628.000000
+mean        0.169517
+std         0.304460
+min         0.000000
+25%         0.000169
+50%         0.000394
+75%         0.250458
+max         5.754863
+Name: epoch, dtype: float64
+2     2163
+3      307
+4       36
+5       21
+6        9
+10       3
+9        2
+7        2
+8        2
+17       1
+11       1
+40       1
+23       1
+Name: count, dtype: int64                                      0  ...                   4
+number_mp                  -4174948661  ...         -4174932158
+type                                 5  ...                   5
+denomination                 Unmatched  ...           Unmatched
+transit_id          109792843515336476  ...  117566378629927584
+fov                                  1  ...                   0
+epoch                      3382.391206  ...         3522.971575
+ra                           344.77847  ...          100.317696
+dec                            47.6888  ...           28.773016
+approx_g_mag                     20.25  ...               20.16
+x_gaia_geocentric            -0.008856  ...            0.008404
+y_gaia_geocentric             -0.00495  ...           -0.003867
+z_gaia_geocentric            -0.001081  ...           -0.001628
+vx_gaia_geocentric            0.000052  ...            0.000103
+vy_gaia_geocentric           -0.000134  ...            0.000181
+vz_gaia_geocentric            -0.00007  ...            0.000117
+
+[15 rows x 5 columns]
+source_id                      3670
+transit_id                     3670
+g_mag                          2072
+g_flux                         2072
+g_flux_error                   2072
+bp_mag                          317
+rp_mag                          692
+bp_flux                         317
+bp_flux_error                   317
+rp_flux                         692
+rp_flux_error                   692
+fov                            3670
+astrometric_outcome_transit    3670
+epoch                          3670
+epoch_utc                      3670
+n_ccd                          3670
+n_good                         3670
+number_mp                      3670
+approx_g_mag                   3670
+dtype: int64 number_mp
+1    1957
+Name: count, dtype: int64 source_id
+1    1957
+Name: count, dtype: int64
+link 4509 1957 2     1592
+3      289
+4       35
+5       19
+6        9
+10       3
+9        2
+7        2
+8        2
+17       1
+11       1
+40       1
+23       1
+Name: count, dtype: int64

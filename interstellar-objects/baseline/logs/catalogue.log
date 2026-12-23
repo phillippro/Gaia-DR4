@@ -1,0 +1,39 @@
+flag
+POOR_FIT               1043
+BOUND_ALLOWED           501
+UNDERCONSTRAINED        365
+MULTI_TRANSIT_ALERT      24
+TWO_TRANSIT_ALERT        16
+GROUND_BOUND_LINK         8
+Name: count, dtype: int64
+n_sm  check                   
+2     STATIONARY_CONTAMINATION    16
+3     STATIONARY_CONTAMINATION    24
+dtype: int64
+      n_checked  n_repeat  n_PSmulti  n_fixed
+n_sm                                         
+2          32.0      14.0       12.0     24.0
+3          72.0      45.0       51.0     61.0
+unresolved Empty DataFrame
+Columns: [n_sm, Ppos12, Ppos25, max_abs_chain]
+Index: []
+median P for 2 Ppos12    0.109809
+Ppos25    0.412476
+Ppos40    0.629199
+dtype: float64
+multi repeats n_repeat
+2.0    9
+3.0    7
+1.0    6
+0.0    2
+Name: count, dtype: int64
+                 tag    sma_au  ground_rms_arcsec
+source_id                                        
+-4168775034  K19S09C  2.817934           0.268316
+-4164632357    0045P  3.034588           0.983793
+-4163210692  P10HVTu  3.144140           0.062505
+-4161343285    0315P  5.025109           1.280204
+-4160452529  K12BJ3T  2.629206           0.352459
+-4159179792  C15X2D2  2.243480           0.148506
+-4158062499  K12BJ3T  2.633935           0.403063
+-4156262791  K17DI3E  2.396001           0.139994

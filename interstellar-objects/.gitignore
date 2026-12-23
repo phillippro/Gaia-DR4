@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.so
+.DS_Store
+.ipynb_checkpoints/
+phase2/runs/
+scratch/
+baseline/cache/
+baseline/data/
+.ruff_cache/
+# Keep the small review lists available for version control.
+!phase2/inputs/*.csv

@@ -1,0 +1,4 @@
+# Byte-identical archive verification on every platform, including autocrlf checkouts.
+baseline/** -text
+phase2/inputs/*.csv -text
+snapshot-parts/** binary
