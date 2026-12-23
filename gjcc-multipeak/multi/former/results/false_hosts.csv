@@ -1,7 +1,0 @@
-protocol,method,n,hosts,fields,maximum,empirical
-matched,v5,15,15,4,1,12
-deploy,v5,9,9,3,1,8
-matched,v4,15,15,4,1,11
-deploy,v4,13,13,4,1,10
-matched,oo,15,14,4,2,15
-deploy,oo,15,14,4,2,15

@@ -1,2 +1,0 @@
--r ../baseline/requirements.txt
-PyMuPDF==1.26.6

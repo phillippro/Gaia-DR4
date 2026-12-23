@@ -1,3 +1,0 @@
-from query import query
-query('gea',"select a.source_id,a.solution_type,a.ra,a.dec,a.parallax,a.parallax_error,a.pmra,a.pmdec,a.acceleration_ra,a.acceleration_dec,a.derivative_acceleration_ra,a.derivative_acceleration_dec,a.significance,a.efficiency,a.gof,g.phot_g_mean_mag,g.bp_rp from gaiadr4.nss_acceleration_astro as a join gaiadr4.gaia_source as g on a.source_id=g.source_id where a.parallax>10 and a.parallax>5*a.parallax_error and g.phot_g_mean_mag>15","nearby.csv")
-query('eas',"select top 60000 obs_id,s_ra,s_dec,t_min,t_exptime,file_name,s_region from ivoa.obscore where environment='DR1' and dataproduct_subtype='DpdVisCalibratedQuadFrame'","frames.csv")

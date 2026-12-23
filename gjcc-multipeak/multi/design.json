@@ -1,9 +1,0 @@
-{
- "train_regions":["1332","2211","430","623","710201","80102","801032","A20011","B030"],
- "cal_regions":["03221","3011","51202","92112"],
- "diagnostic_regions":["03212","2212","4332","633","92120"],
- "external_regions":["101","3223","5002","831","A12033"],
- "external_cell_geometries":500,"test_shuffle":271228,
- "design":"Per cell draw 500 independent geometries, each replicated under two backgrounds with matched controls. 100000 injected and 100000 control sequences. No luminous variants. All 18 prior areas are excluded from validation.",
- "metrics":"Primary = detection, and detection with relative period error strictly below .05, over all injections. Secondary .01. Same exact OpenOrbit v2.4 in_catalog; match test negative count and separately report independent frozen deployment. Never count half or double period as correct. Original failure cohort fixed by historical.py."
-}

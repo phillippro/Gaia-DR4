@@ -1,2 +1,0 @@
-obs_collection,instrument_name,obs_id,target_name,s_ra,s_dec,t_min,dataproduct_type
-HLA,ACS/SBC,hst_11220_01_acs_sbc_pr110l_02,SN2006TF,191.56933634817517,11.426582220494668,54456.01965,image

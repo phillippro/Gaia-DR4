@@ -1,3 +1,0 @@
-hip,archive,url,adql,status,n_records,sha256
-62350,Gemini_direct,https://archive.gemini.edu/jsonsummary/ra=191.641875/dec=11.378495/sr=120,,ERROR HTTPError 403 login required,,
-62350,OSIRIS_reduced,https://koa.ipac.caltech.edu/TAP/sync,"select koaid,description,filetype,ingesttype from koa_reduced_data where koaid like 'OS.20080515.%'",OK,0,d4dfc0815e00df501eb5a4af53f005ecc3c9b57644f526d284850be7f1a65e8b

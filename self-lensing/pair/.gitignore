@@ -1,9 +1,0 @@
-__pycache__/
-*.so
-*.log
-/chains/
-**/raw/
-**/prepared/
-**/lightcurves/
-.ruff_cache/
-*.zip

@@ -1,3 +1,0 @@
-source,tid,catalog,url,status,count,sep,objid,mag,n_close,visits
--4172920543,66418901813179680,DR3,https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=I%2F355%2Fgaiadr3&-c=178.75172+54.974606&-c.rs=7&-out=Source%2CRA_ICRS%2CDE_ICRS%2CpmRA%2CpmDE%2CGmag%2CNg%2CRUWE,ok,1,0.04605574752157723,840939340833737600,20.202720,1,
--4172920543,66418901813179680,PS1,https://catalogs.mast.stsci.edu/api/v0.1/panstarrs/dr2/mean.csv?ra=178.75172&dec=54.974606&radius=0.002,ok,5,0.11083415087849353,173971787517430293,20.77669906616211,1,75

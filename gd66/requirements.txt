@@ -1,7 +1,0 @@
-numpy
-pandas
-scipy
-astropy
-requests
-matplotlib
-PyMuPDF

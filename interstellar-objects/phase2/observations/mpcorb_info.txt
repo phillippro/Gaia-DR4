@@ -1,3 +1,0 @@
-Minor Planet Center MPCORB.DAT.gz
-SHA256 89c489bea183ace81d3d95cf4e36338d3ca7e19b8cb7005922c1fb35921eb033
-parsed 1602935

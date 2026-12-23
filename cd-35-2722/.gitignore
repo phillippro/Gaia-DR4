@@ -1,8 +1,0 @@
-.venv/
-__pycache__/
-.DS_Store
-/B_epoch.xml
-/rv.dat
-/limits.pdf
-/power.*
-/accepted.csv
