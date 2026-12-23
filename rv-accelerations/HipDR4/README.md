@@ -1,6 +1,12 @@
 # HipDR4 · Joint orbits for Gaia DR4 acceleration sources
 
-[中文方法及字段](README_CN.md) · [中文报告 · 14 页](Gaia_DR4_Acceleration_CN.pdf) · [10,307 源总表](results/Hipparcos_DR4_10307.csv) · [303 个轨道候选](results/union.csv) · [优先观测目标](results/priority_rv.csv) · [上级项目](../)
+[中文方法及字段](README_CN.md) · [中文报告 · 23 页](Gaia_DR4_Acceleration_CN.pdf) · [10,307 源总表](results/Hipparcos_DR4_10307.csv) · [303 个轨道候选](results/union.csv) · [优先观测目标](results/priority_rv.csv) · [上级项目](../)
+
+## Five-target Bayesian follow-up
+
+[Analysis and posterior samples](five/) · [Evidence by model](five/tables/models.csv) · [Archive velocities](five/rvsearch/) · [Keck imaging](five/imaging/)
+
+The first nine pages of the report revisit the five priority stars. HIP 62350 has a conditional period of 7.58 years and mass of 8.45 Jupiter masses. Its period discrimination depends on an ELODIE velocity and the cross-instrument zero point. HIP 70253 has a single-epoch Keck point source. No new planet or brown dwarf is confirmed.
 
 ## What the analysis measures
 
@@ -17,7 +23,7 @@ How often can a Gaia acceleration be resolved into a 5–50 year orbit? The 2026
 
 **These are candidate solutions.** Among the 294 uniformly selected systems, 24 have an external 5–50 year period for comparison. In 18 cases even the nearest catalogue value differs by at least 10%. Multiple companions and period aliases need individual review. All four recovered substellar-mass orbits in the expanded sample have prior records. A missing catalogue entry alone cannot establish a discovery.
 
-HIP 62350 illustrates the limitation. The dark-companion fit predicts a period of 7.33 years and an RV amplitude near 51 m/s. A 5.81-year solution remains competitive, and a free RV amplitude gives 20 ± 92 m/s. Use this target to plan follow-up.
+In the original survey fit, HIP 62350 illustrates the limitation. The survey dark-companion fit predicts a period of 7.33 years and an RV amplitude near 51 m/s. A 5.81-year solution remains competitive, and a free RV amplitude gives 20 ± 92 m/s. Use this target to plan follow-up.
 
 ## Check the snapshot offline
 

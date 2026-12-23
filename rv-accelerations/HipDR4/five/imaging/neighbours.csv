@@ -1,0 +1,4 @@
+archive,count,radius_as,first_id,query
+gaiadr3,1,10.8,1610409365004719488,"select source_id,ra,dec,parallax,pmra,pmdec,phot_g_mean_mag from gaiadr3.gaia_source where 1=contains(point('ICRS',ra,dec),circle('ICRS',215.62096,55.87090,0.003))"
+gaiadr4,1,10.8,1610409365004719488,"select source_id,ra,dec,parallax,pmra,pmdec,phot_g_mean_mag from gaiadr4.gaia_source where 1=contains(point('ICRS',ra,dec),circle('ICRS',215.62096,55.87090,0.003))"
+2MASS_PSC,1,19.8,14222954+5552123,"select top 100 * from fp_psc where contains(point('ICRS',ra,dec),circle('ICRS',215.62096,55.87090,0.0055))=1"

@@ -1,0 +1,11 @@
+hip,archive,url,sha256,parsed,matches_within_30as,detail
+62350,INT4,https://crf.usno.navy.mil/data_products/WDS/int4/int4_all2.txt.gz,2ea650ca88fda1db2cf162615c01ad438ba6196a90ac82afcb6dab8f476471be,94783,0,
+46754,INT4,https://crf.usno.navy.mil/data_products/WDS/int4/int4_all2.txt.gz,2ea650ca88fda1db2cf162615c01ad438ba6196a90ac82afcb6dab8f476471be,94783,0,
+72933,INT4,https://crf.usno.navy.mil/data_products/WDS/int4/int4_all2.txt.gz,2ea650ca88fda1db2cf162615c01ad438ba6196a90ac82afcb6dab8f476471be,94783,0,
+70253,INT4,https://crf.usno.navy.mil/data_products/WDS/int4/int4_all2.txt.gz,2ea650ca88fda1db2cf162615c01ad438ba6196a90ac82afcb6dab8f476471be,94783,1,"2.49 arcsec, 142229.76+555211.0  BD+56 1729                .                         HD 126244    HIP  70253         14225+5552 / 2001.4958      .      .   <  0.03       .          .      .       .      .       550  24   3.8   1  Msn2012z Su"
+89558,INT4,https://crf.usno.navy.mil/data_products/WDS/int4/int4_all2.txt.gz,2ea650ca88fda1db2cf162615c01ad438ba6196a90ac82afcb6dab8f476471be,94783,0,
+62350,WDS,https://crf.usno.navy.mil/data_products/WDS/wdsweb_summ2.txt,83f56367e21a6331a9413818c29c743e3637b2668e256cb96c58bd1a31c3b158,156818,0,
+46754,WDS,https://crf.usno.navy.mil/data_products/WDS/wdsweb_summ2.txt,83f56367e21a6331a9413818c29c743e3637b2668e256cb96c58bd1a31c3b158,156818,0,
+72933,WDS,https://crf.usno.navy.mil/data_products/WDS/wdsweb_summ2.txt,83f56367e21a6331a9413818c29c743e3637b2668e256cb96c58bd1a31c3b158,156818,0,
+70253,WDS,https://crf.usno.navy.mil/data_products/WDS/wdsweb_summ2.txt,83f56367e21a6331a9413818c29c743e3637b2668e256cb96c58bd1a31c3b158,156818,0,
+89558,WDS,https://crf.usno.navy.mil/data_products/WDS/wdsweb_summ2.txt,83f56367e21a6331a9413818c29c743e3637b2668e256cb96c58bd1a31c3b158,156818,0,

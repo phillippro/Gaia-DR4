@@ -1,0 +1,10 @@
+/chains/
+/calibrated/
+/extended/
+/windows/
+/freewin/
+/imagefit/
+/omit/
+/tmp/
+__pycache__/
+*.so
