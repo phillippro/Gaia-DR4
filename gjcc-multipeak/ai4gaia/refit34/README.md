@@ -2,6 +2,8 @@
 
 [Research report, pp. 30–37](../AI4Gaia_Research_Report_EN.pdf) · [Individual decisions](targets.csv) · [Full fit results](fits.csv) · [Original selection](../results/refit_34.csv)
 
+**Follow-up** · [Physical orbits for #12 and #17](physical/) · [Chinese report](../AI4Gaia_34_Refits_CN.pdf) · [Measured velocities and along-scan residuals](physical/results/observed.csv). The linked analysis infers dynamical mass with explicit host, offset, photocentre and multiplicity assumptions. The table below preserves the first-pass screening posteriors.
+
 All 34 v0.6 first choices hit the same lower period limit for one initialization. This explains the repeated number. It does not explain the observed curvature. No full orbit is secure. Retain the following two high-priority acceleration candidates for new velocities.
 
 | DR4 source | Gaia transits | RVs used | Gaia-only robust RV slope (km/s/yr) | One-orbit P16 / P50 / P84 (days) |

@@ -6,6 +6,12 @@ AI4Gaia asks whether the scarcity of brown dwarfs follows companion mass or mass
 
 **Scope.** The all-sky search is proposed. The pilot uses 12 bright-sky regions. Its dark-companion trials measure recovery under a specified injection distribution. They cannot determine occurrence rates or planet purity. None of the 34 refit targets is confirmed by the period-boundary test.
 
+## Physical follow-up of the two stars with RV drift
+
+[Chinese report, pp. 5–11](AI4Gaia_34_Refits_CN.pdf) · [Shared-orbit model](refit34/physical/) · [Mass posteriors and checks](refit34/physical/results/joint.csv) · [RV forecasts](refit34/physical/results/velocity_forecast.csv)
+
+The new fit ties the photocentre and the primary velocity to the same orbit. For 3675257498632709248 a single dark companion gives 0.43 (0.33–0.58) solar masses and has modestly higher evidence than a short plus a long orbit. For 1956818887114347904, the 1.06 (0.61–2.20) estimate drops to 0.80 (0.54–1.15) if a lighter main-sequence companion is assumed. Most of this change follows from imposing mass ordering. Both periods remain uncertain.
+
 ## Independent refits of all 34 boundary sources
 
 [中文简报](AI4Gaia_34_Refits_CN.pdf) · [Decisions for each star](refit34/targets.csv) · [Fit results](refit34/fits.csv) · [Model and replay](refit34/README.md) · [Velocity sources](refit34/spectroscopy/) · [Catalogue matches](refit34/catalogues/)

@@ -1,0 +1,2 @@
+job,file,prior,logZ,neff,samples,n_live,post_ess,out_P50,out_m50
+17L_ms,17L_ms_100.npz,0.793510437,-514.516684,5098.35658,71168,1100,5098.35658,17.9046479,0.804343275

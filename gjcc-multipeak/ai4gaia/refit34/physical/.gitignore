@@ -1,0 +1,5 @@
+runs/
+output/
+**/__pycache__/
+**/raw/
+**/downloads/

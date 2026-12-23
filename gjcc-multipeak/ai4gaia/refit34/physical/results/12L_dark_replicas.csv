@@ -1,0 +1,2 @@
+job,file,prior,logZ,neff,samples,n_live,post_ess,out_P50,out_m50
+12L_dark,12L_dark_100.npz,1,-125.320633,5199.23502,64000,1000,1264.97125,27.4331811,0.432276386
