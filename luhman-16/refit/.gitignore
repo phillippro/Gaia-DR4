@@ -1,0 +1,4 @@
+work/
+*.so
+*.dylib
+__pycache__/
