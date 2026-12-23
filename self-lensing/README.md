@@ -2,6 +2,14 @@
 
 [项目总表](../README.md) · [中文研究报告](study.pdf) · [复算指南](survey/) · [逐源表](survey/results/catalogue.csv) · [逐解筛选表](survey/results/vetting.csv)
 
+## TIC 63082902 与 TIC 52869343 的联合分析
+
+[双目标复算](pair/) · [天语窗口](pair/results/conjunctions.csv) · [像素核验](pair/pix3/README_zh.md) · [紫外和光谱](pair/uv3/)
+
+联合 178 次 Gaia 天测过境、103 次径向速度和全部 14 个可用 TESS 扇区的像素测光，在真实像素上进行 8,000 次后验注入。TIC 63082902 有大质量白矮星的多重证据，但实测增亮强于预报。TIC 52869343 仍需排除邻星，现有测光无法区分中子星和大质量白矮星。新结果见报告前九页。
+
+The two-target follow-up uses new aperture extractions, joint orbital posteriors and image-level injection tests. The 57-event schedule is in Beijing time. TIC 52869343 culminates at just 18.4 degrees from Lenghu.
+
 ## 2026-12-23 系统搜索
 
 Gaia DR4 NSS、单线光谱补充样本与 OpenOrbit 共提供 9,763 组轨道解，按源号合并为 **5,807 个系统**。在轨道误差允许净增亮的 1,161 个系统中，全部有逐 CCD 的 Gaia AF 测光，976 个有可用的 TESS 光变。1,007 个系统有模板命中观测，其中 632 个能够检验跨合相重复性。

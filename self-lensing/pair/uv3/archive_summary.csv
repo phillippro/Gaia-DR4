@@ -1,0 +1,21 @@
+tic,catalog,title,radius_arcsec,first_match_arcsec_J2017_5
+52869343,4xmm," XMM-Newton Serendipitous Source Catalogue 4XMM-DR10 (Webb+, 2022)",30,
+52869343,sxps," 2SXPS Swift X-ray telescope point source catalogue (Evans+, 2020)",30,
+52869343,erass," SRG/eROSITA all-sky survey catalogs (eRASS1) (Merloni+, 2024)",30,
+52869343,rosat," Second ROSAT all-sky survey (2RXS) source catalog (Boller+, 2016)",30,
+52869343,xmm," XMM-OM Serendipitous Source Survey Catalogue (XMM-SUSS5.0) (Page+, 2021)",18,
+52869343,uvot," Swift/UVOT Serendipitous Source Catalog (Yershov, 2015)",18,
+52869343,galex, Revised catalog of GALEX UV sources (GUVcat_AIS GR6+7) (Bianchi+ 2017),180,
+52869343,lamost," LAMOST DR11 catalogs (Luo+, 2026)",18,
+52869343,apogee," APOGEE-2 DR17 final allStar catalog (Abdurro'uf+, 2022)",18,
+52869343,skymapper," SkyMapper Southern Sky Survey. DR4 (Onken+, 2024)",18,
+63082902,4xmm," XMM-Newton Serendipitous Source Catalogue 4XMM-DR10 (Webb+, 2022)",30,1.254
+63082902,sxps," 2SXPS Swift X-ray telescope point source catalogue (Evans+, 2020)",30,
+63082902,erass," SRG/eROSITA all-sky survey catalogs (eRASS1) (Merloni+, 2024)",30,
+63082902,rosat," Second ROSAT all-sky survey (2RXS) source catalog (Boller+, 2016)",30,
+63082902,xmm," XMM-OM Serendipitous Source Survey Catalogue (XMM-SUSS5.0) (Page+, 2021)",18,
+63082902,uvot," Swift/UVOT Serendipitous Source Catalog (Yershov, 2015)",18,
+63082902,galex, Revised catalog of GALEX UV sources (GUVcat_AIS GR6+7) (Bianchi+ 2017),180,0.824
+63082902,lamost," LAMOST DR11 catalogs (Luo+, 2026)",18,0.308
+63082902,apogee," APOGEE-2 DR17 final allStar catalog (Abdurro'uf+, 2022)",18,0.893
+63082902,skymapper," SkyMapper Southern Sky Survey. DR4 (Onken+, 2024)",18,0.169
