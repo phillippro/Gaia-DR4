@@ -17,7 +17,7 @@ header{padding-block:15px;gap:8px 22px}
 header nav{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;font-weight:550;font-size:14px}
 header nav a{color:#e1f8ff;text-underline-offset:4px;text-decoration-color:#6b98a9;padding:5px 0}
 header nav a:hover,header nav a:focus-visible{color:#7ef1d4;text-decoration-color:currentColor}
-header nav a#lang{border:1px solid #65cdbc;border-radius:6px;text-decoration:none;padding:4px 11px;color:#b4ffed}
+header nav a[hidden]{display:none}header nav a#lang{border:1px solid #65cdbc;border-radius:6px;text-decoration:none;padding:4px 11px;color:#b4ffed}
 header b{display:block;padding-top:3px}
 @media(max-width:510px){header nav{font-size:13px;gap:4px 12px}}
 </style>
@@ -25,7 +25,7 @@ header b{display:block;padding-top:3px}
 <nav aria-label="实验资料"><a id="lang" href="Gaia_Transit_Explorer_EN.html" hreflang="en">English</a>
 <a href="Gaia_Transit_Guide_CN.pdf" target="_blank" rel="noopener">指南 PDF</a>
 <a href="Gaia_Transit_Student_Catalog.csv" download>星表 CSV</a>
-<a href="https://github.com/phillippro/Gaia-DR4/tree/main/transit-lab" target="_blank" rel="noopener">代码与数据</a></nav></header>
+<a href="https://github.com/phillippro/Gaia-DR4/tree/main/transit-lab" target="_blank" rel="noopener">代码与数据</a><a id="offline" hidden href="download.html" target="_blank" rel="noopener">离线包</a></nav></header>
 <main><aside><div class="controls">
 <select id="pool" class="wide" aria-label="分组"><option value="top">第一轮练习</option><option value="search">全部主样本</option><option value="control">对照与后续已知事件</option><option value="review">待复核</option><option value="veto">原稿剔除样本</option><option value="">全部记录</option></select>
 <select id="mission" aria-label="任务"><option value="">两个任务</option><option>TESS</option><option>Kepler</option></select>
@@ -84,6 +84,7 @@ function manualN(){
 }
 function clearTrial(){trialP=0;picked=null;$('period').value='';$('alias').value='';$('n').value=1;draw()}
 // Share a selected target, including the cycle count for a double transit.
+if(location.protocol==='https:'||location.protocol==='http:')$('offline').hidden=false;
 const langPage=$('lang').getAttribute('href');
 function linkTarget(){
  let r=data[idx],p=new URLSearchParams({signal:r.signal});
