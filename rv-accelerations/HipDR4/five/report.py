@@ -170,7 +170,7 @@ for j,p in enumerate(pdf.pages):
 doc=fitz.open(stream=pdf.write_pdf(),filetype='pdf')
 base=Path(sys.argv[1]) if len(sys.argv)>1 else Path('../Gaia_DR4_Acceleration_CN.pdf')
 with fitz.open(base) as old:
- assert len(old) in (14,23)
+ assert len(old) in (14,23,30)
  doc.insert_pdf(old,from_page=len(old)-14)
 doc.set_toc([[1,t,k+1] for k,t in enumerate(titles)]+[[1,'附录一　10,307 颗星的联合拟合与筛选',10],[1,'附录二　全天加速度源交叉匹配',19]])
 doc.set_metadata({'title':'Gaia DR4 加速度源 | 五个优先目标的贝叶斯联合拟合与存档观测','subject':'Hipparcos IAD、Gaia DR4、RV 与 Keck 成像 · 2026-12-23'})

@@ -1,12 +1,18 @@
 # HipDR4 · Joint orbits for Gaia DR4 acceleration sources
 
-[中文方法及字段](README_CN.md) · [中文报告 · 23 页](Gaia_DR4_Acceleration_CN.pdf) · [10,307 源总表](results/Hipparcos_DR4_10307.csv) · [303 个轨道候选](results/union.csv) · [优先观测目标](results/priority_rv.csv) · [上级项目](../)
+[中文方法及字段](README_CN.md) · [中文报告 · 30 页](Gaia_DR4_Acceleration_CN.pdf) · [10,307 源总表](results/Hipparcos_DR4_10307.csv) · [303 个轨道候选](results/union.csv) · [优先观测目标](results/priority_rv.csv) · [上级项目](../)
+
+## HIP 62350 without ELODIE
+
+[Independent astrometric fit and RV forecasts](five/hip62350/) · [12-night calendar](five/hip62350/tables/hybrid_dates.csv) · [Held-out model comparison](five/hip62350/tables/validation.csv)
+
+Pages 1–7 test HIP 62350 with 72 Hipparcos and 69 Gaia astrometric observations only. The median photocentre period is 7.58 years (16th–84th percentiles 6.83–9.51). A single dark companion would have a mass of 7.96 Jupiter masses. The period aliases, a luminous twin and a second companion remain viable. No tested 2027–28 schedule reliably separated all three RV hypotheses. Twelve nights are proposed to measure a trend and check the spectra.
 
 ## Five-target Bayesian follow-up
 
 [Analysis and posterior samples](five/) · [Evidence by model](five/tables/models.csv) · [Archive velocities](five/rvsearch/) · [Keck imaging](five/imaging/)
 
-The first nine pages of the report revisit the five priority stars. HIP 62350 has a conditional period of 7.58 years and mass of 8.45 Jupiter masses. Its period discrimination depends on an ELODIE velocity and the cross-instrument zero point. HIP 70253 has a single-epoch Keck point source. No new planet or brown dwarf is confirmed.
+Pages 8–16 of the report revisit the five priority stars. HIP 62350 has a conditional period of 7.58 years and mass of 8.45 Jupiter masses. Its period discrimination depends on an ELODIE velocity and the cross-instrument zero point. HIP 70253 has a single-epoch Keck point source. No new planet or brown dwarf is confirmed.
 
 ## What the analysis measures
 

@@ -1,0 +1,5 @@
+/raw/
+/cache/
+/tmp/
+*.log
+__pycache__/
