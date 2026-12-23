@@ -1,10 +1,16 @@
 # AI4Gaia · Gaia DR4 Joint Companion Catalogue
 
-[English science case and pilot report, 29 pages](AI4Gaia_Research_Report_EN.pdf) · [GJCC v0.6 中文说明](../README.md) · [中文基准测试报告](../GJCC_ML_Pilot_CN.pdf)
+[English science case and pilot report, 37 pages](AI4Gaia_Research_Report_EN.pdf) · [GJCC v0.6 中文说明](../README.md) · [中文基准测试报告](../GJCC_ML_Pilot_CN.pdf)
 
-AI4Gaia asks whether the scarcity of brown dwarfs follows companion mass or mass ratio, how many cold giants are missed when Gaia sees only a short arc, and how frequently nearly equal stellar pairs imitate planetary signals. The report explains the science on pp. 1–8, tests calibration on pp. 9–14, and examines companion recovery on pp. 15–21. The remaining pages cover proposed validation, joint follow-up, team roles, reproducibility and references.
+AI4Gaia asks whether the scarcity of brown dwarfs follows companion mass or mass ratio, how many cold giants are missed when Gaia sees only a short arc, and how frequently nearly equal stellar pairs imitate planetary signals. The report explains the science on pp. 1–8, tests calibration on pp. 9–14, and examines companion recovery on pp. 15–21. Pages 22–29 cover validation, follow-up, team roles, reproducibility and references. Pages 30–37 present the independent refits.
 
 **Scope.** The all-sky search is proposed. The pilot uses 12 bright-sky regions. Its dark-companion trials measure recovery under a specified injection distribution. They cannot determine occurrence rates or planet purity. None of the 34 refit targets is confirmed by the period-boundary test.
+
+## Independent refits of all 34 boundary sources
+
+[中文简报](AI4Gaia_34_Refits_CN.pdf) · [Decisions for each star](refit34/targets.csv) · [Fit results](refit34/fits.csv) · [Model and replay](refit34/README.md) · [Velocity sources](refit34/spectroscopy/) · [Catalogue matches](refit34/catalogues/)
+
+The 10-day to 100-year search used 2,858 observed Gaia transits. The free-offset likelihood adds 698 RV epochs for 22 targets. Neither Hipparcos reduction has a counterpart. Two stars, **3675257498632709248** and **1956818887114347904**, retain a velocity trend when entire observing groups or years are omitted. Neither has a secure period. All 34 original 3,343.78-day estimates came from the same frequency limit. The new models fit the original transit data independently of the published and pilot periods.
 
 ## Run from a public clone
 
@@ -22,7 +28,7 @@ The last command recomputes and checks all four tables below. To write fresh cop
 |---|---|---|
 | pp. 6, 16 | [Mass and period grid](results/mass_period.csv) | 40,000 positive trials per cell. The 5% period criterion succeeds 7,935 versus 1,568 times in the two brown-dwarf examples. |
 | p. 18 | [Alarms by background](results/control_alarms.csv) | 168 of 186 empirical alarms come from hosts selected on observed data. The same sky observations enter both analyses. |
-| pp. 19, 27 | [34 sources to refit](results/refit_34.csv) | All reach the doubled-seed frequency limit. Refit with independent starting points and compare with partial orbits before interpreting a 3,343.78-day peak. |
+| pp. 19, 27 | [34 original boundary cases](results/refit_34.csv) | All reach the doubled-seed frequency limit. Refit with independent starting points and compare with partial orbits before interpreting a 3,343.78-day peak. |
 | p. 21 | [Recovery by distance](results/distance.csv) | 50,662 positive trials from 25,331 draws on 5,810 stars. Only 142 hosts lie within 200 pc. Sky coverage, stellar properties and precision vary with distance. |
 
 The main inputs are the [12 compact files](../v06/counts/), [host layout](../v06/external/layout.csv.gz) and [observed decisions](../v06/observed.csv.gz). The code reproduces the period and mass draws from [the original generator](../science/inject.py), then joins by integer source ID and trial. The distance analysis selects 15 ≤ mass < 35 Jupiter masses and 300 ≤ period < 3,000 days. It uses no cut on published membership. The original GOLD host selection is different.
