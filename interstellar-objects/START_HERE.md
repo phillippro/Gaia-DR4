@@ -2,11 +2,13 @@
 
 From the Gaia-DR4 repository root, enter `interstellar-objects/` and work from this folder. The baseline data and original report are included, so the first step works locally without re-downloading survey data. A GitHub connection is optional.
 
-## First prompt
+## Resume after phase 2
 
-> Read AGENTS.md, START_HERE.md and phase2/STATUS.md. Run python3 start.py. Carry out the first review below on all eight sources, beginning with -4165652495. Use the archived observations. Keep the baseline unchanged, test your code and give me a per-source assessment with uncertainties and the next decisive measurement. Record the handoff in phase2/STATUS.md.
+Read [the new report](phase2/Gaia_DR4_ISO_CN.pdf), [review log](phase2/STATUS.md), [per-visit table](phase2/results/Gaia_ISO_8_sources.csv) and [offline replay instructions](phase2/README.md). The baseline checks work independently of the new analysis. The full second stage adds PyMuPDF to the pinned baseline packages.
 
-## First review
+> Read AGENTS.md and phase2/STATUS.md. Start from transit 66409161580277857 of -4172920543. Preserve measurement IDs, model the across-scan uncertainty and competing field sources, propagate an ensemble to archival exposures and test any associations on held-out measurements. Use -4165652495 to investigate a blend with a bright neighbour. Save new experiments separately and report remaining coverage gaps.
+
+## Completed review and original selection
 
 The primary question is whether a significant along-scan slope survives a robust refit within a transit and whether it is consistent with the proposed link to the other transit. Check all eight rows in `phase2/inputs/priority.csv`, including transits missing from the list of usable slopes.
 
@@ -40,4 +42,4 @@ The optional test compiles the C++ model in a temporary directory and checks fou
 - `baseline/results/coverage.csv` and `actual_scan.csv` distinguish commanded scanning from local empirical timing. The 1I and 2I investigation found no convincing precovery. The coverage is incomplete.
 - `baseline/Gaia_DR4_ISO_CN.pdf` and `baseline/README.md` describe the original analysis in Chinese. The PDF, source code, tables and observational excerpts have been preserved.
 
-After the pilot, apply validated diagnostics to group B and investigate additional Gaia field visits and ground observations for promising individual transits. Before inferring an ISO density or discovery rate, calibrate the full selection function through injection and recovery.
+Following the eight-source review, apply validated diagnostics to group B and investigate additional Gaia field visits and ground observations for promising individual transits. Before inferring an ISO density or discovery rate, calibrate the full selection function through injection and recovery.

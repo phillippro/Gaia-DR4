@@ -1,0 +1,84 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-23T12:34:28 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-23T12:34:28	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=I%2F355%2Fgaiadr3&-c=206.5948+-51.386806&-c.rs=7&-out=Source%2CRA_ICRS%2CDE_ICRS%2CpmRA%2CpmDE%2CGmag%2CNg%2CRUWE	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	MaxTuples=50000	
+#INFO	-c=206.594800-51.386806,rs=7.	
+#Constraint -out=Source,RA_ICRS,DE_ICRS,pmRA,pmDE,Gmag,Ng,RUWE
+
+#RESOURCE=yCat_1355
+#Name: I/355
+#Title: Gaia DR3 Part 1. Main source (Gaia Collaboration, 2022)
+#INFO	ivoid=ivo://cds.vizier/i/355	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/i/355	    IVOID of underlying data collection
+#INFO	creator=Gaia collaboration	    First author or institution
+#INFO	cites=bibcode:2022yCat.1355....0G	    Bibcode of the dataset
+#INFO	journal=yCat	    Journal name
+#INFO	original_date=2022	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/I/355	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.1355	    Dataset identifier that can be used for citation
+#INFO	publication_date=2024-12-12	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Coosys	H_2016.000:	ICRS
+#Table	I_355_gaiadr3:
+#Name: I/355/gaiadr3
+#Title: Gaia DR3 source catalog (1811709771 sources)
+#Column	Source	(I19)	Unique source identifier (unique within a particular Data Release) (source_id)	[ucd=meta.id;meta.main]
+#Column	RA_ICRS	(F15.11)	Right ascension (ICRS) at Ep=2016.0 (ra)	[ucd=pos.eq.ra;meta.main]
+#Column	DE_ICRS	(F15.11)	Declination (ICRS) at Ep=2016.0 (dec)	[ucd=pos.eq.dec;meta.main]
+#Column	pmRA	(F9.3)	? Proper motion in right ascension direction, pmRA*cosDE (pmra)	[ucd=pos.pm;pos.eq.ra]
+#Column	pmDE	(F9.3)	? Proper motion in declination direction (pmdec)	[ucd=pos.pm;pos.eq.dec]
+#Column	Gmag	(F9.6)	? G-band mean magnitude (phot_g_mean_mag)	[ucd=phot.mag;em.opt]
+#Column	RUWE	(F7.3)	? Renormalised unit weight error (ruwe)	[ucd=stat.error]
+Source	RA_ICRS	DE_ICRS	pmRA	pmDE	Gmag	RUWE
+ 	deg	deg	mas/yr	mas/yr	mag	
+-------------------	---------------	---------------	---------	---------	---------	-------
+6069383904213081472	206.59574047134	-51.38701248447	         	         	19.833363	
+6069383904223938560	206.59716706155	-51.38611791326	         	         	18.135035	
+6069383904223938688	206.59709172245	-51.38599200654	         	         	18.707153	
+6069383904223938816	206.59625763684	-51.38574709727	         	         	19.770975	
+6069383904223941760	206.59707752891	-51.38646388512	    5.004	   -1.782	19.117994	  1.468
+6069383904223946752	206.59460372270	-51.38680624886	         	         	19.220676	
+6069383904223951616	206.59342816775	-51.38730059792	         	         	19.764238	
+6069383904223951744	206.59386732030	-51.38743127200	         	         	19.408870	
+6069383904223953664	206.59314146254	-51.38838187888	  -10.068	   -0.932	15.492035	  1.497
+6069383904223953920	206.59361117579	-51.38841579541	         	         	18.739252	
+6069383904224069888	206.59688964494	-51.38688043374	   -0.869	   -0.091	17.950054	  2.148
+6069383904224085376	206.59528349562	-51.38839718596	         	         	19.395283	
+6069383904224085632	206.59507590475	-51.38845408910	         	         	19.626595	
+6069383904224156032	206.59321369719	-51.38746416553	   -0.223	   -0.512	17.204380	  1.925
+6069383904224156288	206.59291557141	-51.38779535659	    0.094	    0.315	18.184029	  1.021
+6069383904224169216	206.59707332840	-51.38811777903	         	         	18.781475	
+6069383904224169344	206.59684286624	-51.38785280895	         	         	18.671291	
+6069383904224209280	206.59528601980	-51.38684373192	         	         	19.952175	
+6069383904224209408	206.59522954657	-51.38644524151	   -4.167	    0.427	19.102810	  3.499
+6069383904224277248	206.59781894016	-51.38713025954	         	         	19.288183	
+6069383904224384384	206.59645228541	-51.38735327184	         	         	19.226889	
+6069383904224409344	206.59494044041	-51.38766576741	         	         	19.582426	
+6069383904224409728	206.59450541471	-51.38746819817	   -0.821	    8.679	18.795933	  2.863
+6069383904227434752	206.59583836514	-51.38788434329	         	         	19.161220	
+6069383904227435008	206.59359614165	-51.38798802824	    1.722	    1.973	19.311390	  1.455
+6069383904227435264	206.59453864780	-51.38834030359	    1.206	   -1.239	19.016876	  1.373
+6069383904227469184	206.59546752738	-51.38619037003	         	         	19.766390	
+6069383904227469312	206.59448892150	-51.38631680857	    1.201	   -7.316	18.920273	  1.994
+6069383972932771456	206.59398616726	-51.38579045012	    0.329	   -0.198	15.925901	  1.707
+6069383972932905856	206.59385761604	-51.38549801503	         	         	18.364393	
+6069383972943428096	206.59289344934	-51.38682422503	    1.565	   -0.017	18.371624	  1.383
+6069383972943428224	206.59180713636	-51.38672566273	    0.417	   -0.152	17.172585	  1.954
+6069383972943555456	206.59420070057	-51.38515205557	    1.036	   -0.248	17.640930	  1.261
+6069383972943555712	206.59452871679	-51.38558275450	         	         	18.915668	
+6069383972943561856	206.59289275991	-51.38627009855	    0.192	    0.010	16.439112	  1.618
+6069383972943665792	206.59563136026	-51.38507026223	         	         	19.764456	
+6069383972943804928	206.59214633326	-51.38759322109	         	         	19.531420	
+6069383972943881984	206.59333554530	-51.38513134259	         	         	19.642475	
+6069383972946945792	206.59494686277	-51.38598406079	   -1.698	    0.284	18.933714	  1.657
+
