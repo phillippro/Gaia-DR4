@@ -1,0 +1,8 @@
+archive,rows,n_unique_ids,min_center_arcmin,min_outside_arcmin,n_ids_within_5arcsec,nearest_id,endpoint,adql
+mastg,3829,29,19.0350147,-18.4649856,8,6377882220358533120,https://mast.stsci.edu/vo-tap/api/v0.1/caom/sync,select * from ivoa.obscore WHERE obs_collection='GALEX' and s_ra between 117 and 119 and s_dec between 17.1 and 19.2
+masth,398,91,13.3323931,11.8052627,0,hst_15279_0b_acs_wfc_f814w_jdga0b,https://mast.stsci.edu/vo-tap/api/v0.1/caom/sync,select * from ivoa.obscore WHERE obs_collection='HST' and s_ra between 117 and 119 and s_dec between 17.1 and 19.2
+mastswift,187,16,24.1831625,13.862724,0,00038713001,https://mast.stsci.edu/vo-tap/api/v0.1/caom/sync,select * from ivoa.obscore WHERE obs_collection='SWIFT' and s_ra between 117 and 119 and s_dec between 17.1 and 19.2
+euro,0,0,,,0,,https://hst.esac.esa.int/tap-server/tap/sync,"select * from ivoa.obscore WHERE 1=CONTAINS(POINT('ICRS',117.99048135,18.12637642),s_region)"
+hst5,0,0,,,0,,https://hst.esac.esa.int/tap-server/tap/sync,"SELECT * FROM ivoa.obscore WHERE 1=INTERSECTS(CIRCLE('ICRS',117.99048135,18.12637642,0.001389),s_region)"
+swiftmas,42,42,24.1831625,12.1623472,0,00038713001,https://heasarc.gsfc.nasa.gov/xamin/vo/tap/sync,select top 1000 * from swiftmastr where ra between 116.9 and 119.1 and dec between 17.1 and 19.2
+swimo,182,19,24.1831759,12.1623607,0,00038713001,https://heasarc.gsfc.nasa.gov/xamin/vo/tap/sync,select top 1000 * from swiftuvlog where ra between 116.9 and 119.1 and dec between 17.1 and 19.2

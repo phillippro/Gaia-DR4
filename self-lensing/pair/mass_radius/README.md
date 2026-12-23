@@ -6,6 +6,8 @@ This analysis shares one orbit, parallax and two stellar surface models between 
 
 在主星质量先验和远紫外归属给定的条件下，主解给出白矮星质量 1.097 [1.060, 1.132] 个太阳质量，半径 0.910 [0.862, 0.961] 个地球半径。去掉前合相后半径变为 0.924 [0.876, 0.975]。遮挡面积减小能解释部分增亮，额外的有限源修正只有约 −1 ppm。脉冲本身的引力强度和遮挡面积退化，不能独立同时精测两者。
 
+后续分析见 [HST 和天语的两年观测计划](observing/) 与 [逐次合相日历](observing/results/TIC63082902_Windows_2027_2028.csv)。
+
 ## 从哪里开始
 
 在本目录运行。建议 Python 3.12、NumPy 2、SciPy 1.13 或以上。联合拟合要求 g++ 支持 C++17。复算脚本会写回同名结果，建议在工作副本中执行。
@@ -46,7 +48,7 @@ python activity/spots.py
 python activity/verify.py
 ~~~
 
-重新生成报告需安装 Noto Sans CJK 和 Noto Serif CJK 字体、WeasyPrint 与 PyMuPDF。运行 python report.py 重新生成 study.pdf。加入 --appendix 可以包含上轮的单星补充页。报告记录本次冻结结果，部分数字和解释是作者判读，改变假设或数据后请核对正文。
+重新生成报告需安装 Noto Sans CJK 和 Noto Serif CJK 字体、WeasyPrint 与 PyMuPDF。运行 python observing/report_obs.py 可重建含最新观测规划的 study.pdf，单独生成物理分析请使用 python report.py --output mass_radius.pdf。加入 --appendix 可以包含上轮的单星补充页。报告记录本次冻结结果，部分数字和解释是作者判读，改变假设或数据后请核对正文。
 
 ## 物理模型
 

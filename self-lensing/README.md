@@ -2,17 +2,23 @@
 
 [项目总表](../README.md) · [中文研究报告](study.pdf) · [复算指南](survey/) · [逐源表](survey/results/catalogue.csv) · [逐解筛选表](survey/results/vetting.csv)
 
+## TIC 63082902 的 HST 与天语观测
+
+[模拟与档案查询](pair/mass_radius/observing/) · [两年观测日历](pair/mass_radius/observing/results/TIC63082902_Windows_2027_2028.csv) · [联合判别功效](pair/mass_radius/observing/results/combined.csv)
+
+没有找到覆盖次食的 HST、Swift/UVOT 或 GALEX 曝光。建议 HST 先用 F150LP 三轨，再用 F225W 三轨。若额外紫外光被遮比例未知但跨访问稳定，与冷湖后四晚合用时，指定半径模型的 3σ 功效约 95.4%，保留后验宽度约 93.8%。以上为预测，实际调度需 APT 复核。新报告前八页给出假设、功效及时间窗口。
+
 ## TIC 63082902 的质量和半径
 
 [联合分析与代码](pair/mass_radius/) · [分位数](pair/mass_radius/results/intervals.csv) · [遮挡与引力强度检验](pair/mass_radius/results/lens_only.csv) · [同窗比较](pair/mass_radius/activity/paired.csv)
 
-报告前八页更新了 TIC 63082902 的物理解释。主解质量为 1.097 个太阳质量，半径为 0.910 个地球半径，依赖主星质量和远紫外辐射的归属。仅用脉冲约束遮挡半径时，得到的是条件性上限。下文保留原双目标分析及其输入。
+报告第二部分给出 TIC 63082902 的物理解释。主解质量为 1.097 个太阳质量，半径为 0.910 个地球半径，依赖主星质量和远紫外辐射的归属。仅用脉冲约束遮挡半径时，得到的是条件性上限。下文保留原双目标分析及其输入。
 
 ## TIC 63082902 与 TIC 52869343 的联合分析
 
 [双目标复算](pair/) · [天语窗口](pair/results/conjunctions.csv) · [像素核验](pair/pix3/README_zh.md) · [紫外和光谱](pair/uv3/)
 
-联合 178 次 Gaia 天测过境、103 次径向速度和全部 14 个可用 TESS 扇区的像素测光，在真实像素上进行 8,000 次后验注入。TIC 63082902 有大质量白矮星的多重证据，但实测增亮强于预报。TIC 52869343 仍需排除邻星，现有测光无法区分中子星和大质量白矮星。双目标初次复核见报告第二部分。
+联合 178 次 Gaia 天测过境、103 次径向速度和全部 14 个可用 TESS 扇区的像素测光，在真实像素上进行 8,000 次后验注入。TIC 63082902 有大质量白矮星的多重证据，但实测增亮强于预报。TIC 52869343 仍需排除邻星，现有测光无法区分中子星和大质量白矮星。双目标初次复核见报告第三部分。
 
 The two-target follow-up uses new aperture extractions, joint orbital posteriors and image-level injection tests. The 57-event schedule is in Beijing time. TIC 52869343 culminates at just 18.4 degrees from Lenghu.
 

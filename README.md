@@ -66,7 +66,7 @@
 
 | 课题目录 | 研究内容 | 材料 |
 |---|---|---|
-| [双星自透镜 · Self-lensing](self-lensing/) | 5,807 个系统初筛，TIC 63082902 与 TIC 52869343 联合拟合和像素注入恢复，TIC 63082902 的有限源、次食和双星能谱质量半径检验 | [中文报告](self-lensing/study.pdf) · [质量与半径](self-lensing/pair/mass_radius/) · [双目标](self-lensing/pair/) · [天语窗口](self-lensing/pair/results/conjunctions.csv) · [全样本](self-lensing/survey/) |
+| [双星自透镜 · Self-lensing](self-lensing/) | 5,807 个系统初筛、双目标联合拟合与像素注入，TIC 63082902 的白矮星半径、紫外次食与天语自透镜预报 | [中文报告](self-lensing/study.pdf) · [HST 与天语](self-lensing/pair/mass_radius/observing/) · [两年日历](self-lensing/pair/mass_radius/observing/results/TIC63082902_Windows_2027_2028.csv) · [质量与半径](self-lensing/pair/mass_radius/) · [双目标](self-lensing/pair/) · [全样本](self-lensing/survey/) |
 | [g3425](g3425/) | G3425 隐藏内双星的光谱搜索、轨道约束和注入恢复 | [中文研究简报](g3425/study.pdf) · [复验说明](g3425/) |
 | [gaia-bh4](gaia-bh4/) | Gaia BH4 的 TESS 光变与天测轨道分析 | [报告](gaia-bh4/Gaia-BH4/docs/BH4_TESS_Gaia_CN.pdf) · [报告2](gaia-bh4/Gaia-BH4/docs/Gaia_BH_1PN_CN.pdf) · [报告3](gaia-bh4/Gaia-BH4/docs/Gaia_BH_Relativity_CN.pdf) |
 | [black-hole-relativity](black-hole-relativity/) | 黑洞双星的相对论轨道效应及注入实验 | [中文研究简报](black-hole-relativity/study.pdf) · [复验说明](black-hole-relativity/) |
