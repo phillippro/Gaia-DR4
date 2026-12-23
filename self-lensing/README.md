@@ -1,12 +1,24 @@
-# 双星自透镜 · Gaia DR4 self-lensing
+# 双星自透镜 · Gaia DR4 and TESS
 
-[项目总表](../README.md) · [中文研究简报](study.pdf) · [中文复算与数据说明](README_zh.md) · [覆盖率结果](results/coverage.csv)
+[项目总表](../README.md) · [中文研究报告](study.pdf) · [复算指南](survey/) · [逐源表](survey/results/catalogue.csv) · [逐解筛选表](survey/results/vetting.csv)
 
-Gaia 在双星前合相时看到了什么？这个先导项目把 Gaia DR4 的实际测光时间与双星星历匹配，检查致密伴星经过亮星视圆面时的采样覆盖与理想信噪比。研究对象是同一双星内的引力放大。有关前景星与背景星的近遇预报，见 [microlensing](../microlensing/)。
+## 2026-12-23 系统搜索
+
+Gaia DR4 NSS、单线光谱补充样本与 OpenOrbit 共提供 9,763 组轨道解，按源号合并为 **5,807 个系统**。在轨道误差允许净增亮的 1,161 个系统中，全部有逐 CCD 的 Gaia AF 测光，976 个有可用的 TESS 光变。1,007 个系统有模板命中观测，其中 632 个能够检验跨合相重复性。
+
+**未发现新的可靠自透镜候选体。** 9 个系统通过重复信号统计筛选，其中 8 个显示更强的变暗和过大的振幅，余下一个是已知的 SLB6。按已发表星历复核还恢复了样本外的 SLB5。TIC 63082902 和 TIC 52869343 两个已有公开报告的候选体仍值得后随。Gaia 在后者一次合相附近与 TESS 同时曝光，单次增亮证据很弱。详见 [逐次事件](survey/results/reported_events.csv)、[同时曝光](survey/results/overlap.csv) 和 [孤立增亮核查](survey/results/single_visit.csv)。
+
+We searched Gaia AF CCD photometry and TESS light curves using draws from correlated orbital solutions. Among 5,807 selected systems, 1,007 have sampled positive-pulse templates. The only survivor of the repeatability, amplitude and inverted-signal checks is the known SLB6. Two previously reported systems show positive TESS pulses on fixed ephemerides. Neither has an independent Gaia detection. The conditional injection results measure sensitivity on available cadences. The parent selection is incomplete and mass classes are provisional.
+
+For a quick check, run `python -m pip install -r survey/requirements.txt` and `python survey/verify.py --tables-only` from this directory. See [survey](survey/) for offline replay and archive queries. The original timing pilot remains reproducible below.
+
+## 三星覆盖率先导分析
+
+[先导说明](README_zh.md) · [覆盖率结果](results/coverage.csv) · [前景与背景星的微引力透镜项目](../microlensing/)
 
 This pilot checks whether Gaia observed a binary during a predicted self-lensing pulse. It uses the actual DR4 G-band visit times, two published white dwarf binaries and 30,000 orbital draws for TIC 119830871. The three systems illustrate selection effects. The results give sampling probabilities and ideal signal-to-noise estimates only. No new detection is claimed.
 
-## Run offline
+### Run the pilot offline
 
 All example inputs are included. From the repository root, use Python 3.12 in a virtual environment.
 
@@ -21,7 +33,7 @@ python check_windows.py
 
 The test runs in a temporary directory and compares all five generated tables with the committed reference tables. The last command regenerates the CSV files in `results/`. Keep Gaia source and transit IDs as integers or strings.
 
-## What the pilot found
+### What the pilot found
 
 | Target | Gaia G records | Closest visit relative to predicted pulse centre | Full pulse duration | Interpretation |
 | --- | ---: | ---: | ---: | --- |

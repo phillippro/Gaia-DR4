@@ -1,0 +1,12 @@
+{
+  "cached": 2580479,
+  "bh_match": 41,
+  "gams_match": 4001,
+  "gams_zero_flag": 3942,
+  "independent": 1164,
+  "shards": 311,
+  "input_bh": 45,
+  "input_gams": 4072,
+  "selected": 5137,
+  "complete": 5137
+}

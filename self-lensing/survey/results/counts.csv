@@ -1,0 +1,6 @@
+kind,parent,in_phot,in_tess,has_n_g,has_n_t,has_n_hit,has_n_temp,has_n_inj,has_n_rep_temp,has_stat_pass,has_pass_phot,has_inspect
+BH,56,10,8,9,6,9,9,9,7,0,0,0
+NS,358,81,54,49,49,55,55,55,32,0,0,0
+WD,4894,995,864,813,736,890,890,855,573,9,1,1
+WD/NS,473,60,41,38,32,41,41,35,13,0,0,0
+massive,26,15,9,12,8,12,12,9,7,0,0,0
