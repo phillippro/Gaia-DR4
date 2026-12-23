@@ -1,0 +1,4 @@
+/chains/
+/lens/grid.bin
+*.so
+/results/interval_*.csv

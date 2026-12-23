@@ -1,0 +1,4 @@
+-r ../requirements.txt
+numpy>=2
+scipy>=1.13
+extinction>=0.4.8

@@ -1,0 +1,3 @@
+drop_short,radius_case,r_mean_Rearth,r_sigma_Rearth,n_eff,measured_window_ppm,empirical_scale_ppm,response_16,response_50,response_84,intrinsic_16,intrinsic_50,intrinsic_84,window_16,window_50,window_84
+False,native,0,0,2400,1683.3382,208.25394,0.83744758,0.86582717,0.89480969,1039.3478,1137.3395,1238.866,899.94925,988.81046,1070.9113
+True,native,0,0,2400,1546.0567,221.63816,0.83789827,0.86641013,0.89546377,1039.3478,1137.3395,1238.866,900.75868,989.46988,1071.4289

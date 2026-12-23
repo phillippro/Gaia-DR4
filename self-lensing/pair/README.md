@@ -6,6 +6,12 @@ A 为 TIC 63082902，B 为 TIC 52869343。两颗星都已有公开星历。本�
 
 The joint likelihood uses Gaia DR4 along-scan transits, multi-instrument velocities and TESS aperture fluxes extracted from all 14 available TESSCut series. Only windows with usable baselines enter the time-domain likelihood. Pixel injections and difference images, held-out photometry, ultraviolet fluxes and spectral checks are separate diagnostics. Reported probabilities are conditional on local ephemerides and model assumptions.
 
+## TIC 63082902 的质量和半径
+
+[联合分析与代码](mass_radius/) · [分位数](mass_radius/results/intervals.csv) · [遮挡与引力强度检验](mass_radius/results/lens_only.csv) · [同窗比较](mass_radius/activity/paired.csv)
+
+报告前八页更新了 TIC 63082902 的物理解释。主解质量为 1.097 个太阳质量，半径为 0.910 个地球半径，依赖主星质量和远紫外辐射的归属。仅用脉冲约束遮挡半径时，得到的是条件性上限。下文保留原双目标分析及其输入。
+
 ## 核对与复算
 
 在本目录运行，建议使用 Python 3.12、C++17 的 g++、NumPy 2 和 SciPy 1.13 或更新版本。拟合会在临时目录编译数值核。运行脚本会更新对应的输出表，复核存档时建议在工作副本中操作。
@@ -49,7 +55,7 @@ python check.py
 )
 ~~~
 
-光谱部分在 uv3 运行，详见其说明。报告渲染需要 WeasyPrint、PyMuPDF 及 Noto Sans CJK 字体。运行 python pair_report.py 可生成上级目录的 study.pdf，加入 --appendix 可附上首轮的单目标补充页。脚本还原 2026 年 12 月 23 日的分析，部分数值、解释和图注已固化，变更筛选或历元后请同步更新。
+光谱部分在 uv3 运行，详见其说明。报告渲染需要 WeasyPrint、PyMuPDF 及 Noto Sans CJK 字体。运行 python pair_report.py --output archive.pdf 可生成旧版双目标报告，加入 --appendix 可附上首轮的单目标补充页。脚本还原 2026 年 12 月 23 日的分析，部分数值、解释和图注已固化，变更筛选或历元后请同步更新。
 
 ## 模型及表格
 
