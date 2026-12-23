@@ -81,7 +81,7 @@
 | [hst-csst](hst-csst/) | Gaia、HST 与 CSST 联合天测精度预估 | [中文研究简报](hst-csst/study.pdf) · [复验说明](hst-csst/) |
 | [hst-jwst](hst-jwst/) | Gaia 目标与 HST、JWST 曝光覆盖交叉筛选 | [中文研究简报](hst-jwst/study.pdf) · [复验说明](hst-jwst/) |
 | [microlensing](microlensing/) | 半人马座 α 星和比邻星的微引力透镜事件预报 | [中文研究简报](microlensing/study.pdf) · [复验说明](microlensing/) |
-| [rv-accelerations](rv-accelerations/) | 天测加速度源与高精度视向速度巡天交叉匹配 | [中文研究简报](rv-accelerations/study.pdf) · [复验说明](rv-accelerations/) |
+| [天测加速度与 RV · HipDR4](rv-accelerations/HipDR4/) | 联合拟合 10,307 颗星的 Hipparcos IAD、Gaia DR4 逐历元天测和 RV。303 个 5–50 年轨道候选中，263 个在 NSS 标准轨道表和 OpenOrbit 中均无轨道记录。 | [中文报告](rv-accelerations/HipDR4/Gaia_DR4_Acceleration_CN.pdf) · [逐源表](rv-accelerations/HipDR4/results/Hipparcos_DR4_10307.csv) · [早期交叉匹配](rv-accelerations/) |
 | [solar-encounters](solar-encounters/) | 太阳系近遇恒星的轨迹与不确定性 | [中文研究简报](solar-encounters/study.pdf) · [复验说明](solar-encounters/) |
 
 ## 恒星活动与光回声

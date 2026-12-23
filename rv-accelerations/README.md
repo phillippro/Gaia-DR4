@@ -1,4 +1,10 @@
-# RV survey matches to astrometric accelerations
+# 天测加速度与视向速度 · Astrometric accelerations and RV
+
+## HipDR4 联合轨道拟合
+
+[项目与复算说明](HipDR4/) · [中文报告](HipDR4/Gaia_DR4_Acceleration_CN.pdf) · [10,307 颗星的逐源表](HipDR4/results/Hipparcos_DR4_10307.csv) · [303 个轨道候选](HipDR4/results/union.csv) · [5 个优先观测目标](HipDR4/results/priority_rv.csv)
+
+从 NSS 加速度解出发，联合拟合 Hipparcos 单次扫描、Gaia DR4 逐过境天测和多仪器视向速度，并检验参考架、透视加速度和近等质量双星污染。在仓库根目录运行 `python3 rv-accelerations/HipDR4/start.py` 可离线核查源数及各表对应关系。下方保留早期交叉匹配工作。
 
 ## 高精度 RV 能否区分天测加速度来源？
 
@@ -6,7 +12,7 @@
 
 原始链接表允许同一星有多套运动解。跨解的中位视差只用于排序，物理预测必须回到同一解的协方差。
 
-历史数字来自 Gaia_DR4_EPRV 链接表说明及 query.sh。本版未重新拟合观测。
+本节的早期数字来自 Gaia_DR4_EPRV 链接表说明及 query.sh。逐历元拟合见上方 HipDR4。
 
 ### 数据准备
 

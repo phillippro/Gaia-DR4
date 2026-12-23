@@ -1,0 +1,5 @@
+-r requirements.txt
+astropy==8.0.3
+gaiamock==1.1.0
+h5py
+duckdb
