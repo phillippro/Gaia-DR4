@@ -32,6 +32,8 @@ def mass_grid(d, host, period, fine=False):
     # Spacing in angular amplitude keeps the crossings resolved at both ends.
     amps = [.08, .18, .26, .34, .42, .5, .58, .66, .74, .82, .9, .98, 1.06,
             1.14, 1.22, 1.32, 1.46, 1.65, 1.95, 2.35]
+    if str(d['band']) == 'none':
+        amps += [2.65, 3.05, 3.5, 4.1, 4.9]
     if fine:
         amps += [.13, .22, .30, .38, .46, .54, .62, .70, .78, .86, .94, 1.02, 1.10, 1.18, 1.27]
     fixed = [.054, .179275]

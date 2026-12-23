@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 import numpy as np
 import pandas as pd
-from fitter import DIR, WIDTH, VAR, LL, NIT, TARGET, fit, hc2, masses, scale
+from fitter import DIR, WIDTH, VAR, LL, NIT, TARGET, fit, hc2, scale
 
 sys.path.insert(0, str(DIR.parent))
 import observations as obs
@@ -14,14 +14,19 @@ import orbit
 def prepare(folder, band="F814W", drift=False, independent=False, clean=False):
     ccd = obs.read_ccds(folder)
     g = obs.gaia_visits(ccd, clean)
-    table = obs.hst_table(folder, True)
-    h = obs.hst_visits(table, band)
-    sample = pd.concat([g, h], ignore_index=True)
+    if band=='none':
+        if drift:
+            raise ValueError("HST frame drift requires HST measurements")
+        sample = g
+    else:
+        table = obs.hst_table(folder, True)
+        h = obs.hst_visits(table, band)
+        sample = pd.concat([g, h], ignore_index=True)
     model = orbit.Model(sample, drift)
     pilot = orbit.fit(model)
     start = np.zeros(WIDTH)
     start[:model.npar] = pilot.p
-    start[VAR] = [pilot.jitter[a]**2 for a in 'ABH'] + [0.]
+    start[VAR] = [pilot.jitter.get(a, 0.)**2 for a in 'ABH'] + [0.]
     # Stable sort leaves HST axes in east,north order and paired Gaia in A,B.
     blocks = pd.factorize(sample.block)[0]
     host = np.array(["ABH".index(a) for a in sample.host])
@@ -69,7 +74,7 @@ def main():
     ap.add_argument('--drift', action='store_true')
     ap.add_argument('--independent', action='store_true')
     ap.add_argument('--clean', action='store_true')
-    ap.add_argument('--band', choices=['F606W','F814W'], default='F814W')
+    ap.add_argument('--band', choices=['F606W','F814W','none'], default='F814W')
     args = ap.parse_args()
     d, model, pilot = prepare(args.data, args.band, args.drift, args.independent, args.clean)
     p = d['solution']

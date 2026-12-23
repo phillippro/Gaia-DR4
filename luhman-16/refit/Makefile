@@ -7,4 +7,4 @@ engine.so: engine.cpp core.hpp $(wildcard scan.hpp)
 
 .PHONY: check
 check: engine.so
-	python3 -m unittest -v test_refit
+	python3 -m unittest -v test_refit test_limits

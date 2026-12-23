@@ -108,13 +108,19 @@ struct Data {
     Data(int n_, const double *input, bool drift, bool independent):
             n(n_), base(drift?17:15), nv(independent?3:4) {
         if (n<20 || n>MAX_N) throw std::runtime_error("row count");
+        bool hst=false;
         for (int i=0; i<n; ++i, input+=11) {
             Row &r=rows[i];
             r.h=int(input[0]); r.peer=int(input[1]); r.t=input[2];
+            hst |= (r.h==2);
             r.u=input[3]; r.v=input[4]; r.s2=input[5]*input[5];
             std::copy(input+6,input+11,r.design);
             if (r.h<0 || r.h>2 || r.peer<0 || r.peer>=n || !(input[5]>0.))
                 throw std::runtime_error("invalid row");
+        }
+        if (!hst) {
+            if (drift) throw std::runtime_error("HST drift without HST");
+            base=13;
         }
         for (int i=0; i<n; ++i) {
             const auto &r=rows[i], &p=rows[r.peer];
@@ -244,6 +250,9 @@ inline double likelihood(const Data &data, const State &st, Work &w) {
         }
         i=j+1;
     }
+    // Keep the unused HST coordinate at zero in a Gaia-only fit. A unit
+    // pivot with zero right-hand side removes it from the four-slot solve.
+    if (data.base==13) w.info.a[2][2]=1.;
     return ll;
 }
 
@@ -284,6 +293,7 @@ inline State fit(const Data &data, State start, const double *y, const Wave *wav
                  Work &work, int maxit=200, double tol=2.e-7) {
     State now=start;
     if (data.nv==3) now.var[3]=0.;
+    if (data.base==13) now.var[2]=0.;
     int npar=data.base+(wave?4:0);
     for (int k=npar; k<MAX_P; ++k) now.p[k]=0.;
     now.status=0;

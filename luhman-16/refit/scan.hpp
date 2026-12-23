@@ -84,7 +84,8 @@ struct Bank {
 
     std::vector<Candidate> peaks(const Work &w, int keep, double *all=nullptr) const {
         std::vector<double> score(2*size);
-        if (data.base==15) scores<15>(w,score.data());
+        if (data.base==13) scores<13>(w,score.data());
+        else if (data.base==15) scores<15>(w,score.data());
         else scores<17>(w,score.data());
         if (all) std::copy(score.begin(),score.end(),all);
         std::vector<Candidate> out;

@@ -1,11 +1,10 @@
 """Exhaustive period profiles and fit-restart checks, independent of calibration."""
 import argparse
 import csv
-import json
 from pathlib import Path
 import numpy as np
-from fitter import DIR, LL, VAR, NIT, YEAR, TARGET, fit, scan, dispersed
-from campaign import KEEP, OVER, PRIMARY, PERIODS
+from fitter import DIR, LL, VAR, fit, scan, dispersed
+from campaign import KEEP, OVER, PRIMARY
 from simulate import noise, geometry, Injection
 
 

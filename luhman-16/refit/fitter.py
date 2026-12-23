@@ -20,6 +20,10 @@ def library():
     return lib
 
 
+def base_size(d):
+    return 15+2*int(d['drift']) if (d['rows'][:, 0]==2).any() else 13
+
+
 def fit(d, state=None, y=None, host=-1, period=TARGET, optimise=True, tol=1e-10):
     """Return model state, [residual, W_ii, W_ij, inlier, Jacobian], variance score."""
     n = len(d['y'])
@@ -29,7 +33,7 @@ def fit(d, state=None, y=None, host=-1, period=TARGET, optimise=True, tol=1e-10)
         raise ValueError("Invalid input shapes")
     if host not in (-1, 0, 1) or period <= 0 or not np.isfinite(y).all():
         raise ValueError("Invalid data or model")
-    m = 15 + 2*int(d['drift']) + 4*(host >= 0)
+    m = base_size(d) + 4*(host >= 0)
     z = np.empty(n*(m+4)+4)
     code = library().single(n, d['rows'], int(d['drift']), int(d['independent']),
                             x, y, host, period, optimise, z, tol)
@@ -81,7 +85,7 @@ def hc2(d, diagnostics):
 def dispersed(d):
     """Second start from the independent solution with inflated extra variance."""
     x = d['start'].copy()
-    x[VAR] = [1.5, 1.5, 1.5, 0. if d['independent'] else .3]
+    x[VAR] = [1.5, 1.5, 0. if base_size(d)==13 else 1.5, 0. if d['independent'] else .3]
     return x
 
 

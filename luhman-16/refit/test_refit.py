@@ -4,7 +4,7 @@ from itertools import product
 import numpy as np
 from scipy.special import logsumexp
 
-from fitter import DIR, LL, VAR, YEAR, TARGET, fit, masses, precision, scan
+from fitter import DIR, LL, VAR, TARGET, fit, masses, precision, scan
 from prepare import prepare
 from simulate import geometry, noise, Injection, groups
 import orbit

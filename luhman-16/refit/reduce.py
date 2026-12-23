@@ -14,8 +14,9 @@ from simulate import groups, SEED
 
 BSEED = 161695
 CONTROLS = ('clean', 'drift', 'f606', 'independent', 'visit', 'eccentric', 'observed')
-NAMES = ('blind50', 'blind90', 'blind95', 'any95', 'data95', 'fixed95', 'known95')
+NAMES = ('blind50', 'blind90', 'blind95', 'any95', 'data95', 'pc95', 'fixed95', 'known95')
 Z = NormalDist().inv_cdf(.975)
+MIN_POWER = NormalDist().cdf(-1.)
 
 
 def tsv(path, rows):
@@ -42,7 +43,7 @@ def observed(d, periods, keep, over):
     null, win = z['states'][0, :2]
     h, k = z['winner'][0]
     p = z['peaks'][0, h, k]
-    base = 15 + 2*int(d['drift'])
+    base = 13 if str(d['band'])=='none' else 15 + 2*int(d['drift'])
     fixed = {(host, per): 2*(x[LL]-null[LL])
              for (host, per), x in zip(tests, z['states'][0, 2:])}
     n = d['rows'][:, 0].astype(int)
@@ -71,11 +72,11 @@ def as_columns(record):
     return {name: record[..., i] for i, name in enumerate(COLUMNS)}
 
 
-def threshold(samples, reps, stream):
+def threshold(samples, reps, stream, probability=.99):
     """The bootstrap k-th order statistic is mapped from Beta(k,n+1-k)."""
     vals = np.sort(samples)
     n = len(vals)
-    k = int(np.ceil(.99*(n-1)))+1
+    k = int(np.ceil(probability*(n-1)))+1
     rng = np.random.default_rng([BSEED, stream])
     ranks = np.minimum(n-1, (n*rng.beta(k, n+1-k, size=reps)).astype(int))
     return vals[k-1], vals[ranks]
@@ -105,6 +106,9 @@ def calibration(path, variant, law, obs, reps):
     fixed = np.maximum(null['fixed'], null['fixed_b'])
     q, qs = threshold(peak, reps, 1)
     known, ks = threshold(fixed, reps, 2)
+    # At least Phi(-1) probability of rejecting the tested mass under
+    # zero signal. This protects against unusually low observed maxima.
+    floor, floors = threshold(peak, reps, 4, MIN_POWER)
     nhit = int(np.sum(check['peak']>q))
     low, high = wilson(nhit, ntest)
     nhit_known = int(np.sum(np.maximum(check['fixed'], check['fixed_b'])>known))
@@ -115,6 +119,8 @@ def calibration(path, variant, law, obs, reps):
     row = dict(variant=variant, law=law, nulls=n, threshold=q,
                threshold_lo=np.quantile(qs, .025), threshold_hi=np.quantile(qs, .975),
                observed=obs['peak_score'], global_tail=tail(peak, obs['peak_score']),
+               global_tail_hits=int(np.sum(peak>=obs['peak_score'])),
+               power_floor=floor, power_constrained=max(obs['peak_score'], floor),
                observed_214_A=obs['fixed_score'][0], observed_214_B=obs['fixed_score'][1],
                target_threshold=known, target_tail=tail(fixed, max(obs['fixed_score'])),
                holdout=ntest, false_alarms=nhit, false_fraction=nhit/ntest,
@@ -125,7 +131,7 @@ def calibration(path, variant, law, obs, reps):
                gained_by_16=int(np.sum(null['expanded']>peak+1e-6)),
                changed_at_threshold=int(np.sum((null['expanded']>q) & (peak<=q))),
                frac_extra_start_null=float(np.mean(null['restart0']>.01)))
-    return row, (q, qs, known, ks)
+    return row, (q, qs, known, ks, floor, floors)
 
 
 def crossing(mass, power, level):
@@ -158,11 +164,12 @@ def estimate(mass, z, correct, observed, fixed, thresholds, targeted):
     The same trial noise and orbit are reused at all masses. Sampling cells
     independently would scramble their statistical dependence.
     """
-    q, qb, kq, kb = thresholds
+    q, qb, kq, kb, floor, floors = thresholds
     n = z['peak'].shape[1]
     reps = len(qb)
     rng = np.random.default_rng([BSEED, 3])
-    boot = np.empty((reps+1, 7 if targeted else 5))
+    boot = np.empty((reps+1, 8 if targeted else 6))
+    constrained = np.maximum(observed, np.r_[floor, floors])
     for lo in range(0, reps+1, 32):
         hi = min(lo+32, reps+1)
         if not lo:
@@ -181,10 +188,11 @@ def estimate(mass, z, correct, observed, fixed, thresholds, targeted):
             boot[lo:hi, i] = crossing(mass, strict, level)
         boot[lo:hi, 3] = crossing(mass, detect.mean(axis=1), .95)
         boot[lo:hi, 4] = crossing(mass, (peak>observed).mean(axis=1), .95)
+        boot[lo:hi, 5] = crossing(mass, (peak>constrained[lo:hi, None, None]).mean(axis=1), .95)
         if targeted:
             direct = z['fixed'].T[idx]
-            boot[lo:hi, 5] = crossing(mass, (direct>fixed).mean(axis=1), .95)
-            boot[lo:hi, 6] = crossing(mass, (direct>known[:, None, None]).mean(axis=1), .95)
+            boot[lo:hi, 6] = crossing(mass, (direct>fixed).mean(axis=1), .95)
+            boot[lo:hi, 7] = crossing(mass, (direct>known[:, None, None]).mean(axis=1), .95)
     out = {}
     for j, name in enumerate(NAMES):
         value = lo95 = hi95 = None
@@ -227,7 +235,7 @@ def one_curve(task):
     mass = np.array(spec['masses'])
     correct_host = z['best_host']==host
     match = np.abs(1./z['best_period']-1./period) < .5/obs['span_days']
-    q, qb, kq, kb = thresholds
+    q, qb, kq, kb, floor, floors = thresholds
     detect = z['peak']>q
     success = detect & correct_host & match
     alias = detect & correct_host & ~match
@@ -244,6 +252,7 @@ def one_curve(task):
                          recovered=k, recovery=k/n, low95=low, high95=high,
                          wrong_host=int(wrong[j].sum()), alias=int(alias[j].sum()),
                          above_observed=int((z['peak'][j]>obs['peak_score']).sum()),
+                         above_constrained=int((z['peak'][j]>max(obs['peak_score'],floor)).sum()),
                          above_fixed=int((z['fixed'][j]>fixed).sum()),
                          above_known=int((z['fixed'][j]>kq).sum()) if period==TARGET else None))
         if period==TARGET and m in (.054, .179275, .3, .5, 1.):
@@ -322,7 +331,7 @@ def execute(args):
                 or manifest['columns'] != list(COLUMNS)):
             raise ValueError(f"Code or metadata mismatch for {variant}")
         cfg = manifest['config']
-        data = variant if variant in ('clean','independent','drift','f606') else 'joint'
+        data = variant if variant in ('clean','independent','drift','f606','gaia') else 'joint'
         file = args.work/(data+'.npz')
         if file_digest(file) != manifest['input_sha256']:
             raise ValueError("Input mismatch")
@@ -367,10 +376,11 @@ def execute(args):
     for name, rows in [('calibration',calib), ('limits',limits), ('recovery',rates),
                        ('nuisance',diagnostics)]:
         for controls in (False, True):
-            sub = [r for r in rows if (r['variant']!='primary')==controls]
+            study = 'gaia' if variants==['gaia'] else 'primary'
+            sub = [r for r in rows if (r['variant']!=study)==controls]
             tsv(args.out/(('control_' if controls else '')+name+'.tsv'), sub)
     document = dict(observed=obs_all, verification=checks, setup=setups, seed=SEED,
-                    bootstrap_seed=BSEED, replicates=args.bootstrap,
+                    bootstrap_seed=BSEED, replicates=args.bootstrap, minimum_power=MIN_POWER,
                     code_sha256=dict(sources, **{'reduce.py':file_digest(__file__)}))
     (args.out/'summary.json').write_text(json.dumps(document, indent=2, allow_nan=False)+'\n')
     print('Wrote', len(limits), 'curves and', len(rates), 'cells', flush=True)
