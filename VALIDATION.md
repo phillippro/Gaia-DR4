@@ -10,7 +10,24 @@ python download.py --offline
 
 gaia 2 · epoch_5353626573566855040 105 · epoch_5353626573563200384 105 · ccd_5353626573566855040 819 · transits_5353626573566855040 93 · ccd_5353626573563200384 782 · transits_5353626573563200384 88 · paired 83 · al_periods 151 · input 83
 
-可直接运行 input.csv 先导拟合。
+上述 83 对供 `input.csv` 一维先导拟合使用。
+
+### 2026-12-23 联合拟合复验
+
+在 `luhman-16/` 下用缓存的 Gaia 响应和 HST 论文执行以下离线复验。首次获取数据见[数据指南](DATA.md)。
+
+~~~bash
+python download.py --offline --out observed
+python run_joint.py --offline --data observed --out joint_fit
+python plot_joint.py
+python test_demo.py
+python -m unittest -v test_joint
+python verify_results.py --run joint_fit
+~~~
+
+- 实测样本共含 1,360 次 AGIS 采用的 CCD 测量。A 有 80 次过境，B 有 75 次过境，两者同时观测 70 次。HST 表 7 的 36 行覆盖 12 次访问。分量归属依据 HST 的 B−A 方向核对，详见[源 ID 对照](luhman-16/RESULTS.md#which-source-is-a)。
+- 原模拟自检和 8 项联合拟合测试通过。独立目录内从原始缓存重放，得到与参考版本一致的[参数摘要](luhman-16/results/summary.json)和[诊断图](luhman-16/results/diagnostics.png)。
+- 条件模拟涵盖 Gaia 单独拟合与联合拟合、两种噪声模型，共 40,000 次无行星模拟和 36,000 次注入。已核对[周期扫描、恢复率和逐年剔除结果](luhman-16/RESULTS.md#published-tables)。模拟固定权重和双星轨道的局部导数，不能直接用作质量上限。
 
 ## [gj229](gj229/)
 

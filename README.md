@@ -93,9 +93,11 @@
 
 ## 学生研究实践 · 12 个可独立运行的课题
 
-以下项目均提供两页中文研究报告、输入字段定义、模拟数据生成和数值自检。报告中的图表来自模拟，不能作为天体实测结论。现在可以直接获取真实观测。请先看 [下载与预处理指南](DATA.md) 及 [12 项复验记录](VALIDATION.md)。2 个课题直接生成先导拟合输入，6 个支持显式情景分析，4 个先输出观测诊断并提供补充表模板。
+以下项目均提供两页中文研究报告、输入字段定义、模拟数据生成和数值自检。两页教学报告中的图表来自模拟。各课题另有真实档案下载程序，实测分析单独标注。请先看 [下载与预处理指南](DATA.md) 及 [12 项复验记录](VALIDATION.md)。2 个课题直接生成先导拟合输入，6 个支持显式情景分析，4 个先输出观测诊断并提供补充表模板。
 
-以 Luhman 16 为例，从仓库根目录执行以下命令。其他课题的数据准备要求请看对应目录。
+[Luhman 16 AB 实测分析](luhman-16/RESULTS.md) 联合 Gaia DR4 的 155 次分量过境和 HST 的 12 次访问，未发现有说服力的 214.48 天信号。注入恢复率随噪声模型变化，尚不能排除周期为 214.48 天、质量为 0.1793 倍木星质量的伴星。
+
+从仓库根目录运行以下命令可复验这一结果。其他课题的数据准备要求请看对应目录。
 
 ~~~bash
 cd luhman-16
@@ -103,17 +105,17 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python download.py --out observed
-python analysis.py --input observed/input.csv --out real_fit
-python test_demo.py
-python analysis.py --demo --out demo
-python analysis.py --input demo/synthetic.csv --out replay
+python run_joint.py --data observed --out joint_fit
+python plot_joint.py
+python -m unittest -v test_joint
+python verify_results.py --run joint_fit
 ~~~
 
-将最后一行的输入换为自己的观测表，并指定新的输出目录。
+仅检查已发布的数值表时，安装依赖后执行 `python verify_results.py` 即可。原有的[离线模拟和自定义 CSV 示例](luhman-16/README.md#离线模拟与安装)仍可独立运行。
 
 | 课题目录 | 研究内容 | 材料 |
 |---|---|---|
-| [luhman-16](luhman-16/) | Luhman 16 AB 双分量联合拟合和 214 天信号检验 | [下载](luhman-16/download.py) · [代码](luhman-16/analysis.py) · [报告](luhman-16/report.pdf) · [自检](luhman-16/test_demo.py) |
+| [luhman-16](luhman-16/) | Luhman 16 AB 的 Gaia 与 HST 联合轨道拟合、214.48 天信号检验和注入恢复 | [下载](luhman-16/download.py) · [联合拟合](luhman-16/run_joint.py) · [实测报告](luhman-16/RESULTS.md) · [诊断图](luhman-16/results/diagnostics.png) · [模拟报告](luhman-16/report.pdf) |
 | [gj229](gj229/) | GJ 229 系统的天测约束 | [下载](gj229/download.py) · [代码](gj229/analysis.py) · [报告](gj229/report.pdf) · [自检](gj229/test_demo.py) |
 | [epsilon-indi](epsilon-indi/) | ε Indi Ba 与 Bb 的分辨天测 | [下载](epsilon-indi/download.py) · [代码](epsilon-indi/analysis.py) · [报告](epsilon-indi/report.pdf) · [自检](epsilon-indi/test_demo.py) |
 | [epsilon-eridani](epsilon-eridani/) | ε Eridani b 的轨道偏心率 | [下载](epsilon-eridani/download.py) · [代码](epsilon-eridani/analysis.py) · [报告](epsilon-eridani/report.pdf) · [自检](epsilon-eridani/test_demo.py) |

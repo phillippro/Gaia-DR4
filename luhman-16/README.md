@@ -1,13 +1,35 @@
 # Luhman 16 AB 的差分天测
 
-[总目录](../README.md) · [研究报告](report.pdf) · [Python](analysis.py) · [离线自检](test_demo.py)
+[总目录](../README.md) · [实测分析](RESULTS.md) · [联合拟合](run_joint.py) · [模拟报告](report.pdf) · [模拟脚本](analysis.py) · [离线自检](test_demo.py)
 
 214 天周期能否同时通过离群点和跨仪器检验？
 
+## Gaia DR4 与 HST 联合拟合
+
+**2026-12-23 实测更新**　联合拟合未发现有说服力的 214.48 天信号。10 至 400 天范围内最强峰在 28.30 天。按过境重采样的 10,000 次零信号实验中，10.4% 的最大峰达到或超过实测值。注入恢复率依赖噪声模型，暂不能排除 0.1793 木星质量的伴星。[完整结果、假设与文献](RESULTS.md) · [诊断图](results/diagnostics.png) · [结果表](RESULTS.md#published-tables) · [参数与数据来源](results/summary.json)
+
+按 HST 的 B−A 方向，本文采用 A = `5353626573566855040`、B = `5353626573563200384`。这与 Gaia 近邻星论文图 7 的标签相反。仅用 Gaia 拟合后，36 个 HST 位置均支持上述对应关系。跨项目比较时请按 source_id 核对。
+
+在本目录运行以下命令。首次执行会下载公开的 Gaia 数据和 Bedin 等 2017 年的 HST 论文。联合拟合使用表 7 的相对位置，主分析取 12 次 F814W 访问，另以 F606W 为对照。
+
+~~~bash
+python -m pip install -r requirements.txt
+python download.py --out observed
+python run_joint.py --data observed --out joint_fit
+python plot_joint.py
+python -m unittest -v test_joint
+python verify_results.py --run joint_fit
+~~~
+
+仅检查仓库内的参考表时，运行 `python verify_results.py` 即可，无需联网。
+
+离线复验时先执行 `python download.py --offline --out observed`，再执行 `python run_joint.py --offline --out joint_fit` 和 `python plot_joint.py`。两个归档均已缓存后才可离线重放。单元测试在缺少观测文件时跳过归档复验。输出和字段说明见 [RESULTS.md](RESULTS.md#reproduction)。
+
+## 旧版一维先导实验
+
 以 A−B 消除共同平移。各仪器设独立零点，拟合线性漂移。用 95% 窄高斯和 5% 十倍宽高斯迭代加权，再固定权重逐周期加入正余弦项。
 
-
-## 真实观测数据
+### 真实观测数据
 
 [下载脚本](download.py) · [共用程序及缓存说明](../DATA.md) · [实测接口复验](../VALIDATION.md)
 
@@ -22,7 +44,7 @@ python download.py --out observed
 
 paired.csv 仅保留时间相差不超过 30 秒、扫描角差小于 0.05 度的唯一配对。本次得到 83 对。al_periods.csv 投影双轴轨道到逐次扫描方向，扫描 100 至 400 天。input.csv 则提供分别去趋势的差分先导实验，inst=0 仅代表 Gaia。
 
-不能将单轴脚本的峰当作轨道确认。先查看两分量的 used 数量、混光与过境异常，复核 214 天附近的窗口函数。HST 精测位置未自动获取，联合时需另做参考架和扫描方向变换。
+不能将单轴脚本的峰当作轨道确认。先查看两分量的 used 数量、混光与过境异常，复核 214 天附近的窗口函数。这里的 download.py 仅获取 Gaia 数据。上方联合程序从两分量的 CCD 表重新选样、转换切平面并加入 HST 观测。
 
 ~~~bash
 python analysis.py --input observed/input.csv --out real_fit
@@ -84,6 +106,6 @@ assert abs(d.loc[d.gain.idxmax(),'period']-214)<5
 2. 分别删除一个仪器及按过境分块打乱，比较全频带最大峰。将 214 天信号分别注入 A 或 B，检查是否因差分抵消。
 3. 提交原始数据出处、清洗脚本、基线与对照结果、诊断图及一个可能推翻结论的检验。不要提交受限观测文件。
 
-差分峰不能定位到单个分量。固定权重和同一噪声实现不能给出质量上限。下一步对原始二维位置与 AL 做共享质心轨道拟合，再用分量质量和距离换算注入振幅。
+差分峰不能定位到单个分量。固定权重和同一噪声实现不能给出质量上限。本页开头的联合程序用共享质心轨道和 HST 二维相对位置检验该问题，并用质量和视差换算注入振幅。
 
 [原研究提纲（英文）](outline.md)
