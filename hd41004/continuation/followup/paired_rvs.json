@@ -1,0 +1,83 @@
+{
+  "input_sha256": {
+    "HD41004_COR04.dat": "b756704902754efc4ba96135528080eb17d7ac665db1764b2a3262abab557aaa",
+    "HD41004AB_COR04.dat": "721cd4bf9257aebf1f7ec4f366a88a1b4ba4cdc663c644fc1e5ccbb851c5a15c",
+    "HD41004_COR98.dat": "e4b36c5098781d01c2498d8ddc25fd67bb7c3b5203ab606cf2d126cfdb3933f3"
+  },
+  "pairs": 103,
+  "alternate_count": 104,
+  "max_seconds": 52.941615879535675,
+  "unmatched": 1,
+  "nights": 59,
+  "alternate_minus_published_mps": 139.66769332038862,
+  "centered_rms_mps": 25.713301198690672,
+  "r_with_B": 0.8943277882172018,
+  "r_with_bisector": 0.7884184164917079,
+  "held_out_night_rms_mps": {
+    "offset": 26.08772669900295,
+    "B_linear": 11.692003561857414,
+    "B_cubic": 9.93366471702078,
+    "bisector": 16.070623736759952
+  },
+  "within_night_vs_measured_B": {
+    "alternate": {
+      "repeated_nights": 43,
+      "n_contrasts": 44,
+      "slope_mps_per_kms": 5.679581319217715,
+      "bootstrap_025_975": [
+        4.194015672070815,
+        7.224207077274166
+      ]
+    },
+    "published": {
+      "repeated_nights": 43,
+      "n_contrasts": 44,
+      "slope_mps_per_kms": 1.175757521737386,
+      "bootstrap_025_975": [
+        0.29506916175069325,
+        2.091781743443411
+      ]
+    },
+    "difference": {
+      "repeated_nights": 43,
+      "n_contrasts": 44,
+      "slope_mps_per_kms": 4.503823797480329,
+      "bootstrap_025_975": [
+        3.188819230481261,
+        5.867847101565906
+      ]
+    }
+  },
+  "transfer": {
+    "fit_B_only": {
+      "P_d": 1.3281991377094424,
+      "e": 0.06517770009791346,
+      "K_mps": 6192.316085060665,
+      "early_coef_mps_per_kms": 1.453024755792519,
+      "later_nights": 38,
+      "later_pairs": 8,
+      "later_pair_rms_mps": 10.868532559642079,
+      "later_pair_corrected_rms_mps": 13.025649027198705,
+      "later_seasons": 5,
+      "later_rows": 46,
+      "later_detrended_rms_mps": 8.912194767701074,
+      "later_corrected_detrended_rms_mps": 10.441609104313624,
+      "later_detrended_coef_mps_per_kms": -0.0014324648820564579
+    },
+    "published_period": {
+      "P_d": 1.3283,
+      "e": 0.06626864102616183,
+      "K_mps": 6187.299849416182,
+      "early_coef_mps_per_kms": 1.4395324663297406,
+      "later_nights": 38,
+      "later_pairs": 8,
+      "later_pair_rms_mps": 10.868532559642079,
+      "later_pair_corrected_rms_mps": 13.143827765477601,
+      "later_seasons": 5,
+      "later_rows": 46,
+      "later_detrended_rms_mps": 8.912194767701074,
+      "later_corrected_detrended_rms_mps": 10.58691667158496,
+      "later_detrended_coef_mps_per_kms": -0.10001784210583578
+    }
+  }
+}

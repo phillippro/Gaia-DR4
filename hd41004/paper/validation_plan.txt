@@ -1,0 +1,44 @@
+24 December 2026, 03:35 UTC. Separate transfer check for Gaia multiple peaks.
+
+The first southern comparison is exploratory. The first six results and
+flag breakdowns were available. We saw failures at two primaries with
+only multiple-peak transits. The DR4 processing documentation describes
+explicit modelling of several detected sources. The question is whether
+the same failure recurs in independent fields and whether omitting a
+second shift on multiple-peak transits avoids it. No observations for
+the following fields have been queried at this stage. This record is
+internal. It has no external registration or independent time stamp.
+
+Mirror the five circles in pair_plan.txt through the celestial origin.
+All field sizes, catalogue cuts, candidate order, observation requirements,
+profiles and input geometry remain the same. Use at most the first 12
+qualifying pairs from the five new fields. Keep a list of all exclusions.
+Do not rank or exclude pairs by the prevalence of multiple peaks or by an
+astrometric fit. Record any service limits or missing products. Do not
+change the rule in response to these new results.
+
+Apply the frozen HD 41004 reduction to every eligible transit. Evaluate
+three response series with the same ten-term reference design containing
+third scan harmonics. The first uses released coordinates, the second
+applies the two-star correction to all visits, and the third applies
+it only when the epoch_astrometry multipeak flag is false. A separate
+centroid-only basis uses the cubic and fifth powers of signed separation.
+There is no planetary term. Measure the RMS of group-deleted predictions
+within each star. Treat stars equally, retain both increases and decreases,
+and report the number with lower RMS together with median ratios. Never
+combine these stars with the selection sample to measure replication.
+
+Prediction 1. For stars where every retained visit has the multipeak flag,
+unconditionally adding a shift should increase the RMS. The flag rule
+ties released positions identically for these stars. Such ties are not
+evidence that the conditional shift improves astrometry.
+Prediction 2. For stars with a mixture of peak types, a correction on
+only single-peak visits should lower the median RMS relative to correcting
+all transits. Compare it against using no correction as well. For stars
+without any multiple peaks, the two correction schemes coincide. Report
+the comparison with released positions for all three strata, even when
+one stratum is empty or has only one member.
+
+Flag associations are descriptive. Successfully measuring a genuine
+orbit requires external information beyond this test. Source geometry,
+contrast, window truncation and sampling can all differ between strata.

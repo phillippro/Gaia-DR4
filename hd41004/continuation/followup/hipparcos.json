@@ -1,0 +1,54 @@
+{
+  "input_sha256": {
+    "HD41004_hip2.abs": "95262e692d79bf7848b95b65a63a45bf9e4dcafa7eaade5c072fdbe8031b72d5",
+    "inclination.tsv": "d24f766e68dbc67693f8137cd0d2ebc88b54a031db666c109414a46809f36be1",
+    "augmented_fits.tsv": "3b349719525ca00bfa15217173460421be667e41b2fdf161149385836e2a2c2c",
+    "fixed.tsv": "e1cf2f42245f63913f9cb8851a98625a0307ec8ec25a1c896710b8b2f3d0759e",
+    "free.tsv": "ee637dc5194a3b69f76443afde78e772e03efe8a6101058042ef3ed8a309dff0"
+  },
+  "accepted": 117,
+  "rejected": 0,
+  "distinct_orbits": 39,
+  "median_sigma_mas": 4.9,
+  "epoch_range_Jyr": [
+    1989.845,
+    1993.099
+  ],
+  "max_abs_time_difference_d": 0.4872500002384186,
+  "flux_fraction_B": 0.032628222336080884,
+  "order_5p": [
+    "east_mas",
+    "north_mas",
+    "plx_mas",
+    "east_masyr",
+    "north_masyr"
+  ],
+  "null": [
+    {
+      "within_orbit_rho": 0.0,
+      "delta_5p": [
+        0.0009655952350020883,
+        -3.7129778701795214e-05,
+        -0.0013005435990367817,
+        -0.0028108461990624125,
+        0.0003989327929496397
+      ],
+      "chi2": 153.5729224796381,
+      "normalized_rms": 1.1709768605117317,
+      "n_contrasts": 112
+    },
+    {
+      "within_orbit_rho": 0.5,
+      "delta_5p": [
+        0.25909625612388576,
+        0.45644925294378996,
+        0.05649565285518121,
+        0.23119421092074288,
+        0.41023827383275346
+      ],
+      "chi2": 237.98463930979258,
+      "normalized_rms": 1.4576909312266064,
+      "n_contrasts": 112
+    }
+  ]
+}

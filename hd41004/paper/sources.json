@@ -1,0 +1,329 @@
+{
+  "epoch_rvs.csv": {
+    "url": "https://gea.esac.esa.int/data-server/data?RETRIEVAL_TYPE=EPOCH_PARAMETERS_RVS_SINGLE&ID=4794830231453653888&RELEASE=Gaia%20DR4&FORMAT=csv"
+  },
+  "soar_all.tar.gz": {
+    "url": "https://www.ctio.noirlab.edu/~atokovin/speckle/alldata.tar.gz",
+    "description": "HRCam public compilation, datdouble.txt, WDS 05598-4814 = HDS 814 = HIP 28393 and positional checks for 21 comparison pairs"
+  },
+  "images.csv": {
+    "url": "https://gea.esac.esa.int/data-server/data?RETRIEVAL_TYPE=EPOCH_IMAGE&ID=4794830231453653888&RELEASE=Gaia%20DR4&FORMAT=csv"
+  },
+  "astrometry.csv": {
+    "url": "https://gea.esac.esa.int/data-server/data?RETRIEVAL_TYPE=EPOCH_ASTROMETRY&ID=4794830231453653888&RELEASE=Gaia%20DR4&FORMAT=csv"
+  },
+  "UID_0028393_RVC_003.tbl": {
+    "url": "https://exoplanetarchive.ipac.caltech.edu/data/ExoData/0028/0028393/data/UID_0028393_RVC_003.tbl"
+  },
+  "UID_0152734_RVC_003.tbl": {
+    "url": "https://exoplanetarchive.ipac.caltech.edu/data/ExoData/0152/0152734/data/UID_0152734_RVC_003.tbl"
+  },
+  "control_candidates.csv": {
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT%20TOP%20250%20g.source_id%2Cg.ra%2Cg.dec%2Cg.phot_g_mean_mag%2Cg.bp_rp%2Cg.ruwe%2Cg.ipd_frac_multi_peak%2Cg.ipd_frac_odd_win%2Cg.astrometric_n_good_obs_al%2Cg.nu_eff_used_in_astrometry%2Cg.phot_variable_flag%20FROM%20gaiadr4.gaia_source%20AS%20g%20WHERE%201%3DCONTAINS%28POINT%28%27ICRS%27%2Cg.ra%2Cg.dec%29%2CCIRCLE%28%27ICRS%27%2C89.95656%2C-48.23937%2C5.0%29%29%20AND%20g.phot_g_mean_mag%20BETWEEN%207.85%20AND%208.95%20AND%20g.bp_rp%20BETWEEN%200.81%20AND%201.38%20AND%20g.ruwe%3C1.2%20AND%20g.ipd_frac_multi_peak%3D0%20AND%20g.ipd_frac_odd_win%3D0%20ORDER%20BY%20g.source_id",
+    "adql": "SELECT TOP 250 g.source_id,g.ra,g.dec,g.phot_g_mean_mag,g.bp_rp,g.ruwe,g.ipd_frac_multi_peak,g.ipd_frac_odd_win,g.astrometric_n_good_obs_al,g.nu_eff_used_in_astrometry,g.phot_variable_flag FROM gaiadr4.gaia_source AS g WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',89.95656,-48.23937,5.0)) AND g.phot_g_mean_mag BETWEEN 7.85 AND 8.95 AND g.bp_rp BETWEEN 0.81 AND 1.38 AND g.ruwe<1.2 AND g.ipd_frac_multi_peak=0 AND g.ipd_frac_odd_win=0 ORDER BY g.source_id"
+  },
+  "control_flags.csv": {
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT%20source_id%2Cnon_single_star%2Csea_env_flag%2Chas_epoch_image%2Chas_epoch_astrometry%2Cphot_variable_flag%20FROM%20gaiadr4.all_source_flags%20WHERE%20source_id%20IN%20%284793884101697988992%2C4794594283130184320%2C5550179738890006016%2C5555075658010429312%2C5571004179882573184%2C4792075508149940352%2C4792636151704742528%2C4795220485065742976%2C4792942331332417024%2C4801477397718923520%2C4800859506543748736%2C4797041727294350208%2C4793811087254049536%2C4801185649180310400%2C5550605009371998208%2C5566643959146514944%2C5550133044005644800%2C4794307997790450816%2C4793530539989991936%2C4792492429214711040%2C5567585660792662528%2C5548574932949814144%2C4793883139625309952%2C5554676397850065536%2C4793601557272771968%2C4801846936704990080%2C5549890704770919552%2C4798602174812563200%2C4795661187366298880%2C4796178301428558464%2C4798732668801919360%2C5554143684466986880%2C4792843448302094720%2C5550351778100044416%2C5554754875492390528%2C4793038336738089088%2C5550483410257519104%2C5567252543129605888%2C5567634829578253440%2C5554041086287833216%2C4794728938944758784%2C4801944037325462656%2C5548568885635879040%2C5566585792406041728%2C4796263715442782336%2C5554919286840878592%2C4801701972969143552%29",
+    "adql": "SELECT source_id,non_single_star,sea_env_flag,has_epoch_image,has_epoch_astrometry,phot_variable_flag FROM gaiadr4.all_source_flags WHERE source_id IN (4793884101697988992,4794594283130184320,5550179738890006016,5555075658010429312,5571004179882573184,4792075508149940352,4792636151704742528,4795220485065742976,4792942331332417024,4801477397718923520,4800859506543748736,4797041727294350208,4793811087254049536,4801185649180310400,5550605009371998208,5566643959146514944,5550133044005644800,4794307997790450816,4793530539989991936,4792492429214711040,5567585660792662528,5548574932949814144,4793883139625309952,5554676397850065536,4793601557272771968,4801846936704990080,5549890704770919552,4798602174812563200,4795661187366298880,4796178301428558464,4798732668801919360,5554143684466986880,4792843448302094720,5550351778100044416,5554754875492390528,4793038336738089088,5550483410257519104,5567252543129605888,5567634829578253440,5554041086287833216,4794728938944758784,4801944037325462656,5548568885635879040,5566585792406041728,4796263715442782336,5554919286840878592,4801701972969143552)"
+  },
+  "source.csv": {
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT%20%2A%20FROM%20gaiadr4.gaia_source%20WHERE%20source_id%3D4794830231453653888",
+    "adql": "SELECT * FROM gaiadr4.gaia_source WHERE source_id=4794830231453653888"
+  },
+  "flags.csv": {
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT%20%2A%20FROM%20gaiadr4.all_source_flags%20WHERE%20source_id%3D4794830231453653888",
+    "adql": "SELECT * FROM gaiadr4.all_source_flags WHERE source_id=4794830231453653888"
+  },
+  "cone.csv": {
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT%20%2A%20FROM%20gaiadr4.gaia_source%20WHERE%201%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C89.95656%2C-48.23937%2C0.004%29%29",
+    "adql": "SELECT * FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',89.95656,-48.23937,0.004))"
+  },
+  "epoch_photometry.csv": {
+    "url": "https://gea.esac.esa.int/data-server/data?RETRIEVAL_TYPE=EPOCH_PHOTOMETRY&ID=4794830231453653888&RELEASE=Gaia%20DR4&FORMAT=csv"
+  },
+  "companions.csv": {
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT%20a.source_id%20AS%20candidate%2Cb.source_id%20AS%20neighbor%2Cb.ra%2Cb.dec%2Cb.phot_g_mean_mag%20FROM%20gaiadr4.gaia_source%20AS%20a%20JOIN%20gaiadr4.gaia_source%20AS%20b%20ON%20DISTANCE%28a.ra%2Ca.dec%2Cb.ra%2Cb.dec%29%3C0.0028%20WHERE%20a.source_id%20IN%20%284793884101697988992%2C4794594283130184320%2C5550179738890006016%2C5555075658010429312%2C5571004179882573184%2C4792075508149940352%2C4792636151704742528%2C4795220485065742976%2C4792942331332417024%2C4801477397718923520%2C4800859506543748736%2C4797041727294350208%2C4793811087254049536%2C4801185649180310400%2C5550605009371998208%2C5566643959146514944%2C5550133044005644800%2C4794307997790450816%2C4793530539989991936%2C4792492429214711040%2C5567585660792662528%2C5548574932949814144%2C4793883139625309952%2C5554676397850065536%2C4793601557272771968%2C4801846936704990080%29%20AND%20b.phot_g_mean_mag%3C17",
+    "adql": "SELECT a.source_id AS candidate,b.source_id AS neighbor,b.ra,b.dec,b.phot_g_mean_mag FROM gaiadr4.gaia_source AS a JOIN gaiadr4.gaia_source AS b ON DISTANCE(a.ra,a.dec,b.ra,b.dec)<0.0028 WHERE a.source_id IN (4793884101697988992,4794594283130184320,5550179738890006016,5555075658010429312,5571004179882573184,4792075508149940352,4792636151704742528,4795220485065742976,4792942331332417024,4801477397718923520,4800859506543748736,4797041727294350208,4793811087254049536,4801185649180310400,5550605009371998208,5566643959146514944,5550133044005644800,4794307997790450816,4793530539989991936,4792492429214711040,5567585660792662528,5548574932949814144,4793883139625309952,5554676397850065536,4793601557272771968,4801846936704990080) AND b.phot_g_mean_mag<17"
+  },
+  "cal1_EPOCH_ASTROMETRY.zip": {
+    "url": "https://gea.esac.esa.int/data-server/data?RETRIEVAL_TYPE=EPOCH_ASTROMETRY&ID=4793884101697988992,4794594283130184320,5550179738890006016,5555075658010429312,5571004179882573184&RELEASE=Gaia%20DR4&FORMAT=csv&USE_ZIP_ALWAYS=true",
+    "source_ids": [
+      "4793884101697988992",
+      "4794594283130184320",
+      "5550179738890006016",
+      "5555075658010429312",
+      "5571004179882573184"
+    ]
+  },
+  "cal1_EPOCH_IMAGE.zip": {
+    "url": "https://gea.esac.esa.int/data-server/data?RETRIEVAL_TYPE=EPOCH_IMAGE&ID=4793884101697988992,4794594283130184320,5550179738890006016,5555075658010429312,5571004179882573184&RELEASE=Gaia%20DR4&FORMAT=csv&USE_ZIP_ALWAYS=true",
+    "source_ids": [
+      "4793884101697988992",
+      "4794594283130184320",
+      "5550179738890006016",
+      "5555075658010429312",
+      "5571004179882573184"
+    ]
+  },
+  "cal2_EPOCH_ASTROMETRY.zip": {
+    "url": "https://gea.esac.esa.int/data-server/data?RETRIEVAL_TYPE=EPOCH_ASTROMETRY&ID=4792075508149940352,4792636151704742528,4795220485065742976,4792942331332417024,4801477397718923520&RELEASE=Gaia%20DR4&FORMAT=csv&USE_ZIP_ALWAYS=true",
+    "source_ids": [
+      "4792075508149940352",
+      "4792636151704742528",
+      "4795220485065742976",
+      "4792942331332417024",
+      "4801477397718923520"
+    ]
+  },
+  "cal2_EPOCH_IMAGE.zip": {
+    "url": "https://gea.esac.esa.int/data-server/data?RETRIEVAL_TYPE=EPOCH_IMAGE&ID=4792075508149940352,4792636151704742528,4795220485065742976,4792942331332417024,4801477397718923520&RELEASE=Gaia%20DR4&FORMAT=csv&USE_ZIP_ALWAYS=true",
+    "source_ids": [
+      "4792075508149940352",
+      "4792636151704742528",
+      "4795220485065742976",
+      "4792942331332417024",
+      "4801477397718923520"
+    ]
+  },
+  "cal3_EPOCH_ASTROMETRY.zip": {
+    "url": "https://gea.esac.esa.int/data-server/data?RETRIEVAL_TYPE=EPOCH_ASTROMETRY&ID=4800859506543748736,4797041727294350208,4801185649180310400,5550605009371998208,5566643959146514944&RELEASE=Gaia%20DR4&FORMAT=csv&USE_ZIP_ALWAYS=true",
+    "source_ids": [
+      "4800859506543748736",
+      "4797041727294350208",
+      "4801185649180310400",
+      "5550605009371998208",
+      "5566643959146514944"
+    ]
+  },
+  "cal3_EPOCH_IMAGE.zip": {
+    "url": "https://gea.esac.esa.int/data-server/data?RETRIEVAL_TYPE=EPOCH_IMAGE&ID=4800859506543748736,4797041727294350208,4801185649180310400,5550605009371998208,5566643959146514944&RELEASE=Gaia%20DR4&FORMAT=csv&USE_ZIP_ALWAYS=true",
+    "source_ids": [
+      "4800859506543748736",
+      "4797041727294350208",
+      "4801185649180310400",
+      "5550605009371998208",
+      "5566643959146514944"
+    ]
+  },
+  "cal4_EPOCH_ASTROMETRY.zip": {
+    "url": "https://gea.esac.esa.int/data-server/data?RETRIEVAL_TYPE=EPOCH_ASTROMETRY&ID=5550133044005644800,4794307997790450816,4793530539989991936,4792492429214711040,5567585660792662528&RELEASE=Gaia%20DR4&FORMAT=csv&USE_ZIP_ALWAYS=true",
+    "source_ids": [
+      "5550133044005644800",
+      "4794307997790450816",
+      "4793530539989991936",
+      "4792492429214711040",
+      "5567585660792662528"
+    ]
+  },
+  "cal4_EPOCH_IMAGE.zip": {
+    "url": "https://gea.esac.esa.int/data-server/data?RETRIEVAL_TYPE=EPOCH_IMAGE&ID=5550133044005644800,4794307997790450816,4793530539989991936,4792492429214711040,5567585660792662528&RELEASE=Gaia%20DR4&FORMAT=csv&USE_ZIP_ALWAYS=true",
+    "source_ids": [
+      "5550133044005644800",
+      "4794307997790450816",
+      "4793530539989991936",
+      "4792492429214711040",
+      "5567585660792662528"
+    ]
+  },
+  "cal5_EPOCH_ASTROMETRY.zip": {
+    "url": "https://gea.esac.esa.int/data-server/data?RETRIEVAL_TYPE=EPOCH_ASTROMETRY&ID=5548574932949814144,4793883139625309952,5554676397850065536,4793601557272771968&RELEASE=Gaia%20DR4&FORMAT=csv&USE_ZIP_ALWAYS=true",
+    "source_ids": [
+      "5548574932949814144",
+      "4793883139625309952",
+      "5554676397850065536",
+      "4793601557272771968"
+    ]
+  },
+  "cal5_EPOCH_IMAGE.zip": {
+    "url": "https://gea.esac.esa.int/data-server/data?RETRIEVAL_TYPE=EPOCH_IMAGE&ID=5548574932949814144,4793883139625309952,5554676397850065536,4793601557272771968&RELEASE=Gaia%20DR4&FORMAT=csv&USE_ZIP_ALWAYS=true",
+    "source_ids": [
+      "5548574932949814144",
+      "4793883139625309952",
+      "5554676397850065536",
+      "4793601557272771968"
+    ]
+  },
+  "benchmarks.csv": {
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT%20source_id%2Cra%2Cdec%2Cparallax%2Cpmra%2Cpmdec%2Cphot_g_mean_mag%2Castrometry_origin%2Cruwe%2Cunreliable_astrometry%20FROM%20gaiadr4.gaia_source%20WHERE%20phot_g_mean_mag%20%3C%2010%20AND%20(DISTANCE(ra%2Cdec%2C231.471959%2C19.480707)%20%3C%200.004%20OR%20DISTANCE(ra%2Cdec%2C229.730587%2C-1.592288)%20%3C%200.004)",
+    "adql": "SELECT source_id,ra,dec,parallax,pmra,pmdec,phot_g_mean_mag,astrometry_origin,ruwe,unreliable_astrometry FROM gaiadr4.gaia_source WHERE phot_g_mean_mag < 10 AND (DISTANCE(ra,dec,231.471959,19.480707) < 0.004 OR DISTANCE(ra,dec,229.730587,-1.592288) < 0.004)"
+  },
+  "bench_nss.csv": {
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT%20*%20FROM%20gaiadr4.nss_two_body_orbit%20WHERE%20source_id%20IN%20(1210681844007239040%2C4415515934099120768)",
+    "adql": "SELECT * FROM gaiadr4.nss_two_body_orbit WHERE source_id IN (1210681844007239040,4415515934099120768)"
+  },
+  "bench_EPOCH_ASTROMETRY.zip": {
+    "url": "https://gea.esac.esa.int/data-server/data?RETRIEVAL_TYPE=EPOCH_ASTROMETRY&ID=1210681844007239040,4415515934099120768&RELEASE=Gaia%20DR4&FORMAT=csv&USE_ZIP_ALWAYS=true",
+    "source_ids": [
+      "1210681844007239040",
+      "4415515934099120768"
+    ]
+  },
+  "UID_0028393_RVC_001.tbl": {
+    "url": "https://exoplanetarchive.ipac.caltech.edu/data/ExoData/0028/0028393/data/UID_0028393_RVC_001.tbl",
+    "description": "Santos et al. (2002) blended series repeated under both stars. Only for the provenance comparison."
+  },
+  "UID_0152734_RVC_001.tbl": {
+    "url": "https://exoplanetarchive.ipac.caltech.edu/data/ExoData/0152/0152734/data/UID_0152734_RVC_001.tbl",
+    "description": "Santos et al. (2002) blended series repeated under both stars. Only for the provenance comparison."
+  },
+  "UID_0028393_RVC_002.tbl": {
+    "url": "https://exoplanetarchive.ipac.caltech.edu/data/ExoData/0028/0028393/data/UID_0028393_RVC_002.tbl",
+    "description": "Zucker et al. (2003) component velocities. Only for the provenance comparison."
+  },
+  "UID_0152734_RVC_002.tbl": {
+    "url": "https://exoplanetarchive.ipac.caltech.edu/data/ExoData/0152/0152734/data/UID_0152734_RVC_002.tbl",
+    "description": "Zucker et al. (2003) component velocities. Only for the provenance comparison."
+  },
+  "field_center_11.csv": {
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT%20TOP%20300%20a.source_id%20AS%20primary_id%2Ca.ra%2Ca.dec%2Ca.parallax%2Ca.pmra%2Ca.pmdec%2Ca.phot_g_mean_mag%20AS%20g_a%2Ca.bp_rp%2Ca.astrometric_params%2Ca.winning_source_id_astro%20FROM%20gaiadr4.gaia_source%20AS%20a%20WHERE%201%3DCONTAINS%28POINT%28%27ICRS%27%2Ca.ra%2Ca.dec%29%2CCIRCLE%28%27ICRS%27%2C90%2C-48%2C11%29%29%20AND%20a.phot_g_mean_mag%20BETWEEN%207.85%20AND%208.95%20AND%20a.bp_rp%20BETWEEN%200.65%20AND%201.55%20AND%20a.astrometry_origin%3D%27gaia_source_environment%27%20AND%20a.astrometric_params%3D31",
+    "adql": "SELECT TOP 300 a.source_id AS primary_id,a.ra,a.dec,a.parallax,a.pmra,a.pmdec,a.phot_g_mean_mag AS g_a,a.bp_rp,a.astrometric_params,a.winning_source_id_astro FROM gaiadr4.gaia_source AS a WHERE 1=CONTAINS(POINT('ICRS',a.ra,a.dec),CIRCLE('ICRS',90,-48,11)) AND a.phot_g_mean_mag BETWEEN 7.85 AND 8.95 AND a.bp_rp BETWEEN 0.65 AND 1.55 AND a.astrometry_origin='gaia_source_environment' AND a.astrometric_params=31"
+  },
+  "field_west_11.csv": {
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT%20TOP%20300%20a.source_id%20AS%20primary_id%2Ca.ra%2Ca.dec%2Ca.parallax%2Ca.pmra%2Ca.pmdec%2Ca.phot_g_mean_mag%20AS%20g_a%2Ca.bp_rp%2Ca.astrometric_params%2Ca.winning_source_id_astro%20FROM%20gaiadr4.gaia_source%20AS%20a%20WHERE%201%3DCONTAINS%28POINT%28%27ICRS%27%2Ca.ra%2Ca.dec%29%2CCIRCLE%28%27ICRS%27%2C60%2C-48%2C11%29%29%20AND%20a.phot_g_mean_mag%20BETWEEN%207.85%20AND%208.95%20AND%20a.bp_rp%20BETWEEN%200.65%20AND%201.55%20AND%20a.astrometry_origin%3D%27gaia_source_environment%27%20AND%20a.astrometric_params%3D31",
+    "adql": "SELECT TOP 300 a.source_id AS primary_id,a.ra,a.dec,a.parallax,a.pmra,a.pmdec,a.phot_g_mean_mag AS g_a,a.bp_rp,a.astrometric_params,a.winning_source_id_astro FROM gaiadr4.gaia_source AS a WHERE 1=CONTAINS(POINT('ICRS',a.ra,a.dec),CIRCLE('ICRS',60,-48,11)) AND a.phot_g_mean_mag BETWEEN 7.85 AND 8.95 AND a.bp_rp BETWEEN 0.65 AND 1.55 AND a.astrometry_origin='gaia_source_environment' AND a.astrometric_params=31"
+  },
+  "field_east_11.csv": {
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT%20TOP%20300%20a.source_id%20AS%20primary_id%2Ca.ra%2Ca.dec%2Ca.parallax%2Ca.pmra%2Ca.pmdec%2Ca.phot_g_mean_mag%20AS%20g_a%2Ca.bp_rp%2Ca.astrometric_params%2Ca.winning_source_id_astro%20FROM%20gaiadr4.gaia_source%20AS%20a%20WHERE%201%3DCONTAINS%28POINT%28%27ICRS%27%2Ca.ra%2Ca.dec%29%2CCIRCLE%28%27ICRS%27%2C120%2C-48%2C11%29%29%20AND%20a.phot_g_mean_mag%20BETWEEN%207.85%20AND%208.95%20AND%20a.bp_rp%20BETWEEN%200.65%20AND%201.55%20AND%20a.astrometry_origin%3D%27gaia_source_environment%27%20AND%20a.astrometric_params%3D31",
+    "adql": "SELECT TOP 300 a.source_id AS primary_id,a.ra,a.dec,a.parallax,a.pmra,a.pmdec,a.phot_g_mean_mag AS g_a,a.bp_rp,a.astrometric_params,a.winning_source_id_astro FROM gaiadr4.gaia_source AS a WHERE 1=CONTAINS(POINT('ICRS',a.ra,a.dec),CIRCLE('ICRS',120,-48,11)) AND a.phot_g_mean_mag BETWEEN 7.85 AND 8.95 AND a.bp_rp BETWEEN 0.65 AND 1.55 AND a.astrometry_origin='gaia_source_environment' AND a.astrometric_params=31"
+  },
+  "field_north_11.csv": {
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT%20TOP%20300%20a.source_id%20AS%20primary_id%2Ca.ra%2Ca.dec%2Ca.parallax%2Ca.pmra%2Ca.pmdec%2Ca.phot_g_mean_mag%20AS%20g_a%2Ca.bp_rp%2Ca.astrometric_params%2Ca.winning_source_id_astro%20FROM%20gaiadr4.gaia_source%20AS%20a%20WHERE%201%3DCONTAINS%28POINT%28%27ICRS%27%2Ca.ra%2Ca.dec%29%2CCIRCLE%28%27ICRS%27%2C90%2C-28%2C11%29%29%20AND%20a.phot_g_mean_mag%20BETWEEN%207.85%20AND%208.95%20AND%20a.bp_rp%20BETWEEN%200.65%20AND%201.55%20AND%20a.astrometry_origin%3D%27gaia_source_environment%27%20AND%20a.astrometric_params%3D31",
+    "adql": "SELECT TOP 300 a.source_id AS primary_id,a.ra,a.dec,a.parallax,a.pmra,a.pmdec,a.phot_g_mean_mag AS g_a,a.bp_rp,a.astrometric_params,a.winning_source_id_astro FROM gaiadr4.gaia_source AS a WHERE 1=CONTAINS(POINT('ICRS',a.ra,a.dec),CIRCLE('ICRS',90,-28,11)) AND a.phot_g_mean_mag BETWEEN 7.85 AND 8.95 AND a.bp_rp BETWEEN 0.65 AND 1.55 AND a.astrometry_origin='gaia_source_environment' AND a.astrometric_params=31"
+  },
+  "field_south_11.csv": {
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT%20TOP%20300%20a.source_id%20AS%20primary_id%2Ca.ra%2Ca.dec%2Ca.parallax%2Ca.pmra%2Ca.pmdec%2Ca.phot_g_mean_mag%20AS%20g_a%2Ca.bp_rp%2Ca.astrometric_params%2Ca.winning_source_id_astro%20FROM%20gaiadr4.gaia_source%20AS%20a%20WHERE%201%3DCONTAINS%28POINT%28%27ICRS%27%2Ca.ra%2Ca.dec%29%2CCIRCLE%28%27ICRS%27%2C90%2C-68%2C11%29%29%20AND%20a.phot_g_mean_mag%20BETWEEN%207.85%20AND%208.95%20AND%20a.bp_rp%20BETWEEN%200.65%20AND%201.55%20AND%20a.astrometry_origin%3D%27gaia_source_environment%27%20AND%20a.astrometric_params%3D31",
+    "adql": "SELECT TOP 300 a.source_id AS primary_id,a.ra,a.dec,a.parallax,a.pmra,a.pmdec,a.phot_g_mean_mag AS g_a,a.bp_rp,a.astrometric_params,a.winning_source_id_astro FROM gaiadr4.gaia_source AS a WHERE 1=CONTAINS(POINT('ICRS',a.ra,a.dec),CIRCLE('ICRS',90,-68,11)) AND a.phot_g_mean_mag BETWEEN 7.85 AND 8.95 AND a.bp_rp BETWEEN 0.65 AND 1.55 AND a.astrometry_origin='gaia_source_environment' AND a.astrometric_params=31"
+  },
+  "pair_neighbors1.csv": {
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT%20a.source_id%20AS%20primary_id%2Cb.source_id%20AS%20neighbor%2Cb.ra%2Cb.dec%2Cb.parallax%2Cb.pmra%2Cb.pmdec%2Cb.phot_g_mean_mag%2Cb.astrometry_origin%2Cb.unreliable_g_photometry%2Cb.unreliable_astrometry%2Cb.astrometric_params%20FROM%20gaiadr4.gaia_source%20AS%20a%20JOIN%20gaiadr4.gaia_source%20AS%20b%20ON%20DISTANCE%28a.ra%2Ca.dec%2Cb.ra%2Cb.dec%29%3C0.0006%20WHERE%20a.source_id%20IN%20%282891185070986964608%2C2897548494536230272%2C2902437541706321920%2C2918740786592906624%2C2925195061582597120%2C4657338295291529856%2C4657765455555998336%2C4662062720634323456%2C4663266518366217728%2C4674819739873747456%2C4767150850859123328%2C4767500632995690752%2C4772886556344376448%2C4775174777480401664%2C4778726921592661888%2C4786715182805934592%2C4787964262375465984%2C4794830231453653888%2C4795759177044102272%2C4797625494952482560%2C4811626474160205056%2C4812750827878885504%2C4826597458843020928%2C4827754557392193920%2C4838486203196690816%2C4839080076912034304%29%20ORDER%20BY%20a.source_id%2Cb.source_id",
+    "adql": "SELECT a.source_id AS primary_id,b.source_id AS neighbor,b.ra,b.dec,b.parallax,b.pmra,b.pmdec,b.phot_g_mean_mag,b.astrometry_origin,b.unreliable_g_photometry,b.unreliable_astrometry,b.astrometric_params FROM gaiadr4.gaia_source AS a JOIN gaiadr4.gaia_source AS b ON DISTANCE(a.ra,a.dec,b.ra,b.dec)<0.0006 WHERE a.source_id IN (2891185070986964608,2897548494536230272,2902437541706321920,2918740786592906624,2925195061582597120,4657338295291529856,4657765455555998336,4662062720634323456,4663266518366217728,4674819739873747456,4767150850859123328,4767500632995690752,4772886556344376448,4775174777480401664,4778726921592661888,4786715182805934592,4787964262375465984,4794830231453653888,4795759177044102272,4797625494952482560,4811626474160205056,4812750827878885504,4826597458843020928,4827754557392193920,4838486203196690816,4839080076912034304) ORDER BY a.source_id,b.source_id"
+  },
+  "pair_neighbors2.csv": {
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT%20a.source_id%20AS%20primary_id%2Cb.source_id%20AS%20neighbor%2Cb.ra%2Cb.dec%2Cb.parallax%2Cb.pmra%2Cb.pmdec%2Cb.phot_g_mean_mag%2Cb.astrometry_origin%2Cb.unreliable_g_photometry%2Cb.unreliable_astrometry%2Cb.astrometric_params%20FROM%20gaiadr4.gaia_source%20AS%20a%20JOIN%20gaiadr4.gaia_source%20AS%20b%20ON%20DISTANCE%28a.ra%2Ca.dec%2Cb.ra%2Cb.dec%29%3C0.0006%20WHERE%20a.source_id%20IN%20%285261438261632662656%2C5261944208780098688%2C5288760026071578368%2C5317365848302989184%2C5318575448532526848%2C5319463132369823104%2C5320020859639832704%2C5320283608556062592%2C5328611240916073984%2C5483021843545369984%2C5483070325134448128%2C5488013591977204096%2C5488492532371254656%2C5490137264325218176%2C5494956183269864832%2C5502397677964627200%2C5503887722382946816%2C5507556620889832576%2C5519095514384401152%2C5522947000545620864%2C5530879908213552000%2C5534717650478936448%2C5548838609580338048%2C5559119932358497920%2C5560512468136078976%2C5584812499744703104%29%20ORDER%20BY%20a.source_id%2Cb.source_id",
+    "adql": "SELECT a.source_id AS primary_id,b.source_id AS neighbor,b.ra,b.dec,b.parallax,b.pmra,b.pmdec,b.phot_g_mean_mag,b.astrometry_origin,b.unreliable_g_photometry,b.unreliable_astrometry,b.astrometric_params FROM gaiadr4.gaia_source AS a JOIN gaiadr4.gaia_source AS b ON DISTANCE(a.ra,a.dec,b.ra,b.dec)<0.0006 WHERE a.source_id IN (5261438261632662656,5261944208780098688,5288760026071578368,5317365848302989184,5318575448532526848,5319463132369823104,5320020859639832704,5320283608556062592,5328611240916073984,5483021843545369984,5483070325134448128,5488013591977204096,5488492532371254656,5490137264325218176,5494956183269864832,5502397677964627200,5503887722382946816,5507556620889832576,5519095514384401152,5522947000545620864,5530879908213552000,5534717650478936448,5548838609580338048,5559119932358497920,5560512468136078976,5584812499744703104) ORDER BY a.source_id,b.source_id"
+  },
+  "pair_1_astrometry.zip": {
+    "url": "https://gea.esac.esa.int/data-server/data?RETRIEVAL_TYPE=EPOCH_ASTROMETRY&ID=4657338295291529856,5261944208780098688,5522947000545620864,5490137264325218176,4772886556344376448&RELEASE=Gaia%20DR4&FORMAT=csv&USE_ZIP_ALWAYS=true",
+    "source_ids": [
+      "4657338295291529856",
+      "5261944208780098688",
+      "5522947000545620864",
+      "5490137264325218176",
+      "4772886556344376448"
+    ]
+  },
+  "pair_1_images.zip": {
+    "url": "https://gea.esac.esa.int/data-server/data?RETRIEVAL_TYPE=EPOCH_IMAGE&ID=4657338295291529856,5261944208780098688,5522947000545620864,5490137264325218176,4772886556344376448&RELEASE=Gaia%20DR4&FORMAT=csv&USE_ZIP_ALWAYS=true",
+    "source_ids": [
+      "4657338295291529856",
+      "5261944208780098688",
+      "5522947000545620864",
+      "5490137264325218176",
+      "4772886556344376448"
+    ]
+  },
+  "pair_2_astrometry.zip": {
+    "url": "https://gea.esac.esa.int/data-server/data?RETRIEVAL_TYPE=EPOCH_ASTROMETRY&ID=5488492532371254656,4811626474160205056,4838486203196690816,5320020859639832704,5507556620889832576&RELEASE=Gaia%20DR4&FORMAT=csv&USE_ZIP_ALWAYS=true",
+    "source_ids": [
+      "5488492532371254656",
+      "4811626474160205056",
+      "4838486203196690816",
+      "5320020859639832704",
+      "5507556620889832576"
+    ]
+  },
+  "pair_2_images.zip": {
+    "url": "https://gea.esac.esa.int/data-server/data?RETRIEVAL_TYPE=EPOCH_IMAGE&ID=5488492532371254656,4811626474160205056,4838486203196690816,5320020859639832704,5507556620889832576&RELEASE=Gaia%20DR4&FORMAT=csv&USE_ZIP_ALWAYS=true",
+    "source_ids": [
+      "5488492532371254656",
+      "4811626474160205056",
+      "4838486203196690816",
+      "5320020859639832704",
+      "5507556620889832576"
+    ]
+  },
+  "north_field_testcenter_11.csv": {
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT%20TOP%20300%20a.source_id%20AS%20primary_id%2Ca.ra%2Ca.dec%2Ca.parallax%2Ca.pmra%2Ca.pmdec%2Ca.phot_g_mean_mag%20AS%20g_a%2Ca.bp_rp%2Ca.astrometric_params%2Ca.winning_source_id_astro%20FROM%20gaiadr4.gaia_source%20AS%20a%20WHERE%201%3DCONTAINS%28POINT%28%27ICRS%27%2Ca.ra%2Ca.dec%29%2CCIRCLE%28%27ICRS%27%2C270%2C48%2C11%29%29%20AND%20a.phot_g_mean_mag%20BETWEEN%207.85%20AND%208.95%20AND%20a.bp_rp%20BETWEEN%200.65%20AND%201.55%20AND%20a.astrometry_origin%3D%27gaia_source_environment%27%20AND%20a.astrometric_params%3D31",
+    "adql": "SELECT TOP 300 a.source_id AS primary_id,a.ra,a.dec,a.parallax,a.pmra,a.pmdec,a.phot_g_mean_mag AS g_a,a.bp_rp,a.astrometric_params,a.winning_source_id_astro FROM gaiadr4.gaia_source AS a WHERE 1=CONTAINS(POINT('ICRS',a.ra,a.dec),CIRCLE('ICRS',270,48,11)) AND a.phot_g_mean_mag BETWEEN 7.85 AND 8.95 AND a.bp_rp BETWEEN 0.65 AND 1.55 AND a.astrometry_origin='gaia_source_environment' AND a.astrometric_params=31"
+  },
+  "north_field_testwest_11.csv": {
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT%20TOP%20300%20a.source_id%20AS%20primary_id%2Ca.ra%2Ca.dec%2Ca.parallax%2Ca.pmra%2Ca.pmdec%2Ca.phot_g_mean_mag%20AS%20g_a%2Ca.bp_rp%2Ca.astrometric_params%2Ca.winning_source_id_astro%20FROM%20gaiadr4.gaia_source%20AS%20a%20WHERE%201%3DCONTAINS%28POINT%28%27ICRS%27%2Ca.ra%2Ca.dec%29%2CCIRCLE%28%27ICRS%27%2C240%2C48%2C11%29%29%20AND%20a.phot_g_mean_mag%20BETWEEN%207.85%20AND%208.95%20AND%20a.bp_rp%20BETWEEN%200.65%20AND%201.55%20AND%20a.astrometry_origin%3D%27gaia_source_environment%27%20AND%20a.astrometric_params%3D31",
+    "adql": "SELECT TOP 300 a.source_id AS primary_id,a.ra,a.dec,a.parallax,a.pmra,a.pmdec,a.phot_g_mean_mag AS g_a,a.bp_rp,a.astrometric_params,a.winning_source_id_astro FROM gaiadr4.gaia_source AS a WHERE 1=CONTAINS(POINT('ICRS',a.ra,a.dec),CIRCLE('ICRS',240,48,11)) AND a.phot_g_mean_mag BETWEEN 7.85 AND 8.95 AND a.bp_rp BETWEEN 0.65 AND 1.55 AND a.astrometry_origin='gaia_source_environment' AND a.astrometric_params=31"
+  },
+  "north_field_testeast_11.csv": {
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT%20TOP%20300%20a.source_id%20AS%20primary_id%2Ca.ra%2Ca.dec%2Ca.parallax%2Ca.pmra%2Ca.pmdec%2Ca.phot_g_mean_mag%20AS%20g_a%2Ca.bp_rp%2Ca.astrometric_params%2Ca.winning_source_id_astro%20FROM%20gaiadr4.gaia_source%20AS%20a%20WHERE%201%3DCONTAINS%28POINT%28%27ICRS%27%2Ca.ra%2Ca.dec%29%2CCIRCLE%28%27ICRS%27%2C300%2C48%2C11%29%29%20AND%20a.phot_g_mean_mag%20BETWEEN%207.85%20AND%208.95%20AND%20a.bp_rp%20BETWEEN%200.65%20AND%201.55%20AND%20a.astrometry_origin%3D%27gaia_source_environment%27%20AND%20a.astrometric_params%3D31",
+    "adql": "SELECT TOP 300 a.source_id AS primary_id,a.ra,a.dec,a.parallax,a.pmra,a.pmdec,a.phot_g_mean_mag AS g_a,a.bp_rp,a.astrometric_params,a.winning_source_id_astro FROM gaiadr4.gaia_source AS a WHERE 1=CONTAINS(POINT('ICRS',a.ra,a.dec),CIRCLE('ICRS',300,48,11)) AND a.phot_g_mean_mag BETWEEN 7.85 AND 8.95 AND a.bp_rp BETWEEN 0.65 AND 1.55 AND a.astrometry_origin='gaia_source_environment' AND a.astrometric_params=31"
+  },
+  "north_field_testnorth_11.csv": {
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT%20TOP%20300%20a.source_id%20AS%20primary_id%2Ca.ra%2Ca.dec%2Ca.parallax%2Ca.pmra%2Ca.pmdec%2Ca.phot_g_mean_mag%20AS%20g_a%2Ca.bp_rp%2Ca.astrometric_params%2Ca.winning_source_id_astro%20FROM%20gaiadr4.gaia_source%20AS%20a%20WHERE%201%3DCONTAINS%28POINT%28%27ICRS%27%2Ca.ra%2Ca.dec%29%2CCIRCLE%28%27ICRS%27%2C270%2C28%2C11%29%29%20AND%20a.phot_g_mean_mag%20BETWEEN%207.85%20AND%208.95%20AND%20a.bp_rp%20BETWEEN%200.65%20AND%201.55%20AND%20a.astrometry_origin%3D%27gaia_source_environment%27%20AND%20a.astrometric_params%3D31",
+    "adql": "SELECT TOP 300 a.source_id AS primary_id,a.ra,a.dec,a.parallax,a.pmra,a.pmdec,a.phot_g_mean_mag AS g_a,a.bp_rp,a.astrometric_params,a.winning_source_id_astro FROM gaiadr4.gaia_source AS a WHERE 1=CONTAINS(POINT('ICRS',a.ra,a.dec),CIRCLE('ICRS',270,28,11)) AND a.phot_g_mean_mag BETWEEN 7.85 AND 8.95 AND a.bp_rp BETWEEN 0.65 AND 1.55 AND a.astrometry_origin='gaia_source_environment' AND a.astrometric_params=31"
+  },
+  "north_field_testsouth_11.csv": {
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT%20TOP%20300%20a.source_id%20AS%20primary_id%2Ca.ra%2Ca.dec%2Ca.parallax%2Ca.pmra%2Ca.pmdec%2Ca.phot_g_mean_mag%20AS%20g_a%2Ca.bp_rp%2Ca.astrometric_params%2Ca.winning_source_id_astro%20FROM%20gaiadr4.gaia_source%20AS%20a%20WHERE%201%3DCONTAINS%28POINT%28%27ICRS%27%2Ca.ra%2Ca.dec%29%2CCIRCLE%28%27ICRS%27%2C270%2C68%2C11%29%29%20AND%20a.phot_g_mean_mag%20BETWEEN%207.85%20AND%208.95%20AND%20a.bp_rp%20BETWEEN%200.65%20AND%201.55%20AND%20a.astrometry_origin%3D%27gaia_source_environment%27%20AND%20a.astrometric_params%3D31",
+    "adql": "SELECT TOP 300 a.source_id AS primary_id,a.ra,a.dec,a.parallax,a.pmra,a.pmdec,a.phot_g_mean_mag AS g_a,a.bp_rp,a.astrometric_params,a.winning_source_id_astro FROM gaiadr4.gaia_source AS a WHERE 1=CONTAINS(POINT('ICRS',a.ra,a.dec),CIRCLE('ICRS',270,68,11)) AND a.phot_g_mean_mag BETWEEN 7.85 AND 8.95 AND a.bp_rp BETWEEN 0.65 AND 1.55 AND a.astrometry_origin='gaia_source_environment' AND a.astrometric_params=31"
+  },
+  "north_pair_neighborsN1.csv": {
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT%20a.source_id%20AS%20primary_id%2Cb.source_id%20AS%20neighbor%2Cb.ra%2Cb.dec%2Cb.parallax%2Cb.pmra%2Cb.pmdec%2Cb.phot_g_mean_mag%2Cb.astrometry_origin%2Cb.unreliable_g_photometry%2Cb.unreliable_astrometry%2Cb.astrometric_params%20FROM%20gaiadr4.gaia_source%20AS%20a%20JOIN%20gaiadr4.gaia_source%20AS%20b%20ON%20DISTANCE%28a.ra%2Ca.dec%2Cb.ra%2Cb.dec%29%3C0.0006%20WHERE%20a.source_id%20IN%20%281332419221679727872%2C1335766787909497600%2C1348343723464205056%2C1357604806822301184%2C1357604806823949056%2C1386878170041456384%2C1390674611894491776%2C1417247677635049856%2C1434946447586564480%2C1630708342519193216%2C1649147393035110272%2C1653686383193465216%2C2061166801207416448%2C2072001212682346368%2C2073431642954318464%2C2076362842182734464%2C2085920759318997632%2C2095361161847538304%2C2116742544138483712%2C2118085941187863040%2C2126293069642628992%2C2131416557601850112%2C2135687885400255872%2C2139669899900385152%2C2141817490924536704%2C2151159865128425600%29%20ORDER%20BY%20a.source_id%2Cb.source_id",
+    "adql": "SELECT a.source_id AS primary_id,b.source_id AS neighbor,b.ra,b.dec,b.parallax,b.pmra,b.pmdec,b.phot_g_mean_mag,b.astrometry_origin,b.unreliable_g_photometry,b.unreliable_astrometry,b.astrometric_params FROM gaiadr4.gaia_source AS a JOIN gaiadr4.gaia_source AS b ON DISTANCE(a.ra,a.dec,b.ra,b.dec)<0.0006 WHERE a.source_id IN (1332419221679727872,1335766787909497600,1348343723464205056,1357604806822301184,1357604806823949056,1386878170041456384,1390674611894491776,1417247677635049856,1434946447586564480,1630708342519193216,1649147393035110272,1653686383193465216,2061166801207416448,2072001212682346368,2073431642954318464,2076362842182734464,2085920759318997632,2095361161847538304,2116742544138483712,2118085941187863040,2126293069642628992,2131416557601850112,2135687885400255872,2139669899900385152,2141817490924536704,2151159865128425600) ORDER BY a.source_id,b.source_id"
+  },
+  "north_pair_neighborsN2.csv": {
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT%20a.source_id%20AS%20primary_id%2Cb.source_id%20AS%20neighbor%2Cb.ra%2Cb.dec%2Cb.parallax%2Cb.pmra%2Cb.pmdec%2Cb.phot_g_mean_mag%2Cb.astrometry_origin%2Cb.unreliable_g_photometry%2Cb.unreliable_astrometry%2Cb.astrometric_params%20FROM%20gaiadr4.gaia_source%20AS%20a%20JOIN%20gaiadr4.gaia_source%20AS%20b%20ON%20DISTANCE%28a.ra%2Ca.dec%2Cb.ra%2Cb.dec%29%3C0.0006%20WHERE%20a.source_id%20IN%20%282160508226522869504%2C2166848148032093056%2C2179836610160883328%2C2186116333375795712%2C2258442517479585152%2C2261636942358356992%2C4535396099206628864%2C4556207002461097600%2C4569257312120140800%2C4578756577189275520%2C4581169730335263104%2C4584393738942925056%2C4593721789435968256%2C4604968418999075840%2C4605084795430871424%29%20ORDER%20BY%20a.source_id%2Cb.source_id",
+    "adql": "SELECT a.source_id AS primary_id,b.source_id AS neighbor,b.ra,b.dec,b.parallax,b.pmra,b.pmdec,b.phot_g_mean_mag,b.astrometry_origin,b.unreliable_g_photometry,b.unreliable_astrometry,b.astrometric_params FROM gaiadr4.gaia_source AS a JOIN gaiadr4.gaia_source AS b ON DISTANCE(a.ra,a.dec,b.ra,b.dec)<0.0006 WHERE a.source_id IN (2160508226522869504,2166848148032093056,2179836610160883328,2186116333375795712,2258442517479585152,2261636942358356992,4535396099206628864,4556207002461097600,4569257312120140800,4578756577189275520,4581169730335263104,4584393738942925056,4593721789435968256,4604968418999075840,4605084795430871424) ORDER BY a.source_id,b.source_id"
+  },
+  "north_pair_1_astrometry.zip": {
+    "url": "https://gea.esac.esa.int/data-server/data?RETRIEVAL_TYPE=EPOCH_ASTROMETRY&ID=2116742544138483712,2141817490924536704,4593721789435968256,1653686383193465216,1417247677635049856&RELEASE=Gaia%20DR4&FORMAT=csv&USE_ZIP_ALWAYS=true",
+    "source_ids": [
+      "2116742544138483712",
+      "2141817490924536704",
+      "4593721789435968256",
+      "1653686383193465216",
+      "1417247677635049856"
+    ]
+  },
+  "north_pair_1_images.zip": {
+    "url": "https://gea.esac.esa.int/data-server/data?RETRIEVAL_TYPE=EPOCH_IMAGE&ID=2116742544138483712,2141817490924536704,4593721789435968256,1653686383193465216,1417247677635049856&RELEASE=Gaia%20DR4&FORMAT=csv&USE_ZIP_ALWAYS=true",
+    "source_ids": [
+      "2116742544138483712",
+      "2141817490924536704",
+      "4593721789435968256",
+      "1653686383193465216",
+      "1417247677635049856"
+    ]
+  },
+  "north_pair_2_astrometry.zip": {
+    "url": "https://gea.esac.esa.int/data-server/data?RETRIEVAL_TYPE=EPOCH_ASTROMETRY&ID=2118085941187863040,2186116333375795712,2166848148032093056,2061166801207416448,1332419221679727872&RELEASE=Gaia%20DR4&FORMAT=csv&USE_ZIP_ALWAYS=true",
+    "source_ids": [
+      "2118085941187863040",
+      "2186116333375795712",
+      "2166848148032093056",
+      "2061166801207416448",
+      "1332419221679727872"
+    ]
+  },
+  "north_pair_2_images.zip": {
+    "url": "https://gea.esac.esa.int/data-server/data?RETRIEVAL_TYPE=EPOCH_IMAGE&ID=2118085941187863040,2186116333375795712,2166848148032093056,2061166801207416448,1332419221679727872&RELEASE=Gaia%20DR4&FORMAT=csv&USE_ZIP_ALWAYS=true",
+    "source_ids": [
+      "2118085941187863040",
+      "2186116333375795712",
+      "2166848148032093056",
+      "2061166801207416448",
+      "1332419221679727872"
+    ]
+  },
+  "north_pair_3_astrometry.zip": {
+    "url": "https://gea.esac.esa.int/data-server/data?RETRIEVAL_TYPE=EPOCH_ASTROMETRY&ID=2139669899900385152&RELEASE=Gaia%20DR4&FORMAT=csv&USE_ZIP_ALWAYS=true",
+    "source_ids": [
+      "2139669899900385152"
+    ]
+  },
+  "north_pair_3_images.zip": {
+    "url": "https://gea.esac.esa.int/data-server/data?RETRIEVAL_TYPE=EPOCH_IMAGE&ID=2139669899900385152&RELEASE=Gaia%20DR4&FORMAT=csv&USE_ZIP_ALWAYS=true",
+    "source_ids": [
+      "2139669899900385152"
+    ]
+  },
+  "spurious_signal.csv": {
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT%20%2A%20FROM%20gaiadr4.spurious_signal%20WHERE%20source_id%20IN%20%284794830231453653888%2C4657338295291529856%2C5261944208780098688%2C5522947000545620864%2C5490137264325218176%2C4772886556344376448%2C5488492532371254656%2C4811626474160205056%2C4838486203196690816%2C5320020859639832704%2C5507556620889832576%2C2116742544138483712%2C2141817490924536704%2C4593721789435968256%2C1653686383193465216%2C1417247677635049856%2C2118085941187863040%2C2186116333375795712%2C2166848148032093056%2C2061166801207416448%2C1332419221679727872%2C2139669899900385152%29%20ORDER%20BY%20source_id",
+    "adql": "SELECT * FROM gaiadr4.spurious_signal WHERE source_id IN (4794830231453653888,4657338295291529856,5261944208780098688,5522947000545620864,5490137264325218176,4772886556344376448,5488492532371254656,4811626474160205056,4838486203196690816,5320020859639832704,5507556620889832576,2116742544138483712,2141817490924536704,4593721789435968256,1653686383193465216,1417247677635049856,2118085941187863040,2186116333375795712,2166848148032093056,2061166801207416448,1332419221679727872,2139669899900385152) ORDER BY source_id"
+  }
+}

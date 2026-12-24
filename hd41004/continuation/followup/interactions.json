@@ -1,0 +1,33 @@
+{
+  "rebound": "4.6.0",
+  "integrator": "ias15",
+  "epsilons": [
+    1e-09,
+    1e-11
+  ],
+  "samples": [
+    149,
+    103,
+    10,
+    6
+  ],
+  "input_sha256": {
+    "HD41004_COR04.dat": "b756704902754efc4ba96135528080eb17d7ac665db1764b2a3262abab557aaa",
+    "HD41004AB_COR04.dat": "721cd4bf9257aebf1f7ec4f366a88a1b4ba4cdc663c644fc1e5ccbb851c5a15c",
+    "HD41004_SOAR.rel2": "f491a9cd3a9afc2baa4fca2ef44387fed3b0574980fb96559816186f80d53fa1",
+    "tokovinin10.csv": "f887df8cd49f1bee8c6cae9a63144a1faebf3d0f7c03a35f22dc0b335defeaa6",
+    "Tokovinin15.csv": "dcaa5fcf638e9039e1d1972668f0e20b539b8410b9d6ceb4bafa4176556c4745",
+    "tokovinin16b.csv": "55a799287b3a324a469e420aacfbbd7122b4333e89b83bc1b8c4ada67ef916f2",
+    "tokovinin18.csv": "a513e91080b52b614dde0d241ae65ed1b405d4b4e191aae6d54784bb44fb6752",
+    "tokovinin19.csv": "8c3bbbeffe12e7ebd7bfb6b429b565f55ec3fc28325c35602f15564005940221",
+    "fixed.tsv": "e1cf2f42245f63913f9cb8851a98625a0307ec8ec25a1c896710b8b2f3d0759e",
+    "free.tsv": "ee637dc5194a3b69f76443afde78e772e03efe8a6101058042ef3ed8a309dff0",
+    "augmented_fits.tsv": "3b349719525ca00bfa15217173460421be667e41b2fdf161149385836e2a2c2c",
+    "inclination.tsv": "d24f766e68dbc67693f8137cd0d2ebc88b54a031db666c109414a46809f36be1",
+    "hip_joint.tsv": "9ed001c51aa62dfb69ec179a61ac762f86efe4697595f2d83fef8ed39f74e708",
+    "hip_refined.tsv": "9829edbf57455a284a2e264f104b1e22ff3c2debdb44283f0d67d743a2c8f61e",
+    "hgca_fits.tsv": "51ced3a37ec7ed155c108d1b7f7954a09ef572a98dae33c011f1c458b5304606",
+    "motion_stress.tsv": "f6c642872b82f5baf868c9e540f72028ca80de5935bc8335dfaefa9b2b7758e7",
+    "cadence_visibility.tsv": "bd0761b1e3af9e4a8292f9b82bdaab9dd6f18a2fe8fd7747c808250d2b75f4b6"
+  }
+}

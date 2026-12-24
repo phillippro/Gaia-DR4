@@ -1,0 +1,19 @@
+{
+  "n04": 149,
+  "n03_identical_both": 103,
+  "n02_spectra": 86,
+  "santos_duplicated_under_A_and_B": true,
+  "under_1s": 51,
+  "maximum_seconds": 420.59522420167923,
+  "min_second_seconds": 8494.761568307877,
+  "unique_spectra": 149,
+  "plotted_candidate_rows": 233,
+  "plotted_candidate_spectra": 148,
+  "min_jd_in_plot": 2452222.81228,
+  "n_integer_JD": 49,
+  "offset_mps": -36.41279069767444,
+  "slope_mps_per_kms": 7.501340953849338,
+  "correlation": 0.9504131719698833,
+  "offset_held_rms_mps": 34.98552891211757,
+  "with_B_held_rms_mps": 10.896477272439183
+}

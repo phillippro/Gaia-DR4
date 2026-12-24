@@ -1,0 +1,11 @@
+# Python 3.9.7 was used for the numerical work.
+# Pin this stack for regression tests with seeded randomized libraries.
+numpy==1.26.4
+scipy==1.13.1
+matplotlib==3.4.3
+pyerfa>=2.0,<3
+# The PDF renderer and the optional published-figure check can also be
+# installed in a separate interpreter. See REPRODUCE.md.
+reportlab>=4.0,<6
+Pillow>=8.4
+PyMuPDF>=1.22,<2

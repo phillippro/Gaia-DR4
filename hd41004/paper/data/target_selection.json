@@ -1,0 +1,25 @@
+{
+  "counts": {
+    "image_rows": 87,
+    "astrometry_rows": 86,
+    "matched_transits": 86,
+    "used_windows": 371,
+    "used_transits": 42,
+    "groups": 27
+  },
+  "exclusions": {
+    "ccd_not_used": 284,
+    "other_class": 2,
+    "ccd_centre": 10,
+    "no_time_or_parallax": 9,
+    "no_astrometry": 1
+  },
+  "source_id": "4794830231453653888",
+  "padded_row4": 11,
+  "first_bjd_tcb": 2456964.0874625784,
+  "last_bjd_tcb": 2458815.6970802224,
+  "hashes": {
+    "images.csv": "e2b802031c2240daae87ea705ea7b8d462a5071073a8b1c206a434c9cad10b39",
+    "astrometry.csv": "1e33f3525f9989e35d201e43f17d532419ed0be053a646efdd1113d7400c9d4b"
+  }
+}

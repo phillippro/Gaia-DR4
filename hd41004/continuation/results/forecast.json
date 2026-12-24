@@ -1,0 +1,25 @@
+{
+  "kind": "synthetic images on GOST predictions",
+  "input_sha256": {
+    "HD41004_gost.csv": "18240d551197e5e8440846d64d625b318c178861e9078a1c54f0d78a7981700d",
+    "fixed.tsv": "e1cf2f42245f63913f9cb8851a98625a0307ec8ec25a1c896710b8b2f3d0759e"
+  },
+  "total_GOST": 163,
+  "used_GOST": 75,
+  "groups": 50,
+  "cutoff_jd": 2458667.375,
+  "phase_trials": 144,
+  "visits_per_trial": 75,
+  "reference_outer_state": [
+    107.5276003201903,
+    -253.67595991608002,
+    72.43329512361625,
+    2.5227519605134687,
+    12.264070540091337,
+    -0.9999999999999999
+  ],
+  "input_mas": 0.2,
+  "noise_mas": 0.27,
+  "seed": 41004,
+  "true_Gaia_windows": 0
+}

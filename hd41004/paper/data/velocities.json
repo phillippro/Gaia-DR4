@@ -1,0 +1,72 @@
+{
+  "paired": 149,
+  "nights": 97,
+  "first_jd": 2451902.77432,
+  "last_jd": 2453009.77443,
+  "span_days": 1107.000110000372,
+  "sigma_A": [
+    10.0
+  ],
+  "sigma_B": [
+    600.0
+  ],
+  "max_gap_days": 320.03796000033617,
+  "gaps_over_100_days": [
+    [
+      2451902.77432,
+      2452222.81228
+    ],
+    [
+      2452379.56211,
+      2452621.79171
+    ],
+    [
+      2452719.6494,
+      2452934.75741
+    ]
+  ],
+  "B_period_d": 1.328300207767757,
+  "B_e": 0.08132465096244462,
+  "B_K_mps": 6113.973562077873,
+  "simultaneous": {
+    "early_coef_mps_per_kms": 1.1757575217373861,
+    "later_nights": 38,
+    "later_pairs": 8,
+    "later_pair_rms_mps": 10.868532559642079,
+    "later_pair_corrected_rms_mps": 12.369489645742247,
+    "later_seasons": 5,
+    "later_rows": 46,
+    "later_detrended_rms_mps": 8.912194767701074,
+    "later_corrected_detrended_rms_mps": 10.225916097856585,
+    "later_detrended_coef_mps_per_kms": -0.22204870534167687
+  },
+  "within_nights": {
+    "all": {
+      "repeated_nights": 51,
+      "n_contrasts": 52,
+      "slope_mps_per_kms": 0.9942240917394806,
+      "bootstrap_025_975": [
+        0.07842556618007902,
+        1.8832599681029079
+      ]
+    },
+    "early": {
+      "repeated_nights": 43,
+      "n_contrasts": 44,
+      "slope_mps_per_kms": 1.175757521737386,
+      "bootstrap_025_975": [
+        0.29506916175069325,
+        2.091781743443411
+      ]
+    },
+    "later": {
+      "repeated_nights": 8,
+      "n_contrasts": 8,
+      "slope_mps_per_kms": -2.229344729344728,
+      "bootstrap_025_975": [
+        -4.787135494347099,
+        2.175581132927109
+      ]
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "source": "Brandt 2021 HGCA EDR3, calibrated Gaia minus position-difference motion",
+  "match": {
+    "hip": 28393,
+    "gaia_id": "4794830231453653888",
+    "local_hgca_id": "1661824",
+    "coordinate_residual_mas": [
+      -0.0014118073413040833,
+      0.0009722507080915932
+    ]
+  },
+  "input_sha256": {
+    "HGCA_vEDR3.csv": "eb73639ef3a9a2169aa98ef4e56494bb260188f11f77de300c74caf426ccfb6d",
+    "HD41004_hipgaia.hg123": "05f3f8fc852433dad5ca35edba9f62abb5fda18c5b6f7bf23ac2adbdb5544013",
+    "HD41004_gost.csv": "18240d551197e5e8440846d64d625b318c178861e9078a1c54f0d78a7981700d",
+    "HD41004_hip2.abs": "95262e692d79bf7848b95b65a63a45bf9e4dcafa7eaade5c072fdbe8031b72d5",
+    "fixed.tsv": "e1cf2f42245f63913f9cb8851a98625a0307ec8ec25a1c896710b8b2f3d0759e",
+    "free.tsv": "ee637dc5194a3b69f76443afde78e772e03efe8a6101058042ef3ed8a309dff0",
+    "inclination.tsv": "d24f766e68dbc67693f8137cd0d2ebc88b54a031db666c109414a46809f36be1",
+    "augmented_fits.tsv": "3b349719525ca00bfa15217173460421be667e41b2fdf161149385836e2a2c2c",
+    "hip_joint.tsv": "9ed001c51aa62dfb69ec179a61ac762f86efe4697595f2d83fef8ed39f74e708",
+    "hip_refined.tsv": "9829edbf57455a284a2e264f104b1e22ff3c2debdb44283f0d67d743a2c8f61e"
+  },
+  "observed_east_north_masyr": [
+    -0.7220382690428977,
+    0.04246520996099434
+  ],
+  "covariance": [
+    [
+      0.025962484000044524,
+      -0.005903233170947398
+    ],
+    [
+      -0.005903233170947398,
+      0.029873847313288945
+    ]
+  ],
+  "null_chi2": 20.599662995565286,
+  "catalogue_chi2": 20.5996417999268,
+  "hip_epochs": [
+    1991.40679641666,
+    1991.25491547086
+  ],
+  "gaia_epochs": [
+    2016.19421386719,
+    2016.38977050781
+  ],
+  "hip_scans": 117,
+  "gost_nominal": 40,
+  "pf_earth_check": 0.9999983492577369,
+  "thin_trials": 256,
+  "nominal_b_fractions": [
+    0.032628222336080884,
+    0.053254437869822494
+  ]
+}

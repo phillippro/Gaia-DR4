@@ -1,0 +1,18 @@
+{
+  "source": "Hipparcos Main Catalogue I/239, HIP 28393, HD 41004, AB",
+  "sep_mas": 541.0,
+  "sep_error_mas": 33.0,
+  "PA_deg": 176.0,
+  "local_sep_mas": 535.8,
+  "local_error_mas": 6.3,
+  "local_PA_error_kept_deg": 1.8,
+  "visual_reference": "HDS 814, IAU Double Stars Information Circular 195 (2018), page 1",
+  "input_sha256": {
+    "HD41004_COR04.dat": "b756704902754efc4ba96135528080eb17d7ac665db1764b2a3262abab557aaa",
+    "HD41004AB_COR04.dat": "721cd4bf9257aebf1f7ec4f366a88a1b4ba4cdc663c644fc1e5ccbb851c5a15c",
+    "HD41004_SOAR.rel2": "f491a9cd3a9afc2baa4fca2ef44387fed3b0574980fb96559816186f80d53fa1",
+    "hip1.csv": "3a48c52062d2556c5846953d13139947f10e7e522f2ff75394e13a825c10816f",
+    "fixed.tsv": "e1cf2f42245f63913f9cb8851a98625a0307ec8ec25a1c896710b8b2f3d0759e",
+    "free.tsv": "ee637dc5194a3b69f76443afde78e772e03efe8a6101058042ef3ed8a309dff0"
+  }
+}

@@ -1,0 +1,95 @@
+24 Dec 2026. Analysis choices after recovery of the target and the analytic pilot.
+This is an internal analysis record, not an independent preregistration.
+True target sample = exactly pilot on validated DR4 matched CCDs. Do not select a reduction on target period significance. The original analytic held-out result is already known.
+Use independent calibration candidates based on DR4 G and BP-RP distance in scaled units 0.3 mag and 0.1 mag from G=8.415641, BP-RP=1.096786, after astrometric, flags and neighbour checks. Use top 26 after flags, exclude 2 with G<17 neighbour within 10.08 arcsec. Rank among the 24 survivors. Pre-assign every third star to assessment and injection generation. Rest train. Discard bad frames, require data on both AF types. Document missing files and different gates. No knowledge of target predictive performance used to determine membership.
+Preselect two-star differential estimator on target using empirical effective PSF from 16 training stars, pilot q=0.05625, environment linear motion, and the ten-term scan model. Secondary tests use alternate q, geometry, profiles, selection and noise. 27 four-day groups held out in turn. Predict the astrometry, always conditioning on outside RVs. Control = no added reflex motion beyond astrometric nuisance. Compare period-fixed 821 and 963 d with phase inferred from CORALIE A and continuous 500-1600 d. Also reproduce pilot comparison at e=0.74 and phase optimized on training transits only. No orbital evidence claims from the training fit. Anticipate that timing and calibration dominate amplitude interpretation.
+Use 149 matched A and B columns in m/s from NASA/IPAC. Fit full A time series with and without a trend, further sensitivity with B term. Do not pool alternative reductions. Use complete velocities as an independent check on short-period contamination in A. Equal weights for A, profile or marginalize common scale. No derived mass bound intended.
+
+Addition after the target results, before evaluating comparison-star orbits.
+Select two nearby published longer-period RV companions, HD 137510 (798.2 d, e = .402, Endl et al. 2004) and HD 136118 (1191 d, e = .35, the rounded historical orbit). Use medians of valid AGIS AF centroids, grouped as for HD 41004. Use a ten-column nuisance space and four free Thiele-Innes coefficients, 180 phases, as for the target. Compare to no orbit and a deliberately shifted period with the same eccentricity. Move the shorter period up by a factor of 963/821 and the longer one down by its reciprocal. These check the astrometric test, not the blend correction or sensitivity to lower-mass planets. Run both HD 41004 flexible fits at e=.74 on the eight held-out controls, using the same quality cuts. They are deliberately selected for low RUWE. They cannot determine the population false-positive rate.
+
+24 Dec 2026. Additional analyses after studying the target fits.
+The scan-angle and separation variants in scan_bias.py are retrospective.
+The ten-term primary position fit and its orbital score remain unchanged.
+Use all tabulated designs, including those that raise prediction error.
+Test the mechanism with no planetary displacement on the observed scans,
+using reserved profiles to generate both the isolated primary and the pair.
+The catalogue geometry, placement and one-star estimators are proxies.
+The criterion of a factor of ten compares the two conditional astrometric
+likelihoods. Also report comparisons with no added orbit. Treat all these
+calculations as conditional sensitivity tests. See pair_plan.txt for the
+separate catalogue comparison and validation_plan.txt for its follow-up.
+
+03:44 UTC. In a preliminary inclination calculation on observed positions,
+the base-model result without blend terms weakened on excluding nearly
+face-on orbits. Report the full grid of minimum folded inclinations
+0, 5, 10, 20, 30 degrees, including prior normalisation, as a sensitivity
+check. These cuts do not express an astrophysical preference.
+
+Given the no-displacement simulations, now test the presence of each
+candidate orbit. Generate 1024 synthetic orbits per period using RV
+seed 79, isotropic inclinations and uniform nodes. Use identical noise
+across reductions, 0.245 mas Gaussian as above. Keep B fixed on its track.
+Displace A at fixed projected geometry, using derivatives of the simulated
+positions before taking medians. Check these derivatives on direct shifts,
+including the largest injected orbit. Retain all orientations. Refit with
+only RV seed 31, divide the orientation sample in two for a numerical
+check and combine the two halves. Report correct classifications and
+wrong and correct preferences above a factor of ten for both periods.
+Include the no-blend ideal, both uncorrected centroids and the analytic
+centroid with a differential image correction. Use the three nuisance
+models of the no-displacement test. No selection on period, orientation
+or success. Keep the tests on actual pixels and the synthetic experiment
+separate. This is a supplementary test after seeing the null results.
+
+03:54 UTC. Catalogue diagnostic after the first five northern fits.
+The DR4 spurious_signal table supplies a second benchmark for the
+centroid systematics. HD 41004 A has astro_n_obs=56 and a peak close
+to 90.6 d. The table is based on its own data selection and weights.
+Use the documented circular sinusoid and third plus fifth scan harmonics
+on the 42 matched transits with equal weights. Record both the original
+catalogue frequency and the global maximum over the published grid, for
+the released and corrected series and the two synthetic centroid biases.
+Compare stationary and time-dependent projected separations at fixed
+model dimension. Repeat the fixed-frequency diagnostics for eligible
+external pairs. These are descriptive checks on the same Gaia data.
+The period test, comparison sample membership, eligibility, predictions
+and scoring rule in validation_plan.txt stay fixed.
+
+04:01 UTC. Additional diagnostics after inspecting both hemispheres.
+In the seven mixed northern systems the conditional rule beat correcting
+all visits on seven and the release on six. The median ratio to release
+was 0.589. Leave the two primary comparisons unchanged. Check whether a
+simpler choice of visits or a single influential group could explain the
+difference. In each mixed system use k, the number actually corrected.
+Compare to correcting k visits with the smallest absolute projected
+separation, to random choices of k, and to random choices matching the
+number per quartile of absolute projected separation. Use all assignments
+when there are at most 4096 and 4096 draws otherwise. These are descriptive
+benchmarks. The flag, geometry and data quality can be correlated, so
+do not interpret a fraction as an exchangeability p value. Refit all
+withheld-group models after deleting each group in turn. Report both
+cohorts separately with all failures. No exclusions or tuning.
+
+04:13 UTC. Ground-based geometry sensitivity after inspection of the two samples.
+A positional search of the existing SOAR compilation found six matches in
+the south. Four have at least two distinct epochs bracketing J2017.5.
+Take all HRCam measurements within 5 arcsec of the primary propagated
+to J2000. Require unique pair identity and check the relative vectors.
+Use the quoted quadrants, average the east and north measurements within
+each observing epoch and fit a line to each axis with equal epoch weights.
+For every bracketing pair replace only the relative geometry in the image
+reduction. Keep the original primary positions, windows, flux ratio, flags
+and score. Report every success and failure. This check is retrospective
+and shares Gaia inputs. It cannot independently establish orbital masses.
+
+04:18 UTC. Additional nuisance fits after reading Ramirez Delgado et
+al. (2026). Sampling alone can create period aliases. The isolated and
+blended cases in blend_signal.py already share the scan law and noise.
+Test how the conditional 821-vs-963 log contrast changes on fitting the
+catalogue-frequency circular columns or K35 in every model. Include
+static and moving separation terms as well as the eight-term and
+third-harmonic baselines. Use identical orbits and priors, retaining the
+released, corrected and noise-free synthetic series. The catalogue
+frequency comes from overlapping data. Its use here is retrospective
+and cannot validate a 90-day orbit.

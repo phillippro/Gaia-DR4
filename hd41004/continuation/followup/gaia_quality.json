@@ -1,0 +1,33 @@
+{
+  "input_sha256": {
+    "param_4794830231453653888.csv": "bb006c66f3cbc118c744fb7c865f8e398fb649e8b341e46ee9a9990d4f544344",
+    "GOST_4794830231453653888.csv": "5f184bda457393b23936c8b1ba18f417432aff5b75a00a56a64d318dae1e2a4e",
+    "HD41004_hipgaia.hg123": "05f3f8fc852433dad5ca35edba9f62abb5fda18c5b6f7bf23ac2adbdb5544013",
+    "HD41004_gost.csv": "18240d551197e5e8440846d64d625b318c178861e9078a1c54f0d78a7981700d"
+  },
+  "source": "4794830231453653888",
+  "dr3_ruwe": 6.16573,
+  "dr3_astrometric_params_solved": 31,
+  "dr3_pmra_pmdec_corr": -0.21945369,
+  "dr3_has_epoch_rv": "false",
+  "dr3_has_epoch_photometry": "false",
+  "samples": 832,
+  "groups": 99,
+  "matched": 40,
+  "max_time_difference_s": 17.11573898792267,
+  "parallax_factor_corr": 0.999979724455279,
+  "design": {
+    "original": {
+      "rms_difference_10corr": 0.12119470176923121,
+      "pmra_pmdec_corr": -0.09569708249127859
+    },
+    "matched": {
+      "rms_difference_10corr": 0.12126066999159411,
+      "pmra_pmdec_corr": -0.09558995497822866
+    },
+    "alternate": {
+      "rms_difference_10corr": 0.23625987252833386,
+      "pmra_pmdec_corr": -0.04911748813735634
+    }
+  }
+}

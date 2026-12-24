@@ -1,0 +1,10 @@
+sample	code	n	gate_number	release	multiple	different_from_CDB	reconstructed
+outside	4	124	4	0	0	0	0
+outside	7	136	7	0	0	0	0
+outside	8	14	8	0	0	0	0
+outside	100	9	4	0	1	1	0
+selected	4	185	4	0	0	0	0
+selected	7	163	7	0	0	0	0
+selected	8	14	8	0	0	0	0
+selected	100	1	4	0	1	1	0
+selected	103	8	7	0	1	1	0

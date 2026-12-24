@@ -1,0 +1,11 @@
+{
+  "A": 149,
+  "B": 103,
+  "max_A_diff_mps": 0.0,
+  "max_B_diff_mps": 0.0,
+  "extra_B": 46,
+  "historical_sha256": {
+    "HD41004_COR04.dat": "b756704902754efc4ba96135528080eb17d7ac665db1764b2a3262abab557aaa",
+    "HD41004AB_COR04.dat": "721cd4bf9257aebf1f7ec4f366a88a1b4ba4cdc663c644fc1e5ccbb851c5a15c"
+  }
+}

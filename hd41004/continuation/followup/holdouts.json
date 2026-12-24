@@ -1,0 +1,33 @@
+{
+  "input_sha256": {
+    "HD41004_COR04.dat": "b756704902754efc4ba96135528080eb17d7ac665db1764b2a3262abab557aaa",
+    "HD41004AB_COR04.dat": "721cd4bf9257aebf1f7ec4f366a88a1b4ba4cdc663c644fc1e5ccbb851c5a15c",
+    "HD41004_SOAR.rel2": "f491a9cd3a9afc2baa4fca2ef44387fed3b0574980fb96559816186f80d53fa1"
+  },
+  "code_sha256": {
+    "holdouts.py": "962a790bf3f57b5bb6eb538c1447ef86f01073c4a4c5a063fde996262c69fc81",
+    "binary.py": "283c69702c1d77c02e368557dcf6b88753123a1c5ae8989a04bf9c762ec96528"
+  },
+  "numpy": "1.26.4",
+  "python": "3.9.7",
+  "scipy": "1.13.1",
+  "singles": {
+    "fixed": {
+      "heldout_score_sum": 245.16330767337786,
+      "median_absolute_sep_error_mas": 2.135264644496317,
+      "median_absolute_PA_error_deg": 0.3554575434419007,
+      "counts_radial_overlap": 0,
+      "attempts": 144,
+      "converged": 128
+    },
+    "free": {
+      "heldout_score_sum": 187.68050801605776,
+      "median_absolute_sep_error_mas": 0.5343814953991455,
+      "median_absolute_PA_error_deg": 0.2383680586799528,
+      "counts_radial_overlap": 8,
+      "attempts": 125,
+      "converged": 77
+    }
+  },
+  "pair": "Post-hoc sensitivity excluding rows 1 and 3. Excluded from scores."
+}

@@ -1,0 +1,45 @@
+24 Dec 2026, 03:15 UTC. External check added after examining the HD 41004
+results. An initial 8-degree catalogue query found six possible comparison
+primaries. Their companion properties were inspected. No comparison-pair
+window or epoch fit was inspected before writing this plan.
+
+Use Gaia DR4 source-environment primaries with five-parameter solutions,
+7.85 <= G <= 8.95 and 0.65 <= BP-RP <= 1.55. Search five 11-degree cones
+in degrees centred on (90,-48), (60,-48), (120,-48), (90,-28), (90,-68).
+Deduplicate source IDs. For unavailable or incomplete cone queries, split
+the field into smaller regions or use a reduced radius. Record changes
+and the final selection. Use the public Gaia catalogue for geometry and
+flux ratio. Require one and only one other catalogue entry within 2.16
+arcsec, separation from 150 to 500 mas, contrast between 1.7 and 4.2 G
+magnitudes, finite positions and proper motions for both stars. Retain
+flagged companions as in HD 41004. This is a stress test of using a
+catalogue proxy for brightness. Exclude HD 41004 and all template stars.
+
+If more than 12 pairs qualify, retain the 12 nearest to HD 41004 in the
+following scaled squared distance, using source ID to break ties.
+((G_A - 8.416)/0.5)^2 + ((BP-RP - 1.097)/0.45)^2 +
+((rho_mas - 273)/150)^2 + ((Delta_G - 3.154)/1)^2.
+Do not replace a selected star based on the quality or result of the fit.
+Record missing products, incomplete observations and exclusions.
+
+Use the HD 41004 training templates unchanged with catalogue motion and
+no per-target fitting of flux ratio. Apply the class-0, AGIS AL, centring,
+flux and scale cuts, matching by source, transit, detector. Omit short
+or invalid windows without imputation. Preserve the HD 41004 transit
+median and gap > 4 d grouping. Require at least 28 usable visits,
+at least 18 groups and identifiable training designs. Report all selected
+targets and counts even if a target comparison is unavailable.
+For each usable pair compare omitted-position RMS using the same ten
+terms on the published positions and on the image-corrected positions.
+Also replace the third harmonic by cubic and fifth powers of signed
+projected separation, holding the number of coefficients fixed. Use no
+planetary term. Include the simulation of an analytic one-star centroid
+shift from held-out templates, with zero planetary displacement. Compare
+the predicted acceleration contribution with the change upon image
+correction. Check the empirical one-star proxy as a sensitivity test.
+Keep every usable result. Report counts per pair, median RMS ratios,
+and individual before/after RMS. Assess the separation and brightness
+range and quality flags after this comparison. They may explain failure
+but should not be used to discard a target. This is a transfer test of
+centroids conditional on the catalogue geometry and selection, not a
+test against an independently known orbit or the true acceleration.

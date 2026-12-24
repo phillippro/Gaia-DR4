@@ -1,0 +1,36 @@
+{
+  "arxiv": "2503.17090v1",
+  "page": 10,
+  "figure": "6a",
+  "sha256": "55b90be0fb0cad1362bd1a1c611211cac05dc212c241da3cf0b635e6d87f9174",
+  "pixels": 111958,
+  "plotted_markers": [
+    {
+      "release": "Zucker04",
+      "n_centres": 148,
+      "red_centres": 148,
+      "isolated_from_other_32px": 82,
+      "covered_14px": 0.5918022829989817,
+      "covered_16px": 0.662668143410922,
+      "covered_18px": 0.6718054984905054
+    },
+    {
+      "release": "Santos02",
+      "n_centres": 85,
+      "red_centres": 85,
+      "isolated_from_other_32px": 53,
+      "covered_14px": 0.4085460619160757,
+      "covered_16px": 0.47299880312259956,
+      "covered_18px": 0.4953018096071741
+    },
+    {
+      "release": "both",
+      "n_centres": 233,
+      "red_centres": 233,
+      "isolated_from_other_32px": null,
+      "covered_14px": 0.8991050215259294,
+      "covered_16px": 0.9999374765537077,
+      "covered_18px": 1.0
+    }
+  ]
+}

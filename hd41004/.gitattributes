@@ -1,0 +1,6 @@
+# Preserve byte-for-byte checksums across platforms. A final tab is an empty field.
+paper/** text eol=lf
+continuation/** text eol=lf
+*.tsv text eol=lf whitespace=-blank-at-eol
+*.png binary
+*.pdf binary

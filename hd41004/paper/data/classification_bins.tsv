@@ -1,0 +1,25 @@
+truth	noise	response	lower_alpha	upper_alpha	n	correct	low_ess
+821	gaussian	ideal	0.0	0.15	476	279	1
+821	gaussian	ideal	0.15	0.3	1192	760	3
+821	gaussian	ideal	0.3		380	320	116
+821	gaussian	proxy	0.0	0.15	476	276	1
+821	gaussian	proxy	0.15	0.3	1192	756	4
+821	gaussian	proxy	0.3		380	318	110
+821	group_sign	ideal	0.0	0.15	476	283	0
+821	group_sign	ideal	0.15	0.3	1192	738	2
+821	group_sign	ideal	0.3		380	334	111
+821	group_sign	proxy	0.0	0.15	476	281	0
+821	group_sign	proxy	0.15	0.3	1192	737	2
+821	group_sign	proxy	0.3		380	331	100
+963	gaussian	ideal	0.0	0.15	179	93	1
+963	gaussian	ideal	0.15	0.3	1440	833	6
+963	gaussian	ideal	0.3		429	346	113
+963	gaussian	proxy	0.0	0.15	179	92	0
+963	gaussian	proxy	0.15	0.3	1440	819	4
+963	gaussian	proxy	0.3		429	342	107
+963	group_sign	ideal	0.0	0.15	179	107	0
+963	group_sign	ideal	0.15	0.3	1440	915	1
+963	group_sign	ideal	0.3		429	365	120
+963	group_sign	proxy	0.0	0.15	179	106	0
+963	group_sign	proxy	0.15	0.3	1440	905	0
+963	group_sign	proxy	0.3		429	360	111

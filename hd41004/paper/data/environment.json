@@ -1,0 +1,21 @@
+{
+  "A": "4794830231453653888",
+  "A_non_single_star": 0,
+  "B": "4794830231453653891",
+  "epoch": 2017.5,
+  "separation_east_north_mas": [
+    104.38206495284936,
+    -252.51279219276057
+  ],
+  "projected_mas": 273.2367576019104,
+  "pm_difference_masyr": [
+    3.575143865098916,
+    12.179151604337434
+  ],
+  "parallax_A_mas": 25.17004624227554,
+  "G_A": 8.415641,
+  "G_B": 11.57,
+  "implied_light_ratio_G": 0.05473390070700328,
+  "B_unreliable_astrometry": true,
+  "B_unreliable_G": true
+}
