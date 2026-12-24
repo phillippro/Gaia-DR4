@@ -1,4 +1,46 @@
-# HD 4113 orbit fitting with separately supplied RV data
+# HD 4113 b and C · Gaia DR4 and Hipparcos
+
+[All projects](../README.md) · [Gaia profiles and simulations](calibration/README.md) · [Joint orbit guide](calibration/inference/README.md) · [中文研究简报](study.pdf) · [原项目代码](HD4113_DR4/fit.py)
+
+HD 4113 A hosts an eccentric planet and a directly imaged outer companion. How much can the Gaia scans tell us about the inner orbital plane, and how does the inferred motion of the outer companion depend on the imaging measurements?
+
+用公开数据可复验两个问题。首先在固定视向速度轨道模板的条件下，检验 Gaia 是否支持近乎正对观测者的轨道。随后将 97 条校准后的 Hipparcos 一维观测、679 条 Gaia CCD 观测、459 条公开视向速度及四个已发表的成像和干涉测量位置联合拟合。下列两套流程均无需课题组的非公开视向速度。
+
+## 1. Gaia inclination experiment
+
+From `hd4113/`, run
+
+```sh
+python3 -m pip install -r requirements.txt
+./calibration/run.sh
+```
+
+The script downloads the [ESA epoch VOTable](https://gea.esac.esa.int/data-server/data?ID=5000774703569900800&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=votable&DATA_STRUCTURE=DATAMODEL_GAIA), checks the file, runs the tests and rebuilds the figures under `calibration/work/run/`. Set `OFFLINE=1` to use the cache. Compare with the [reference outputs](calibration/results/).
+
+The 77 selected transits strongly disfavor a 6.5° inclination under all tested fixed RV templates. The pilot template gives a profile minimum at 33.5° with independent 30 μas errors. The evidence against an edge-on orbit depends on how nearby scans share errors. The [observed profiles and recovery tests](calibration/README.md) distinguish fitted inclinations, simulated recovery rates and uncertainty in the noise assumptions. A profile minimum for a fixed template can differ from a marginal posterior median in the joint fit.
+
+![Observed Gaia profiles, simulated recovery and edge-on tests](calibration/results/calibration.png)
+
+## 2. Joint orbit fit with public data
+
+Start in `hd4113/` with Python, curl and a C++17 compiler. The first command below installs the dependencies for the public sampler. The download includes the 332 MiB ESA Hipparcos archive. Keep the cache for subsequent runs.
+
+```sh
+cd calibration
+python3 -m pip install -r posterior/requirements.txt
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+sh inference/build.sh
+python3 coralie/published.py --fetch
+python3 coralie/published.py --sample --workers 4
+```
+
+The [public workflow](calibration/coralie/published.py) checks the Hipparcos frame correction against each original scan before sampling. It uses the published SPHERE and GRAVITY positions, CORALIE DR1 and public HIRES data. The first invocation prepares and tests the model. The second uses the cache for a full posterior calculation. Run without flags for the offline checks alone. See the [joint orbit guide](calibration/inference/README.md) for the data inventory, uncertainties, diagnostics and alternative reductions.
+
+## Other experiments
+
+- [Frame calibration](calibration/posterior/GRAVITY.md) explains the 22° control field and sign convention. The [earlier sampler](calibration/posterior/README.md) and [two-companion pilot](calibration/README.md#optional-two-companion-fit) describe older input selections.
+- [Orbital dynamics](calibration/dynamics/README.md) includes synthetic tests, secular evolution, direct integrations and limits of the forecasts.
+- The [original pilot](HD4113_DR4/fit.py) requires separately authorized velocities. Keep all local data, generated chains and restricted results outside version control in `calibration/work/`. The optional extended runs in the joint orbit guide have additional input requirements.
 
 ## 低倾角轨道是否经得住仪器拆分？
 
@@ -6,9 +48,9 @@
 
 历史报告在固定 RV 相位后不支持内行星约 6.5 度的低倾角解。外伴星造成的慢变曲率也会改变内轨道估计。
 
-历史数字来自 HD4113_DR4_Student_Report.pdf 第 1 页及 fit.py。本版未重新拟合观测。
+历史数字来自 HD4113_DR4_Student_Report.pdf 第 1 页及 fit.py。这些数字沿用历史报告，新的档案复验方法见上文。
 
-### 数据准备
+### 原始先导分析的数据准备
 
 将 epoch.xml 与获授权的 HD4113_PFS.vels 放在工作副本。检查 fit.py 读取的其他 RV 路径和时间零点。没有 PFS 时必须显式移除整组似然与零点。
 
@@ -23,16 +65,3 @@
 **运行前检查**　请在副本中安装本目录 requirements.txt，先阅读 [HD4113_DR4/fit.py](HD4113_DR4/fit.py) 的输入路径和原包说明。不同阶段可能需切换工作目录。原始表不随本指南提供。将长编号按文本读取，记录档案版本、时间系统和单位。
 
 **提交材料**　保留输入清单、运行命令、筛选前后样本数及一张对照图。注明假设、失败案例及仍缺的数据。
-
-
-[All projects](../README.md)
-
-Run each analysis in its own working directory. The package names identify the original analysis stages. Related stages may retain different versions of the same module. Original notes describe the full data layout. Supply missing observational inputs separately.
-
-| Source package | Starting points and notes |
-|---|---|
-| [HD4113_DR4](HD4113_DR4/) | [fit.py](HD4113_DR4/fit.py) |
-
-Install the Python dependencies with `python -m pip install -r requirements.txt` here. This list comes from static imports. Check any package-specific requirements for version constraints and native libraries.
-
-The PFS input requires separate access. Supply epoch.xml and the RV files expected by fit.py locally.

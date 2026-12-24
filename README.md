@@ -51,7 +51,7 @@
 | [hat-p-7](hat-p-7/) | HAT-P-7 的伴星轨道与热木星迁移实验 | [报告](hat-p-7/hat-p-7-cascade/postdoc/HAT-P-7_Postdoc_EN.pdf) |
 | [hd20794](hd20794/) | HD 20794 的冷行星质量、倾角及外伴星约束 | [中文研究简报](hd20794/study.pdf) · [复验说明](hd20794/) |
 | [hd41004](hd41004/) | HD 41004 的双星混光、图像拟合和行星信号恢复 | [报告](hd41004/HD41004-Gaia-DR4/HD41004_Gaia_DR4_Student.pdf) |
-| [hd4113](hd4113/) | HD 4113 的轨道拟合与独立视向速度输入 | [中文研究简报](hd4113/study.pdf) · [复验说明](hd4113/) |
+| [hd4113](hd4113/) | HD 4113 的 Gaia 倾角检验、Hipparcos 校准与双伴星轨道拟合 | [中文研究简报](hd4113/study.pdf) · [公开数据联合拟合](hd4113/calibration/inference/) |
 | [ltt1445](ltt1445/) | LTT 1445 三星系统的相对天测与轨道分析 | [报告](ltt1445/ltt1445-gaia-dr4/docs/Gaia_DR4_HST_JWST_LTT1445_CN.pdf) |
 | [pi-men](pi-men/) | π Mensae 的视向速度与天测联合轨道拟合 | [报告](pi-men/pi-men-gaia-dr4/Pi_Men_Gaia_DR4_Student_Guide.pdf) · [报告2](pi-men/pi-men-gaia-dr4/reference/Pi_Men_Joint_Fit.pdf) |
 | [proxima](proxima/) | 比邻星 c 的参考星校准及视向速度检验 | [中文研究简报](proxima/study.pdf) · [复验说明](proxima/) |

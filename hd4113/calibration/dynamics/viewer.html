@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>HD 4113 | Orbit and eccentricity</title>
+<style>
+:root { --ink:#142e44; --blue:#126999; --green:#047b70; --orange:#b85a18; --muted:#52697b; --line:#d5e3e6; --pale:#ecf4f3 }
+* { box-sizing:border-box }
+body { margin:0; background:#f8fafa; color:var(--ink); font:16px/1.55 system-ui,sans-serif; font-variant-numeric:tabular-nums }
+main { max-width:1140px; margin:auto; padding:0 clamp(16px,4vw,54px) 60px }
+header { padding:44px 0 30px; border-bottom:1px solid var(--line) }
+h1,h2 { font-family:Georgia,serif; line-height:1.18; font-weight:500; letter-spacing:-.025em; margin:10px 0 16px }
+h1 { font-size:clamp(34px,4.6vw,54px); max-width:900px }
+h2 { font-size:clamp(26px,3.2vw,36px) }
+h3 { font-size:17px; line-height:1.32; margin:0 0 12px }
+section { padding:34px 0 30px; border-bottom:1px solid var(--line) }
+p { margin:0 0 16px; max-width:880px }
+.kicker { text-transform:uppercase; letter-spacing:.14em; font-size:12px; font-weight:720; color:var(--green) }
+.note,footer { color:var(--muted); font-size:14px }
+header p { font-size:18px; margin-bottom:0 }
+.panel { background:white; border:1px solid var(--line); padding:clamp(16px,2.5vw,26px); border-radius:12px }
+.cols { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(275px,1fr); align-items:center; gap:26px }
+.controls { display:flex; gap:16px; align-items:center; flex-wrap:wrap; margin-bottom:18px }
+label { font-size:14px; font-weight:650 }
+select { color:var(--ink); border:1px solid #aac1c7; border-radius:6px; padding:7px 10px; background:#fff; font:inherit; font-size:14px; max-width:100% }
+select:focus-visible,input:focus-visible { outline:3px solid #b7d7e5;outline-offset:4px }
+input[type=range] { width:100%; margin:8px 0; accent-color:var(--green) }
+output { font-weight:700; color:var(--green) }
+.read { font-size:31px; font-weight:600; line-height:1.3; letter-spacing:-.02em }
+.values { display:grid; grid-template-columns:1fr 1fr; gap:16px }
+.values span { display:block; font-size:13px; color:var(--muted); margin-top:2px }
+.chart { width:100%;display:block }
+svg text { fill:var(--muted);font:13px system-ui,sans-serif }
+.keys { display:flex; gap:14px; flex-wrap:wrap; font-size:13px; color:var(--muted); margin:10px 0 }
+.line { display:inline-block; width:18px; height:3px; margin:0 5px 3px 0; background:var(--ink) }
+.line.green { background:var(--green) }
+.line.orange { background:var(--orange) }
+.track { height:11px;background:var(--pale);border-radius:2px;margin:5px 0 20px;position:relative }
+.track i {position:absolute;top:0;bottom:0;left:0;border-radius:2px}
+.fit { display:flex; justify-content:space-between; gap:12px; font-size:15px; font-weight:600 }
+table { border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap }
+th,td { padding:11px 9px; border-bottom:1px solid var(--line);text-align:right }
+th { font-weight:650; color:var(--muted) }
+th:first-child,td:first-child { text-align:left;padding-left:0;font-weight:650 }
+.scroll { overflow:auto }
+a { color:var(--green) }
+footer { padding-top:24px }
+@media(max-width:770px){ .cols { grid-template-columns:1fr } .read { font-size:26px } header { padding:28px 0 } section {padding:24px 0} .controls { gap:10px } }
+@media print { body { background:white } section { break-inside:avoid } main {padding:0} input {display:none} }
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="kicker">HD 4113 &nbsp; / &nbsp; Private team analysis &nbsp; / &nbsp; 24 December 2026</div>
+<h1>Can the brown dwarf explain the planet’s extreme eccentricity?</h1>
+<p><b>Yes, for some orbits.</b> Gravitational torques from C can drive planet b from a nearly circular orbit to its observed eccentricity of 0.90. In the full fit, <strong id="headline"></strong> of the backward integrations reach below 0.10 within the tested window.</p>
+</header>
+<section>
+<div class="kicker">01 &nbsp; Direct integration</div>
+<h2>Follow an eccentricity cycle</h2>
+<p>The orbits exchange angular momentum. The examples show how b’s eccentricity changes with the angle between the two orbital planes. Time runs from the past at left to the fitted state in November 2024 at right.</p>
+<div class="panel">
+<div class="controls">
+<label for="example">Trajectory</label><select id="example"><option value="cold">Low-eccentricity example</option><option value="typical">Typical present geometry</option><option value="close">Close-passage example</option></select>
+<label for="which">Input</label><select id="which"><option value="global">All data</option><option value="nohip">Without Hipparcos</option></select>
+</div>
+<div class="cols">
+<div>
+<svg class="chart" id="orbit" viewBox="0 0 560 270" role="img" aria-label="Eccentricity of planet b against time before the fitted epoch"></svg>
+<div class="keys"><span><i class="line"></i>Direct three-body solution</span><span><i class="line green"></i>Fourth-order secular model</span></div>
+<label for="cursor">Time before 2024 in thousands of years</label>
+<input type="range" id="cursor" min="0" max="1000" value="510">
+</div>
+<div>
+<div class="values" aria-live="polite" id="numbers"></div>
+<p id="exampleNote" class="note" style="margin:20px 0 0"></p>
+</div>
+</div>
+</div>
+<p class="note" style="margin-top:12px">The six trajectories are deliberately selected checks. Direct integrations use REBOUND IAS15 with an inner first post-Newtonian correction. The secular model averages the orbits and keeps terms through fourth order in the semimajor-axis ratio.</p>
+</section>
+<section>
+<div class="kicker">02 &nbsp; Posterior experiment</div>
+<h2>How often does b reach a less eccentric orbit?</h2>
+<p>Each fit contributes 16,800 sets of orbital parameters. We integrate backward for 10 million years and stop if b’s pericentre falls to 0.03 au, where tidal effects warrant a different model.</p>
+<div class="panel cols">
+<div>
+<label for="threshold">Minimum eccentricity below <output id="limit"></output></label>
+<input type="range" min="1" max="90" step="1" value="10" id="threshold">
+<div id="fractions" aria-live="polite" style="margin-top:20px"></div>
+</div>
+<div>
+<h3>What the percentages mean</h3>
+<p id="population"></p>
+<p class="note">All draws stay in the denominator. The close-passage cutoff prevents some trajectories from being followed back the full 10 million years. The fractions describe simulated histories under the adopted model. They cannot establish the probability that b formed on a circular orbit.</p>
+</div>
+</div>
+<h3 style="margin-top:24px">A separate forward test starts b at eccentricity 0.01</h3>
+<p>We retain the fitted masses, semimajor axes and orbital directions. Holding today’s orientation fixed as a starting condition is a hypothetical experiment. A new starting eccentricity changes the orbit’s angular momentum.</p>
+<div class="scroll"><table><thead><tr><th>Fit</th><th>Backward to e &lt; 0.10</th><th>Backward cutoff</th><th>Forward to e ≥ 0.90</th><th>1 Myr libration</th></tr></thead><tbody id="tests"></tbody></table></div>
+<p class="note" style="margin-top:12px">The last column uses the fitted state. It counts trajectories in which b’s argument of periapse, measured from the node on C’s plane, repeatedly oscillated around +90° or −90° throughout the past million years. Libration can occur without a nearly circular phase.</p>
+</section>
+<section>
+<div class="kicker">03 &nbsp; Observational test</div>
+<h2>Where should we look for C?</h2>
+<p>When Hipparcos is withheld, the remaining observations predict a position for A in 1991 that differs from Hipparcos by <span id="offset"></span> mas. With both SPHERE dates withheld, the predicted 2016 position angle of C is <span id="withheld"></span>°, compared with the measured 41.3° ± 0.4°. The direction of C’s motion depends on which observations are used.</p>
+<div class="panel">
+<div class="controls"><label for="day">Forecast date (TDB)</label><select id="day"></select>
+<label for="precision">New measurement error per axis</label>
+<select id="precision"><option value="0">Model only</option><option value="0.2">0.2 mas</option><option value="1">1 mas</option><option value="3">3 mas</option></select></div>
+<div class="cols">
+<svg class="chart" id="sky" viewBox="0 0 460 350" role="img" aria-label="Predicted positions of C relative to A with 68 and 95 percent covariance ellipses"></svg>
+<div>
+<h3>Separation between the two omission tests</h3>
+<div class="read" id="distance"></div>
+<p id="skyText" style="margin-top:12px"></p>
+<p id="sign" aria-live="polite"></p>
+<p class="note">East increases to the right. Both axes are in milliarcseconds (mas). The shaded ellipses approximate the 68% and 95% regions. The ellipses include the selected independent measurement errors. The table always shows the underlying orbit predictions. No additional companion is assumed.</p>
+</div>
+</div>
+<div class="scroll"><table><thead><tr><th>Fit</th><th>East (mas)</th><th>North (mas)</th><th>Separation (mas)</th><th>Angle (°)</th></tr></thead><tbody id="positions"></tbody></table></div>
+<p class="note" style="margin:12px 0 0">Each value is the median with its central 68% interval. Position angle is measured east of north.</p>
+</div>
+</section>
+<footer>
+<b>Scope and sources</b> &nbsp; The main calculations include A, b and C. The technical report separately tests the more distant star B. The three fits are sensitivity tests, with no model probabilities assigned. The imaging data come from <a href="https://arxiv.org/pdf/1712.05217#page=5">Cheetham et al., Table 3</a> and <a href="https://arxiv.org/html/2612.00740v1">Roberts et al., Table 4</a>. This file works offline and contains summaries derived from team data.
+</footer>
+</main>
+<script>
+const data=/*DATA*/null;
+const el=id=>document.getElementById(id);
+const keys=['global','nohip','nosp'];
+const nameOf={global:'All data',nohip:'Without Hipparcos',nosp:'Without SPHERE'};
+const col={global:'#126999',nohip:'#047b70',nosp:'#b85a18'};
+const pct=x=>(100*x).toFixed(1)+'%';
+const txt=(x,y,s,a='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'">'+s+'</text>';
+const line=(x,y,u,v,color='#dce5e8')=>'<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+color+'" fill="none"/>';
+const trace=()=>data.traces[el('which').value+'_'+el('example').value];
+function resetTrace(){
+  const a=trace(),min=a.ecc.indexOf(Math.min(...a.ecc));
+  el('cursor').max=a.time.length-1;el('cursor').value=a.time.length-1-min;
+  showTrace();
+}
+function showTrace(){
+  const a=trace(),last=a.time.length-1,i=last-Number(el('cursor').value);
+  const X=j=>50+488*(1-j/last),Y=e=>220-200*e;
+  let s='';
+  for(let k=0;k<=5;k++)s+=line(50,Y(k/5),538,Y(k/5))+txt(40,Y(k/5)+5,(k/5).toFixed(1),'end');
+  for(let k=0;k<=4;k++)s+=txt(X(last*k/4),242,(a.time[last]*k/4).toFixed(0));
+  s+=txt(292,265,'Thousands of years before 2024');
+  for(const [v,c,w] of [[a.model,'#047b70',5],[a.ecc,'#142e44',1.6]]){
+    let pts=v.slice(0,last+1).map((y,j)=>X(j).toFixed(2)+','+Y(y).toFixed(2)).join(' ');
+    s+='<polyline stroke="'+c+'" stroke-width="'+w+'" fill="none" points="'+pts+'"/>';
+  }
+  s+=line(X(i),20,X(i),220,'#b85a18')+'<circle cx="'+X(i)+'" cy="'+Y(a.ecc[i])+'" r="5.2" fill="#b85a18" stroke="white"/>';
+  el('orbit').innerHTML=s;
+  el('numbers').innerHTML=[[a.time[i].toFixed(1)+' kyr','Before 2024'],[a.ecc[i].toFixed(3),'Eccentricity'],[a.angle[i].toFixed(1)+'°','Mutual inclination'],[a.peri[i].toFixed(3)+' au','Pericentre']].map(([v,l])=>'<div class="read">'+v+'<span>'+l+'</span></div>').join('');
+  el('cursor').setAttribute('aria-valuetext',a.time[i].toFixed(1)+' thousand years before 2024');
+  el('exampleNote').textContent='Direct integration minimum e = '+Math.min(...a.ecc).toFixed(3)+'. '+(last<1000?'This run stopped at a close passage.':'This check covers the most recent 200,000 years.');
+}
+function showTest(){
+  const i=Number(el('threshold').value)-1,m=data.models.global;
+  el('limit').value=((i+1)/100).toFixed(2);
+  el('fractions').innerHTML=keys.map(k=>{
+    const f=data.models[k].low[i]/data.models[k].n;
+    return '<div class="fit" style="color:'+col[k]+'"><span>'+nameOf[k]+'</span><span>'+pct(f)+'</span></div><div class="track"><i style="background:'+col[k]+';width:'+100*f+'%"></i></div>';
+  }).join('');
+  el('population').textContent='In the full fit, '+m.low[i].toLocaleString('en-US')+' of 16,800 trajectories crossed this threshold. Of those, '+m.uninterrupted[i].toLocaleString('en-US')+' also completed the full 10 million years without meeting the close-passage cutoff.';
+}
+function forecast(){
+  const date=el('day').value,items=keys.map(k=>data.forecast[k][date]);
+  const variance=Number(el('precision').value)**2;
+  const points=items.map(r=>[r.east_mas[2],r.north_mas[2]]);
+  let mid=[],scale=0;
+  for(let j=0;j<2;j++){
+    let a=points.map((p,i)=>p[j]-2.55*Math.sqrt(items[i].cov[j][j]+variance));
+    let b=points.map((p,i)=>p[j]+2.55*Math.sqrt(items[i].cov[j][j]+variance));
+    mid.push((Math.min(...a)+Math.max(...b))/2);
+    scale=Math.max(scale,(Math.max(...b)-Math.min(...a))*.61);
+  }
+  const u=136/scale,X=x=>247+(x-mid[0])*u,Y=y=>158-(y-mid[1])*u;
+  let out='';
+  for(let j=-2;j<=2;j++){
+    let x=mid[0]+j*scale*.46,y=mid[1]+j*scale*.46;
+    out+=line(X(x),18,X(x),298)+txt(X(x),318,x.toFixed(1))+line(68,Y(y),424,Y(y))+txt(59,Y(y)+4,y.toFixed(1),'end');
+  }
+  out+=txt(246,342,'East (mas)')+'<text transform="translate(14,156) rotate(-90)" text-anchor="middle">North (mas)</text>';
+  items.forEach((r,i)=>{
+    let [[a,b],[,d]]=r.cov;
+    a+=variance;d+=variance;
+    let disc=Math.hypot(a-d,2*b),angle=-Math.atan2(2*b,a-d)*90/Math.PI;
+    const [x,y]=points[i],color=col[keys[i]];
+    out+='<g transform="translate('+X(x)+' '+Y(y)+') rotate('+angle+')" fill="'+color+'">';
+    for(const [width,opacity] of [[5.99146,.11],[2.27887,.28]]){
+        out+='<ellipse rx="'+u*Math.sqrt(width*(a+d+disc)/2)+'" ry="'+u*Math.sqrt(width*(a+d-disc)/2)+'" opacity="'+opacity+'" stroke="'+color+'"/>';
+    }
+    out+='<circle r="4"/></g>';
+  });
+  el('sky').innerHTML=out;
+  el('distance').textContent=Math.hypot(points[1][0]-points[2][0],points[1][1]-points[2][1]).toFixed(1)+' mas';
+  el('skyText').textContent='Without Hipparcos, the predicted median position angle is '+items[1].pa_deg[2].toFixed(2)+'°. Without SPHERE, it is '+items[2].pa_deg[2].toFixed(2)+'°.';
+  const signProb=items.map(r=>r.p_larger_PA[el('precision').value]);
+  const fmt=x=>x>.999?'>99.9%':x<.001?'<0.1%':pct(x);
+  el('sign').textContent='Chance of measuring a larger angle than the first 2024 observation is '+fmt(signProb[1])+' without Hipparcos and '+fmt(signProb[2])+' without SPHERE, given the selected precision.';
+  el('positions').innerHTML=items.map((r,i)=>'<tr><td style="color:'+col[keys[i]]+'">'+nameOf[keys[i]]+'</td>'+['east_mas','north_mas','rho_mas','pa_deg'].map((v,j)=>{
+    const t=r[v],n=j===3?2:1;
+    return '<td>'+t[2].toFixed(n)+' ('+t[1].toFixed(n)+'–'+t[3].toFixed(n)+')</td>';
+  }).join('')+'</tr>').join('');
+}
+el('tests').innerHTML=keys.map(k=>{let m=data.models[k];return '<tr><td style="color:'+col[k]+'">'+nameOf[k]+'</td><td>'+pct(m.low[9]/m.n)+'</td><td>'+pct(m.close/m.n)+'</td><td>'+pct(m.high/m.n)+'</td><td>'+pct(m.libration/m.n)+'</td></tr>';}).join('');
+el('offset').textContent=data.displacement_mas.toFixed(2);
+el('withheld').textContent=data.withheld_pa.toFixed(2);
+el('precision').value='0';
+el('precision').onchange=forecast;
+el('headline').textContent=pct(data.models.global.low[9]/data.models.global.n);
+el('day').innerHTML=data.dates.map(t=>'<option>'+t+'</option>').join('');
+el('day').value='2027-09-15';
+el('which').onchange=el('example').onchange=resetTrace;
+el('cursor').oninput=showTrace;el('threshold').oninput=showTest;el('day').onchange=forecast;
+resetTrace();showTest();forecast();
+</script>
+</body>
+</html>

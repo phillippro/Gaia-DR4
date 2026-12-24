@@ -1,0 +1,14 @@
+# Local observations, chains, reports and generated binaries
+/work/
+*.abs
+*.dylib
+*.so
+*.hdr
+*.hg123
+
+# Templates and checks tied to private working documents
+/inference/brief.py
+/inference/brief_data.py
+/inference/review_package.py
+/inference/bibliography.py
+/sphere/angle_review.py

@@ -1,0 +1,3 @@
+-r ../dynamics/requirements.txt
+reportlab
+Pillow

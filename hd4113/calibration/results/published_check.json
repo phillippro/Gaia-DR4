@@ -1,0 +1,79 @@
+{
+  "scope": "Published SPHERE and GRAVITY positions with public RVs and ESA Hipparcos scans",
+  "run": "python3 coralie/published.py --sample --workers 3",
+  "environment": {
+    "python": "3.9.0",
+    "numpy": "1.24.4",
+    "scipy": "1.8.0",
+    "astropy": "6.0.1",
+    "scikit-learn": "1.1.1"
+  },
+  "observations": {
+    "n_rv": {
+      "CORALIE98": 119,
+      "CORALIE07": 93,
+      "CORALIE14": 230,
+      "KECK_pre": 4,
+      "KECK_post": 13
+    },
+    "n_hip": 97,
+    "n_hip_orbits": 30,
+    "n_gaia": 679,
+    "n_groups": 77,
+    "labels": [
+      "literature2015",
+      "literature2016",
+      "GRAVITY1",
+      "GRAVITY2"
+    ],
+    "hip_source": "ESA Java 2014",
+    "rv_source": "public_esa"
+  },
+  "frame": {
+    "input_rows": 51427,
+    "n": 49478,
+    "held_out_n": 1874,
+    "hip_minus_dr4": [
+      -0.12453714304133165,
+      1.0969598724967053,
+      0.026101257572497108,
+      -0.23792528220284237,
+      0.15199733727544093
+    ],
+    "sigma": [
+      0.25,
+      0.25,
+      0.14421108000882965,
+      0.10462137613067805,
+      0.12763947644444465
+    ],
+    "sha256": "54febddbb3611af7852040e5d28648ce630a142a308a5a45b30a6f330eb1899d"
+  },
+  "inputs_sha256": {
+    "CORALIE_DR1_archive.csv": "49cc326980406327280ff7627a7f0abf5656182959976c7931c4d970234e5950",
+    "public_DACE": "1945d6490bb2c58226f828088562935f7741c86e109172376fa01b1a32584b6c",
+    "HD4113_hip2.abs": "3ad0f5d16d5c3692390ef030733122e1032253c9a85c62db410737641d77b9f5",
+    "hipcat.csv": "eef345341c036302caa0a793b1917dab213fc3a79fec3cfff6a987e6e67c6c06",
+    "epoch.xml": "6076dc47b859dceda68470d81c2dce4f30557e55ded04372717c026782540905"
+  },
+  "matrix_sha256": "5bad85e8469c9d0f21c94188e20353f4a5f99d67e55965be554967579f40ecc4",
+  "sampler": {
+    "name": "published",
+    "source": "public_esa",
+    "case": "joint_old",
+    "keep": 16000,
+    "burn": 3000,
+    "n": 24,
+    "seed": 11588202,
+    "chunks": 5,
+    "full": true,
+    "proposal": "own pilots"
+  },
+  "diagnostics": {
+    "states": 384000,
+    "fields": 52,
+    "max_split_rank_rhat": 1.0010710180072127,
+    "min_bulk_ess": 25728.410381440553,
+    "min_tail_ess": 19600.30480809009
+  }
+}

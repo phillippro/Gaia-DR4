@@ -1,0 +1,2 @@
+-r ../posterior/requirements.txt
+rebound==4.6.0
