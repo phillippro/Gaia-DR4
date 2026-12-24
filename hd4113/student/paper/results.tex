@@ -1,0 +1,51 @@
+\section{What changes when the images change?}\label{sec:results}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.99\textwidth]{figures/tracks.pdf}
+\caption{Relative motion of C about A. Curves and shaded areas show posterior medians and pointwise central 68\% intervals of the underlying positions. Panel (a) separates the directions of motion. Panel (b) shows why separation alone has little leverage on the sign. Open squares show the measurements from \citet{cheetham}. The 2017 triangles enter none of the fits. The two 2018 H2 epochs nearly overlap, as do the two GRAVITY epochs in 2024. Their errors in separation or angle can be smaller than the symbols. \label{fig:tracks}}
+\end{figure*}
+
+\subsection{A prediction for 2016}
+
+We find $\sep=535.2\pm3.7$~mas and $\pa=37.91\pm0.39\degx$ on 2016 July 20. The published separation of $535\pm3$~mas agrees \citep{cheetham}. The two locations differ by $\sepDiff$~mas, almost entirely along the tangent to the apparent separation vector. The 2017 K1 and J3 observations also put C near $38\degx$ (Figure~\ref{fig:tracks}). Because the published and remeasured H2 values use the same exposures, adding their variances would give a misleading significance for their difference.
+
+Fit W provides a distinct test. The predicted position in 2016 is $\sep=\blindRho$~mas and $\pa=\blindPA\degx$. To compare a held-out east--north vector $\boldsymbol y$ with its prediction, we calculate
+\begin{equation}
+ D^2=(\boldsymbol y-\bar{\boldsymbol y})^T
+ (V+S)^{-1}(\boldsymbol y-\bar{\boldsymbol y}),
+\end{equation}
+where $V$ is the measurement covariance and $S$ is the covariance of the predicted positions about their posterior mean $\bar{\boldsymbol y}$. This assumes that the withheld measurement errors are independent of the orbit prediction. We compute the comparison at each reduction's adopted date.
+
+For the two coordinates in 2016, $D^2=\hDist$ for the new reduction and $\lDist$ for the published one. The corresponding PA residuals are $\hPAz$ and $\lPAz$ times the combined standard deviation. For all four H2 nights together we obtain $D^2=\hQuadratic$ in eight coordinates, including the cross-epoch covariance. These are predictive discrepancies under specified errors. Calibration systematics outside that model could change them.
+
+\begin{table*}[t]
+\centering
+\caption{Orbital constraints for the four SPHERE treatments\label{tab:posterior}}
+\setlength{\tabcolsep}{7pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lcccc}
+\toprule
+Quantity & H, remeasured & L, published & W, withheld & S, angle substituted\\
+\midrule
+\input{orbital_rows}
+\bottomrule
+\end{tabular}
+\tablecomments{Medians and central 68\% intervals, except for the posterior fraction above $90\degx$. H uses four H2 nights. L uses two published epochs. W uses GRAVITY alone for relative astrometry. S is a controlled perturbation of H with the 2016 PA set to $41.3\degx$. All four fits share the same RVs, absolute astrometry and GRAVITY observations.}
+\end{table*}
+
+\subsection{The outer orbit}
+
+For a projected Keplerian orbit, conservation of angular momentum gives
+\begin{equation}
+ R_\perp^2\frac{d\pa}{dt}=
+ \sqrt{G(M+m_{\rm b}+m_{\rm C})a_{\rm C}(1-e_{\rm C}^2)}
+ \cos\incC ,
+\end{equation}
+where $\pa$ is in radians and $R_\perp$ is the projected length of $\boldsymbol R$. This relation concerns the outer Jacobi orbit. Figure~\ref{fig:tracks} also includes A's reflex motion due to b.
+
+H gives $\incC=\hInc\degx$, implying increasing PA. L gives $\incC=\lInc\degx$, consistent in direction with \citet{roberts}, who focused on C and omitted b in their eccentricity analysis. In W, $\inclFraction\%$ of retained states have $\incC<90\degx$. The median mass of C changes by less than $1\,\mj$ between H and L. The median \hip\ excess scatter increases from 1.22 to 2.74~mas (Table~\ref{tab:posterior}).
+
+The comparison between H and L changes the epochs, bands and uncertainties together. Substituting the 2016 angle alone in S moves the solution toward edge-on, $\incC=\sInc\degx$, with $\swapFrac\%$ of samples below $90\degx$. The substituted angle still exceeds the fitted median at that epoch by $\swapResid\degx$. Thus, one rotation strains the fit to the later H2 positions. The full reversal occurs when the early published pair replaces all four H2 nights.
+
+The largest $\widehat R$ across the four runs is \rHatMax. The smallest bulk and tail effective sample sizes are \bulkMin\ and \tailMin, respectively. These diagnostics test sampling within the adopted models.

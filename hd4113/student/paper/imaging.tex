@@ -1,0 +1,42 @@
+\section{Recovering the sky angle}\label{sec:imaging}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.97\textwidth]{figures/field.pdf}
+\caption{The 2016 July 20 IRDIS H2 sequence after classical angular differential imaging. Left, the dashed circles mark the search annulus, 470--600~mas from A. Right, the same residual image near C. The sky orientation comes from an affine fit to 47~Tuc. The cross marks the published H2 position \citep{cheetham}. The circle and diamond show the classical and matched-filter locations. Markers indicate centroids only. The images share a linear intensity scale normalized to the peak in the annulus, with Gaussian smoothing for display. North is up and east is left. \label{fig:field}}
+\end{figure*}
+
+\subsection{A common reduction of four H2 nights}
+
+We use the short-wavelength H2 channel of SPHERE/IRDIS \citep{sphere} on each H2/H3 night. After flat-fielding, sky subtraction and bad-pixel correction, we determine the stellar center from four satellite spots. The spots are contemporaneous in 2018. On the other nights we interpolate between centering frames and apply the recorded dithers. An off-axis exposure provides the point-spread function.
+
+Let $x$ increase to detector right, $y$ increase upward and $(E,N)$ be offsets east and north of A. We measure $\pa$ from north toward east. Our mapping is
+\begin{equation}
+ N+\mathrm{i}E=s(1.006y-\mathrm{i}x)
+ e^{\mathrm{i}(q+135.99\degx+\theta_{\rm N})}.
+ \label{eq:orient}
+\end{equation}
+Here $s=12.250$~mas~pixel$^{-1}$, $q$ is the parallactic angle at each integration midpoint and $\theta_{\rm N}$ is the true-north correction \citep{maire16,maire21}. We adopt $-1.791\pm0.052\degx$ in 2016, $-1.774\pm0.063\degx$ in 2018 and $-1.806\pm0.051\degx$ in 2019 from archived High Contrast Data Center calibrations \citep{delorme,galicher}. Only the 2018 values come from target products. For 2016 and 2019 we transfer the calibration from another field on the same and preceding nights, respectively. A field-tracking H2 exposure of 47~Tuc two days before the 2016 observation gives $-1.771\degx$ from 18 stars. This checks the detector orientation. Pupil tracking introduces a separate rotation.
+
+We high-pass filter each image, correlate it with the stellar template and suppress the static component by projecting out a constant in time. We estimate the temporal covariance on either side of the companion radius and regularize it by adding 30\% of its diagonal. We sum the filtered response along trial tracks over PAs of $30$--$49\degx$, within four pixels of the nominal radius. Five of 432 integrations fail a transient cut. We mask satellite spots and omit obscured parts of tracks. This is a targeted astrometric measurement.
+
+\begin{table}[t]
+\centering
+\caption{Relative astrometry of C from IRDIS\label{tab:images}}
+\begin{tabular}{lcrr}
+\toprule
+UT date & Band & $\sep$ (mas) & $\pa$ (deg)\\
+\midrule
+\input{astrometry}
+\bottomrule
+\end{tabular}
+\tablecomments{The first four rows enter the H2 fit. The two 2017 positions provide checks in other filters. Values are marginal uncertainties for individual nights. The fit uses offsets in east and north with the full covariance.}
+\end{table}
+
+For each H2 night we recover 68--79 artificial sources at other azimuths. We add the recovery covariance and the outer product of the mean bias. We also assign independent errors per axis of 1.5~mas for processing and 3.0~mas for centering, reduced to 1.6~mas for centering in 2018. We propagate a north uncertainty shared within each season and uncertainties of $0.11\degx$ in pupil orientation and 0.020~mas~pixel$^{-1}$ in scale shared across all four nights. Table~\ref{tab:images} lists the measurements.
+
+\subsection{A second route to north}
+
+We repeat the 2016 measurement with a separate calibration and classical angular differential imaging \citep{marois}. A pupil-tracking H2 exposure of 47~Tuc from 2015 November 29 sets the orientation. We search both detector parities and all rotations, matching field stars to \gaia\ DR4 positions propagated to the calibration epoch. An affine fit to 28 stars has a two-coordinate rms of 7.96~mas per star. This approach absorbs the scale, stretch and orientation into the measured transformation.
+
+We subtract a temporal median from all 64 science integrations, rotate by the change in parallactic angle and search the full annulus in Figure~\ref{fig:field}. A Gaussian fit near the brightest peak gives $\sep=534.24$~mas and $\pa=38.16\degx$. Odd and even stacks give $38.12\degx$ and $37.75\degx$. The check shares the science exposures and could inherit a timing or pointing error. Transferring the plate across eight months also assumes instrument stability. We give the classical measurement no additional orbital weight.

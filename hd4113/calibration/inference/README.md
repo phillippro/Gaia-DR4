@@ -52,9 +52,27 @@ Masses are in Jupiter masses and inclinations in degrees. Check the full diagnos
 
 The [public comparison record](../results/published_check.json) lists input digests, instrument counts, frame terms and convergence diagnostics from a run with 384,000 retained states. Across 52 fields the maximum split rank R-hat was 1.00107. The minimum bulk and tail effective sample sizes exceeded 25,700 and 19,600. Different floating-point environments can change the sampled paths. Compare the data selection and convergence diagnostics before comparing fitted intervals.
 
+## Imaging comparisons in the student Letter
+
+[Read the draft](../../student/HD4113_Letter.pdf) or [start with the notebook and data notes](../../student/README.md). The public driver also supports four SPHERE treatments. The default command above still selects L. With the same dependencies and cache, run
+
+```sh
+python3 coralie/published.py --imaging all
+python3 coralie/published.py --sample --imaging all --workers 4
+```
+
+| Flag | Run directory | SPHERE treatment |
+| --- | --- | --- |
+| `--imaging H` | `public_esa` | Four H2 positions from the [reduced measurements](../../student/data/h2.json) |
+| `--imaging L` | `published` | Two published positions |
+| `--imaging W` | `blind_esa` | Withhold all SPHERE positions |
+| `--imaging S` | `swap_esa` | Artificially replace the first H position angle with 41.3° while retaining its radius and the original covariance |
+
+Each comparison keeps both GRAVITY epochs. A finished H run from the original local reduction can be checked against the same input matrix. For a [noise sensitivity test](../../student/guide/Research_plan.md), add `--transit-uas 30` or `--transit-uas 60` to `--imaging H`. Each variant uses its own output directory.
+
 ## Optional analyses
 
-The sections below describe research variants. They need additional observations, intermediate fits or both. The repository distributes source and the fixed-template Gaia results. Keep local observational inputs, supplementary series, fit products and working documents out of version control.
+The sections below describe research variants. They need additional observations, intermediate fits or both. Keep observations, supplementary series, chains and private working documents outside version control. The [student directory](../../student/README.md) contains the selected public summaries and manuscript sources.
 
 - **Synthetic and regression checks.** After building the libraries below, `sh inference/checks.sh --unit` runs three test suites. The four Gaia data tests require `work/epoch.xml`. The complete `sh inference/checks.sh` also needs legacy and extended chains and the additional data described below.
 - **Additional reductions.** Run imaging and velocity checks only with the corresponding files and instrument configuration. A missing instrument requires a model with that instrument omitted.

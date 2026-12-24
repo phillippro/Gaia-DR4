@@ -1,0 +1,18 @@
+# Sources and the three rendered scientific figures belong with this draft.
+!/HD4113_Letter.pdf
+!/Student_guide.pdf
+!/paper/figures/field.pdf
+!/paper/figures/poles.pdf
+!/paper/figures/tracks.pdf
+
+/work/
+/paper/*.aux
+/paper/*.bbl
+/paper/*.blg
+/paper/*.log
+/paper/*.out
+/paper/*.tmp
+/paper/*.spl
+/paper/aastex702.cls
+/paper/aasjournalv7.1.bst
+.ipynb_checkpoints/

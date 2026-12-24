@@ -62,16 +62,28 @@ for key,base in [('gaia0','joint'),('gate4_gaia0','joint_gate4'),('fixed60_gaia0
 OPTIONS['joint_gp']=dict(OPTIONS['joint'],rv_gp=True)
 for nu in (6,10):
     OPTIONS[f'joint_rvt{nu}']=dict(OPTIONS['joint'],rv_df=nu)
+# The Letter uses the reduced H2 positions in the repository. The original "joint" case
+# continues to read locally measured positions from work/sphere/science.
+OPTIONS['joint_h2'] = dict(OPTIONS['joint'], letter_h2=True)
+OPTIONS['joint_swap'] = dict(OPTIONS['joint_h2'], test2016_pa=41.3)
+
 def get(name,method='base'):
     p=WORK/'sphere/science'/(name+'_'+method+'.json')
     return json.loads(p.read_text())
 
-def relative(sphere=None,gravity=None,published=None,pupil=.11,gr_common=.10,gr_ind=.10,factor=1.):
+def relative(sphere=None,gravity=None,published=None,pupil=.11,gr_common=.10,gr_ind=.10,factor=1.,
+             letter_h2=False,test2016_pa=None):
     if sphere is None:sphere=H2
+    if letter_h2:
+        if sphere != H2 or published:
+            raise ValueError('The Letter uses exactly four H2 measurements')
+        records=json.loads((ROOT.parent/'student/data/h2.json').read_text())
+        if [r['night']+'_0' for r in records]!=H2 or any(r['band']!='H2' for r in records):
+            raise ValueError('Check the H2 epochs, order and filters')
     if gravity is None:gravity=[0,1]
     labels=[];dates=[];values=[];blocks=[];modes=[]
-    for key in sphere:
-        r=get(key)
+    for j,key in enumerate(sphere):
+        r=records[j] if letter_h2 else get(key)
         if r['n_edge'] or r['score']<5 or r['rank']>2:raise ValueError('inspect image '+key)
         center=1.6 if r['night'].startswith('2018') else 3.
         floor=1.5 # independent processing term in addition to measured injection scatter
@@ -103,6 +115,13 @@ def relative(sphere=None,gravity=None,published=None,pupil=.11,gr_common=.10,gr_
     for mode in sorted(set(k for q in modes for k in q)):
         b=np.concatenate([q.get(mode,[0.,0.]) for q in modes])
         cov+=np.outer(b,b)
+    if test2016_pa is not None:
+        # Counterfactual S changes the angle only. The original covariance
+        # (including H2 calibration correlations) has already been built.
+        if not letter_h2 or test2016_pa!=41.3:
+            raise ValueError('The angle substitution is defined only for the Letter H2 set')
+        angle=np.deg2rad(test2016_pa)
+        values[0]=np.linalg.norm(values[0])*np.array([np.sin(angle),np.cos(angle)])
     return labels,np.array(dates),np.array(values),cov
 
 @lru_cache(None)

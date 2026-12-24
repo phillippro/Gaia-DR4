@@ -1,0 +1,37 @@
+\section{An orbit with and without the images}\label{sec:model}
+
+\subsection{Data common to every fit}
+
+We retain 442 of 446 CORALIE Legacy DR1 velocities with a global quality flag of unity \citep{udry,segransan,barbato}. The instrument changes in 2007 and 2014 divide these into groups of 119, 93 and 230 measurements. We add 17 public HIRES velocities \citep{butler17} from DACE, four before and 13 after the 2004 upgrade. Each of the five groups has its own velocity offset and excess scatter.
+
+For \gaia\ DR4 source \texttt{5000774703569900800}, we use the 679 astrometric-field CCD observations flagged \texttt{used\_by\_agis\_al} in 77 transits \citep{gaia16,gaia4,solution}. We apply the barycentric time correction and convert TCB to TDB for propagation. We use the supplied scan directions, parallax factors and color coefficients. The acceleration catalog lists 552 good observations. The identity of this subset is uncertain. We use the flag selection throughout and include no catalog acceleration constraint. For transit $k$ we adopt
+\begin{equation}
+ V_k=\mathrm{diag}(\sigma_{kj}^2+u^2)
+       +s_{\rm tr}^2\boldsymbol{1}\boldsymbol{1}^{T},
+\end{equation}
+where $u$ describes independent CCD scatter and $s_{\rm tr}$ a common shift within a transit. This assumes independence across transits.
+
+We reconstruct 97 abscissae in 30 satellite orbits from the ESA \hip-2 intermediate data for HIP~3391 \citep{hip}. The catalog solution enters only through the reconstruction. We calibrate the frame before combining the two missions \citep[see also][]{brandt,feng24}. At J1991.25 we robustly fit \hip\ minus DR4 positions and proper motions, allowing rotation, glide and magnitude and color dependence. A separate fit describes parallax offsets. We exclude the target and withhold all 1874 control stars within $22\degx$, leaving 49,478 training stars. We subtract the projected correction once from each abscissa. Its rms is 0.79~mas. Five residual frame parameters have zero-centered Gaussian priors based on spatial cross-validation, with widths $(0.250,0.250)$~mas in position, $(0.144,0.105)$~mas~yr$^{-1}$ in proper motion and 0.128~mas in parallax.
+
+The two GRAVITY observations \citep{gravity,gpao,roberts} are only 4.865 days apart. We use their reported east--north covariances and add 0.10~mas per axis independently for each night and a further 0.10~mas per axis shared across both nights. These calibration floors are assumptions.
+
+\subsection{Geometry, inference and comparisons}
+
+We use two fixed Keplerian orbits over the data span. Let $\boldsymbol r$ point from A to b and $\boldsymbol R$ from the A--b barycenter to C. For stellar mass $M$, define $f=m_{\rm b}/(M+m_{\rm b})$ and $g=m_{\rm C}/(M+m_{\rm b}+m_{\rm C})$. Then
+\begin{align}
+ \boldsymbol r_{\rm A} &=-f\boldsymbol r-g\boldsymbol R,\\
+ \boldsymbol r_{\rm C}-\boldsymbol r_{\rm A}
+    &=\boldsymbol R+f\boldsymbol r .
+\end{align}
+We identify A with the optical photocenter. The first equation gives the stellar reflex motion and RV. The second includes the displacement of A by b in relative astrometry. Nodes $\Omega$ are measured from north through east at passage toward positive receding velocity. PA increases for $\incC<90\degx$. The mutual inclination follows from
+\begin{align}
+ \cos\tilt={}&\cos\incb\cos\incC+\sin\incb\sin\incC \nonumber\\
+ &\times\cos(\Omega_{\rm b}-\Omega_{\rm C}).
+ \label{eq:tilt}
+\end{align}
+
+We adopt isotropic poles, uniform phases and periastron arguments, and uniform eccentricities below 0.985 for b and 0.98 for C. The periods have log-uniform priors over 510--540 days and 40--6000 yr, respectively. We use log-uniform priors for the RV semiamplitude of b (10--300~$\mps$) and the mass of C (5--300~$\mj$). We solve the mass function for b. The stellar prior is $1.05\pm0.07\,\ms$ \citep[central value from][]{cheetham}, truncated to 0.5--1.6~$\ms$. Half-normal scales are 10~$\mps$ for RV scatter, 2.16~mas for \hip, and 100 and 50~$\uas$ for $u$ and $s_{\rm tr}$.
+
+We analytically integrate over 16 linear coefficients for position, proper motion, parallax, color, five residual frame terms and five RV offsets. We restore conditional Gaussian draws of these parameters. We sample 23 nonlinear parameters with Metropolis--Hastings using fixed proposals trained on separate pilots. Each fit retains 16,000 steps per chain in 24 chains after 3000 burn-in steps. We use all retained states for parameter summaries and every twentieth for predictions. We check rank-normalized split $\widehat R$ and effective sample sizes \citep{diagnostics}.
+
+Fit H includes all four remeasured H2 positions. Fit L replaces them with the 2015 IFS YH and 2016 IRDIS H2 values from \citet{cheetham}. Fit W withholds all SPHERE measurements. A fourth fit, S, rotates only the 2016 H2 measurement in H to $41.3\degx$, fixing its separation, epoch and the full east--north covariance. This artificial data set isolates sensitivity to that one angle. We keep the two GRAVITY positions in every fit.

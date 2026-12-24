@@ -1,0 +1,100 @@
+{
+  "H": {
+    "name": "public_esa",
+    "matrix": "66be5a7ba321eb30cdba6c816011c5ef1d5d8d5cfca30094c5439c0baadcbe44",
+    "seed": 4970187,
+    "burn": 3000,
+    "keep": 16000,
+    "n": 24,
+    "labels": [
+      "2016-07-20 H2",
+      "2018-07-30 H2",
+      "2018-07-31 H2",
+      "2019-10-18 H2",
+      "GRAVITY1",
+      "GRAVITY2"
+    ],
+    "n_rv": {
+      "CORALIE98": 119,
+      "CORALIE07": 93,
+      "CORALIE14": 230,
+      "KECK_pre": 4,
+      "KECK_post": 13
+    },
+    "n_hip": 97,
+    "n_gaia": 679,
+    "n_groups": 77
+  },
+  "L": {
+    "name": "published",
+    "matrix": "5bad85e8469c9d0f21c94188e20353f4a5f99d67e55965be554967579f40ecc4",
+    "seed": 11588202,
+    "burn": 3000,
+    "keep": 16000,
+    "n": 24,
+    "labels": [
+      "literature2015",
+      "literature2016",
+      "GRAVITY1",
+      "GRAVITY2"
+    ],
+    "n_rv": {
+      "CORALIE98": 119,
+      "CORALIE07": 93,
+      "CORALIE14": 230,
+      "KECK_pre": 4,
+      "KECK_post": 13
+    },
+    "n_hip": 97,
+    "n_gaia": 679,
+    "n_groups": 77
+  },
+  "W": {
+    "name": "blind_esa",
+    "matrix": "880ca04a5b3b980ec8449ca3aa9875c07efb6f0380ab78db07e42214b9d1c4f9",
+    "seed": 5806844,
+    "burn": 3000,
+    "keep": 16000,
+    "n": 24,
+    "labels": [
+      "GRAVITY1",
+      "GRAVITY2"
+    ],
+    "n_rv": {
+      "CORALIE98": 119,
+      "CORALIE07": 93,
+      "CORALIE14": 230,
+      "KECK_pre": 4,
+      "KECK_post": 13
+    },
+    "n_hip": 97,
+    "n_gaia": 679,
+    "n_groups": 77
+  },
+  "S": {
+    "name": "swap_esa",
+    "matrix": "4a1009275b4cbff774d941f9a02358b86515d269f13405dfc30357e19918de47",
+    "seed": 10836684,
+    "burn": 3000,
+    "keep": 16000,
+    "n": 24,
+    "labels": [
+      "2016-07-20 H2",
+      "2018-07-30 H2",
+      "2018-07-31 H2",
+      "2019-10-18 H2",
+      "GRAVITY1",
+      "GRAVITY2"
+    ],
+    "n_rv": {
+      "CORALIE98": 119,
+      "CORALIE07": 93,
+      "CORALIE14": 230,
+      "KECK_pre": 4,
+      "KECK_post": 13
+    },
+    "n_hip": 97,
+    "n_gaia": 679,
+    "n_groups": 77
+  }
+}

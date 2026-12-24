@@ -1,10 +1,18 @@
 # HD 4113 b and C · Gaia DR4 and Hipparcos
 
-[All projects](../README.md) · [Gaia profiles and simulations](calibration/README.md) · [Joint orbit guide](calibration/inference/README.md) · [中文研究简报](study.pdf) · [原项目代码](HD4113_DR4/fit.py)
+[All projects](../README.md) · [Student Letter and research plan](student/README.md) · [Gaia profiles and simulations](calibration/README.md) · [Joint orbit guide](calibration/inference/README.md) · [中文研究简报](study.pdf) · [原项目代码](HD4113_DR4/fit.py)
 
 HD 4113 A hosts an eccentric planet and a directly imaged outer companion. How much can the Gaia scans tell us about the inner orbital plane, and how does the inferred motion of the outer companion depend on the imaging measurements?
 
 用公开数据可复验两个问题。首先在固定视向速度轨道模板的条件下，检验 Gaia 是否支持近乎正对观测者的轨道。随后将 97 条校准后的 Hipparcos 一维观测、679 条 Gaia CCD 观测、459 条公开视向速度及四个已发表的成像和干涉测量位置联合拟合。下列两套流程均无需课题组的非公开视向速度。
+
+## Student investigation · HD 4113 C
+
+[Draft Letter](student/HD4113_Letter.pdf) · [Student guide](student/Student_guide.pdf) · [Notebook](student/guide/Investigate.ipynb) · [Reproduce the four fits](student/README.md)
+
+The remeasured H2 positions favor increasing position angle for C. The published SPHERE pair favors decreasing position angle. With all SPHERE positions withheld, the orbit predicts 37.25° in July 2016, close to the remeasured 37.91°. The [student project](student/guide/Research_plan.md) tests the camera orientation independently and asks how the Gaia noise model affects the mutual inclination. The Letter is a working draft.
+
+[学生研究指南](student/Student_guide.pdf)围绕 2016 年 SPHERE 方位角相差 3.39° 的问题展开。四组拟合共用相同的视向速度、Hipparcos、Gaia 和 GRAVITY 数据。仅替换该晚的方位角会使外轨道倾角更接近 90°。用两个已发表的位置替代全部四个重测位置后，推断的天球运动方向才会反转。学生可先用[笔记本](student/guide/Investigate.ipynb)复核角度，再检验定向标定和轨道互倾角。
 
 ## 1. Gaia inclination experiment
 

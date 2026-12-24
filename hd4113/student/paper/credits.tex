@@ -1,0 +1,12 @@
+\section*{Data and code availability}
+The \href{https://github.com/phillippro/Gaia-DR4/tree/main/hd4113/student}{HD~4113 project repository} provides reduced SPHERE astrometry, posterior summaries, predicted positions and analysis code. The public fitting workflow retrieves archive inputs and constructs the Hipparcos frame correction. Full chains are generated locally. Reproducing the detector-level checks requires separate retrieval of ESO observations and calibrations.
+
+\begin{acknowledgments}
+We used data from ESA's \gaia\ mission processed by the \gaia\ Data Processing and Analysis Consortium (DPAC). The national institutions participating in the \gaia\ Multilateral Agreement fund DPAC. We used the ESA \hip\ archive and DACE, a platform of NCCR PlanetS at the University of Geneva. We acknowledge the CORALIE team and the Swiss 1.2~m Euler telescope, the Keck/HIRES observers and the teams that obtained and calibrated the SPHERE and GRAVITY observations.
+
+Based on observations made with ESO telescopes at La Silla Paranal Observatory under programs 097.C-0893(A), 099.C-0765(A), 0101.C-0118(A), 0104.C-0702(A) and 114.27UV.001. Calibration and comparison observations include 60.A-9255(A), 096.C-0241(B), 097.C-0865(D), 097.D-0516(B), 0104.C-0247(A), 198.C-0209(J) and 1100.C-0481(B, I, P). Based on data obtained from the ESO Science Archive Facility with DOIs \doi{10.18727/archive/106} and \doi{10.18727/archive/79}. We acknowledge the High Contrast Data Center and its operators.
+
+\textit{Draft disclosure.} OpenAI Codex assisted with literature searches, data processing, model implementation, computation, checks, plots and preparation of this working text. The investigators must independently verify the data, code, citations and interpretation, revise the manuscript, and confirm authorship, funding and archive credits before submission.
+\end{acknowledgments}
+\facilities{Gaia, Hipparcos, Euler (CORALIE), Keck:I (HIRES), VLT (SPHERE), VLTI (GRAVITY)}
+\software{Astropy \citep{astropy}, NumPy \citep{numpy}, SciPy \citep{scipy}, scikit-learn \citep{sklearn}, Matplotlib \citep{mpl}}
