@@ -1,0 +1,14 @@
+{
+  "1995low.tab": {
+    "url": "https://atmos.nmsu.edu/pdsd/archive/data/eso-jsnu-spectrophotometer-4-v20/gbat_0001/data/1995low.tab",
+    "sha256": "d8071e071c2c0a60052ec6c164e151bd42847acf5d9bfbe1e9b2f76bf49a788b"
+  },
+  "1995low.lbl": {
+    "url": "https://atmos.nmsu.edu/pdsd/archive/data/eso-jsnu-spectrophotometer-4-v20/gbat_0001/data/1995low.lbl",
+    "sha256": "6fa49ffa124c4e7f30ca1906b739986b0bdfd5e7de60d1581826446a6bd27bc8"
+  },
+  "infraredneptune.txt": {
+    "url": "https://atmos.nmsu.edu/planetary_datasets/infraredneptune.txt",
+    "sha256": "8ed8bddf73f1c9a70efd855b30359fe4b76f9a25443d9ecb82b62ee8b7e40a74"
+  }
+}

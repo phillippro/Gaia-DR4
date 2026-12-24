@@ -1,0 +1,41 @@
+{
+  "python": "3.9.0",
+  "packages": {
+    "numpy": "1.24.4",
+    "scipy": "1.8.0",
+    "pandas": "2.3.3",
+    "matplotlib": "3.5.1",
+    "pyerfa": "2.0.1.5"
+  },
+  "case": "Tau Ceti HIP 8102",
+  "target_dr4": "2452378776434477184",
+  "frame_bootstraps": 500,
+  "frame_seed": 8102,
+  "curvature_sign_flips": 10000,
+  "curvature_seed": 810226,
+  "simulated_orientations": 8192,
+  "orientation_seed": 810217,
+  "local_rv_seed": 810242,
+  "local_joint_seed": 810275,
+  "null_count": 10000,
+  "years": [
+    5.0,
+    120.0
+  ],
+  "periods": 251,
+  "code": {
+    "catalog.py": "a3f93190d376122bd289a5db91f2f2e9e4e55c232185dc21dde22255bf222f19",
+    "field_fit.py": "8019d56cff62b995b1a7548e043f470f36cad92f4ab6aa92bde2a807da34b0d2",
+    "hgca_check.py": "b7cc06f507312b365d8283f2b88b204227311fdca4c809e180bd2e6d87ea523f",
+    "local_rv.py": "3d182d8dd3ae432a765e6426841e55c47d13506172266af5f037f0e99c942309",
+    "motion.py": "52d320457f398f52ac911468b7d1566d4568995fdfc00e46d9ef0e983e9176d4",
+    "plot.py": "cf3072f27c0a799c3cb2095f8496f7e070641632331f2c2976c0cafac3fd1a41",
+    "prepare_field.py": "3d2e5c38798b51a8709bbfead2ac007fe2a8c3047cc3f841f2b06986503f9d0e",
+    "response.py": "f68b3eca8ee7a5031ed9eaa6623b949a24e0675c1ae785f208b6e0a9e92673fd",
+    "run_long.py": "ab363789eec967ffd094d4254ba34fd55a7802d94a7f79ff56d14537c4b60153",
+    "shared.py": "367cb5e9d7131d40c8f13be06bd4da87342eaacc9890e52e6ccadc6d25926fba",
+    "test_long.py": "5424b44822d65e85037f4a405b6ea8114f9d45fcbdf07d6608be3a50b90cfa11",
+    "verify_inputs.py": "7b4070eea23301d667906ab7d66995ed4edbc1d8645c2adfa95c262d094a71a9",
+    "windows.py": "984249dc697bd55a494cb3269205875f49c2dbdf1b5ed685810cc00eda9996c4"
+  }
+}

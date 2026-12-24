@@ -1,0 +1,42 @@
+{
+  "assessment": {
+    "primary_external": true,
+    "target_median": false,
+    "transfer": true,
+    "predicts_385.2": false,
+    "passes_scan_385.2": false,
+    "predicts_128.0": false,
+    "passes_scan_128.0": false
+  },
+  "train": 58,
+  "test": 25,
+  "used": 83,
+  "preselection": 93,
+  "seed_bootstrap": 1070031,
+  "bootstraps": 10000,
+  "seed_search": 1070026,
+  "nulls": 10000,
+  "periods": [
+    385.2,
+    128.0
+  ],
+  "n_per_cell": 512,
+  "python": "3.9.0",
+  "numpy": "1.24.4",
+  "pandas": "2.3.3",
+  "digests": {
+    "PROTOCOL.md": "093f69240f1bd59dc20a5621d6ae59a7679b714a74ce3fd83b98593c4895d32c",
+    "candidates.tsv": "2abb277a81d0f0848f35dc197559ce6e113fbc63d3b0f539cdbae2a1b09a1d00",
+    "select_controls.py": "fd204d5e1e27148ef515fce43d9473713589908d5cedfc62488c3109cab340e9",
+    "bright_archive.py": "4870aa90c9d86f2b01b4a88e2cf19a2b254f2216fc5f075b3c5965664883a76e",
+    "bright.py": "39bf9903a80e04a36d900eb4b3871999c4894344aa324b9fcb1d154928ae04bf",
+    "bright_search.py": "74eca069f400ad5f5097ef130ae8cd760728519258fa013ec58d24082bb82598",
+    "data.py": "d2b3007150fd21d49d2b566e0851dc9b0014e2a6aae930e747d40ac11ca2ac2e",
+    "observations.py": "1f511004e8f2659828d5297ceead770f4ea4a8d1d46f77116eb0c4a166c90b14",
+    "recovery.py": "80567aa2f775546f3c2e5100b81c9f9566f80daf9d251fb7d8f637e2ba04c2d3",
+    "fetch.py": "69549dcb768eeb25eaccdfd543802cf9cf60e6ae0ab2f011546a07b6a8ce85cf",
+    "inputs.json": "f0ae207b56c29ae5303b2e8aca3f7b9d23f615882ee7787126131ee5802a2e30",
+    "bright_inputs.json": "dd6c5cf598c95e17822f5e8f3a6b724fbcbae9de9620a4fc15605c0ab43754f6",
+    "results/controls.tsv": "3307fa6b803126cb62b93fb9564d16bc21fbaab1defdbebc16a698420bc38e92"
+  }
+}

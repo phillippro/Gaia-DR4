@@ -1,0 +1,8 @@
+# Reproduce the CGI calculation with Python 3.10 or 3.11.
+-r requirements.txt
+numpy==1.26.4
+pandas==2.2.3
+scipy>=1.10,<1.16
+PyYAML==6.0.2
+prettytable==3.12.0
+chardet==5.2.0

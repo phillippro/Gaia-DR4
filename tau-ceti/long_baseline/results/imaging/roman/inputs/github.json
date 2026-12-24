@@ -1,0 +1,157 @@
+{
+  "cgi_noise/__init__.py": {
+    "blob": "f4b80925d2443a82bd06710091f7c764adccebf6",
+    "sha256": "b3d49fc8c6381f3cd654022ed6b0e193ddec021318672938ee5616427c8bfd3a",
+    "url": "https://github.com/roman-corgi/cgi_noise/blob/597dbfbcdbd9bc694a6ff4ed183f2dd6bcd38fec/cgi_noise/__init__.py"
+  },
+  "cgi_noise/cginoiselib.py": {
+    "blob": "6ee05b16b03434e9dd471dce637780e51504b233",
+    "sha256": "adf57b49b0ca4facc2b811d7691edfd3458aabc99d83da0a952b7fda31453239",
+    "url": "https://github.com/roman-corgi/cgi_noise/blob/597dbfbcdbd9bc694a6ff4ed183f2dd6bcd38fec/cgi_noise/cginoiselib.py"
+  },
+  "cgi_noise/data/Calibration/CAL_EB_TTR_241227.csv": {
+    "blob": "eff69f475bc8b230557a739b941e05447a159025",
+    "sha256": "b34f7c36958cb717c7ee22e1b9e4f200981d834b9036934459834d21833156cc",
+    "url": "https://github.com/roman-corgi/cgi_noise/blob/597dbfbcdbd9bc694a6ff4ed183f2dd6bcd38fec/cgi_noise/data/Calibration/CAL_EB_TTR_241227.csv"
+  },
+  "cgi_noise/data/Cstability/CS_NFB1_HLC_250616_OPT.csv": {
+    "blob": "dc729c95952c1afab24677032bdb69ccbbe8bfd2",
+    "sha256": "d8d2b32eaea53ec483b310bce3e293a9310c6cbdf576ca0f8d5a9d3125120f77",
+    "url": "https://github.com/roman-corgi/cgi_noise/blob/597dbfbcdbd9bc694a6ff4ed183f2dd6bcd38fec/cgi_noise/data/Cstability/CS_NFB1_HLC_250616_OPT.csv"
+  },
+  "cgi_noise/data/Cstability/CS_WFB1_SPC_260206_OPT.csv": {
+    "blob": "96ddac3fbe91468e19aef541816c941691f0afac",
+    "sha256": "86a655bb2869d3c482d96bcae07ab53e21feb9799e2088a6d9e670c5d1f2950a",
+    "url": "https://github.com/roman-corgi/cgi_noise/blob/597dbfbcdbd9bc694a6ff4ed183f2dd6bcd38fec/cgi_noise/data/Cstability/CS_WFB1_SPC_260206_OPT.csv"
+  },
+  "cgi_noise/data/Cstability/CS_WFB4_SPC_250620_OPT.csv": {
+    "blob": "780c2eab037ce098b77ae4f23d32d392b0b89e6a",
+    "sha256": "dcefa6f0702946cfbd5ee803018e047090db3bd15c32ba4b36e69f3c051c4138",
+    "url": "https://github.com/roman-corgi/cgi_noise/blob/597dbfbcdbd9bc694a6ff4ed183f2dd6bcd38fec/cgi_noise/data/Cstability/CS_WFB4_SPC_250620_OPT.csv"
+  },
+  "cgi_noise/data/Photometry/CGPERF_HLC_NFB1_190210.csv": {
+    "blob": "a9b57ce1fc3f6b2a17157a218ca5cd437aba647e",
+    "sha256": "e2c852bc5703fb321cd6f10a48b82c26a9f65016ca39430182b4f26ff134fdc1",
+    "url": "https://github.com/roman-corgi/cgi_noise/blob/597dbfbcdbd9bc694a6ff4ed183f2dd6bcd38fec/cgi_noise/data/Photometry/CGPERF_HLC_NFB1_190210.csv"
+  },
+  "cgi_noise/data/Photometry/CGPERF_SPC_WFB1_260206.csv": {
+    "blob": "6d6f3e2d5be433b42e1b7b68003dcf6f45b217b2",
+    "sha256": "5e677dd494a3376cf83a949da553a85f133b99f1e17d54fa5925221d72fb667d",
+    "url": "https://github.com/roman-corgi/cgi_noise/blob/597dbfbcdbd9bc694a6ff4ed183f2dd6bcd38fec/cgi_noise/data/Photometry/CGPERF_SPC_WFB1_260206.csv"
+  },
+  "cgi_noise/data/Photometry/CGPERF_SPC_WFB4_200610.csv": {
+    "blob": "2db610f7aca0e1c5deb58b750048fb6641bbbdac",
+    "sha256": "f130ee0fe30072856618dfa467ae9d85eedb7dcb63361f50a9282d58881ff118",
+    "url": "https://github.com/roman-corgi/cgi_noise/blob/597dbfbcdbd9bc694a6ff4ed183f2dd6bcd38fec/cgi_noise/data/Photometry/CGPERF_SPC_WFB4_200610.csv"
+  },
+  "cgi_noise/data/Photometry/DET_CBE_250530.csv": {
+    "blob": "a03cb6878974f4f806a3a3f58e14ed0419fe77ae",
+    "sha256": "946136facff95408270930b0df5418839e56ed3bd8ffe3a34e537ee3014180a8",
+    "url": "https://github.com/roman-corgi/cgi_noise/blob/597dbfbcdbd9bc694a6ff4ed183f2dd6bcd38fec/cgi_noise/data/Photometry/DET_CBE_250530.csv"
+  },
+  "cgi_noise/data/Photometry/DET_QE_e2v_Spec.csv": {
+    "blob": "e5e9a2bf473dd1d2a31a11132507c30e5a001133",
+    "sha256": "93664311ca0b319bc7a4055c7f5baf48cf4fb4fcedfe29d74e486d3d78700a34",
+    "url": "https://github.com/roman-corgi/cgi_noise/blob/597dbfbcdbd9bc694a6ff4ed183f2dd6bcd38fec/cgi_noise/data/Photometry/DET_QE_e2v_Spec.csv"
+  },
+  "cgi_noise/data/Photometry/STRAY_CBE_250605.csv": {
+    "blob": "8b670861fa76e32f5dac619d2bff6331de4df199",
+    "sha256": "cfae5bab5c66441b4cba595474a6f78c872890583c3312132f64adb1fb16f8c4",
+    "url": "https://github.com/roman-corgi/cgi_noise/blob/597dbfbcdbd9bc694a6ff4ed183f2dd6bcd38fec/cgi_noise/data/Photometry/STRAY_CBE_250605.csv"
+  },
+  "cgi_noise/data/Photometry/THPT_HLC_NFB1_240725.csv": {
+    "blob": "e68781b9bd49546cd001aecb68eac57169ac5092",
+    "sha256": "933a843069759718d6fcd5c8048d0b0c5124368e17e21aa741e4c8f5edd4df3a",
+    "url": "https://github.com/roman-corgi/cgi_noise/blob/597dbfbcdbd9bc694a6ff4ed183f2dd6bcd38fec/cgi_noise/data/Photometry/THPT_HLC_NFB1_240725.csv"
+  },
+  "cgi_noise/data/Photometry/THPT_SPC_WFB4_200730.csv": {
+    "blob": "80aa97ae665347051bbca93280dbc66bb9ffc3cf",
+    "sha256": "8ffffa7e2e2440f76abac5ac298a2e0e282e3c42004297cc05c3a343388a192a",
+    "url": "https://github.com/roman-corgi/cgi_noise/blob/597dbfbcdbd9bc694a6ff4ed183f2dd6bcd38fec/cgi_noise/data/Photometry/THPT_SPC_WFB4_200730.csv"
+  },
+  "cgi_noise/data/Scenarios/OPT_IMG_NFB1_HLC.yml": {
+    "blob": "29782e074bfd1ad9d1992c1f15a2b1a5e6d022f0",
+    "sha256": "5ea317a2563d7f8aa667609ceb6e5533b9325532fd46b73083508d358119e66d",
+    "url": "https://github.com/roman-corgi/cgi_noise/blob/597dbfbcdbd9bc694a6ff4ed183f2dd6bcd38fec/cgi_noise/data/Scenarios/OPT_IMG_NFB1_HLC.yml"
+  },
+  "cgi_noise/data/Scenarios/OPT_IMG_WFB1_SPC.yml": {
+    "blob": "faf01eeeb9c33a75cdfa8856e9c566b5547f78e5",
+    "sha256": "9cbeb87750d4465e67792e0c0ad409f41a1d4831a105cf14931a917755ee5f49",
+    "url": "https://github.com/roman-corgi/cgi_noise/blob/597dbfbcdbd9bc694a6ff4ed183f2dd6bcd38fec/cgi_noise/data/Scenarios/OPT_IMG_WFB1_SPC.yml"
+  },
+  "cgi_noise/data/Scenarios/OPT_IMG_WFB4_SPC.yml": {
+    "blob": "2b2a9ddd679e6915b301231caa1984ed8ab559cf",
+    "sha256": "9e45aeefd36da55c0f7f5158c0c2be68fa16b5992c1786fd07c3f51fb451d14c",
+    "url": "https://github.com/roman-corgi/cgi_noise/blob/597dbfbcdbd9bc694a6ff4ed183f2dd6bcd38fec/cgi_noise/data/Scenarios/OPT_IMG_WFB4_SPC.yml"
+  },
+  "cgi_noise/data/Spectra/SPECTRA_ALL_BPGS.csv": {
+    "blob": "60e50b533bb8bf6d75376cee980b3e9937be77bb",
+    "sha256": "8e2e644d1e5c13d34eab429216ad1045488f718214392bec8b7add4395a3fbeb",
+    "url": "https://github.com/roman-corgi/cgi_noise/blob/597dbfbcdbd9bc694a6ff4ed183f2dd6bcd38fec/cgi_noise/data/Spectra/SPECTRA_ALL_BPGS.csv"
+  },
+  "cgi_noise/data/instrument/CONST_Amici_parameters.csv": {
+    "blob": "3d0321be6b85aa018160a7ef981378aea48caf4a",
+    "sha256": "ab7f0ae8e0b3ff9a8bfd89188c2ce80528d854a760a2db053633a1989cd20e8e",
+    "url": "https://github.com/roman-corgi/cgi_noise/blob/597dbfbcdbd9bc694a6ff4ed183f2dd6bcd38fec/cgi_noise/data/instrument/CONST_Amici_parameters.csv"
+  },
+  "cgi_noise/data/instrument/CONST_SNR_FPattributes.csv": {
+    "blob": "aa9b2704d5660be4c2db71e8e3a9e663f9397441",
+    "sha256": "cc7c36bdc7eb0420820e6204383cc1317beff08775553eca7ba4202fdfeb1046",
+    "url": "https://github.com/roman-corgi/cgi_noise/blob/597dbfbcdbd9bc694a6ff4ed183f2dd6bcd38fec/cgi_noise/data/instrument/CONST_SNR_FPattributes.csv"
+  },
+  "cgi_noise/loadCSVrow.py": {
+    "blob": "ef443cd493472df8caf4926eec0517b30f427b55",
+    "sha256": "0779fa5d602e4a5469cac8047748aa1cf800bbd3aef397774868899937d7bcce",
+    "url": "https://github.com/roman-corgi/cgi_noise/blob/597dbfbcdbd9bc694a6ff4ed183f2dd6bcd38fec/cgi_noise/loadCSVrow.py"
+  },
+  "cgi_noise/tsnr_core.py": {
+    "blob": "23a9616a0c4aa75484b9dd08a363fd680a06141d",
+    "sha256": "e0afb12704e720d6d99a40b7e92cb1a905eadfd62cc3e1a2cfbdb82045fe7bd6",
+    "url": "https://github.com/roman-corgi/cgi_noise/blob/597dbfbcdbd9bc694a6ff4ed183f2dd6bcd38fec/cgi_noise/tsnr_core.py"
+  },
+  "cgi_noise/unitsConstants.py": {
+    "blob": "548a756ea3467aad146b639ef2b4b1766da12493",
+    "sha256": "55a8d5ed84ad2686e9acc8a062d8a036fceb6fbf3c88b5ea7d36b6ffc32396fb",
+    "url": "https://github.com/roman-corgi/cgi_noise/blob/597dbfbcdbd9bc694a6ff4ed183f2dd6bcd38fec/cgi_noise/unitsConstants.py"
+  },
+  "reference/Roman_pred_imaging_long_cons.txt": {
+    "blob": "860a51213232a3dff127f3e99cf7843515d423c9",
+    "sha256": "af718cef00b6e33690303de5bbe28cab30d4efc8bdee8ef83725800c97e26b8f",
+    "url": "https://github.com/roman-corgi/DI-flux-ratio-plot/blob/f217bad5f7289f5715299c595a7dc36852c0f1a4/data/Roman_pred_imaging_long_cons.txt"
+  },
+  "reference/Roman_pred_imaging_long_opti.txt": {
+    "blob": "f61a5eb65a41961f939b9050198ce59e7ccd555e",
+    "sha256": "5f038219d905821d09959e7c20902fa07dc4621e4a5bd73a01c99041a69de33b",
+    "url": "https://github.com/roman-corgi/DI-flux-ratio-plot/blob/f217bad5f7289f5715299c595a7dc36852c0f1a4/data/Roman_pred_imaging_long_opti.txt"
+  },
+  "reference/Roman_pred_imaging_medium_opti.txt": {
+    "blob": "543947b071a5a1723463e27288ccb2030d60481b",
+    "sha256": "e48670cb81d4cd42ec8853afcef434eb77fc97b1ce4147c935530a80c1fdc437",
+    "url": "https://github.com/roman-corgi/DI-flux-ratio-plot/blob/f217bad5f7289f5715299c595a7dc36852c0f1a4/data/Roman_pred_imaging_medium_opti.txt"
+  },
+  "reference/Roman_pred_imaging_short_opti.txt": {
+    "blob": "f0063b99511310b92c2ade7fa091b5289fe3221c",
+    "sha256": "285f8cd9150d259648cb5803f57336dbcc488348cbe887ec02a1ce9ac5df825c",
+    "url": "https://github.com/roman-corgi/DI-flux-ratio-plot/blob/f217bad5f7289f5715299c595a7dc36852c0f1a4/data/Roman_pred_imaging_short_opti.txt"
+  },
+  "reference/Roman_pred_wideFOVimaging_long_cons.txt": {
+    "blob": "d529352d5c3aed7a906df0ad8e05b08ccda7f3b0",
+    "sha256": "7dd75513d81cf061b051b86a3fc66fbc27d5dd6c73d987e166312cf5669d046c",
+    "url": "https://github.com/roman-corgi/DI-flux-ratio-plot/blob/f217bad5f7289f5715299c595a7dc36852c0f1a4/data/Roman_pred_wideFOVimaging_long_cons.txt"
+  },
+  "reference/Roman_pred_wideFOVimaging_long_opti.txt": {
+    "blob": "b17e12cd1cde3a9908ff0506174c41e97f73d3ee",
+    "sha256": "101b584efb1ce3e704505614e794afa795e7125dd86d429c6e7e13059c820763",
+    "url": "https://github.com/roman-corgi/DI-flux-ratio-plot/blob/f217bad5f7289f5715299c595a7dc36852c0f1a4/data/Roman_pred_wideFOVimaging_long_opti.txt"
+  },
+  "reference/Roman_pred_wideFOVimaging_medium_opti.txt": {
+    "blob": "30cc7ffe9620ec5261f3f5970fcee009506dc2b8",
+    "sha256": "34ffee769da0619c94c0e4ab1a582e6ceaff40105821b9dc579aae3c98b0a865",
+    "url": "https://github.com/roman-corgi/DI-flux-ratio-plot/blob/f217bad5f7289f5715299c595a7dc36852c0f1a4/data/Roman_pred_wideFOVimaging_medium_opti.txt"
+  },
+  "reference/Roman_pred_wideFOVimaging_short_opti.txt": {
+    "blob": "1277e6271e4354ac82b30f11ef9879ddad2d27a3",
+    "sha256": "6a5cbe183b4efa618378a521d70e12fdbec53a43ec4acec633f1bd46cd549f71",
+    "url": "https://github.com/roman-corgi/DI-flux-ratio-plot/blob/f217bad5f7289f5715299c595a7dc36852c0f1a4/data/Roman_pred_wideFOVimaging_short_opti.txt"
+  }
+}

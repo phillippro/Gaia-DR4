@@ -1,0 +1,227 @@
+{
+  "source": "ESA/Gaia/DPAC, Gaia DR4, 2026-12-23",
+  "files": {
+    "1041808368494264576.csv": {
+      "url": "https://gea.esac.esa.int/data-server/data?ID=1041808368494264576&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+      "sha256": "33a65d44aeda1d0c0dae04d00e23c728ffafb6ceef9982ee9271d05b37b54229",
+      "table_sha256": "624136328fde9975595a7018dbdd124b904c779c7555c3931cd08b80089a39cf",
+      "cached_utc": "2026-12-23T13:38:04.478142+00:00"
+    },
+    "1352588216303348608.csv": {
+      "url": "https://gea.esac.esa.int/data-server/data?ID=1352588216303348608&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+      "sha256": "d86c41fd3f762bc64d9410be91bf91cf731ad80d6638b0444b7893b457e1f848",
+      "table_sha256": "6e70ba0256469e48a36db2277f0325b1d7ded31e069a6105ae4fd68aed26d000",
+      "cached_utc": "2026-12-23T13:37:30.796722+00:00"
+    },
+    "1876510592179455744.csv": {
+      "url": "https://gea.esac.esa.int/data-server/data?ID=1876510592179455744&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+      "sha256": "3d465a02c928720d57d8fafd73e04ff00d8dbc982d3d227da3b49e76094a9bba",
+      "table_sha256": "db3cd7306a5d4bd3b7c28ac193a3c15a9808476f896960b934abcbd68ea5551d",
+      "cached_utc": "2026-12-23T13:37:16.192658+00:00"
+    },
+    "3288921720025503360.csv": {
+      "url": "https://gea.esac.esa.int/data-server/data?ID=3288921720025503360&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+      "sha256": "3ed12eb61a0f5a881e4ce536446d6d4d67d5b2c6f95c8bff4fa849f0feb60f9b",
+      "table_sha256": "1509c5a0297bc8d20ecc34dc1a12af78fe7e38cbf78cdafcdf517f0d69287018",
+      "cached_utc": "2026-12-23T13:32:22.245292+00:00"
+    },
+    "3478394889483944320.csv": {
+      "url": "https://gea.esac.esa.int/data-server/data?ID=3478394889483944320&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+      "sha256": "0f9cd48c11657a39e2fe3e1644d171da3263556626e5e731526c3c70eac7b3b2",
+      "table_sha256": "8632857c86b74346235809a0ded1e9125e48690f2fdefaae7e006d51a25fa08e",
+      "cached_utc": "2026-12-23T13:36:27.809026+00:00"
+    },
+    "4683897617110115200.csv": {
+      "url": "https://gea.esac.esa.int/data-server/data?ID=4683897617110115200&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+      "sha256": "3967353bb8f71221b94111e51d66010ebda71d11e570fd28b51e7ce1f22801a1",
+      "table_sha256": "8dc7104c5529c42b50fd47ef82287b7e507ac09a2a4914d7e47f782571f5161a",
+      "cached_utc": "2026-12-23T13:32:23.187823+00:00"
+    },
+    "5164120762333028736.csv": {
+      "url": "https://gea.esac.esa.int/data-server/data?ID=5164120762333028736&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+      "sha256": "e632b68943affb16c273a876205f771e9d1a9f09cfcad092588075335ae0b44f",
+      "table_sha256": "d59178345273ca98283a4abecdf904d642e77b427da87d3b7e0e1a3a9ab6cf60",
+      "cached_utc": "2026-12-23T13:33:14.100728+00:00"
+    },
+    "6427464123776727168.csv": {
+      "url": "https://gea.esac.esa.int/data-server/data?ID=6427464123776727168&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+      "sha256": "2faf5b75772491f4aebabf5b224b97686cc17bc1552f85ff2d2ce8c0db60e650",
+      "table_sha256": "cda3e72ccad492b4e0225f2923f75ebcec9d58863a48bcfc6f24de0e16306e7c",
+      "cached_utc": "2026-12-23T13:32:33.454346+00:00"
+    },
+    "6880093650314169984.csv": {
+      "url": "https://gea.esac.esa.int/data-server/data?ID=6880093650314169984&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+      "sha256": "2faa8399d2eb5f0f94278b791fa6af7316ca7574ee2e59e3a7983f5b3dc640a9",
+      "table_sha256": "ea05b51a6025888b36cd235623c92a9bac403aaf343969181411fbf30b4ec303",
+      "cached_utc": "2026-12-23T13:36:22.826662+00:00"
+    },
+    "EPOCH_PHOTOMETRY.csv": {
+      "url": "https://gea.esac.esa.int/data-server/data?ID=2452378776434477184&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_PHOTOMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+      "sha256": "2f2931470b4e487e30163910aad882be6b5aa19840b0d3f7d551c774070f4614",
+      "table_sha256": "9609560f60a5e5cb4e3d3abb4cc482789b1d3fce2083c1120e5f8071ed621df9",
+      "cached_utc": "2026-12-23T13:29:39.970020+00:00"
+    },
+    "EPOCH_PHOTOMETRY_CCD.csv": {
+      "url": "https://gea.esac.esa.int/data-server/data?ID=2452378776434477184&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_PHOTOMETRY_CCD&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+      "sha256": "954453122ecf1ee4d1cae6b1361147feac1be8cf4fab15cd7b911c1896a44a9d",
+      "table_sha256": "7fb7ad1a0d564dcfb369505431e6dea3f0dbed0d9496718d64a2fc9d11b84690",
+      "cached_utc": "2026-12-23T13:29:40.432098+00:00"
+    },
+    "astro.csv": {
+      "url": "https://gea.esac.esa.int/data-server/data?ID=2452378776434477184&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+      "sha256": "06c558163fe562258cd5d11441ecdce4f6ef2f25ef960cfed32942176ceb0486",
+      "table_sha256": "c79870a6e145762f092e667f5d63144e3831cdc935deb1bb81f6efeb71232f78",
+      "cached_utc": "2026-12-23T13:28:36.327354+00:00"
+    },
+    "bright.csv": {
+      "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+source_id%2Cra%2Cdec%2Cphot_g_mean_mag%2Cbp_rp%2Cruwe%2Cparallax%2Cpmra%2Cpmdec%2Cradial_velocity+FROM+gaiadr4.gaia_source+WHERE+source_id+IN+%282452378776434477184%2C6427464123776727168%2C4683897617110115200%2C3288921720025503360%2C5164120762333028736%29",
+      "sha256": "df2b1c6dadc7a8434bddc7820f62ab9b2c886273753d3166be262f66bcc57970",
+      "table_sha256": "aad2a75d537a1aba4251bbb2f876c3db2ac726b43c07c205b60798e32b7b36fa",
+      "cached_utc": "2026-12-23T13:32:49.379978+00:00"
+    },
+    "image.csv": {
+      "url": "https://gea.esac.esa.int/data-server/data?ID=2452378776434477184&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_IMAGE&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+      "sha256": "f747db5f298312ca399800afe228b04efbfcb8d0175aab582eda333e0a1c502b",
+      "table_sha256": "4e77f903082d00a9c29d8f0200f4858a9f643cd366aa5ce63e7bfb1f5e9179e5",
+      "cached_utc": "2026-12-23T13:31:35.375160+00:00"
+    },
+    "matched.csv": {
+      "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+source_id%2Cra%2Cdec%2Cphot_g_mean_mag%2Cbp_rp%2Cruwe%2Cparallax%2Cpmra%2Cpmdec%2Cradial_velocity+FROM+gaiadr4.gaia_source+WHERE+source_id+IN+%286880093650314169984%2C3478394889483944320%2C1876510592179455744%2C1352588216303348608%2C1041808368494264576%29",
+      "sha256": "7dfba218393bf25a56c5b24d2d08318e81509ce7cf89c943182956e818625279",
+      "table_sha256": "a9891bdd27accc6ca86ecda0dbc86dd6a1e21f76e2db3e1b8db7660065239a45",
+      "cached_utc": "2026-12-23T13:35:37.481282+00:00"
+    },
+    "neighbors.csv": {
+      "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+15+source_id%2Cra%2Cdec%2Cphot_g_mean_mag%2Cbp_rp%2Cruwe+FROM+gaiadr4.gaia_source+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C26.008309%2C-15.933324%2C0.30%29%29+AND+phot_g_mean_mag+BETWEEN+7+AND+14+AND+ruwe%3C1.2+ORDER+BY+phot_g_mean_mag",
+      "sha256": "acb2b7b39f392d300f1aa9147fd0a9c19eb63f9512ac9f18b5126b0d33a132db",
+      "table_sha256": "e7c18bf12e61b4aed658b9d63776d09d266060ea06bd78ab35101647a4b8bdbd",
+      "cached_utc": "2026-12-23T13:28:36.338794+00:00"
+    },
+    "outer/2452295969463717376.csv": {
+      "url": "https://gea.esac.esa.int/data-server/data?ID=2452295969463717376&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+      "sha256": "707620a1c7dbf8372b12cb9bd9c0f24c1219be544cef01f3f955c3ca52ae8489",
+      "table_sha256": "8be4bf66133d850c04d965d3c2b1efa62afd389bf676ebfe3ac4e1c9245223dd",
+      "cached_utc": "2026-12-23T13:33:35.902316+00:00"
+    },
+    "outer/2452334383652169472.csv": {
+      "url": "https://gea.esac.esa.int/data-server/data?ID=2452334383652169472&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+      "sha256": "bcaa1dd3ca7bf091b08738f627ca7243998af2e1f0a02de4592f74fcf838893b",
+      "table_sha256": "ea2eedb294d8543f221470edc5dca5145bc704aa10dcdb15af1ee153aaa154c4",
+      "cached_utc": "2026-12-23T13:35:52.147666+00:00"
+    },
+    "outer/2452345378768275584.csv": {
+      "url": "https://gea.esac.esa.int/data-server/data?ID=2452345378768275584&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+      "sha256": "be45e2ccec55d60ece7c3a54abe31935e4e8a0819ae12545087e961324132f52",
+      "table_sha256": "691b2a9f4b7a5175fa1bce68e8dd830ccde621161a72d4829502f4a629e22585",
+      "cached_utc": "2026-12-23T13:36:46.278813+00:00"
+    },
+    "outer/2452374515826697984.csv": {
+      "url": "https://gea.esac.esa.int/data-server/data?ID=2452374515826697984&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+      "sha256": "a7f74eda97deae5fedb0bf00bcfe65d612aeab2b87d39e0e4c7ecdfd49778007",
+      "table_sha256": "3eb8ddb6093213d51a5c8637d60425ff11b92b1978fd2850b0a5ed211ca99b40",
+      "cached_utc": "2026-12-23T13:31:10.742921+00:00"
+    },
+    "outer/2452410284314386816.csv": {
+      "url": "https://gea.esac.esa.int/data-server/data?ID=2452410284314386816&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+      "sha256": "6409553f010bed4b451ed960c97338fa970835697dde54d7119406e902cd4186",
+      "table_sha256": "e3eff0b2fc93a9eb39e9b42cf8fa31cc80e437cd91805c65b9330c3c22c64f75",
+      "cached_utc": "2026-12-23T13:36:52.046672+00:00"
+    },
+    "outer/2452662519153897216.csv": {
+      "url": "https://gea.esac.esa.int/data-server/data?ID=2452662519153897216&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+      "sha256": "8f0727d3edf63f4e2ff0588fdc1a4c26f078c7d201bc4f917fbcaed5362e8dd8",
+      "table_sha256": "18ba835e4ffe5c6b66116cc3f6a19b997c63e9162b6e0435726ef15756c87340",
+      "cached_utc": "2026-12-23T13:34:39.381999+00:00"
+    },
+    "outer/2452797793443709184.csv": {
+      "url": "https://gea.esac.esa.int/data-server/data?ID=2452797793443709184&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+      "sha256": "1e629dad06ad49ea34ce0d0a197dddac3e42a8e6343f0a4d4685667c8876e5fa",
+      "table_sha256": "236bf890b45e7c37dff804e9956ed13317429e9f5d02c2d88a62bfff33c3423e",
+      "cached_utc": "2026-12-23T13:34:59.975192+00:00"
+    },
+    "outer/2452850741800295808.csv": {
+      "url": "https://gea.esac.esa.int/data-server/data?ID=2452850741800295808&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+      "sha256": "fd669ecfc0418295c1440feca71139005b1ae3ade50283237224640b92073145",
+      "table_sha256": "982b6583915147f20adccae91a5a6dd11bfa5879317e5e72f733a619ae6a711c",
+      "cached_utc": "2026-12-23T13:34:05.998615+00:00"
+    },
+    "outer/5142365859625087872.csv": {
+      "url": "https://gea.esac.esa.int/data-server/data?ID=5142365859625087872&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+      "sha256": "7b49dc58902003151ca3339f3046eee69213e9210f887ffcff92fce53df6d842",
+      "table_sha256": "19457221d6753c11c3099aafdb2b3b38d6e9eb56f92581d2a8eb23b7102288db",
+      "cached_utc": "2026-12-23T13:35:26.183461+00:00"
+    },
+    "outer/5142374655718140800.csv": {
+      "url": "https://gea.esac.esa.int/data-server/data?ID=5142374655718140800&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+      "sha256": "5878bfea8fa9cf390ae06e59f0f5624f96587317bba0539cc071394c05ea077a",
+      "table_sha256": "817eceb3d4c3b66c92960dd203e4d42dd87be66237b89fb9d8eabbcd20a0f547",
+      "cached_utc": "2026-12-23T13:34:00.688138+00:00"
+    },
+    "outer/5142427810233569024.csv": {
+      "url": "https://gea.esac.esa.int/data-server/data?ID=5142427810233569024&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+      "sha256": "9173e88644bfc2d3fe60e247e0977f34325d22d4730055b1e9b42260b90ca173",
+      "table_sha256": "74188d1af71002a787cf469ce8c34d92dff436331f98946e3c635bae0de17a68",
+      "cached_utc": "2026-12-23T13:35:46.095738+00:00"
+    },
+    "outer/5142482614016205440.csv": {
+      "url": "https://gea.esac.esa.int/data-server/data?ID=5142482614016205440&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+      "sha256": "af1a0e40574f08193bc5e0df253ebba3d73e7892754505442e61b5d26bc58c84",
+      "table_sha256": "9327f1223f749e73c487efd6483688ceaae89dfe0c3462e2386a0aac87542c88",
+      "cached_utc": "2026-12-23T13:34:56.725766+00:00"
+    },
+    "outer/5142484435081412096.csv": {
+      "url": "https://gea.esac.esa.int/data-server/data?ID=5142484435081412096&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+      "sha256": "ebf8ba7f49f45638dae5ce5e2befcef574129c91eebed388dfa980202978ecf1",
+      "table_sha256": "35e31155baee1494f3fd5be30be0e9f78f15a4b3e6ec692939b44058aacf077f",
+      "cached_utc": "2026-12-23T13:36:25.292004+00:00"
+    },
+    "outer/5142487286939774848.csv": {
+      "url": "https://gea.esac.esa.int/data-server/data?ID=5142487286939774848&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+      "sha256": "3be4e0ff4b52031f9ff949c285197649f8e506df40dc1ad6161c2637b3a64291",
+      "table_sha256": "07eff53ede55e2c69c2d68c7d0ef6449cd9fcdce550b7d3a8782ae42fe0e2fcd",
+      "cached_utc": "2026-12-23T13:37:26.001173+00:00"
+    },
+    "refs/2452354518459005824.csv": {
+      "url": "https://gea.esac.esa.int/data-server/data?ID=2452354518459005824&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+      "sha256": "6c1ff3d58c042d95539b96126a071205477f0714ee45b98b69f6fe645116db00",
+      "table_sha256": "6cf7bbb83010b964c5d6347282f86c4e750c161a8f34560fe44ee657cab57fee",
+      "cached_utc": "2026-12-23T13:31:24.480379+00:00"
+    },
+    "refs/2452361527844747008.csv": {
+      "url": "https://gea.esac.esa.int/data-server/data?ID=2452361527844747008&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+      "sha256": "e1fe56a8a30f7d91e5fe957ea2bb0b16e0942b6428a9cba7e0f25ebc97daa684",
+      "table_sha256": "95e9081bdf2d8eb66d153f34cb89a865d2edea68d429582bc006fa8179fac8f8",
+      "cached_utc": "2026-12-23T13:30:20.595705+00:00"
+    },
+    "refs/2452371114212823040.csv": {
+      "url": "https://gea.esac.esa.int/data-server/data?ID=2452371114212823040&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+      "sha256": "b121e9e601612b8ee286984ace73876aee6045b47bb29f9f1fbe446fa5a98753",
+      "table_sha256": "70a8f98797557cd7be8570a06a595595892fa827c3d5b13f8dcba47f44e986d0",
+      "cached_utc": "2026-12-23T13:30:21.953428+00:00"
+    },
+    "refs/2452378226678664448.csv": {
+      "url": "https://gea.esac.esa.int/data-server/data?ID=2452378226678664448&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+      "sha256": "06a56722864969e4dcaaecbbbd34c9b17303d68338977892a5c513b776c0a93f",
+      "table_sha256": "893cb54845ec98d2f4b462ed9c8e093474e2c22306f84cd9ff75138dc4acdfd0",
+      "cached_utc": "2026-12-23T13:29:44.169893+00:00"
+    },
+    "refs/2452431243754741376.csv": {
+      "url": "https://gea.esac.esa.int/data-server/data?ID=2452431243754741376&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+      "sha256": "95e043d195bdb787f4a60937ab6491c0d490d065e4c36112ad75a91881c88289",
+      "table_sha256": "f0ef2c92b6a4b9b6956ef6f98f03dd059f0bd7ac1fb962bcbc697f882204455c",
+      "cached_utc": "2026-12-23T13:32:53.893450+00:00"
+    },
+    "refs/2452432686863772800.csv": {
+      "url": "https://gea.esac.esa.int/data-server/data?ID=2452432686863772800&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+      "sha256": "d9c6f898157e74483ab4f4db202f624d1f0fbfddfd1174d114021ae341e6e01d",
+      "table_sha256": "4cf8c5b7586321fe4cf8104df49ecab93a8d26f020dc5e60c675d85e00717b75",
+      "cached_utc": "2026-12-23T13:30:26.174604+00:00"
+    },
+    "wide.csv": {
+      "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+15+source_id%2Cra%2Cdec%2Cphot_g_mean_mag%2Cbp_rp%2Cruwe+FROM+gaiadr4.gaia_source+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C26.008309%2C-15.933324%2C1.00%29%29+AND+phot_g_mean_mag+BETWEEN+7+AND+14+AND+ruwe%3C1.2+ORDER+BY+phot_g_mean_mag",
+      "sha256": "84bb86ddaed42b02ea653196e97b74485b425f6e4e6c6eeaae52f45d049216c8",
+      "table_sha256": "506e44af46df63711cf1cfa78bb21ae0fb9441e33dd399c0a3981758e3d3d984",
+      "cached_utc": "2026-12-23T13:30:34.428188+00:00"
+    }
+  }
+}

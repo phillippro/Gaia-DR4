@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore reflected light and sky separation for τ Ceti’s unconfirmed 16-year signal. Compare three Roman coronagraph simulations with a custom instrument.">
+<title>τ Ceti · Direct imaging feasibility calculator</title>
+<style>
+:root{--ink:#142f42;--muted:#476073;--teal:#006e6a;--line:#cededd;--sea:#f2f8f7;--blue:#345ea5;--rust:#994121;--paper:white;--accent:#0b8178}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#f3f7f7}
+main{max-width:1190px;margin:auto;padding:27px clamp(14px,3vw,34px) 32px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(1.75rem,3.3vw,2.5rem);line-height:1.18;letter-spacing:-.036em;font-weight:680;margin:.3em 0}
+h2{font-size:1.19rem;line-height:1.3;letter-spacing:-.018em}h3{font-size:1rem}
+.eyebrow{font-size:.79rem;font-weight:740;letter-spacing:.11em;color:var(--teal)}
+p{color:var(--muted)}header p{max-width:830px}header{margin-bottom:20px}
+a{color:var(--teal);text-underline-offset:3px}
+nav,.tools,.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+nav{justify-content:space-between}.row{justify-content:space-between}
+nav a,.minor,.small{font-size:.88rem;color:var(--muted)}.minor{margin-top:5px}
+.layout{display:grid;grid-template-columns:306px minmax(0,1fr);gap:17px;align-items:start}
+aside,article,details{background:white;border:1px solid var(--line);border-radius:14px;padding:20px 23px}
+aside{grid-column:1;grid-row:1 / span 2}article{grid-column:2;min-width:0}
+section{margin-top:14px}label{display:flex;justify-content:space-between;align-items:baseline;gap:7px;font-size:.91rem;font-weight:560}
+output,.numeric{font-variant-numeric:tabular-nums;font-weight:675;color:var(--teal)}
+input[type=range]{cursor:pointer;accent-color:var(--teal);display:block;margin:6px 0 0;width:100%;min-height:22px}
+select,button{font:inherit;font-size:.9rem;color:var(--ink);background:white;border:1px solid #adc4c7;padding:9px 10px;border-radius:7px;line-height:1.3}
+button{cursor:pointer}button:hover,button:focus-visible{border-color:var(--teal);color:var(--teal)}
+select{width:100%;margin-top:6px;text-overflow:ellipsis}button.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+button.primary:hover{background:#005450}button.small{font-size:.83rem;padding:6px 10px}
+hr{border:0;border-top:1px solid var(--line);margin:19px 0}
+.legend{display:flex;flex-wrap:wrap;gap:5px 17px;color:var(--muted);font-size:.85rem;margin:12px 0 2px}
+.legend span:before{content:"";display:inline-block;width:20px;margin-right:6px;vertical-align:middle;border-top:3px solid var(--teal)}
+.legend span.blue:before{border-top:2px dashed var(--blue)}
+.legend span.rust:before{border-top:2px dotted var(--rust)}
+.legend span.limit:before{border-top:2px solid var(--rust)}
+.legend span.orbit:before{border:1px solid #b3c9c9;background:#dfe9e9;width:12px;height:11px}
+.metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:16px 0 12px}
+.metrics div{background:var(--sea);padding:11px 13px;border-radius:9px;color:var(--muted);font-size:.86rem}
+strong.value{display:block;color:var(--ink);font-size:1.8rem;line-height:1.22;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.metrics div:first-child{background:#def2ed}.metrics div:first-child strong{color:var(--teal)}
+svg{display:block;width:100%;height:auto;overflow:visible;margin:8px 0 11px;touch-action:pan-y}
+#chart{cursor:crosshair}svg text{font-family:inherit;font-size:13px;fill:var(--muted)}
+.band{font-size:.92rem;padding:12px 14px;background:var(--sea);border-radius:8px;margin-top:14px}
+#finding{border-left:3px solid var(--accent);color:var(--ink)}
+#summary{font-size:.91rem;margin:10px 0 0}
+#date{accent-color:var(--rust)}#yearValue{font-size:1.09rem;color:var(--rust)}
+#shareText{color:var(--teal);font-weight:600;font-size:.86rem;overflow-wrap:anywhere}
+details{margin:17px 0}summary{cursor:pointer;font-weight:650}details p{font-size:.94rem;margin-top:12px}
+.source{font-size:.85rem;line-height:1.8}#shareUrl{width:100%;padding:7px;margin-top:8px}
+@media(max-width:900px){
+  .layout{grid-template-columns:264px minmax(0,1fr);gap:13px}aside,article{padding:18px 16px}
+  main{padding:18px 15px}.metrics div{font-size:.81rem;padding:8px}.metrics{gap:6px}strong.value{font-size:1.5rem}}
+@media(max-width:760px){
+  .layout{grid-template-columns:1fr}aside{grid-row:auto;display:grid;gap:12px 17px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  aside .row,aside h2,aside p,aside hr{grid-column:1/-1}aside hr{margin:2px 0}aside section{margin:0}
+  article{grid-column:1}.tools button{font-size:.81rem;padding:8px 9px}nav{gap:12px}main{max-width:660px}
+  select{font-size:.89rem;padding:8px 6px}.metrics div{font-size:.79rem}strong.value{font-size:1.38rem}}
+@media(max-width:500px){
+  main{padding:14px 10px}aside,article,details{padding:14px 12px}aside{gap:11px 12px}
+  header p{font-size:.93rem}nav a{font-size:.83rem}h2{font-size:1.1rem}
+  .metrics{gap:5px}.metrics div{padding:8px 6px;font-size:.75rem}strong.value{font-size:1.27rem}
+  .legend{gap:5px 12px;font-size:.8rem}label{font-size:.85rem;flex-wrap:wrap;gap:3px}
+  .instrument,.planet{grid-column:1/-1}section{min-width:0}.band{font-size:.88rem;padding:10px}
+  .eyebrow{font-size:.73rem}nav .tools{gap:7px}nav a{display:none}#hint{font-size:.83rem}}
+@media(max-width:360px){.metrics div{font-size:.71rem}strong.value{font-size:1.15rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<nav aria-label="Calculator tools">
+<div class="eyebrow">τ CETI &nbsp; / &nbsp; DIRECT IMAGING</div>
+<div class="tools">
+<a href="https://github.com/phillippro/Gaia-DR4/tree/main/tau-ceti">Research project</a>
+<button id="csv" type="button">Download CSV</button>
+<button class="primary" id="share" type="button">Copy link</button>
+</div>
+</nav>
+<div id="shareText" role="status"></div>
+<input id="shareUrl" type="text" aria-label="Shareable calculator link" readonly hidden>
+<h1>Could we image a planet around τ Ceti?</h1>
+<p>The 16-year signal is unconfirmed. Assuming a planet exists, explore when it would be bright enough and far enough from the star to image in reflected light.</p>
+</header>
+<noscript>Enable JavaScript to run the calculator or <a href="https://github.com/phillippro/Gaia-DR4/tree/main/tau-ceti/long_baseline/results/imaging">read the forecast tables</a>.</noscript>
+<div class="layout">
+<aside>
+<div class="row"><h2>Instrument</h2><button class="small" id="reset" type="button">Reset all</button></div>
+<section class="instrument"><label for="mode">Observing mode</label>
+<select id="mode">
+<option value="ideal">Custom coronagraph</option>
+<option value="narrow575">Roman · 575 nm narrow</option>
+<option value="wide575">Roman · 575 nm wide</option>
+<option value="wide825">Roman · 825 nm wide</option>
+</select></section>
+<section class="instrument" id="contrastBox"><label for="contrast">Faintest flux ratio</label><select id="contrast">
+<option value="1e-7">10⁻⁷</option><option value="1e-8">10⁻⁸</option><option value="1e-9">10⁻⁹</option><option value="3e-10">3 × 10⁻¹⁰</option><option value="1e-10" selected>10⁻¹⁰</option><option value="3e-11">3 × 10⁻¹¹</option><option value="1e-11">10⁻¹¹</option></select></section>
+<section id="innerBox"><label for="inner">Inner angle <output id="innerValue" for="inner"></output></label><input id="inner" type="range" min=".03" max=".75" step=".01" value=".10"></section>
+<section id="outerBox"><label for="outer">Outer angle <output id="outerValue" for="outer"></output></label><input id="outer" type="range" min=".8" max="2.3" step=".01" value="2"></section>
+<section class="instrument" id="hoursBox" hidden><label for="hours">Target exposure</label><select id="hours">
+<option value="25">25 hours</option><option value="100" selected>100 hours</option><option value="floor">Long-exposure limit</option></select></section>
+<p class="minor" id="hint"></p>
+<hr>
+<h2>Planet properties</h2>
+<section class="planet"><label for="preset">Reflectivity and size</label>
+<select id="preset">
+<option value="v" id="neptune">Neptune in visible light</option><option id="red" value="r">Neptune in red light</option>
+<option value="s">Smaller planet</option><option value="l">Larger planet</option>
+<option value="custom">Custom values</option></select></section>
+<section><label for="radius">Radius <output id="radiusValue" for="radius"></output></label><input id="radius" type="range" min="1" max="14" step=".001" value="3.865"></section>
+<section><label for="albedo">Geometric albedo <output id="albedoValue" for="albedo"></output></label><input id="albedo" type="range" min=".01" max=".9" step=".001" value=".442"></section>
+<p class="minor">Radius is in Earth radii. The signal alone cannot tell us the planet’s size or reflectivity.</p>
+</aside>
+<article>
+<h2>How many orbits pass both tests?</h2>
+<p class="minor">Each date represents one visit. The fractions describe possible circular orbits, assuming the signal comes from a planet.</p>
+<div class="metrics" aria-live="polite">
+<div><strong class="value" id="passes">…</strong>Pass both tests</div>
+<div><strong class="value" id="angular">…</strong>In the field</div>
+<div><strong class="value" id="unknown">…</strong>Random phase</div>
+</div>
+<div class="legend"><span>Bright enough and in field</span><span class="blue">In field</span><span class="rust">Both, random phase</span></div>
+<svg id="chart" role="img" viewBox="0 0 660 240" aria-label="Fraction of orbits passing the brightness and separation tests over 2027–2043"></svg>
+<label for="date">Observation year <output id="yearValue" for="date"></output></label>
+<input id="date" type="range" min="0" max="64" step="1" value="32">
+<p class="band" id="finding"></p>
+</article>
+<article>
+<h2>Would the planet outshine the limit?</h2>
+<p class="minor" id="readout"></p>
+<div class="legend"><span>Brightest possible phase</span><span class="limit" id="legendLimit">Instrument limit</span><span class="orbit">Best-fit separation</span></div>
+<svg id="brightness" role="img" viewBox="0 0 660 220" aria-label="Maximum planet-to-star flux ratio and limiting ratio against projected separation"></svg>
+<p class="minor" style="text-align:center">Separation from τ Ceti (arcseconds)</p>
+<p id="summary"></p><p class="band" id="takeaway"></p>
+</article>
+</div>
+<details><summary>How to interpret the percentages</summary>
+<p><b>Pass both tests</b> counts orbits inside the usable field whose flux ratio reaches the selected threshold. <b>In the field</b> ignores brightness. <b>Random phase</b> applies both tests to a 15.96-year circular orbit with random orientation and phase, ignoring the measurements. It stays constant over time. None of these numbers gives the probability that a planet exists.</p>
+<p>For the time curves, 32,768 resampled orbits represent the joint radial velocity and field-calibrated Hipparcos–Gaia fit. The priors are log-uniform in period from 12 to 20 years and in mass from 1 to 300 Earth masses, with isotropic orientation and uniform phase. The reference settings agree with a 1,048,576-draw calculation to within __ERROR__ percentage points. A different velocity reduction changes the estimates considerably. In the original search, noise alone yielded at least as large an improvement in 28.7% of simulations.</p>
+<p>We assume Lambert scattering. The planet-to-star flux ratio is the geometric albedo times (planet radius / orbital distance)² times the phase function. The lower chart fixes the orbital distance at 5.89 AU and uses the brighter phase allowed at each separation. A real orbit occupies only part of this curve. The gray strip is the separation range of the best grid fit.</p>
+<p>The Neptune preset uses a radius of 24,622 km and geometric albedo 0.442 in V or 0.307 in Sloan r′. In Roman modes it uses the measured spectrum averaged over the selected 10% band. Radius and albedo are held fixed across possible orbits. Large radii at low fitted mass are hypothetical brightness tests.</p>
+</details>
+<details><summary>What the Roman model includes</summary>
+<p>The Roman curves are optimistic 5σ point-source simulations for τ Ceti at V = 3.50. They assume a G5 V spectral proxy, one exozodi at the nominal orbital distance, and a factor of two in post-processing. The usable field follows the overlap of the throughput and stability tables. At 825 nm this covers 0.468–1.368″. For mid-2027, about 58% of sampled orbits lie in that region, versus 63% for a nominal 0.45–1.40″ mask. Wide-field modes have best-effort support.</p>
+<p>The long-exposure option is the limit imposed by residual starlight. The forecasts omit observing windows, scheduling, orbital motion during integration and overheads. Dates illustrate orbital phase regardless of mission lifetime. The custom setting uses an idealized constant limit across the selected field. The default 10⁻¹⁰ is an illustrative future sensitivity.</p>
+<p>Use the <a href="https://roman.ipac.caltech.edu/page/etc">official exposure-time calculator</a> for detailed target and scheduling studies. The <a href="https://github.com/phillippro/Gaia-DR4/tree/main/tau-ceti/long_baseline/results/imaging/roman">Roman analysis</a> gives the sensitivity tables and threshold checks.</p>
+</details>
+<p class="source"><a href="https://github.com/phillippro/Gaia-DR4/tree/main/tau-ceti">τ Ceti project</a> &nbsp;·&nbsp; <a href="https://github.com/phillippro/Gaia-DR4/tree/main/tau-ceti/long_baseline/results/imaging">Imaging forecast</a> &nbsp;·&nbsp; <a href="https://github.com/roman-corgi/cgi_noise">Roman noise model</a> &nbsp;·&nbsp; <a href="https://arxiv.org/pdf/1609.05048#page=16">Planet albedos</a> &nbsp;·&nbsp; <a href="https://arxiv.org/pdf/1911.12759#page=11">VLT measurement</a></p>
+</main>
+<script>
+"use strict";
+const ref=__REFERENCE__, modes=__MODES__;
+const bytes=Uint8Array.from(atob('__DRAWS__'),s=>s.charCodeAt(0));
+const raw=new DataView(bytes.buffer), N=bytes.length/16, AU=149597870700, RE=6371000, TAU=2*Math.PI;
+const $=id=>document.getElementById(id), v=id=>Number($(id).value);
+const text=(id,val)=>{$(id).textContent=val};
+const percent=x=>x>0&&x<.0005?'<0.05%':(x*100).toFixed(1)+'%';
+const phase=m=>(Math.sqrt(Math.max(0,1-m*m))+Math.acos(-m)*m)/Math.PI;
+const at=i=>2027+i/4, year=i=>String(at(i));
+const preset={v:[3.865,.442],r:[3.865,.307],s:[3,.30],l:[6,.4]};
+const official='https://phillippro.github.io/Gaia-DR4/tau-ceti/';
+const defaults={mode:'ideal',preset:'v',radius:'3.865',albedo:'.442',hours:'100',contrast:'1e-10',inner:'.1',outer:'2',date:'32'};
+const expIndex={'25':2,'100':3,'floor':4};
+const cloud=Array.from({length:65},(_,i)=>{
+  const angle=new Float32Array(N),unit=new Float32Array(N);
+  for(let j=0;j<N;j++){
+    const p=raw.getFloat32(16*j,true),h=raw.getFloat32(16*j+4,true),phi=raw.getFloat32(16*j+8,true),a=raw.getFloat32(16*j+12,true);
+    const mu=-h*Math.sin(TAU*(at(i)-2017.5)/p+phi);
+    angle[j]=ref.plx_mas*a*Math.sqrt(1-mu*mu)/1000;
+    unit[j]=(RE/(AU*a))**2*phase(mu);
+  }
+  return {angle,unit};
+});
+function sci(x){
+  const [man,exp]=x.toExponential(2).split('e');
+  return man+' × 10'+[...exp].map(a=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[a]||'⁻').join('');
+}
+function randomFraction(s,limit,inner,outer){
+  // cos(alpha) is uniform on [-1,1] for isotropic circular orbits.
+  const c=s*(RE/(ref.axis_au*AU))**2;
+  const lim=b=>Math.sqrt(Math.max(0,1-(b/ref.rho_max)**2));
+  const hi=lim(inner), lo=lim(outer);
+  if(limit>=c||hi<=lo)return 0;
+  let a=-1,b=1;
+  for(let i=0;i<48;i++){let m=.5*(a+b); if(phase(m)*c<limit)a=m;else b=m}
+  return .5*(Math.max(0,hi-Math.max(lo,b))+Math.max(0,-lo-Math.max(-hi,b)));
+}
+function mode(){return $('mode').value}
+function isRoman(){return Object.hasOwn(modes,mode())}
+function planet(){
+  if($('preset').value==='v'){
+    return [24622/6371,isRoman()?modes[mode()].albedo:.442];
+  }
+  return preset[$('preset').value]||[v('radius'),v('albedo')];
+}
+function showSettings(){
+  const roman=isRoman();
+  for(const id of ['contrastBox','innerBox','outerBox','red'])$(id).hidden=roman;
+  $('hoursBox').hidden=!roman;
+  if(roman&&$('preset').value==='r')$('preset').value='v';
+  text('neptune',roman?'Neptune in this band':'Neptune in visible light');
+  if($('preset').value!=='custom'){
+    const [r,a]=planet();
+    $('radius').value=r.toFixed(3); $('albedo').value=a.toFixed(3);
+  }
+}
+function limits(){
+  if(!isRoman())return [[v('inner'),v('outer'),v('contrast')]];
+  const col=expIndex[$('hours').value];
+  return modes[mode()].limits.map(b=>[b[0],b[1],b[col]]);
+}
+// The CGI model uses discrete working-angle bins. No extrapolation at either edge.
+function binIndex(bins,x){
+  let low=0,high=bins.length-1;
+  while(low<high){const mid=(low+high)>>1;if(x<bins[mid][1])high=mid;else low=mid+1}
+  return low;
+}
+let result=[],rand=0,quad=0,bins=[],inner=0,outer=0,scale=0,ratio=0,bestFlux=0,fieldKey='';
+function compute(){
+  const [radius,albedo]=planet();
+  scale=radius**2*albedo;
+  bins=limits();
+  inner=bins[0][0];outer=bins[bins.length-1][1];
+  const field=mode()+'-'+inner+'-'+outer;
+  rand=0;
+  quad=scale*(RE/(ref.axis_au*AU))**2/Math.PI;
+  ratio=0;bestFlux=Infinity;
+  for(const [lo,hi,c] of bins){
+    rand+=randomFraction(scale,c,lo,hi);
+    if(lo<=ref.rho_max)ratio=Math.max(ratio,bright(lo)/c);
+    bestFlux=Math.min(bestFlux,c);
+  }
+  result=cloud.map(row=>{
+    let count=0,pass=0;
+    const {angle,unit}=row;
+    if(fieldKey!==field){
+      const idx=row.idx||(row.idx=new Uint8Array(N));
+      for(let j=0;j<N;j++){
+        const x=angle[j];
+        idx[j]=x<inner||x>outer?255:binIndex(bins,x);
+      }
+    }
+    for(let j=0;j<N;j++){
+      const k=row.idx[j];
+      if(k===255)continue;
+      count++;if(unit[j]*scale>=bins[k][2])pass++;
+    }
+    return [pass/N,count/N];
+  });
+  fieldKey=field;
+  text('radiusValue',radius.toFixed(2)+' R⊕');
+  text('albedoValue',albedo.toFixed(3));
+  for(const n of ['inner','outer'])text(n+'Value',v(n).toFixed(2)+'″');
+  const fieldLabel=inner.toFixed(3)+'–'+outer.toFixed(3)+'″';
+  text('hint',isRoman()?'Optimistic 5σ model over '+fieldLabel+'. '+(mode()==='narrow575'?'Narrow-field imaging.':'Wide-field operation is best effort.'):'Idealized sensitivity across the whole field. Select a Roman mode for simulated 5σ limits.');
+  text('legendLimit',isRoman()?'Simulated 5σ limit':'Selected limit');
+  const min=ref.rho_min,max=ref.rho_max;
+  const msg=outer<min?'The selected field misses that entire orbit.':outer<max?'This field covers only part of that orbit.':'This field spans that orbit.';
+  text('takeaway','The best circular fit stays at 1.51–1.61″. '+msg+' Other possible orbits contribute to the timeline.');
+  text('readout','At half phase on the 5.89 AU orbit, the planet-to-star flux ratio is '+sci(quad)+'. '+(isRoman()?'The most sensitive part of the field reaches ':'The selected limit is ')+sci(bestFlux)+'.');
+  const neptune=isRoman()&&$('preset').value==='v';
+  const signal=neptune?modes[mode()].snr[expIndex[$('hours').value]-2]:0;
+  text('summary',neptune?'Allowing any phase and tilt at 5.89 AU, the best modeled signal-to-noise ratio is '+signal.toFixed(2)+'. A detection requires 5.':ratio>=1?'At 5.89 AU, the brightest possible phase clears the threshold at some separations. The timeline includes uncertainty in period and orientation.':'At 5.89 AU, even the brightest possible phase in the field reaches only '+percent(ratio)+' of the required flux at its most favorable separation.');
+  plotBrightness();
+  draw();
+}
+function bright(x){
+  return quad*Math.PI*phase(Math.sqrt(Math.max(0,1-(x/ref.rho_max)**2)));
+}
+const line=(xa,ya,xb,yb,color,dash='',width=1.2)=>'<line x1="'+xa+'" y1="'+ya+'" x2="'+xb+'" y2="'+yb+'" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>';
+const label=(x,y,t,pos='middle')=>'<text text-anchor="'+pos+'" x="'+x+'" y="'+y+'">'+t+'</text>';
+function frame(id,height){
+  const w=Math.max(245,Math.round($(id).clientWidth||660));
+  $(id).setAttribute('viewBox','0 0 '+w+' '+height);
+  return w;
+}
+function plotBrightness(){
+  const w=frame('brightness',222), left=44, right=w-14, top=12, bottom=192;
+  const xMax=Math.max(2,Math.ceil(outer*2)/2);
+  const X=x=>left+(right-left)*x/xMax;
+  const yLow=Math.min(-12,Math.floor(Math.log10(quad))),yHigh=-7;
+  const Y=y=>top+(bottom-top)*(yHigh-Math.log10(y))/(yHigh-yLow);
+  let pic='<rect fill="#dfe9e9" x="'+X(ref.rho_min)+'" y="'+top+'" width="'+(X(ref.rho_max)-X(ref.rho_min))+'" height="'+(bottom-top)+'"/>';
+  for(let j=yLow;j<=yHigh;j++){
+    const y=Y(10**j);
+    pic+=line(left,y,right,y,'#d9e4e5')+label(left-6,y+4,sci(10**j).split(' × ')[1],'end');
+  }
+  for(let x=0;x<=xMax;x+=.5)pic+=label(X(x),214,x.toFixed(1));
+  const points=Array.from({length:241},(_,j)=>{
+    const x=ref.rho_max*Math.sin(j*Math.PI/480);
+    return (j?'L':'M')+X(x).toFixed(2)+' '+Y(bright(x)).toFixed(2);
+  });
+  pic+='<path d="'+points.join(' ')+'" stroke="#006e70" stroke-width="2.6" fill="none"/>';
+  let limit='';
+  bins.forEach(([lo,hi,c],j)=>{limit+=(j?' L':'M')+X(lo)+' '+Y(c)+' H'+X(hi)});
+  pic+='<path d="'+limit+'" fill="none" stroke="#994121" stroke-width="2.5"/>';
+  $('brightness').innerHTML=pic;
+}
+function draw(){
+  const i=v('date'),[pass,inField]=result[i];
+  const w=frame('chart',230),left=47,right=w-19,top=14,bottom=197;
+  const X=k=>left+(right-left)*k/64,Y=y=>bottom-(bottom-top)*y;
+  const path=k=>result.map((p,j)=>(j?'L':'M')+X(j).toFixed(2)+' '+Y(p[k]).toFixed(2)).join(' ');
+  let svg='';
+  for(let j=0;j<=4;j++){
+    const y=Y(j/4);
+    svg+=line(left,y,right,y,'#d9e4e5')+label(left-6,y+5,(j*25)+'%','end');
+    if(w>330||j%2===0)svg+=label(X(j*16),219,at(j*16));
+  }
+  svg+='<path fill="#e5f4f0" d="'+path(0)+' L'+right+' '+bottom+' L'+left+' '+bottom+' Z"/>';
+  svg+=line(left,Y(rand),right,Y(rand),'#994121','3 4',1.8);
+  svg+='<path stroke="#345ea5" stroke-width="2.1" stroke-dasharray="7 5" fill="none" d="'+path(1)+'"/>';
+  svg+='<path stroke="#006e70" stroke-width="3.1" fill="none" d="'+path(0)+'"/>';
+  svg+=line(X(i),top,X(i),bottom,'#728691','4 3')+'<circle cx="'+X(i)+'" cy="'+Y(inField)+'" r="4.5" stroke="white" stroke-width="2" fill="#345ea5"/><circle cx="'+X(i)+'" cy="'+Y(pass)+'" r="5.5" stroke="white" stroke-width="2" fill="#006e70"/>';
+  $('chart').innerHTML=svg;
+  text('yearValue',year(i)); text('passes',percent(pass));text('angular',percent(inField));text('unknown',percent(rand));
+  const best=result.reduce((k,p,j)=>p[0]>result[k][0]?j:k,0);
+  let note='In '+year(i)+', '+percent(inField)+' of the sampled orbits fall inside the field. ';
+  if(result[best][0]===0)note+='None clears the brightness threshold at any of the 65 dates sampled.';
+  else note+=percent(pass)+' pass both tests. The largest sampled fraction is '+percent(result[best][0])+' in '+year(best)+'.';
+  text('finding',note);
+  $('shareUrl').hidden=true;text('shareText','');
+}
+function settings(){
+  const q=new URLSearchParams();
+  q.set('mode',mode());
+  q.set('year',year(v('date')));
+  q.set('preset',$('preset').value);
+  if($('preset').value==='custom')for(const key of ['radius','albedo'])q.set(key,$(key).value);
+  for(const key of (isRoman()?['hours']:['contrast','inner','outer']))q.set(key,$(key).value);
+  return q;
+}
+function loadQuery(query){
+  for(const [id,value] of Object.entries(defaults))$(id).value=value;
+  const q=new URLSearchParams(query);
+  if(q.get('mode')==='roman')q.set('mode','wide575');
+  const choices={mode:['ideal',...Object.keys(modes)],preset:['v','r','s','l','custom'],hours:Object.keys(expIndex),contrast:['1e-7','1e-8','1e-9','3e-10','1e-10','3e-11','1e-11']};
+  for(const [id,values] of Object.entries(choices))if(values.includes(q.get(id)))$(id).value=q.get(id);
+  const ranges={radius:[1,14,1000],albedo:[.01,.9,1000],inner:[.03,.75,100],outer:[.8,2.3,100],year:[2027,2043,4]};
+  for(const [id,[min,max,step]] of Object.entries(ranges)){
+    if(!q.has(id))continue;
+    const x=Number(q.get(id));
+    if(!Number.isFinite(x)||x<min||x>max)continue;
+    if(id==='year')$('date').value=String(Math.round((x-2027)*4));
+    else $(id).value=String(Math.round(x*step)/step);
+  }
+  if(!q.has('preset')&&(q.has('radius')||q.has('albedo')))$('preset').value='custom';
+  showSettings();compute();
+}
+function setURL(){
+  if(location.protocol==='https:'||location.protocol==='http:'){
+    try{history.replaceState(null,'','?'+settings().toString())}catch{}
+  }
+}
+function csvContent(){
+  const [r,a]=planet();
+  const head='year,mode,exposure_hours,radius_earth,geometric_albedo,inner_arcsec,outer_arcsec,minimum_limit,pass_fraction,field_fraction,random_phase_fraction';
+  const rows=result.map(([p,f],i)=>[at(i),mode(),isRoman()?$('hours').value:'',r,a,inner,outer,bestFlux,p,f,rand].join(','));
+  return [head,...rows].join('\r\n')+'\r\n';
+}
+for(const id of ['radius','albedo','contrast','inner','outer','hours']){
+  $(id).addEventListener('input',()=>{if(['radius','albedo'].includes(id))$('preset').value='custom';compute();setURL()});
+}
+for(const id of ['preset','mode'])$(id).addEventListener('change',()=>{showSettings();compute();setURL()});
+$('date').addEventListener('input',()=>{draw();setURL()});
+$('chart').addEventListener('click',e=>{
+  const r=$('chart').getBoundingClientRect(),w=Math.max(245,Math.round($('chart').clientWidth||660));
+  $('date').value=Math.max(0,Math.min(64,Math.round(((e.clientX-r.left)/r.width*w-47)*64/(w-66))));
+  draw();setURL();
+});
+$('reset').addEventListener('click',()=>{loadQuery('');setURL()});
+$('share').addEventListener('click',async()=>{
+  const url=official+'?'+settings().toString();
+  try{await navigator.clipboard.writeText(url);text('shareText','Link copied with your settings.')}
+  catch{$('shareUrl').hidden=false;$('shareUrl').value=url;$('shareUrl').select();text('shareText','Copy this link to share your settings.')}
+});
+$('csv').addEventListener('click',()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csvContent()],{type:'text/csv;charset=utf-8'}));
+  a.download='tau-ceti-'+mode()+'.csv';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+});
+window.addEventListener('popstate',()=>loadQuery(location.search));
+window.addEventListener('resize',()=>{plotBrightness();draw()});
+loadQuery(location.search);
+</script>
+</body>
+</html>

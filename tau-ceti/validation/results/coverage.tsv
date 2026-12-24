@@ -1,0 +1,10 @@
+pool	seconds	stars	pairs	matched	ge3	same_row	same_row_pairs
+pilot	5	6	97	53	12	27	34
+pilot	10	6	170	59	39	36	51
+pilot	20	6	285	59	58	56	98
+tangent	5	6	102	51	17	27	34
+tangent	10	6	182	59	43	36	51
+tangent	20	6	271	59	53	48	82
+expanded	5	19	106	55	17	27	34
+expanded	10	19	190	59	47	36	51
+expanded	20	19	323	59	58	56	98

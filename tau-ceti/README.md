@@ -1,4 +1,28 @@
-# Reference-star systematics around Tau Ceti
+# τ Ceti · Gaia astrometry and direct imaging
+
+**[Open the direct imaging feasibility calculator](https://phillippro.github.io/Gaia-DR4/tau-ceti/)** · [Roman 575 nm example](https://phillippro.github.io/Gaia-DR4/tau-ceti/?mode=wide575&hours=100&year=2027.5) · [Roman 825 nm example](https://phillippro.github.io/Gaia-DR4/tau-ceti/?mode=wide825&hours=100&year=2027.5)
+
+**24 December 2026.** The joint Hipparcos, Gaia and radial velocity search shows a weak feature near 16 years. Noise reached this level in 2,871 of 10,000 simulated searches. The calculator asks what we could image **if the signal comes from a planet**. It compares field coverage with reflected brightness and lets you change the year, planet size, albedo, exposure and instrument. Copy a link to share your settings or download the quarterly estimates as CSV.
+
+| Study | Main result |
+|---|---|
+| [Gaia CCD validation](validation/README.md) and [bright-star calibration](validation/BRIGHT.md) | Neither the 385.2-day nor the 128-day signal passes both reductions. |
+| [Hipparcos–Gaia motion](long_baseline/README.md) | The corrected DR4 departure is 0.055 mas/yr. Of 80 comparison stars, 50 show a departure at least this large. |
+| [Joint orbital search](long_baseline/results/rv_long/README.md) | The circular search peaks at 15.96 years. The period, mass and inclination remain uncertain. |
+| [Direct imaging](long_baseline/results/imaging/README.md) | A Neptune analogue at 5.89 AU has a visible-light flux ratio near 1.1 × 10⁻¹⁰ at half phase. |
+| [Roman coronagraph](long_baseline/results/imaging/roman/README.md) | Even at favorable phase and tilt, the best modeled S/N in 100 hours is 1.38 for this analogue. |
+
+The calculator runs entirely in the browser. For offline use, download [the standalone HTML file](https://raw.githubusercontent.com/phillippro/Gaia-DR4/main/tau-ceti/long_baseline/results/imaging/explore.html) and open it locally. For detailed Roman planning, see the [official exposure-time calculator](https://roman.ipac.caltech.edu/page/etc).
+
+**[打开直接成像可行性计算器](https://phillippro.github.io/Gaia-DR4/tau-ceti/)** · [Roman 望远镜示例](https://phillippro.github.io/Gaia-DR4/tau-ceti/?mode=wide575&hours=100&year=2027.5)
+
+Hipparcos、Gaia 和视向速度的联合搜索在约 16 年处出现一个弱峰。10,000 次无伴星模拟中有 2,871 次达到或超过这一水平。计算器假设这颗行星存在，分别给出进入视场和同时满足亮度要求的轨道比例。即使观测几何条件最有利，假设行星大小和反射光谱与海王星相同，Roman 在 100 小时内的最高模拟信噪比也只有 1.38。宽视场模式的实际表现仍待在轨验证。
+
+[短周期复核](validation/README.md#中文摘要) · [独立亮星定标](validation/BRIGHT.md#中文摘要) · [长期自行差异](long_baseline/README.md#中文摘要) · [复现步骤](long_baseline/README.md#reproduce-the-imaging-forecast)
+
+## Reference-star systematics around Tau Ceti
+
+The following student guide documents the original pilot study. The [new validation](validation/README.md) tests its proposed follow-up with observed CCDs. The long-period analysis addresses a separate signal.
 
 ## 385.2 天的轨道能否与视差分离？
 
@@ -70,3 +94,46 @@ Run each analysis in its own working directory. The package names identify the o
 | [Tau_Ceti_DR4_pilot](Tau_Ceti_DR4_pilot/) | [README.md](Tau_Ceti_DR4_pilot/README.md), [check.py](Tau_Ceti_DR4_pilot/check.py) |
 
 Install the Python dependencies with `python -m pip install -r requirements.txt` here. This list comes from static imports. Check any package-specific requirements for version constraints and native libraries.
+
+## 23 December 2026 · Validation on observed CCDs
+
+[Validation report](validation/README.md) · [Diagnostic figure](validation/results/diagnostics.png)
+
+**The 385.2-day orbit remains unconfirmed.** A calibration learned from five other bright stars predicts the held-out Gaia observations of τ Ceti about as well as the same calibration plus an orbit. The recovered period and amplitude depend strongly on how CCD measurements are combined.
+
+**复核结论**　用五颗亮星估计沿扫描方向的共同偏移后，τ Ceti 的留组预测误差为 359 μas。再加入 385.2 天圆轨道，误差为 363 μas。现有证据不足以确认这一周期。128 天峰也需要独立核验。[中文摘要与结果](validation/README.md#中文摘要)
+
+From this directory run the following commands in a Python environment with network access to ESA. For an existing cache, replace the fetch command with `python fetch.py --offline`.
+
+~~~bash
+python -m pip install -r requirements.txt
+cd validation
+python fetch.py
+python run.py
+python figure.py
+python -m unittest -v test_validation.py
+~~~
+
+The public-data analysis uses Gaia DR4 alone. The optional [RV consistency check](validation/rv_check.py) takes separate local inputs. No velocities are included.
+
+## 23 December 2026 · Independent bright-star calibration
+
+[New study](validation/BRIGHT.md) · [中文摘要](validation/BRIGHT.md#中文摘要) · [Diagnostic figure](validation/results/bright/calibration.png) · [Analysis plan](validation/PROTOCOL.md)
+
+A calibration trained on 58 new stars improved held-out predictions for 21 of 25 test stars. For τ Ceti the error fell by 22.5 μas with the median CCD reduction, with a 95% interval for the change from −102.4 to +44.7 μas. Neither 385.2 days nor 128 days improved predictions in both reductions. We retain the five-parameter baseline.
+
+To repeat this stage after fetching the earlier data, run the following commands in validation/.
+
+~~~bash
+python3 bright_archive.py
+python3 bright.py
+python3 bright_sensitivity.py
+python3 bright_figure.py
+python3 -m unittest -v test_validation.py test_bright.py
+~~~
+
+## 23 December 2026 · Long-period motion of τ Ceti
+
+[Hipparcos–Gaia report](long_baseline/README.md) · [中文摘要](long_baseline/README.md#中文摘要) · [Comparison figure](long_baseline/results/baseline.png) · [Input manifest](long_baseline/inputs.json)
+
+The largest discrepancy is at the Hipparcos-2 endpoint. After accounting for perspective and fitting a large-scale correction with 788 bright stars, the DR4 departure from the motion inferred from the two positions is 0.055 mas/yr. Of 80 held-out stars, 50 show at least as large a departure. The report also tests the original Hipparcos solution and the sensitivity to circular orbits spanning 5–120 years.
