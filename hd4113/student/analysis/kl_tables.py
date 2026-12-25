@@ -88,6 +88,28 @@ def check(data, tests):
     return n
 
 
+def check_tilts(data):
+    with (OUT/"tilt_bins.tsv").open() as stream:
+        rows = list(csv.DictReader(stream,delimiter="\t"))
+    assert len(rows)==36*len(KEYS)
+    geometric = {}
+    for k in KEYS:
+        bins = [{key:int(value) for key,value in r.items() if key!="fit"} for r in rows if r["fit"]==k]
+        assert [(b["left_deg"],b["right_deg"]) for b in bins]==[(i,i+5) for i in range(0,180,5)]
+        for b in bins:
+            assert min(b.values())>=0
+            assert b["libration"]+b["circulation"]+b["stopped"]+b["unclassified"]==b["n"]
+            for name, both in [("low","low_and_librating"),("geometric_window","window_and_librating")]:
+                assert b[both] <= min(b[name],b["libration"]) <= b["n"]
+                assert b[name]+b["libration"]-b[both] <= b["n"]
+        fit=data["fits"][k]
+        assert sum(b["n"] for b in bins)==fit["n"]
+        geometric[k] = sum(b["geometric_window"] for b in bins) / fit["n"]
+        for name in ("libration","circulation","stopped","low","low_and_librating"):
+            assert sum(b[name] for b in bins)==fit["events"][name]["n"]
+    return geometric
+
+
 def check_controls(data, tests, controls):
     assert set(controls["fits"]) == set(tests["inputs"]) == {"H","L"}
     for field in ("years","step_yr","qstop_au"):
@@ -130,6 +152,7 @@ def render(write=False):
     data, tests, examples = [read(name) for name in ("kozai.json","kozai_sensitivity.json","examples.json")]
     controls = read("kozai_node.json")
     n = check(data, tests)
+    geometric = check_tilts(data)
     check_controls(data, tests, controls)
     check_examples(examples)
     fits = data["fits"]
@@ -153,6 +176,7 @@ def render(write=False):
     for k in "HL":
         for label,event in [("Lib","libration"), ("Low","low"), ("Stop","stopped")]:
             values["kl"+k+label] = pct(k,event)
+        values["kl"+k+"Geo"] = f'{100*geometric[k]:.1f}'
         values["kl"+k+"Rot"] = f'{100*controls["fits"][k]["events"]["libration"]["fraction"]:.1f}'
         values["kl"+k+"RotStop"] = f'{100*controls["fits"][k]["events"]["stopped"]["fraction"]:.1f}'
         values["kl"+k+"Both"] = fits[k]["events"]["low_and_librating"]["n"]

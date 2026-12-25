@@ -131,6 +131,22 @@ def summarize(case, d, s, a):
                 errors={k:float(max(a[k])) for k in ("max_dH", "max_constraint", "max_dL")})
 
 
+def tilt_counts(case, d, a):
+    """Bin present-day mutual tilt. Only aggregate class counts leave the cache."""
+    code, mutual = a["code"], d["mutual"]
+    lib, low = np.isin(code, (2,3)), a["emin"] < .1
+    # The circular, test-particle quadrupole criterion is a geometric comparison only.
+    window = np.abs(np.cos(np.radians(mutual))) < np.sqrt(3./5.)
+    idx = np.minimum(35, (mutual/5.).astype(int))
+    assert len(idx) == len(code) and np.all((mutual >= 0.) & (mutual <= 180.))
+    groups = dict(n=np.ones(len(idx),bool), libration=lib, circulation=code==4, stopped=code==0,
+                  unclassified=np.isin(code, (1,5)), low=low, low_and_librating=low & lib,
+                  geometric_window=window, window_and_librating=window & lib)
+    for i in range(36):
+        yield dict(fit=case, left_deg=i*5, right_deg=(i+1)*5,
+                   **{name:int(np.sum((idx==i) & flag)) for name,flag in groups.items()})
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workers", type=int, default=4, choices=range(1,5))
@@ -140,6 +156,7 @@ def main():
         parser.error("Leave assertions enabled.")
     results = dict(epoch_jd=JD, years=WINDOW, step_yr=STEP, qstop_au=BOUNDARY, tolerance=TOL,
                    quantile_levels=[.16,.5,.84], chains=CHAINS, per_chain=PER_CHAIN, fits={})
+    rows = []
     for case in FITS:
         start = time.monotonic()
         d = sample(case)
@@ -149,11 +166,18 @@ def main():
         p, s = basic(d)
         a = evolve(p, args.workers) if args.quick else histories(case, d, p, args.workers)
         results["fits"][case] = summarize(case, d, s, a)
+        if not args.quick:
+            rows.extend(tilt_counts(case,d,a))
         print(case, round(time.monotonic()-start,1), "seconds", flush=True)
     if not args.quick:
         dest = ROOT/"results/kozai.json"
         dest.write_text(json.dumps(results, indent=2, allow_nan=False)+"\n")
-        print("Wrote", dest)
+        import csv
+        with (dest.parent/"tilt_bins.tsv").open("w",newline="") as stream:
+            writer = csv.DictWriter(stream,fieldnames=list(rows[0]),delimiter="\t",lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(rows)
+        print("Wrote", dest, "and tilt_bins.tsv")
 
 
 if __name__ == "__main__":

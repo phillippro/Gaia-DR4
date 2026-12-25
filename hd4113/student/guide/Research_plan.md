@@ -6,6 +6,8 @@ Make a copy of this file. Add your date, code version, input hashes, hypothesis,
 
 ## 1. Test the Kozai–Lidov interpretation
 
+![Libration, early stops and low eccentricities by present mutual tilt](tilt.png)
+
 **Question.** Which measured aspects of the two orbits favor repeated libration, and how much information do they contain about b's past eccentricity?
 
 1. Read [the dynamics notes](../DYNAMICS.md) and the first [notebook](Investigate.ipynb) exercise. Sketch the stellar reflex and the relative planetary orbit. Derive the node of b on the moving plane of C. Check why shifting the stellar periapse by 180° changes the sign of the libration center.

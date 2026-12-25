@@ -17,6 +17,12 @@ Each row below starts with **19,200 joint posterior draws** at JD 2460627.661 TD
 - **Does b reach low eccentricity?** Across all classes, 360/19,200 = 1.9% in H and 663/19,200 = 3.5% in L reach eccentricity below 0.1 before integration ends. Shorter paths are censored at the close-passage boundary.
 - **Among librators, how often does that happen?** 85/13,372 = 0.64% in H and 157/9,565 = 1.64% in L. Neither conditional rate estimates how often b formed on a circular orbit.
 
+## What the tilt tells us
+
+The classical window assumes a nearly circular test particle at quadrupole order. Applied to the current tilt, it contains 17,497 of 19,200 states in H and 15,802 in L. The simulated libration counts are smaller in both fits. The [inclination bins](results/tilt_bins.tsv) list disjoint dynamics classes, low-eccentricity events and the geometric comparison in 5° bins, left edge included. We include 180° in the last bin. Each window count uses the individual tilt, without rounding to the bin center.
+
+The [plot](guide/tilt.png) shows counts above each set of rates. Bins containing fewer than 50 states are hidden in the rate panels only. The highlighted interval was chosen for illustration after examining the sample. Change the interval and the fit in the notebook. The rates refer to the present mutual inclination, which can change over a Kozai–Lidov cycle.
+
 ## What we integrate
 
 We preserve each joint state, including both sky nodes and the correlations with mass. The sky position angle of C, inclination of C, mutual tilt and periapse angle of b are four different quantities. Take the inner vector from A to b, and the outer vector from the A+b center of mass to C. Add 180° to the stellar periapse argument for the relative inner orbit. Let **h** and **H** be the corresponding unit angular momentum vectors. The ascending node of b in C's instantaneous plane points along **n** = **H** × **h**. With inner eccentricity vector **e**, the angle used here is
