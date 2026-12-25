@@ -1,0 +1,5 @@
+# The reference manifest records LF line endings.
+* text eol=lf
+*.png binary
+*.pdf binary
+*.npz binary

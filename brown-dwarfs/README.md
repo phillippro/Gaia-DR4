@@ -1,22 +1,46 @@
-# Resolved brown dwarf companion screening
+# Gaia-resolved brown dwarfs and their companions
 
-## 低质量伴星下界能否排除双褐矮星？
+[All Gaia DR4 projects](../README.md) · [ε Indi](../epsilon-indi/README.md) · [Survey report](moons/output/pdf/gaia-companion-search.pdf) · [Measurement catalogue](companion-data/README.md) · [Reproduction guide](REPRODUCE.md)
+
+**No new satellite is securely detected.** The Gaia survey covers 132 ultracool components in 113 systems. The two-source analysis uses Gaia astrometry of both target and reference in 124 directions. The imaging and radial-velocity follow-up tests which object could produce a signal. The sample includes objects with uncertain substellar masses.
+
+**研究结论**　用 Gaia DR4 检查 113 个系统中的 132 个超冷天体，其中 124 个搜索方向同时纳入目标和参考星的天测。结合视向速度及成像资料，尚无可信的新卫星探测。ε Indi 的三源分析同时使用 A、Ba、Bb。在周期固定为 100 天、暗伴星和圆轨道假设下，Ba 和 Bb 的 99% 质量上限分别为 1.46 和 1.63 个木星质量。小质量卫星仍可能漏检。
+
+## Start with the scientific question
+
+| Question | Results and data |
+|---|---|
+| What can orbit ε Indi Ba or Bb? | [Three-source fit and noise tests](epsilon-indi-checks/README.md) · [Period-specific limits](epsilon-indi-checks/epsilon_indi_tests.csv) · [Blind simulations](epsilon-indi-checks/blind_trials.csv) |
+| Which sources did Gaia resolve? | [Survey](moons/README.md) · [132 targets](moons/results/searched.csv) · [45 formal Gaia pairs](moons/results/gaia_pairs.csv) · [Mass assumptions](moons/HOSTS.md) |
+| Which member moves? | [Two-source and relative fits](moons/RELATIVE.md) · [5,638 matched positions](moons/results/relative_visits.csv) · [Attribution tests](companion-data/results/attribution_survey.csv) |
+| Do the predicted velocities and images agree? | [Follow-up results](companion-data/REPORT.md) · [Companion velocities](companion-data/results/companion_rvs.csv) · [Imaging](companion-data/results/imaging_positions.csv) · [Stellar nightly velocities](companion-data/results/primary_rvs.csv) |
+| Which systems have mass constraints? | [Mass limits for nine hosts](companion-data/results/mass_limits.csv) · [Models, units and data credits](companion-data/METHODS.md) · [Earlier target selection](target-selection/README.md) |
+
+[![Sensitivity to imaging data, error assumptions and period for ε Indi Ba and Bb](epsilon-indi-checks/epsilon_indi.png)](epsilon-indi-checks/README.md)
+
+The 100-day limits are pointwise. With imaging restricted to the 32 published NACO positions, the same fit gives 1.48 and 1.68 Jupiter masses. Doubling all imaging errors gives 2.07 and 2.87. The [calibration checks](epsilon-indi-checks/README.md) describe the remaining uncertainty.
+
+Download the checkout and open the [survey explorer](moons/results/explorer.html) or [measurement explorer](companion-data/REPORT.html) in a browser. Keep the adjacent tables and figures with the HTML files. Read Gaia source and transit IDs as strings. The same physical pair can contribute two search directions. Simulations in these directories quantify sensitivity under specific assumptions and do not measure a population frequency.
+
+## Earlier catalogue study
+
+### 低质量伴星下界能否排除双褐矮星？
 
 [中文研究报告](study.pdf) · [原项目代码](Gaia_DR4_BD_audit/build.py)
 
 旧筛选在主星小于 75 倍木星质量时有 13 个源，5 个伴星下界低于 10 倍木星质量。多颗主星采用同一质量假设，不能据此计算行星发生率。
 
-历史数字来自 Gaia_DR4_BD_Candidates_CN.pdf 和 Gaia_DR4_BD_audit。本版未重新拟合观测。
+历史数字来自 Gaia_DR4_BD_Candidates_CN.pdf 和 Gaia_DR4_BD_audit。这份早期简报未重新拟合观测。上方的新分析使用了逐历元天测和独立的观测资料。
 
-### 数据准备
+#### 数据准备
 
 从 NSS 质量表按 source_id 与 solution_type 联合匹配。保留 m2_lower、m2_upper 和空值，分别复现严格阈值与 0.075 太阳质量阈值。
 
-### 方法与对照
+#### 方法与对照
 
 优先检查 J0835+0548、J0016−4056 的扫描覆盖。对 J2036+1051 同时拟合单源和双褐矮星光谱，改变年龄与光比，预测光心振幅。
 
-### 验收标准
+#### 验收标准
 
 给出逐源的质量假设、光比范围与双星替代模型。下界不能代替点估计。把样本数差异追溯到具体编号和质量单位。
 
@@ -24,8 +48,7 @@
 
 **提交材料**　保留输入清单、运行命令、筛选前后样本数及一张对照图。注明假设、失败案例及仍缺的数据。
 
-
-[All projects](../README.md)
+## Original packages
 
 Run each analysis in its own working directory. The package names identify the original analysis stages. Related stages may retain different versions of the same module. Original notes describe the full data layout. Supply missing observational inputs separately.
 

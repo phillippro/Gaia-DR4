@@ -27,7 +27,7 @@ Luhman 16 的 [联合程序](luhman-16/run_joint.py) 从原始历元表和 CCD �
 |---|---|---|
 | [luhman-16](luhman-16/README.md) | [Gaia 下载](luhman-16/download.py) · [HST 提取](luhman-16/observations.py) | [联合轨道拟合](luhman-16/run_joint.py) 和一维先导实验 |
 | [gj229](gj229/README.md) | [下载程序](gj229/download.py) | 自动输出诊断表，完整模型需补充数据 |
-| [epsilon-indi](epsilon-indi/README.md) | [下载程序](epsilon-indi/download.py) | 自动输出诊断表，完整模型需补充数据 |
+| [epsilon-indi](epsilon-indi/README.md) | [下载程序](epsilon-indi/download.py) | [双星联合拟合](epsilon-indi/RESULTS.md) · [三源天测与成像复验](brown-dwarfs/companion-data/README.md) · [模拟回收检验](brown-dwarfs/epsilon-indi-checks/REPRODUCE.md) |
 | [epsilon-eridani](epsilon-eridani/README.md) | [下载程序](epsilon-eridani/download.py) | 可直接运行 input.csv 先导拟合 |
 | [wide-binaries](wide-binaries/README.md) | [下载程序](wide-binaries/download.py) | 可显式运行情景分析，正式模型需补充数据 |
 | [wd-accelerations](wd-accelerations/README.md) | [下载程序](wd-accelerations/download.py) | 自动输出诊断表，完整模型需补充数据 |

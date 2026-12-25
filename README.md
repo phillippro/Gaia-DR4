@@ -60,7 +60,7 @@
 | [transit-lab](transit-lab/) | 用 Gaia DR4 测光检验 TESS 和 Kepler 的 536 条单次、74 条双次凌星信号 | [中文指南](transit-lab/Gaia_Transit_Guide_CN.pdf) · [English guide](transit-lab/Gaia_Transit_Guide_EN.pdf) · [星表](transit-lab/Gaia_Transit_Student_Catalog.csv) · [在线实验](https://phillippro.github.io/Gaia-DR4/transit-lab/) |
 | [transit-followup](transit-followup/) | 利用轨道后验样本筛选凌星后随目标 | [中文研究简报](transit-followup/study.pdf) · [复验说明](transit-followup/) |
 | [v3101-cyg](v3101-cyg/) | V3101 Cyg 双星轨道联合分析 | [中文研究简报](v3101-cyg/study.pdf) · [复验说明](v3101-cyg/) |
-| [brown-dwarfs](brown-dwarfs/) | 已分辨褐矮星的伴星候选筛选与假阳性检查 | [中文研究简报](brown-dwarfs/study.pdf) · [复验说明](brown-dwarfs/) |
+| [brown-dwarfs](brown-dwarfs/) | 在 113 个系统的 132 个超冷天体中搜寻卫星，利用双源天测、视向速度和成像检验信号。尚无可信的新卫星探测。 | [巡天报告](brown-dwarfs/moons/output/pdf/gaia-companion-search.pdf) · [观测与分析](brown-dwarfs/companion-data/REPORT.md) · [复验](brown-dwarfs/REPRODUCE.md) · [早期简报](brown-dwarfs/study.pdf) |
 
 ## 白矮星、黑洞与致密伴星
 
@@ -123,7 +123,7 @@ python refit/verify.py
 |---|---|---|
 | [luhman-16](luhman-16/) | Luhman 16 AB 的 Gaia 与 HST 联合轨道拟合、214.48 天信号检验和注入恢复 | [下载](luhman-16/download.py) · [联合拟合](luhman-16/run_joint.py) · [实测报告](luhman-16/RESULTS.md) · [质量上限](luhman-16/refit/README.md) · [灵敏度图](luhman-16/refit/results/mass_limits.png) · [模拟报告](luhman-16/report.pdf) |
 | [gj229](gj229/) | GJ 229 系统的天测约束 | [下载](gj229/download.py) · [代码](gj229/analysis.py) · [报告](gj229/report.pdf) · [自检](gj229/test_demo.py) |
-| [epsilon-indi](epsilon-indi/) | ε Indi Ba 与 Bb 的分辨天测 | [下载](epsilon-indi/download.py) · [代码](epsilon-indi/analysis.py) · [报告](epsilon-indi/report.pdf) · [自检](epsilon-indi/test_demo.py) |
+| [epsilon-indi](epsilon-indi/) | 联合拟合 A、Ba、Bb 的 Gaia 天测及相对成像。假设周期为 100 天的暗伴星沿圆轨道运行，Ba 和 Bb 的 99% 质量上限分别为 1.46 和 1.63 个木星质量。 | [双星轨道](epsilon-indi/RESULTS.md) · [卫星搜寻](epsilon-indi/SATELLITES.md) · [三源分析与灵敏度检验](brown-dwarfs/epsilon-indi-checks/README.md) · [下载](epsilon-indi/download.py) |
 | [epsilon-eridani](epsilon-eridani/) | ε Eridani b 的轨道偏心率 | [下载](epsilon-eridani/download.py) · [代码](epsilon-eridani/analysis.py) · [报告](epsilon-eridani/report.pdf) · [自检](epsilon-eridani/test_demo.py) |
 | [wide-binaries](wide-binaries/) | 宽距双星引力检验与未分辨伴星污染 | [下载](wide-binaries/download.py) · [代码](wide-binaries/analysis.py) · [报告](wide-binaries/report.pdf) · [自检](wide-binaries/test_demo.py) |
 | [wd-accelerations](wd-accelerations/) | 从白矮星加速度解约束长周期轨道 | [下载](wd-accelerations/download.py) · [代码](wd-accelerations/analysis.py) · [报告](wd-accelerations/report.pdf) · [自检](wd-accelerations/test_demo.py) |
