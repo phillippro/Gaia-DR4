@@ -51,6 +51,18 @@ def fixture(n=12):
 
 
 class Dynamics(unittest.TestCase):
+    def test_final_track_sample(self):
+        # Some paths previously missed the last point by a rounding unit.
+        p = fourth_parameters(fixture(80))[:16]
+        for years in [-10000., 10000.]:
+            r = integrate4(p, years=years, samples=5001)
+            full = r["duration"] > abs(years) - 1.e-6
+            self.assertTrue(full.any())
+            self.assertTrue(np.all(r["samples"][full] == 5001))
+            np.testing.assert_array_equal(r["track"][full, -1], r["final"][full])
+            self.assertTrue(np.isfinite(r["track"][full]).all())
+            self.assertTrue(np.isnan(r["track"][~full, -1]).all())
+
     def test_sign_and_state(self):
         check_conversion(fixture())
         d = fixture()

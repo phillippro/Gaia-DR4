@@ -5,11 +5,13 @@ from projection import WORK
 from tables import render
 from evaluate import OUT, summarize
 from checks import audit
+import kl_tables
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--skip-plots",action="store_true")
     args=p.parse_args()
+    kl_tables.verify_inputs()
     checked=audit()
     print("Checks passed",checked,flush=True)
     r=summarize()
@@ -20,6 +22,7 @@ def main():
             raise RuntimeError("Review chains before producing the manuscript")
     (OUT/"values.json").write_text(json.dumps(r,indent=2,allow_nan=False)+"\n")
     render(write=True)
+    kl_tables.render(write=True)
     if not args.skip_plots:
         import plots
         classical=WORK/"sphere/classical"

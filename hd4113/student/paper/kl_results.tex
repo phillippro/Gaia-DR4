@@ -1,0 +1,21 @@
+\section{Can C drive Kozai--Lidov cycles?}\label{sec:klresults}
+
+\subsection{Libration and eccentricity exchange}
+
+In H we obtain $m_{\rm C}=\massC\,\mj$, $m_{\rm b}=\massB\,\mj$ and $e_{\rm b}=\eccB$. The planet's inclination, $\incb=\hPlanetInc\degx$, allows a range of orbital poles. We find $\tilt=\hTilt\degx$ with $\retroH\%$ of samples above $90\degx$, although the central 95\% interval spans $\tiltLow$--$\tiltHigh\degx$. Despite the reversal in C's sky motion, H and L both favor a substantial misalignment (Figure~\ref{fig:poles}). This tilt compares the two orbital poles. The stellar spin is unknown.
+
+The mutual inclination alone cannot diagnose libration. The familiar $39.2\degx$--$140.8\degx$ window assumes a nearly circular test particle at quadrupole order. Both b and C are already eccentric \citep{naoz}. The present tilt lies in that window for $\klHGeo\%$ of H and $\klLGeo\%$ of L, well above the simulated libration fractions. In H the median octupole strength is $\klOct$, and relativistic precession advances the inner periapse by only $\klGR$ rad per $t_{\rm KL}$ at the present eccentricity. For complete paths with at least two eccentricity maxima we measure the mean spacing between peaks. The medians, $\klHGap$~kyr in H and $\klLGap$~kyr in L, exceed the corresponding torque times in Table~\ref{tab:posterior}.
+
+We find sustained libration in $\klHLib\%$ of H and $\klLLib\%$ of L (Table~\ref{tab:posterior}). The Monte Carlo standard errors estimated from the 24 chains are about $\klMC$ percentage points or less. Among librators the median range in $e_{\rm b}$ is $\klHSpan$ in H and $\klLSpan$ in L. Withholding SPHERE gives $\klWLib\%$ libration in W. Changing just the 2016 angle in H gives $\klSLib\%$ in S.
+
+How much does the node of b matter? We replace $\Omega_{\rm b}$ in each draw with an independent uniform angle, preserving its RV curve and all other fitted elements. Libration falls to $\klHRot\%$ in H and $\klLRot\%$ in L. Early stops rise from $\klHStop\%$ and $\klLStop\%$ to $\klHRotStop\%$ and $\klLRotStop\%$, respectively. These rotated orbits need not fit the astrometry. The comparison measures sensitivity to the node.
+
+In matched sets of \klSubset\ draws each from H and L, halving the output interval and tightening the tolerance tenfold leaves every libration classification unchanged. Varying the stopping distance from 0.02 to 0.05~au changes the H fraction from $\klHWide\%$ to $\klHStrict\%$. The choice of physical boundary matters more than the numerical resolution.
+
+\subsection{Could b have occupied a nearly circular orbit?}
+
+Of the \klHLibCount\ H trajectories that librate, only \klHBoth\ reach $e_{\rm b}<0.1$ in 1~Myr. In L the corresponding number is \klLBoth\ of \klLLibCount. Across all trajectories, $\klHLow\%$ in H and $\klLLow\%$ in L reach this threshold before the integrations end. Extending the integrations from 1 to 10~Myr increases the number of crossings from \klHOne\ to \klHTen\ in the matched H sample and from \klLOne\ to \klLTen\ in L. A one-million-year window therefore misses some low-eccentricity episodes.
+
+For each of H and L we took the first draw in chain order that librated at both 200 and 400~yr sampling and reached $e_{\rm b}<0.1$ within 200~kyr. We integrated these examples over that interval with REBOUND/IAS15, retaining orbital phases and the inner relativistic correction \citep{rebound,ias15}. The minimum eccentricities are \klHDirect\ and \klLDirect, respectively, compared with \klHSec\ and \klLSec\ in the averaged model at the same 200~yr sampling. The largest differences in $e_{\rm b}$ at matched times are $\klHDelta$ and $\klLDelta$. These two selected examples test accessibility only.
+
+C can sustain KL cycles under either imaging solution. The fractions depend on the pole of b, which is sensitive to the \gaia\ noise model ($u=\hCCD\,\uas$ and $s_{\rm tr}=\hTran\,\uas$ in H), and on the stopping rule. We have imposed no distribution of birth orbits. Over longer intervals, tides or secular forcing by B could change the history \citep{cheetham,liu26}. We cannot assign a probability that KL excitation produced the observed eccentricity.

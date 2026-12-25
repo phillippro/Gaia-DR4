@@ -200,7 +200,9 @@ int evolve(const double *p, double years,double qstop,double tol,double *out,
             }
             observe(extrem,stopfrac<1?limit:e,w,stopfrac);
         }else observe(eprev,stopfrac<1?limit:e,0,stopfrac);
-        while(samp<nsample && nsample>1 && end*samp/(nsample-1)<=t+dt*stopfrac){
+        // Interpolate interior samples only. Computing the endpoint as
+        // end*(nsample-1)/(nsample-1) can round above the integration limit.
+        while(nsample>1 && samp<nsample-1 && end*samp/(nsample-1)<=t+dt*stopfrac){
             double f=(end*samp/(nsample-1)-t)/dt;
             interp(u,v,du,dv,h,f).write(track+12*samp++);
         }
@@ -220,6 +222,7 @@ int evolve(const double *p, double years,double qstop,double tol,double *out,
         if(stopfrac<1)break;
         dt=min(.05,dt*factor);
     }
+    if(nsample>1 && t>=end && samp==nsample-1)u.write(track+12*samp++);
     int k=0;
     for(double r:{t*unit,emin,emax,tmin*unit,tmax*unit,first[0],first[1],first[2],first[3],first[4],
             firsthigh,firstq05,firstpeak,double(npeaks),npeaks>1?peakgap*unit/(npeaks-1):-1.,

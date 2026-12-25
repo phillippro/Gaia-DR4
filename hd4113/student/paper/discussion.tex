@@ -1,25 +1,24 @@
-\section{Interpretation and an observational test}\label{sec:discussion}
-
 \begin{figure*}[t]
 \centering
 \includegraphics[width=.99\textwidth]{figures/poles.pdf}
-\caption{Different implications of the imaging choice. (a) The outer inclination changes sides of $90\degx$ between H and L. (b) The mutual inclination has a much broader distribution. The curves in (a) and (b) are smoothed marginal densities, with a separate vertical scale for each panel. (c) Predicted offsets of C from A on 2027 August 15. Dots mark coordinate-wise medians. Ellipses use the sample covariance and the 68\% and 95\% contours of a bivariate Gaussian. They describe the latent positions before adding a new measurement error. East increases to the left. \label{fig:poles}}
+\caption{The orbital poles and one example of Kozai--Lidov cycles.
+(a,b) Smoothed marginal densities of the inclination of C and the mutual inclination. The vertical scales are independent.
+(c) Predicted C minus A offsets on 2027 August 15. Dots mark coordinate-wise medians. Ellipses use the sample covariance and the 68\% and 95\% contours of a bivariate Gaussian, before measurement error.
+(d--f) Eccentricity, mutual inclination and argument of periapse for an H draw selected to illustrate a low-eccentricity episode (Section~\ref{sec:klresults}). Time runs toward the present at right. Points show the direct three-body calculation every 4000~yr. Dashed lines in (d,f) mark $e_{\rm b}=0.1$ and $g_{\rm b}=90\degx$.\label{fig:poles}}
 \end{figure*}
 
-\subsection{What could explain the difference?}
+\input{kl_results}
+
+\section{What could change the conclusion?}\label{sec:discussion}
+
+\subsection{Imaging systematics}
 
 Reversing the sign of the adopted 2016 north correction in Equation~(\ref{eq:orient}) would increase the PA by $3.58\degx$, close to the observed $3.39\degx$ difference. This numerical agreement motivates a check of the sign, handedness and timing in both reductions. It does not identify the cause. The simultaneous IFS YJ angle of $41.1\pm0.4\degx$ \citep{cheetham} makes a fresh reduction of that channel particularly informative. A telescope rotation would affect both channels. A distortion specific to IRDIS could leave a different signature.
 
 GRAVITY also warrants scrutiny. Between the two nights the measured north offset changes by 0.718~mas. H predicts a median change of 0.210~mas. The uncertainty of the measured difference is 0.232~mas under our assumptions, since a common offset cancels. This is an in-sample residual. Reweighting joint draws by the ratio of the GRAVITY likelihoods without and with the added floors gives median inclinations of $\hFormal\degx$ in H and $\lFormal\degx$ in L. The inverse sum of squared normalized weights, $1/\sum_j w_j^2$, exceeds 5300 of 19,200 draws in both cases. This check addresses the floors, while an unmodeled systematic shared with a future epoch would require a joint calibration.
 
-\subsection{The planet and the brown dwarf}
-
-In H we obtain $m_{\rm C}=\massC\,\mj$, $m_{\rm b}=\massB\,\mj$ and $e_{\rm b}=\eccB$. The planet's inclination, $\incb=\hPlanetInc\degx$, allows a wide range of orbital poles. We find $\tilt=\hTilt\degx$ with $\retroH\%$ of samples above $90\degx$, yet the central 95\% interval spans $\tiltLow$--$\tiltHigh\degx$. The direction of C changes between H and L while both favor a large mutual tilt (Figure~\ref{fig:poles}). A retrograde configuration refers here to the two orbital angular momenta. We have no constraint on the stellar spin.
-
-The fitted \gaia\ noise scales in H are $u=\hCCD\,\uas$ and $s_{\rm tr}=\hTran\,\uas$. Correlations between transits, the CCD selection and the prior on the inner pole can alter the inferred orientation of b. We therefore regard the probability of a retrograde configuration as conditional. These present-day orbits alone cannot establish how b acquired its eccentricity.
-
 \subsection{A measurement that separates the predictions}
 
 At 07:50 UT on 2027 August 15, the predicted median $(E,N)$ offsets in mas are $(\hFuture)$ for H and $(\lFuture)$ for L. Their separation is $\futureGap$~mas. For illustration, suppose a new measurement has independent Gaussian errors of 2~mas per coordinate. Projecting each predicted position onto the line joining the two medians and integrating the measurement error across their perpendicular bisector gives a $\hSuccess\%$ chance of being closer to H if H holds, and $\lSuccess\%$ of being closer to L if L holds. These conditional rates quantify the value of a new epoch. They assume an unbiased calibration and give no probability that either model is correct.
 
-A well-calibrated relative position several years after the GRAVITY pair would directly test the sign of the sky motion. Further RVs would extend the acceleration baseline and help constrain the mass and period. For deciding between the two directions, a new sky position is the more direct measurement.
+A well-calibrated relative position several years after the GRAVITY pair would directly test the sign of the sky motion. Further RVs would extend the acceleration baseline and help constrain the mass and period. Better astrometry of the inner reflex orbit would constrain the pole of b and sharpen the test of KL libration.

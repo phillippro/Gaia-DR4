@@ -1,5 +1,5 @@
 \section*{Data and code availability}
-The \href{https://github.com/phillippro/Gaia-DR4/tree/main/hd4113/student}{HD~4113 project repository} provides reduced SPHERE astrometry, posterior summaries, predicted positions and analysis code. The public fitting workflow retrieves archive inputs and constructs the Hipparcos frame correction. Full chains are generated locally. Reproducing the detector-level checks requires separate retrieval of ESO observations and calibrations.
+The \href{https://github.com/phillippro/Gaia-DR4/tree/main/hd4113/student}{HD~4113 project repository} provides reduced SPHERE astrometry, posterior summaries, predicted positions and analysis code. The public fitting workflow retrieves archive inputs and constructs the Hipparcos frame correction. Full chains are generated locally. The accompanying student materials include the secular calculations and the two selected three-body examples. Reproducing the detector-level checks requires separate retrieval of ESO observations and calibrations.
 
 \begin{acknowledgments}
 We used data from ESA's \gaia\ mission processed by the \gaia\ Data Processing and Analysis Consortium (DPAC). The national institutions participating in the \gaia\ Multilateral Agreement fund DPAC. We used the ESA \hip\ archive and DACE, a platform of NCCR PlanetS at the University of Geneva. We acknowledge the CORALIE team and the Swiss 1.2~m Euler telescope, the Keck/HIRES observers and the teams that obtained and calibrated the SPHERE and GRAVITY observations.
@@ -9,4 +9,4 @@ Based on observations made with ESO telescopes at La Silla Paranal Observatory u
 \textit{Draft disclosure.} OpenAI Codex assisted with literature searches, data processing, model implementation, computation, checks, plots and preparation of this working text. The investigators must independently verify the data, code, citations and interpretation, revise the manuscript, and confirm authorship, funding and archive credits before submission.
 \end{acknowledgments}
 \facilities{Gaia, Hipparcos, Euler (CORALIE), Keck:I (HIRES), VLT (SPHERE), VLTI (GRAVITY)}
-\software{Astropy \citep{astropy}, NumPy \citep{numpy}, SciPy \citep{scipy}, scikit-learn \citep{sklearn}, Matplotlib \citep{mpl}}
+\software{Astropy \citep{astropy}, NumPy \citep{numpy}, SciPy \citep{scipy}, scikit-learn \citep{sklearn}, Matplotlib \citep{mpl}, REBOUND \citep{rebound,ias15}}

@@ -4,6 +4,10 @@ This workflow tests two questions. Can the brown dwarf C produce large eccentric
 
 [Original analysis](../../README.md) · [Joint orbit and calibration](../posterior/GRAVITY.md) · [Secular model](secular.cpp) · [Fourth order](fourth.hpp) · [Direct integrations](validate_direct.py) · [Omission fits](holdout.py)
 
+## Student Letter
+
+For the current Letter use [the student dynamics workflow](../../student/DYNAMICS.md). It takes 19,200 states per fit from the four 459-RV runs H, L, W and S. The earlier experiments described below used 16,800 draws per fit and different data selections. Keep their results separate. The dense output now records an accepted final state directly to avoid a missing last sample due to floating-point rounding. Rebuild the libraries before rerunning.
+
 ## Reproduce the calculations
 
 Use Python 3.9 or a compatible environment, a C compiler, a C++17 compiler and the dependencies in [requirements.txt](requirements.txt). The direct integration callback uses the C header shipped with REBOUND 4.6.0. Build and run the synthetic tests in this directory.

@@ -1,12 +1,14 @@
-# Which way does HD 4113 C move?
+# Can HD 4113 C drive Kozai–Lidov cycles in HD 4113 b?
 
-**Working draft for student review · 24 December 2026**
+**Working draft for student review · 25 December 2026**
 
-[Read the Letter](HD4113_Letter.pdf) · [Two-page student guide](Student_guide.pdf) · [Notebook](guide/Investigate.ipynb) · [Research plan](guide/Research_plan.md) · [Edit the LaTeX](paper/letter.tex) · [HD 4113 project](../README.md)
+[Read the Letter](HD4113_Letter.pdf) · [Three-page student guide](Student_guide.pdf) · [Notebook](guide/Investigate.ipynb) · [Research plan](guide/Research_plan.md) · [Edit the LaTeX](paper/letter.tex) · [HD 4113 project](../README.md)
+
+The planet has an eccentricity of 0.895. Can the imaged brown dwarf exchange enough angular momentum with the planet to explain it? Read [the dynamics tests](DYNAMICS.md) alongside Figure 3 and Table 2. We followed 19,200 joint orbital solutions per fit back for one million years. Sustained periapse libration occurs in 69.6% of H and 49.8% of L. Only 1.9% and 3.5% of the corresponding full samples reach eccentricity below 0.1 before integration ends. The origin of the eccentricity remains open.
 
 The 2016 SPHERE exposures place the brown dwarf at almost the same separation in two reductions. The position angles differ by 3.39°. That difference matters because C moves only a few degrees on the sky over the current imaging baseline.
 
-**First investigation.** Check the east and north offsets in the notebook, reproduce the two July 2016 angles, then compare the SPHERE measurements with the orbit fitted without them. Bring one plot and a proposed revision to one sentence in the abstract. The [research plan](guide/Research_plan.md) describes an independent check with the contemporaneous IFS data.
+**First investigation.** Use the notebook to trace the planet’s eccentricity, inclination and periapse angle together. Change the stopping rule and time window. Explain why a high libration fraction can coexist with few low-eccentricity histories. Then check the east and north offsets in the notebook, reproduce the two July 2016 angles, then compare the SPHERE measurements with the orbit fitted without them. Bring one plot and a proposed revision to one sentence in the abstract. The [research plan](guide/Research_plan.md) describes an independent check with the contemporaneous IFS data.
 
 ## Four fits to compare
 
@@ -29,9 +31,10 @@ From `hd4113/student`, run the following with Python 3.9 or later. This check us
 
 ```sh
 python3 analysis/tables.py
+python3 analysis/kl_tables.py
 ```
 
-The check reads the [reduced positions](data/sphere.tsv), [posterior summaries](results/posteriors.tsv), [predictions](results/predictions.tsv), [comparison statistics](results/values.json) and [run metadata](results/runs.json). It verifies both draft tables and the numerical macros in the manuscript. Add `--write` to regenerate those TeX files. The notebook uses Matplotlib and needs a local Python kernel.
+The first check reads the [reduced positions](data/sphere.tsv), [posterior summaries](results/posteriors.tsv), [predictions](results/predictions.tsv), [comparison statistics](results/values.json) and [run metadata](results/runs.json). The second verifies the dynamics counts, plotted tracks, direct comparisons and the dynamics block of Table 2. Together they check both tables and the numerical macros in the manuscript. Add `--write` to regenerate those TeX files. The notebook uses Matplotlib and needs a local Python kernel.
 
 To compile the paper, use a TeX installation with pdfLaTeX, BibTeX and the standard AASTeX dependencies. The first command below downloads and verifies the AAS 7.0.2 bundle if missing. Later builds can use the cached files. With the class and style already installed, use the second command alone.
 
@@ -47,12 +50,17 @@ This updates `HD4113_Letter.pdf`. For the guide, install Matplotlib and ReportLa
 Start in `hd4113/calibration` in a fresh checkout. Use a virtual environment, curl and a C++17 compiler. Allow about 400 MiB for initial downloads and several GiB for chains, pilot runs and temporary files. [The calibration guide](../calibration/inference/README.md) explains the archive queries and the scan-level Hipparcos correction.
 
 ```sh
-python3 -m pip install -r posterior/requirements.txt
+python3 -m pip install -r dynamics/requirements.txt
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
 sh inference/build.sh
+sh dynamics/build.sh
 python3 coralie/published.py --fetch --imaging all
 python3 coralie/published.py --sample --imaging all --workers 4
 cd ../student
+python3 analysis/kozai.py --workers 4
+python3 analysis/kozai_sensitivity.py
+python3 analysis/kozai_node.py
+python3 analysis/kozai_examples.py
 python3 analysis/build.py
 python3 analysis/forecast.py --jd 2461632.8271896173
 sh paper/build.sh --fetch
@@ -60,5 +68,6 @@ sh paper/build.sh --fetch
 
 - Use `--imaging H`, `L`, `W` or `S` for a single fit. The default is L. With no `--fetch` or `--sample`, the runner verifies cached public inputs and likelihoods. The sampling command checks finished runs. Avoid concurrent writes to the same run directory.
 - The public runner builds H and S from [reduced H2 astrometry](data/h2.json). It does not download detector frames. The [classical ADI check](../calibration/sphere/classical.py) needs the original ESO data and calibrations. The paper build keeps the supplied Figure 1 if its local image products are absent.
+- The [dynamics workflow](DYNAMICS.md) uses a C compiler and REBOUND 4.6.0 as well as C++17. Its quick test uses only one state from each chain. The full dynamics calculation needs the four sets of compact draws. Keep the integration cache outside version control.
 - `analysis/build.py` requires all four fits. It audits covariance matrices, geometry and saved draws, rewrites the numerical summaries and TeX fragments, and redraws the orbital figures. Work in a copy to preserve the reference results. `analysis/forecast.py` needs the H, L and W joint samples. The published summaries alone cannot propagate a new orbit prediction.
 - Keep raw observations, archive caches and posterior draws in the ignored `calibration/work/` directory. The public workflow needs no supplementary velocity series.
