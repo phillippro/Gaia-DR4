@@ -1407,8 +1407,11 @@ def check_manifest():
 
 def check_repository():
     """Check the Git subset strictly without treating absent full-size files as inputs."""
+    from tempfile import TemporaryDirectory
+
     from download import packed_queries
     from inventory import sha
+    from replay_indi import prepare
 
     recipes = packed_queries()
     ledger = read("archive.csv")
@@ -1434,6 +1437,17 @@ def check_repository():
               if line.split("  ", 1)[1].startswith("raw/")}
     assert len(pinned) == 29 and pinned <= available, sorted(pinned - available)
     print("Checked", len(ledger), "request records and", len(available), "local archive responses.")
+
+    # Exercise the same copy step as the long fit. Checking the source tree
+    # alone cannot detect a missing reference catalogue in the run directory.
+    other = {Path("raw") / name for name in ("alternate_rvs.csv", "gem_005.json", "rv_j0844_rvs.csv")}
+    required = pinned - other
+    with TemporaryDirectory() as tmp:
+        dest = Path(tmp) / "indi"
+        prepare(dest)
+        for p in sorted(required):
+            assert (dest / p).is_file() and sha(dest / p) == sha(p), str(p)
+    print("Checked", len(required), "archive inputs in a fresh ε Indi run directory.")
 
 
 def check_recipes():

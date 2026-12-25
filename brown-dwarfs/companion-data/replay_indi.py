@@ -26,23 +26,28 @@ GROUPS = {
 def prepare(dst):
     if dst.exists():
         raise FileExistsError(f"{dst} already exists. Use a new folder or --compare.")
-    include = ["archive.csv", "environment.json", "requirements.txt"]
+    include = [
+        "archive.csv", "environment.json", "requirements.txt",
+        "raw/es_009_science.csv", "raw/fors_king.tsv",
+        "raw/fors_field3.csv", "raw/fors_field4.csv",
+    ]
     files = list(ROOT.glob("*.py")) + [ROOT / name for name in include]
     for folder, match in [
         ("input", ["image_blocks.*", "binary_fits.json", "indi_*", "fors_*"]),
-        ("raw", ["es_009_science.csv", "fors_king.tsv", "ibcal_*", "indi*", "transits_*.csv"]),
+        ("raw", ["ibcal_*", "indi*", "transits_*.csv"]),
     ]:
         for pattern in match:
             files.extend((ROOT / folder).glob(pattern))
-    dst.mkdir(parents=True)
-    for p in sorted(set(files)):
+    sources = sorted(set(files))
+    for p in sources:
         if p.is_symlink() or not p.is_file():
             raise ValueError(p)
+    dst.mkdir(parents=True)
+    for p in sources:
         out = dst / p.relative_to(ROOT)
         out.parent.mkdir(exist_ok=True)
         shutil.copy2(p, out)
     assert not (dst / "results").exists()
-    print("Fresh inputs in", dst, flush=True)
 
 
 def compare(dst, strict):
@@ -78,6 +83,7 @@ def main():
     dst = opt.destination.resolve()
     if not opt.compare:
         prepare(dst)
+        print("Fresh inputs in", dst, flush=True)
         subprocess.run([sys.executable, "-c",
                         "from replay_indi import GROUPS; from replay import run; run(GROUPS)"],
                        cwd=dst, check=True)
