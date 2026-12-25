@@ -1,0 +1,2 @@
+instrument,object,prog_id,dp_id,exp_start,ra,dec,exposure,dp_type,dp_tech,release_date
+HARPS,HIP3391,096.D-0402(A),HARPS.2015-11-22T00:29:27.888,2015-11-22T00:29:27.887Z,10.79868111,-37.98294,399.998,"STAR,SKY,G5V",ECHELLE,2016-11-22T00:45:27.773Z

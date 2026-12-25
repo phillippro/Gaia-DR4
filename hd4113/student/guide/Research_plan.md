@@ -68,6 +68,12 @@ python3 analysis/forecast.py --jd 2461632.8271896173
 
 To evaluate an actual measurement append `--measurement E N sigma_E sigma_N correlation`, replacing each name with a number. North is positive upward and PA increases east of north. Inspect the absolute predictive discrepancy for each fit. If both predictions fit poorly, examine shared calibration and model assumptions. A small number of influential draws makes tail likelihood ratios unreliable. Refit using the raw measurement and a joint covariance when calibration errors are shared. Never count alternative reductions of the same frame as independent data.
 
+### Compare the proposed HARPS observations
+
+Read the [one-page forecast](../harps/HD4113_HARPS_forecast.pdf) and [assumptions](../harps/README.md). Compare `two_flanks`, `preferred4` and `contiguous4` in the [designs](../harps/designs.csv) under all three noise models. Record the expected error on the periastron time and mutual inclination separately. Explain why one new RV with an unconstrained offset carries no orbital information.
+
+Use [simulated observations](../harps/simulations.json) to compare the H libration fraction before and after the four visits. Compare H versus L discrimination with the [2 mas astrometric example](../harps/sky_comparison.json). State the decision rule and assumed weights for each forecast. Explain which observation you would request for timing, which for the outer orbit, and what evidence is still needed to test the origin of the eccentricity.
+
 ## 6. Sign-off record
 
 | Item to record | Student notes |

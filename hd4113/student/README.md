@@ -2,7 +2,7 @@
 
 **Working draft for student review · 25 December 2026**
 
-[Read the Letter](HD4113_Letter.pdf) · [Three-page student guide](Student_guide.pdf) · [Notebook](guide/Investigate.ipynb) · [Research plan](guide/Research_plan.md) · [Edit the LaTeX](paper/letter.tex) · [HD 4113 project](../README.md)
+[Read the Letter](HD4113_Letter.pdf) · [Three-page student guide](Student_guide.pdf) · [Notebook](guide/Investigate.ipynb) · [Research plan](guide/Research_plan.md) · [HARPS observing note](harps/HD4113_HARPS_forecast.pdf) · [Edit the LaTeX](paper/letter.tex) · [HD 4113 project](../README.md)
 
 The planet has an eccentricity of 0.895. Can the imaged brown dwarf exchange enough angular momentum with the planet to explain it? Read [the dynamics tests](DYNAMICS.md) alongside Figure 3 and Table 2. We followed 19,200 joint orbital solutions per fit back for one million years. Sustained periapse libration occurs in 69.6% of H and 49.8% of L. Only 1.9% and 3.5% of the corresponding full samples reach eccentricity below 0.1 before integration ends. The origin of the eccentricity remains open.
 
@@ -25,6 +25,10 @@ Below 90°, the position angle of the outer orbit increases. W predicts **37.25�
 
 For 2027 August 15 at 07:50 UTC, the two median predictions H and L differ by **8.22 mas**. This is a forecast. An independently calibrated position would test the two solutions.
 
+## What could new HARPS velocities establish?
+
+The [HARPS forecast](harps/README.md) tests whether four nights around the September 2027 periastron would help distinguish H and L. With a free instrument offset and the assumed noise, the expected timing uncertainty for H falls from 3.2 to 1.6 hours. The mutual inclination uncertainty stays near 16°. The velocities would refine the ephemeris but leave the Kozai–Lidov interpretation open. See the [proposed dates and predicted changes](harps/harps_2027.csv).
+
 ## Check the draft without downloading observations
 
 From `hd4113/student`, run the following with Python 3.9 or later. This check uses only the standard library. Leave assertions enabled.
@@ -32,9 +36,10 @@ From `hd4113/student`, run the following with Python 3.9 or later. This check us
 ```sh
 python3 analysis/tables.py
 python3 analysis/kl_tables.py
+python3 harps/verify.py
 ```
 
-The first check reads the [reduced positions](data/sphere.tsv), [posterior summaries](results/posteriors.tsv), [predictions](results/predictions.tsv), [comparison statistics](results/values.json) and [run metadata](results/runs.json). The second verifies the dynamics counts, plotted tracks, direct comparisons and the dynamics block of Table 2. Together they check both tables and the numerical macros in the manuscript. Add `--write` to regenerate those TeX files. The notebook uses Matplotlib and needs a local Python kernel.
+The first check reads the [reduced positions](data/sphere.tsv), [posterior summaries](results/posteriors.tsv), [predictions](results/predictions.tsv), [comparison statistics](results/values.json) and [run metadata](results/runs.json). The second verifies the dynamics counts, plotted tracks, direct comparisons and the dynamics block of Table 2. Together they check both tables and the numerical macros in the manuscript. Add `--write` to either table script to regenerate its TeX files. The third command checks the HARPS forecast against the orbital and dynamics results. The notebook uses Matplotlib and needs a local Python kernel.
 
 To compile the paper, use a TeX installation with pdfLaTeX, BibTeX and the standard AASTeX dependencies. The first command below downloads and verifies the AAS 7.0.2 bundle if missing. Later builds can use the cached files. With the class and style already installed, use the second command alone.
 

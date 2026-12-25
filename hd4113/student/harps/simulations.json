@@ -1,0 +1,416 @@
+{
+  "preferred4": {
+    "H": {
+      "draws": 4096,
+      "effective_weight_count": [
+        1081.621106350008,
+        4203.971415252233,
+        8412.630496411766,
+        10848.567673807103,
+        11516.257536595607
+      ],
+      "KL_probability": [
+        0.686075642347672,
+        0.6933132728249588,
+        0.6961100039618568,
+        0.7005453786080147,
+        0.7073352069437518
+      ],
+      "median_error_hr": 1.5752447279810498,
+      "model_H_prob": [
+        0.48664455226405157,
+        0.4925799070701029,
+        0.4993859896029615,
+        0.5073548695766998,
+        0.5147864681658247
+      ],
+      "T_hr": {
+        "prior_sd": 3.204858767585993,
+        "expected_posterior_rms": 1.5756500795965187,
+        "sd_of_posterior_mean": 2.7794111811624522,
+        "variance_gain": 0.7521211634597599,
+        "variance_check": 0.9938351382717239
+      },
+      "tilt_deg": {
+        "prior_sd": 16.21551906471158,
+        "expected_posterior_rms": 16.21721702626803,
+        "sd_of_posterior_mean": 0.10609865875228058,
+        "variance_gain": 4.2811266635529e-05,
+        "variance_check": 1.0002522464932553
+      },
+      "KL": {
+        "prior_sd": 0.45978704120917646,
+        "expected_posterior_rms": 0.4597312451866055,
+        "sd_of_posterior_mean": 0.005082901171332527,
+        "variance_gain": 0.00012221088178721793,
+        "variance_check": 0.9998795218449321
+      },
+      "e_b": {
+        "prior_sd": 0.001578524849941657,
+        "expected_posterior_rms": 0.0014799486843458049,
+        "sd_of_posterior_mean": 0.0005520551692171428,
+        "variance_gain": 0.12231004198350891,
+        "variance_check": 1.0013132651685799
+      },
+      "mass_C": {
+        "prior_sd": 1.0659007147313773,
+        "expected_posterior_rms": 1.0656774432018714,
+        "sd_of_posterior_mean": 0.026519989643307935,
+        "variance_gain": 0.0006190321333667999,
+        "variance_check": 1.0002001410633847
+      },
+      "period_C_yr": {
+        "prior_sd": 17.718906316765455,
+        "expected_posterior_rms": 17.716451444785193,
+        "sd_of_posterior_mean": 0.19533644313233703,
+        "variance_gain": 0.00012153258261631134,
+        "variance_check": 0.9998444610883787
+      }
+    },
+    "L": {
+      "draws": 4096,
+      "effective_weight_count": [
+        1255.035200432885,
+        4274.107838075788,
+        8345.940059961284,
+        10872.187716482575,
+        11596.954840091183
+      ],
+      "KL_probability": [
+        0.4849936693413572,
+        0.49367760668914035,
+        0.49850490410202253,
+        0.5035222529662056,
+        0.5110470461147522
+      ],
+      "median_error_hr": 1.5718511579414636,
+      "model_H_prob": [
+        0.48655830873920425,
+        0.4925403192265908,
+        0.49921521689206044,
+        0.5074075902582252,
+        0.5147502190248694
+      ],
+      "T_hr": {
+        "prior_sd": 3.177846483870617,
+        "expected_posterior_rms": 1.5725221236732219,
+        "sd_of_posterior_mean": 2.740658611478432,
+        "variance_gain": 0.7437792458297899,
+        "variance_check": 0.9886448030962989
+      },
+      "tilt_deg": {
+        "prior_sd": 18.940844947792954,
+        "expected_posterior_rms": 18.933368957441274,
+        "sd_of_posterior_mean": 0.35086271798124163,
+        "variance_gain": 0.00034314347804401997,
+        "variance_check": 0.9995538951654247
+      },
+      "KL": {
+        "prior_sd": 0.4999966769637838,
+        "expected_posterior_rms": 0.4999458051562517,
+        "sd_of_posterior_mean": 0.007166819735364315,
+        "variance_gain": 0.00020545595141802426,
+        "variance_check": 1.0000019777207905
+      },
+      "e_b": {
+        "prior_sd": 0.0015758531761030372,
+        "expected_posterior_rms": 0.0014787141106700243,
+        "sd_of_posterior_mean": 0.0005534428694246722,
+        "variance_gain": 0.12334288147457176,
+        "variance_check": 1.0038582318378992
+      },
+      "mass_C": {
+        "prior_sd": 1.1273317309687725,
+        "expected_posterior_rms": 1.1269156012972976,
+        "sd_of_posterior_mean": 0.033114216190487204,
+        "variance_gain": 0.0008628305171693745,
+        "variance_check": 1.0001247108359872
+      },
+      "period_C_yr": {
+        "prior_sd": 18.909314413726086,
+        "expected_posterior_rms": 18.90534548205869,
+        "sd_of_posterior_mean": 0.3904922272249654,
+        "variance_gain": 0.0004264550101650903,
+        "variance_check": 1.0000067131776278
+      }
+    },
+    "equal_weight_HL_accuracy": 0.5060480268801391,
+    "accuracy_mcse": 4.984392675240857e-05
+  },
+  "two_flanks": {
+    "H": {
+      "draws": 2048,
+      "effective_weight_count": [
+        1578.4189550986089,
+        6129.677135346659,
+        11083.189129347014,
+        13169.438851562352,
+        13388.177514067058
+      ],
+      "KL_probability": [
+        0.6901799679285443,
+        0.6945809989161853,
+        0.6958409380040218,
+        0.6984059993893017,
+        0.7042379225054959
+      ],
+      "median_error_hr": 1.808511760759078,
+      "model_H_prob": [
+        0.49539732144239235,
+        0.49587470581705384,
+        0.49919786948097283,
+        0.5046453060360491,
+        0.5055466874156144
+      ],
+      "T_hr": {
+        "prior_sd": 3.204858767585993,
+        "expected_posterior_rms": 1.8124882944047431,
+        "sd_of_posterior_mean": 2.6264939138570984,
+        "variance_gain": 0.6716376079211267,
+        "variance_check": 0.9914774994669477
+      },
+      "tilt_deg": {
+        "prior_sd": 16.21551906471158,
+        "expected_posterior_rms": 16.21657982903612,
+        "sd_of_posterior_mean": 0.07846472523341758,
+        "variance_gain": 2.3414624976933486e-05,
+        "variance_check": 1.0001542521289892
+      },
+      "KL": {
+        "prior_sd": 0.45978704120917646,
+        "expected_posterior_rms": 0.45979617648107735,
+        "sd_of_posterior_mean": 0.003201902585775137,
+        "variance_gain": 4.8495649046523296e-05,
+        "variance_check": 1.0000882330136702
+      },
+      "e_b": {
+        "prior_sd": 0.001578524849941657,
+        "expected_posterior_rms": 0.0015760979958243796,
+        "sd_of_posterior_mean": 8.558082209384754e-05,
+        "variance_gain": 0.002939341603531632,
+        "variance_check": 0.9998668672341409
+      },
+      "mass_C": {
+        "prior_sd": 1.0659007147313773,
+        "expected_posterior_rms": 1.0658673542917618,
+        "sd_of_posterior_mean": 0.007539877715012672,
+        "variance_gain": 5.0037441786964205e-05,
+        "variance_check": 0.9999874426482969
+      },
+      "period_C_yr": {
+        "prior_sd": 17.718906316765455,
+        "expected_posterior_rms": 17.717497030708206,
+        "sd_of_posterior_mean": 0.11917045026930645,
+        "variance_gain": 4.5233827409589525e-05,
+        "variance_check": 0.9998861687036642
+      }
+    },
+    "L": {
+      "draws": 2048,
+      "effective_weight_count": [
+        1779.3635311340665,
+        5645.781692522979,
+        10980.839175480696,
+        13226.06040463674,
+        13455.481156235765
+      ],
+      "KL_probability": [
+        0.4825304645600182,
+        0.49535465942901447,
+        0.4987356430953218,
+        0.5013916872348838,
+        0.5087665559099204
+      ],
+      "median_error_hr": 1.801479468789675,
+      "model_H_prob": [
+        0.4953949329107217,
+        0.49588828848204597,
+        0.49925882474426003,
+        0.5046379804053093,
+        0.5055420409680373
+      ],
+      "T_hr": {
+        "prior_sd": 3.177846483870617,
+        "expected_posterior_rms": 1.807270921155878,
+        "sd_of_posterior_mean": 2.6816185468131373,
+        "variance_gain": 0.7120789941402106,
+        "variance_check": 1.035509287747718
+      },
+      "tilt_deg": {
+        "prior_sd": 18.940844947792954,
+        "expected_posterior_rms": 18.9401182536463,
+        "sd_of_posterior_mean": 0.3002224638973285,
+        "variance_gain": 0.0002512393562230301,
+        "variance_check": 1.0001745078050914
+      },
+      "KL": {
+        "prior_sd": 0.4999966769637838,
+        "expected_posterior_rms": 0.4999566352762613,
+        "sd_of_posterior_mean": 0.006291657782027724,
+        "variance_gain": 0.00015834193528154803,
+        "variance_check": 0.9999981805341367
+      },
+      "e_b": {
+        "prior_sd": 0.0015758531761030372,
+        "expected_posterior_rms": 0.001573533654546671,
+        "sd_of_posterior_mean": 8.384033949342617e-05,
+        "variance_gain": 0.002830574264253059,
+        "variance_check": 0.9998889112686109
+      },
+      "mass_C": {
+        "prior_sd": 1.1273317309687725,
+        "expected_posterior_rms": 1.1269222376524415,
+        "sd_of_posterior_mean": 0.01536802581454205,
+        "variance_gain": 0.00018583722006323478,
+        "variance_check": 0.9994594867898133
+      },
+      "period_C_yr": {
+        "prior_sd": 18.909314413726086,
+        "expected_posterior_rms": 18.909728421598057,
+        "sd_of_posterior_mean": 0.3509627444745672,
+        "variance_gain": 0.0003444851211718685,
+        "variance_check": 1.0003882743771053
+      }
+    },
+    "equal_weight_HL_accuracy": 0.5032486774677551,
+    "accuracy_mcse": 3.539505994638168e-05
+  },
+  "five_plus_passage": {
+    "H": {
+      "draws": 4096,
+      "effective_weight_count": [
+        382.8781453017405,
+        1604.6514280044025,
+        3918.584224726159,
+        6601.212748193718,
+        8652.1660892773
+      ],
+      "KL_probability": [
+        0.6763546310585782,
+        0.6892326668264023,
+        0.696575617567477,
+        0.7036838873585878,
+        0.7172256443910852
+      ],
+      "median_error_hr": 1.6526567300487283,
+      "model_H_prob": [
+        0.3774118346984777,
+        0.44632307952254496,
+        0.510572600426297,
+        0.5726661729756499,
+        0.6259432225072388
+      ],
+      "T_hr": {
+        "prior_sd": 3.204858767585993,
+        "expected_posterior_rms": 1.6518163575524536,
+        "sd_of_posterior_mean": 2.751576234831116,
+        "variance_gain": 0.7371320734600487,
+        "variance_check": 1.002779573772892
+      },
+      "tilt_deg": {
+        "prior_sd": 16.21551906471158,
+        "expected_posterior_rms": 16.216082582717487,
+        "sd_of_posterior_mean": 0.39524280037346193,
+        "variance_gain": 0.0005941091280965132,
+        "variance_check": 1.0006636138778713
+      },
+      "KL": {
+        "prior_sd": 0.45978704120917646,
+        "expected_posterior_rms": 0.4596509888294747,
+        "sd_of_posterior_mean": 0.011356307208175945,
+        "variance_gain": 0.0006100435101045081,
+        "variance_check": 1.0000183250041277
+      },
+      "e_b": {
+        "prior_sd": 0.001578524849941657,
+        "expected_posterior_rms": 0.0012990595922840599,
+        "sd_of_posterior_mean": 0.0009007959997915011,
+        "variance_gain": 0.3256492269147689,
+        "variance_check": 1.0029090328928645
+      },
+      "mass_C": {
+        "prior_sd": 1.0659007147313773,
+        "expected_posterior_rms": 1.0347358874360846,
+        "sd_of_posterior_mean": 0.25471642307154574,
+        "variance_gain": 0.057105822086070505,
+        "variance_check": 0.9994846422967513
+      },
+      "period_C_yr": {
+        "prior_sd": 17.718906316765455,
+        "expected_posterior_rms": 17.6941525434934,
+        "sd_of_posterior_mean": 0.5371016435295723,
+        "variance_gain": 0.0009188384038982714,
+        "variance_check": 0.9981267380341475
+      }
+    },
+    "L": {
+      "draws": 4096,
+      "effective_weight_count": [
+        382.99078042618754,
+        1551.9636105674508,
+        3744.683706808993,
+        6549.318350413407,
+        8704.146641334888
+      ],
+      "KL_probability": [
+        0.4664388541232481,
+        0.48870721006977536,
+        0.498432183032657,
+        0.5077621011002081,
+        0.5224283975319344
+      ],
+      "median_error_hr": 1.6474121913129756,
+      "model_H_prob": [
+        0.35417782023222216,
+        0.42399791397785375,
+        0.49137797275166756,
+        0.5572512662666982,
+        0.6180564323235939
+      ],
+      "T_hr": {
+        "prior_sd": 3.177846483870617,
+        "expected_posterior_rms": 1.6485106888887135,
+        "sd_of_posterior_mean": 2.7421706952898295,
+        "variance_gain": 0.7446001921537769,
+        "variance_check": 1.0137026770819493
+      },
+      "tilt_deg": {
+        "prior_sd": 18.940844947792954,
+        "expected_posterior_rms": 18.93334875130043,
+        "sd_of_posterior_mean": 0.5145454849010462,
+        "variance_gain": 0.0007379872275664329,
+        "variance_check": 0.9999466061532125
+      },
+      "KL": {
+        "prior_sd": 0.4999966769637838,
+        "expected_posterior_rms": 0.499747614488524,
+        "sd_of_posterior_mean": 0.015701756034678462,
+        "variance_gain": 0.00098619367887593,
+        "variance_check": 0.9999901852884082
+      },
+      "e_b": {
+        "prior_sd": 0.0015758531761030372,
+        "expected_posterior_rms": 0.0012995453690086939,
+        "sd_of_posterior_mean": 0.0008834710914111326,
+        "variance_gain": 0.3143063706592041,
+        "variance_check": 0.994372881769696
+      },
+      "mass_C": {
+        "prior_sd": 1.1273317309687725,
+        "expected_posterior_rms": 1.10763350215556,
+        "sd_of_posterior_mean": 0.2104192574139683,
+        "variance_gain": 0.034839146318525936,
+        "variance_check": 1.000197821954675
+      },
+      "period_C_yr": {
+        "prior_sd": 18.909314413726086,
+        "expected_posterior_rms": 18.876083653422125,
+        "sd_of_posterior_mean": 0.9377331707992166,
+        "variance_gain": 0.002459274412864551,
+        "variance_check": 0.9989476123694482
+      }
+    },
+    "equal_weight_HL_accuracy": 0.5529684569572908,
+    "accuracy_mcse": 0.0004439259623695982
+  }
+}

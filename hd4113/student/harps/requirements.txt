@@ -1,0 +1,3 @@
+-r ../../calibration/dynamics/requirements.txt
+reportlab
+PyMuPDF

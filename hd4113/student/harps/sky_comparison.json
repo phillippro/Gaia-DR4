@@ -1,0 +1,10 @@
+{
+  "forecast_jd_tdb": 2461632.8271896173,
+  "sigma_axis_mas": 2.0,
+  "gap_mas": 8.223279299483005,
+  "prob_nearer_own_median": {
+    "H": 0.9735126501829712,
+    "L": 0.968036034707201
+  },
+  "equal_weight_accuracy": 0.9707743424450861
+}

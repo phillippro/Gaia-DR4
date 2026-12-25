@@ -1,0 +1,1 @@
+https://archive.eso.org/tap_obs/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+instrument%2Cobject%2Cprog_id%2Cdp_id%2Cexp_start%2Cra%2Cdec%2Cexposure%2Cdp_type%2Cdp_tech%2Crelease_date+FROM+dbo.raw+WHERE+ra+BETWEEN+10.78+AND+10.825+AND+dec+BETWEEN+-38.00+AND+-37.96+AND+instrument%3D%27HARPS%27+AND+dp_cat%3D%27SCIENCE%27
