@@ -1,0 +1,8 @@
+origin,date_jd,scale,rv_kms,sigma_kms,status
+Blake et al. 2010,2452921.04,HJD as published,15.19,0.45,published
+Blake et al. 2010,2452956.96,HJD as published,15.25,0.67,published
+Blake et al. 2010,2453272.08,HJD as published,15.4,0.29,published
+Blake et al. 2010,2453273.04,HJD as published,15.55,0.19,published
+Blake et al. 2010,2453328.86,HJD as published,15.65,0.24,published
+Blake et al. 2010,2453744.73,HJD as published,14.95,0.22,published
+UVES.2006-11-03T02:53:35.629.fits,2454042.6473811846,BJD_TDB,15.730650140654388,1.5,"provisional, working uncertainty"

@@ -1,0 +1,56 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-24T18:43:03 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-24T18:43:03	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/A%2bA/510/A99&-out.all&-out.max=100000	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+
+#RESOURCE=yCat_35100099
+#Name: J/A+A/510/A99
+#Title: Epsilon Indi Ba and Bb IR spectra (King+, 2010)
+#INFO	ivoid=ivo://cds.vizier/j/a+a/510/a99	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/a+a/510/a99	    IVOID of underlying data collection
+#INFO	creator=King R.R.	    First author or institution
+#INFO	cites=bibcode:2010A&A...510A..99K	    Article or Data origin sources
+#INFO	journal=A&A	    Journal name
+#INFO	original_date=2010	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/510/A99	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.35100099	    Dataset identifier that can be used for citation
+#INFO	publication_date=2017-06-19	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_A_A_510_A99_table:
+#Name: J/A+A/510/A99/table
+#Title: Flux ratio (Ba/Bb) of eps Indi Ba, Bb in the observed FORS2 and ISAAC filters and derived apparent magnitudes
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	Filt	(a5)	Filter name	[ucd=meta.id;instr.filter]
+#Column	FRatio	(F5.2)	? Flux ratio (Ba/Bb) in band "Filt"	[ucd=phot.flux;arith.ratio]
+#Column	e_FRatio	(F5.2)	? rms uncertainty on FRatio	[ucd=stat.error]
+#Column	lam.eff	(F6.3)	? Effective wavelength of filter "Filt"	[ucd=em.wl.effective;instr.filter]
+#Column	Dlam	(F6.3)	? Half-power width of filter "Filt"	[ucd=instr.bandwidth]
+#Column	Bamag	(F5.2)	? {elsilon} Indi Ba magnitude in filter "Filt"	[ucd=phot.mag;em.opt]
+#Column	e_Bamag	(F5.2)	? rms uncertainty on Bamag	[ucd=phot.mag;em.opt]
+#Column	l_Bbmag	(A2)	[>=] Limit flag on Bbmag	[ucd=phot.mag;em.opt]
+#Column	Bbmag	(F5.2)	? {elsilon} Indi Bb magnitude in filter "Filt"	[ucd=phot.mag;em.opt]
+#Column	e_Bbmag	(F5.2)	? rms uncertainty on Bamag	[ucd=phot.mag;em.opt]
+recno	Filt	FRatio	e_FRatio	lam.eff	Dlam	Bamag	e_Bamag	l_Bbmag	Bbmag	e_Bbmag
+ 	 	 	 	um	um	mag	mag	 	mag	mag
+--------	-----	-----	-----	------	------	-----	-----	--	-----	-----
+       1	V    	 9.82	 0.66	 0.554	 0.112	24.12	 0.03	>=	26.60	 0.05
+       2	R    	 4.81	 0.07	 0.655	 0.165	20.65	 0.01	  	22.35	 0.02
+       3	I    	 5.04	 0.05	 0.768	 0.138	17.15	 0.02	  	18.91	 0.02
+       4	z    	 3.85	 0.03	 0.910	 0.131	15.07	 0.02	  	16.53	 0.02
+       5	J    	 2.28	 0.02	 1.250	 0.290	12.20	 0.03	  	12.96	 0.03
+       6	H    	 5.27	 0.06	 1.650	 0.300	11.60	 0.02	  	13.40	 0.03
+       7	Ks   	 7.12	 0.02	 2.160	 0.270	11.42	 0.02	  	13.64	 0.02
+       8	L    	 4.50	 0.16	 3.780	 0.580	     	     	  	     	
+       9	M_NB_	 1.35	 0.15	 4.660	 0.100	     	     	  	     	
+      10	L'   	     	     	      	      	 9.71	 0.06	  	11.33	 0.06
+      11	M'   	     	     	      	      	10.67	 0.23	  	11.04	 0.23
+

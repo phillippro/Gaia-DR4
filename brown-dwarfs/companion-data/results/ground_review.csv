@@ -1,0 +1,57 @@
+frame,source_id,status,used,notes
+gmos_2004,4649547258951535232,measured,True,"saturated primary, context only"
+ao_20170320_50205,6212595980924278144,single / pair outside image or undetected,False,missing component or insufficient registration
+ao_20170320_50295,6212595980924278144,measured,True,retained
+ao_20170320_50372,6212595980924278144,single / pair outside image or undetected,False,missing component or insufficient registration
+ao_20170320_50450,6212595980924278144,measured,True,retained
+ao_20210318_50792,6212595980924278144,single / pair outside image or undetected,False,missing component or insufficient registration
+ao_20210318_50970,6212595980924278144,single / pair outside image or undetected,False,missing component or insufficient registration
+ao_20210318_51054,6212595980924278144,single / pair outside image or undetected,False,missing component or insufficient registration
+ao_20210318_51132,6212595980924278144,measured,True,"B near edge, elevated floor"
+ao_20210318_51152,6212595980924278144,measured,True,"B near edge, elevated floor"
+ao_20210318_51181,6212595980924278144,single / pair outside image or undetected,False,missing component or insufficient registration
+ao_20210318_51201,6212595980924278144,single / pair outside image or undetected,False,missing component or insufficient registration
+ao_20210318_51228,6212595980924278144,measured,True,"B near edge, elevated floor"
+ao_20210318_51248,6212595980924278144,measured,True,"B near edge, elevated floor"
+ao_20210402_42622,6212595980924278144,single / pair outside image or undetected,False,missing component or insufficient registration
+ao_20210402_42742,6212595980924278144,single / pair outside image or undetected,False,missing component or insufficient registration
+ao_20210402_42761,6212595980924278144,single / pair outside image or undetected,False,missing component or insufficient registration
+ao_20210402_42831,6212595980924278144,single / pair outside image or undetected,False,missing component or insufficient registration
+ao_20210402_42855,6212595980924278144,single / pair outside image or undetected,False,missing component or insufficient registration
+ao_20210402_42886,6212595980924278144,single / pair outside image or undetected,False,missing component or insufficient registration
+ao_20210402_42906,6212595980924278144,single / pair outside image or undetected,False,missing component or insufficient registration
+naco_20120713T101810,4649547258951535232,measured,False,low peak S/N in poor seeing
+naco_20120713T102119,4649547258951535232,component missing,False,missing component or insufficient registration
+naco_20120713T102336,4649547258951535232,measured,False,low peak S/N in poor seeing
+naco_20120713T102643,4649547258951535232,component missing,False,missing component or insufficient registration
+naco_20120713T102850,4649547258951535232,measured,True,"sparse reference grid, context only"
+naco_20120713T103121,4649547258951535232,unregistered,False,missing component or insufficient registration
+naco_20120713T103158,4649547258951535232,measured,True,"sparse reference grid, context only"
+sofi_20010714T232959,6212595980924278144,measured,False,centroid method disagreement
+sofi_20010714T233249,6212595980924278144,measured,False,centroid method disagreement
+sofi_20010714T233538,6212595980924278144,measured,False,centroid method disagreement
+sofi_20010714T233951,6212595980924278144,measured,True,retained
+sofi_20010714T234212,6212595980924278144,measured,True,retained
+sofi_20010714T234433,6212595980924278144,measured,True,retained
+sofi_20010714T234743,6212595980924278144,measured,True,retained
+sofi_20010714T235004,6212595980924278144,measured,True,retained
+sofi_20010714T235224,6212595980924278144,measured,True,retained
+sofi_20020803T002137,6212595980924278144,measured,True,retained
+sofi_20020803T002248,6212595980924278144,measured,True,retained
+sofi_20020803T002400,6212595980924278144,measured,True,retained
+sofi_20020803T002512,6212595980924278144,measured,True,retained
+sofi_20020803T002623,6212595980924278144,measured,True,retained
+sofi_20030210T080520,6212595980924278144,measured,True,retained
+sofi_20030210T080653,6212595980924278144,measured,True,retained
+sofi_20030210T080826,6212595980924278144,measured,True,retained
+sofi_20030210T081133,6212595980924278144,measured,True,retained
+sofi_20040302T070552,6212595980924278144,measured,True,retained
+sofi_20040302T070705,6212595980924278144,measured,True,retained
+sofi_20040302T070816,6212595980924278144,measured,True,retained
+sofi_20040302T070928,6212595980924278144,measured,True,retained
+sofi_20040302T071040,6212595980924278144,measured,True,retained
+sofi_20060211T082640,6212595980924278144,measured,True,retained
+sofi_20060211T082752,6212595980924278144,measured,True,retained
+sofi_20060211T082904,6212595980924278144,measured,True,retained
+sofi_20060211T083015,6212595980924278144,measured,True,retained
+sofi_20060211T083128,6212595980924278144,measured,True,retained

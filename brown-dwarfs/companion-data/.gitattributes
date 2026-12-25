@@ -1,0 +1,8 @@
+# Preserve byte checksums on all platforms.
+* text eol=lf
+*.png binary
+*.npz binary
+*.pdf binary
+# Archive exports contain significant fixed-width padding and empty fields.
+raw/* -text
+raw/*.tsv -whitespace

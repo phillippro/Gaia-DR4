@@ -1,0 +1,59 @@
+{
+  "reference_epoch_jd_tcb": 2457936.875,
+  "reference": {
+    "id": "2885863400349980288",
+    "transits": 84,
+    "accepted_ccds": 735,
+    "span_days": 1894.7917048623785,
+    "noise_mas": 0.038811744283836054,
+    "parallax_mas": 44.65310552818263,
+    "formal_parallax_error_mas": 0.007234886271958259
+  },
+  "target": {
+    "id": "2885863400350524160",
+    "transits": 16,
+    "accepted_ccds": 143,
+    "span_days": 1719.4720499650575,
+    "noise_mas": 2.5925060976461825,
+    "parallax_mas": 46.214847999136985,
+    "formal_parallax_error_mas": 1.3193731572241192
+  },
+  "separation_east_north_mas": [
+    -2582.8308107786515,
+    -1413.0719069612496
+  ],
+  "relative_pm_east_north_masyr": [
+    34.70190528318812,
+    -5.838385611903291
+  ],
+  "shared_parallax_mas": 44.65314689462772,
+  "formal_parallax_error_mas": 0.007234748350834567,
+  "matched_scans": {
+    "unique_pairs": 16,
+    "time_tolerance_s": 10,
+    "angle_tolerance_deg": 0.01,
+    "largest_gap_s": 3.5113814323267434,
+    "residual_correlation": -0.04959050167897984
+  },
+  "mass_ratio": 11.322702702702703,
+  "reference_acceleration_masyr2": 0.01769079054417424,
+  "shared_covariance": [
+    [
+      5.2341583699903494e-05,
+      1.6186870346291859e-06
+    ],
+    [
+      1.6186870346291859e-06,
+      3.604073472604348e-05
+    ]
+  ],
+  "residual_dimensions": {
+    "target": 10,
+    "joint": 11
+  },
+  "joint_residual_scale_mas": 2.647657933446772,
+  "barycentre_pm_east_north_masyr": [
+    -0.8412606756769734,
+    -56.61276567008687
+  ]
+}

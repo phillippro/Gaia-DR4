@@ -1,0 +1,32 @@
+{
+  "samples": 4095,
+  "grid_points": 38966,
+  "days": 7818.912154477555,
+  "blocks": 65,
+  "wild": {
+    "draws": 4095,
+    "threshold_99": 15.262002944946289,
+    "both_hosts_fap": 0.109375,
+    "Ba": {
+      "host_fap": 0.101806640625,
+      "both_hosts_fap": 0.109375
+    },
+    "Bb": {
+      "host_fap": 0.706298828125,
+      "both_hosts_fap": 0.9794921875
+    }
+  },
+  "gaussian": {
+    "draws": 4095,
+    "threshold_99": 35.50501251220703,
+    "both_hosts_fap": 0.99951171875,
+    "Ba": {
+      "host_fap": 0.99853515625,
+      "both_hosts_fap": 0.99951171875
+    },
+    "Bb": {
+      "host_fap": 1.0,
+      "both_hosts_fap": 1.0
+    }
+  }
+}

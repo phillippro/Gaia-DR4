@@ -1,0 +1,9 @@
+{
+  "../../epsilon-indi/indi_data.py": "96ad044ed91fb4bb4f2e57ce44c3dcac7c63686b4cc29441bb7abb20f09f3cd2",
+  "../../epsilon-indi/indi_model.py": "c22b5016cffb80a9f8f6005037bf258b9f45fc362133180ff9114b6651db4943",
+  "../../epsilon-indi/satellite.py": "d4549c61dc2a4d9b4e8c3f203a2899f06ec4748764b14abed5a93d502877dbbe",
+  "../../epsilon-indi/observed/ccd_6412596012147286784.csv": "0fb8a5b1e149ad6d2dbf6d60c192f48d343cf1186244885e0134b33341723c00",
+  "../../epsilon-indi/observed/ccd_6412596012148550528.csv": "d02b7309586b5ea513c79d93147a257fef58932c9ccb8f96d7bc462f70387edf",
+  "../../epsilon-indi/observed/epoch_6412596012147286784.csv": "03efbec7f20d5d7f75335adb84b9cc74ff52bbd7a67bc450e3899c57d9897c91",
+  "../../epsilon-indi/observed/epoch_6412596012148550528.csv": "4d0b71ffe6e486811c64043e5f560b7c6fd5a0a16e67f3215a56c563b2829236"
+}

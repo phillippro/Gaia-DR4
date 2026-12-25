@@ -1,0 +1,13 @@
+key,name,source_id,companion,companion_id,sep_arcsec,projected_au,unreliable,host_mj,mass_basis,note,source_url
+2m0219,2M0219-3925 B,4963614887043331072,2MASS J02192210-3925225,4963614887043956096,3.907823143,144.7125455,true,13.9,targets.csv,L4 gamma near planet/BD transition.,https://arxiv.org/abs/1505.01747
+delorme,Delorme 1 (AB)b,4914632365579874432,2MASS J01033563-5515561AB,4914632365579875200,1.805499797,71.62722338,true,13,literature,Young companion at the planet to brown dwarf boundary. Midpoint of the 12–14 Jupiter mass estimate. The DR4 position is flagged.,https://arxiv.org/abs/1303.4525
+futau,FU Tau B,149629479408410240,FU Tau A,149629483705467008,5.687152972,635.7764569,false,15.71,literature,Young M9.25. Scale from the original 0.015 solar mass estimate. The primary parallax differs somewhat.,https://arxiv.org/abs/0902.0425
+g196,G 196-3 B,824017070904063488,G 196-3,824017070904063104,16.06887825,348.8197938,false,25,targets.csv,Young lithium-bearing L dwarf. Discovery mass used for scale only.,https://arxiv.org/pdf/astro-ph/9811413#page=9
+gj1048,GJ 1048 B,5125415028162047488,HD 16270,5125414998097353600,11.83626457,252.5166594,false,50,fiducial,Also HD 16270 B. L1 near the hydrogen-burning boundary.,https://arxiv.org/abs/astro-ph/0012445
+g203,G 203-50 B,1341903196662424320,G 203-50,1341903196663707904,6.459102698,135.9823286,false,69.13,targets.csv,Blue L5. The model upper range touches the stellar boundary.,https://arxiv.org/pdf/0808.1575#page=8
+2m1559,2M1559+4403 B,1384769478538401280,2MASS J15594729+4403595,1384769474242031616,5.616214023,239.3867001,false,43,literature,Young lithium-bearing M7.5 with a model mass of 43 ± 9 Jupiter masses.,https://arxiv.org/pdf/1505.01494#page=30
+betacir,Beta Cir B,5877057330286155648,bet Cir,5877059048308526720,217.6229645,6370.008095,false,58.65,targets.csv,L1. Isochrone mass 0.056 +/- 0.007 solar.,https://arxiv.org/abs/1509.09226
+2m1510,2M1510 B,6212595980924278144,DENIS J151047.8-281817,6212595980928732032,6.764803751,247.2038597,false,41.79,targets.csv,The wide tertiary in the Triaud convention. UCDC mass used. Also called C.,https://arxiv.org/pdf/2001.07175#page=3
+g210,G 210-26 B,1857525389328342784,2MASS J20331580+2823443,1857525458053641344,10.01380898,232.100807,false,50,fiducial,,
+hd89744,HD 89744 B,804745827531820288,HD 89744,804739952015901056,63.07943442,2473.745919,false,50,fiducial,Early L companion near the stellar boundary. UCDC J1022+4114.,https://iopscience.iop.org/article/10.3847/1538-4357/ad1f6d
+hd221356,HD 221356 D,2633449095780158720,HD 221356,2633449134434620288,12.47465757,322.5858363,false,50,fiducial,L1. The UCDC mass interval straddles the stellar limit.,https://arxiv.org/pdf/2106.05049#page=4

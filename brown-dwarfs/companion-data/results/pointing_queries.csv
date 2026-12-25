@@ -1,0 +1,577 @@
+query,archive,n_targets,records,science,within30
+gem_000,Gemini,2,0,0,0
+gem_001,Gemini,2,8,8,8
+gem_002,Gemini,2,0,0,0
+gem_003,Gemini,1,0,0,0
+gem_004,Gemini,2,0,0,0
+gem_005,Gemini,1,4,4,4
+gem_006,Gemini,2,374,374,374
+gem_007_2000,Gemini,1,256,256,256
+gem_007_2010,Gemini,1,111,111,111
+gem_007_2015,Gemini,1,539,539,539
+gem_007_2019,Gemini,1,0,0,0
+gem_007_2023,Gemini,1,0,0,0
+gem_008_2000,Gemini,2,0,0,0
+gem_008_2010,Gemini,2,107,107,103
+gem_008_2015,Gemini,2,559,559,3
+gem_008_2019,Gemini,2,1144,1144,0
+gem_008_2023,Gemini,2,0,0,0
+gem_009,Gemini,1,220,220,203
+gem_010,Gemini,2,3,3,1
+gem_011,Gemini,2,65,65,56
+gem_012,Gemini,2,5,5,5
+gem_013,Gemini,2,0,0,0
+gem_014,Gemini,2,0,0,0
+gem_015,Gemini,2,0,0,0
+gem_016,Gemini,1,45,45,45
+gem_017,Gemini,1,0,0,0
+gem_018,Gemini,2,0,0,0
+gem_019,Gemini,2,0,0,0
+gem_020,Gemini,1,0,0,0
+gem_021,Gemini,2,0,0,0
+gem_022,Gemini,1,6,6,6
+gem_023,Gemini,2,0,0,0
+gem_024,Gemini,2,0,0,0
+gem_025,Gemini,1,0,0,0
+gem_026,Gemini,2,0,0,0
+gem_027,Gemini,2,0,0,0
+gem_028,Gemini,2,0,0,0
+gem_029,Gemini,2,0,0,0
+gem_030,Gemini,2,20,20,6
+gem_031,Gemini,2,0,0,0
+gem_032,Gemini,2,0,0,0
+gem_033,Gemini,2,0,0,0
+gem_034,Gemini,2,0,0,0
+gem_035,Gemini,2,0,0,0
+gem_036,Gemini,2,0,0,0
+gem_037,Gemini,2,0,0,0
+gem_038,Gemini,2,0,0,0
+gem_039,Gemini,2,0,0,0
+gem_040,Gemini,2,0,0,0
+gem_041,Gemini,2,0,0,0
+gem_042,Gemini,2,0,0,0
+gem_043,Gemini,2,0,0,0
+gem_044,Gemini,2,0,0,0
+gem_045,Gemini,2,10,10,10
+gem_046,Gemini,2,0,0,0
+gem_047,Gemini,2,0,0,0
+gem_048,Gemini,2,0,0,0
+gem_049,Gemini,2,5,5,5
+gem_050,Gemini,2,0,0,0
+gem_051,Gemini,2,0,0,0
+gem_052,Gemini,2,0,0,0
+gem_053,Gemini,2,0,0,0
+gem_054,Gemini,2,0,0,0
+gem_055,Gemini,2,0,0,0
+gem_056,Gemini,2,0,0,0
+gem_057,Gemini,2,0,0,0
+gem_058,Gemini,2,20,20,20
+gem_059,Gemini,2,45,45,45
+gem_060,Gemini,1,14,14,14
+gem_061,Gemini,1,132,132,132
+gem_062,Gemini,2,0,0,0
+gem_063,Gemini,2,0,0,0
+gem_064,Gemini,1,42,42,22
+gem_065,Gemini,2,40,40,40
+gem_066,Gemini,1,318,318,318
+gem_067,Gemini,1,0,0,0
+gem_068,Gemini,1,0,0,0
+gem_069,Gemini,1,0,0,0
+gem_070,Gemini,1,19,19,19
+gem_071,Gemini,1,0,0,0
+gem_072,Gemini,1,8,8,8
+gem_073,Gemini,1,0,0,0
+gem_074,Gemini,1,21,21,21
+gem_075,Gemini,1,35,35,35
+gem_076,Gemini,1,0,0,0
+gem_077,Gemini,1,0,0,0
+gem_078,Gemini,1,8,8,8
+gem_079,Gemini,1,0,0,0
+gem_080,Gemini,1,12,12,12
+gem_081,Gemini,2,8,8,8
+gem_082,Gemini,1,12,12,12
+gem_083,Gemini,1,16,16,16
+gem_084,Gemini,1,26,26,26
+gem_085,Gemini,1,6,6,6
+gem_086,Gemini,1,16,16,16
+gem_087,Gemini,1,0,0,0
+gem_088,Gemini,2,8,8,8
+gem_089,Gemini,1,16,16,16
+gem_090,Gemini,2,0,0,0
+gem_091,Gemini,1,9,9,9
+gem_092,Gemini,1,8,8,8
+gem_093,Gemini,2,0,0,0
+gem_094,Gemini,1,18,18,18
+gem_095,Gemini,1,0,0,0
+gem_096,Gemini,1,16,16,16
+gem_097,Gemini,1,14,14,6
+gem_098,Gemini,2,36,36,36
+gem_099,Gemini,2,0,0,0
+gem_100,Gemini,1,0,0,0
+gem_101,Gemini,1,8,8,8
+gem_102,Gemini,1,0,0,0
+gem_103,Gemini,1,0,0,0
+gem_104,Gemini,1,4,4,4
+gem_105,Gemini,1,0,0,0
+gem_106,Gemini,1,40,40,40
+gem_107,Gemini,2,0,0,0
+gem_108,Gemini,1,8,8,8
+gem_109,Gemini,1,61,61,61
+gem_110,Gemini,2,0,0,0
+gem_111,Gemini,1,0,0,0
+gem_112,Gemini,2,0,0,0
+gem_113,Gemini,2,0,0,0
+gem_114,Gemini,1,0,0,0
+gem_115,Gemini,2,0,0,0
+gem_116,Gemini,2,16,16,16
+gem_117,Gemini,1,0,0,0
+gem_118,Gemini,2,150,150,150
+gem_119,Gemini,1,8,8,8
+gem_120,Gemini,1,0,0,0
+gem_121,Gemini,1,0,0,0
+gem_122,Gemini,1,16,16,16
+gem_123,Gemini,1,0,0,0
+gem_124,Gemini,1,0,0,0
+gem_125,Gemini,1,6,6,6
+gem_126,Gemini,1,0,0,0
+gem_127,Gemini,1,61,61,61
+gem_128,Gemini,1,4,4,4
+gem_129,Gemini,1,22,22,22
+gem_130,Gemini,1,0,0,0
+gem_131,Gemini,1,0,0,0
+gem_132,Gemini,1,0,0,0
+gem_133,Gemini,1,0,0,0
+gem_134,Gemini,1,14,14,14
+gem_135,Gemini,1,132,132,132
+gem_136,Gemini,1,0,0,0
+gem_137,Gemini,1,42,42,22
+gem_138,Gemini,1,216,216,216
+gem_139,Gemini,1,0,0,0
+gem_140,Gemini,1,0,0,0
+gem_141,Gemini,1,16,16,16
+gem_142,Gemini,1,9,9,9
+gem_143,Gemini,1,0,0,0
+gem_144,Gemini,1,12,12,12
+gem_145,Gemini,1,18,18,18
+gem_146,Gemini,1,0,0,0
+gem_147,Gemini,1,4,4,4
+gem_148,Gemini,1,0,0,0
+gem_149,Gemini,1,0,0,0
+gem_150,Gemini,1,12,12,12
+gem_151,Gemini,1,6,6,6
+gem_152,Gemini,1,35,35,35
+gem_153,Gemini,1,19,19,19
+gem_154,Gemini,1,0,0,0
+gem_155,Gemini,1,16,16,16
+gem_156,Gemini,1,0,0,0
+gem_157,Gemini,1,26,26,26
+gem_158,Gemini,1,21,21,21
+gem_159,Gemini,1,0,0,0
+gem_160,Gemini,1,8,8,8
+gem_161,Gemini,1,0,0,0
+gem_162,Gemini,1,16,16,16
+gem_163,Gemini,1,14,14,6
+gem_164,Gemini,1,40,40,40
+gem_165,Gemini,1,0,0,0
+gem_166,Gemini,1,156,156,156
+es_000_science,ESO raw,2,2,2,2
+es_001_science,ESO raw,2,112,111,105
+es_002_science,ESO raw,2,0,0,0
+es_003_science,ESO raw,2,2,2,2
+es_004_science,ESO raw,1,23,17,17
+es_005_science,ESO raw,2,902,844,843
+es_006_science,ESO raw,1,2698,2435,2391
+es_007_science,ESO raw,2,14838,14360,11563
+es_008_science,ESO raw,1,14078,13722,13118
+es_009_science,ESO raw,2,5649,5611,5163
+es_010_science,ESO raw,2,118,116,116
+es_011_science,ESO raw,2,62,56,12
+es_012_science,ESO raw,2,1258,1258,1246
+es_013_science,ESO raw,2,0,0,0
+es_014_science,ESO raw,2,18,18,17
+es_015_science,ESO raw,1,299,298,102
+es_016_science,ESO raw,2,0,0,0
+es_017_science,ESO raw,1,44,43,39
+es_018_science,ESO raw,2,0,0,0
+es_019_science,ESO raw,1,0,0,0
+es_020_science,ESO raw,2,25,16,12
+es_021_science,ESO raw,2,0,0,0
+es_022_science,ESO raw,1,9,8,8
+es_023_science,ESO raw,2,167,166,129
+es_024_science,ESO raw,2,0,0,0
+es_025_science,ESO raw,2,0,0,0
+es_026_science,ESO raw,2,0,0,0
+es_027_science,ESO raw,2,0,0,0
+es_028_science,ESO raw,2,0,0,0
+es_029_science,ESO raw,2,0,0,0
+es_030_science,ESO raw,2,4,4,3
+es_031_science,ESO raw,2,0,0,0
+es_032_science,ESO raw,2,0,0,0
+es_033_science,ESO raw,2,15,15,11
+es_034_science,ESO raw,2,5,5,0
+es_035_science,ESO raw,2,0,0,0
+es_036_science,ESO raw,2,0,0,0
+es_037_science,ESO raw,2,8,8,4
+es_038_science,ESO raw,2,5,5,3
+es_039_science,ESO raw,2,0,0,0
+es_040_science,ESO raw,2,0,0,0
+es_041_science,ESO raw,2,0,0,0
+es_042_science,ESO raw,2,0,0,0
+es_043_science,ESO raw,2,0,0,0
+es_044_science,ESO raw,2,0,0,0
+es_045_science,ESO raw,2,0,0,0
+es_046_science,ESO raw,2,0,0,0
+es_047_science,ESO raw,2,0,0,0
+es_048_science,ESO raw,2,0,0,0
+es_049_science,ESO raw,2,0,0,0
+es_050_science,ESO raw,2,956,938,938
+es_051_science,ESO raw,2,157,154,154
+es_052_science,ESO raw,1,99,90,79
+es_053_science,ESO raw,2,0,0,0
+es_054_science,ESO raw,2,0,0,0
+es_055_science,ESO raw,1,1418,1417,1311
+es_056_science,ESO raw,2,218,216,212
+es_057_science,ESO raw,1,16,16,16
+es_058_science,ESO raw,1,21,15,15
+es_059_science,ESO raw,1,293,287,287
+es_060_science,ESO raw,1,0,0,0
+es_061_science,ESO raw,1,0,0,0
+es_062_science,ESO raw,1,0,0,0
+es_063_science,ESO raw,1,0,0,0
+es_064_science,ESO raw,1,0,0,0
+es_065_science,ESO raw,1,1,1,1
+es_066_science,ESO raw,1,59,35,35
+es_067_science,ESO raw,1,0,0,0
+es_068_science,ESO raw,1,1,1,1
+es_069_science,ESO raw,2,70,70,70
+es_070_science,ESO raw,1,21,21,18
+es_071_science,ESO raw,1,0,0,0
+es_072_science,ESO raw,1,0,0,0
+es_073_science,ESO raw,1,420,420,373
+es_074_science,ESO raw,1,157,157,154
+es_075_science,ESO raw,2,0,0,0
+es_076_science,ESO raw,1,13,12,12
+es_077_science,ESO raw,2,0,0,0
+es_078_science,ESO raw,1,30,30,30
+es_079_science,ESO raw,1,0,0,0
+es_080_science,ESO raw,2,6,0,0
+es_081_science,ESO raw,1,14,14,14
+es_082_science,ESO raw,1,26,25,21
+es_083_science,ESO raw,1,0,0,0
+es_084_science,ESO raw,2,0,0,0
+es_085_science,ESO raw,1,5,5,3
+es_086_science,ESO raw,1,72,72,68
+es_087_science,ESO raw,1,0,0,0
+es_088_science,ESO raw,1,0,0,0
+es_089_science,ESO raw,1,0,0,0
+es_090_science,ESO raw,1,0,0,0
+es_091_science,ESO raw,2,114,111,76
+es_092_science,ESO raw,1,10,10,10
+es_093_science,ESO raw,1,340,340,314
+es_094_science,ESO raw,2,0,0,0
+es_095_science,ESO raw,1,61,61,55
+es_096_science,ESO raw,2,0,0,0
+es_097_science,ESO raw,2,4,4,4
+es_098_science,ESO raw,2,938,934,916
+es_099_science,ESO raw,1,28,28,28
+es_100_science,ESO raw,2,35,35,33
+es_101_science,ESO raw,1,0,0,0
+es_102_science,ESO raw,1,3,0,0
+es_103_science,ESO raw,1,15,15,15
+es_104_science,ESO raw,1,44,43,39
+es_105_science,ESO raw,1,21,15,15
+es_106_science,ESO raw,1,0,0,0
+es_107_science,ESO raw,1,0,0,0
+es_108_science,ESO raw,1,340,340,314
+es_109_science,ESO raw,1,23,17,17
+es_110_science,ESO raw,1,28,28,24
+es_111_science,ESO raw,1,0,0,0
+es_112_science,ESO raw,1,154,154,154
+es_113_science,ESO raw,1,88,79,79
+es_114_science,ESO raw,1,1418,1417,1311
+es_115_science,ESO raw,1,0,0,0
+es_116_science,ESO raw,1,0,0,0
+es_117_science,ESO raw,1,13,12,12
+es_118_science,ESO raw,1,30,30,30
+es_119_science,ESO raw,1,0,0,0
+es_120_science,ESO raw,1,1,1,1
+es_121_science,ESO raw,1,14,14,14
+es_122_science,ESO raw,1,0,0,0
+es_123_science,ESO raw,1,0,0,0
+es_124_science,ESO raw,1,293,287,287
+es_125_science,ESO raw,1,32,32,0
+es_126_science,ESO raw,1,0,0,0
+es_127_science,ESO raw,1,63,35,35
+es_128_science,ESO raw,1,0,0,0
+es_129_science,ESO raw,1,28,28,28
+es_130_science,ESO raw,1,422,422,373
+es_131_science,ESO raw,1,0,0,0
+es_132_science,ESO raw,1,0,0,0
+es_133_science,ESO raw,1,1,1,1
+es_134_science,ESO raw,1,76,76,68
+es_135_science,ESO raw,1,28,28,28
+es_136_science,ESO raw,1,26,25,21
+es_137_science,ESO raw,1,0,0,0
+es_138_science,ESO raw,1,0,0,0
+es_139_science,ESO raw,1,0,0,0
+es_140_science,ESO raw,1,818,740,718
+es_000_reduced,ESO reduced,2,2,2,2
+es_001_reduced,ESO reduced,2,70,70,70
+es_002_reduced,ESO reduced,2,0,0,0
+es_003_reduced,ESO reduced,2,0,0,0
+es_004_reduced,ESO reduced,1,8,8,8
+es_005_reduced,ESO reduced,2,50,50,50
+es_006_reduced,ESO reduced,1,184,184,162
+es_007_reduced,ESO reduced,2,651,651,113
+es_008_reduced,ESO reduced,1,7387,7387,6982
+es_009_reduced,ESO reduced,2,2,2,2
+es_010_reduced,ESO reduced,2,7,7,7
+es_011_reduced,ESO reduced,2,0,0,0
+es_012_reduced,ESO reduced,2,5,5,5
+es_013_reduced,ESO reduced,2,0,0,0
+es_014_reduced,ESO reduced,2,3,3,3
+es_015_reduced,ESO reduced,1,0,0,0
+es_016_reduced,ESO reduced,2,0,0,0
+es_017_reduced,ESO reduced,1,3,3,3
+es_018_reduced,ESO reduced,2,0,0,0
+es_019_reduced,ESO reduced,1,0,0,0
+es_020_reduced,ESO reduced,2,1,1,1
+es_021_reduced,ESO reduced,2,0,0,0
+es_022_reduced,ESO reduced,1,0,0,0
+es_023_reduced,ESO reduced,2,7,7,7
+es_024_reduced,ESO reduced,2,0,0,0
+es_025_reduced,ESO reduced,2,0,0,0
+es_026_reduced,ESO reduced,2,0,0,0
+es_027_reduced,ESO reduced,2,0,0,0
+es_028_reduced,ESO reduced,2,0,0,0
+es_029_reduced,ESO reduced,2,0,0,0
+es_030_reduced,ESO reduced,2,0,0,0
+es_031_reduced,ESO reduced,2,0,0,0
+es_032_reduced,ESO reduced,2,0,0,0
+es_033_reduced,ESO reduced,2,0,0,0
+es_034_reduced,ESO reduced,2,51,51,9
+es_035_reduced,ESO reduced,2,0,0,0
+es_036_reduced,ESO reduced,2,0,0,0
+es_037_reduced,ESO reduced,2,0,0,0
+es_038_reduced,ESO reduced,2,3,3,3
+es_039_reduced,ESO reduced,2,0,0,0
+es_040_reduced,ESO reduced,2,0,0,0
+es_041_reduced,ESO reduced,2,0,0,0
+es_042_reduced,ESO reduced,2,0,0,0
+es_043_reduced,ESO reduced,2,0,0,0
+es_044_reduced,ESO reduced,2,0,0,0
+es_045_reduced,ESO reduced,2,0,0,0
+es_046_reduced,ESO reduced,2,0,0,0
+es_047_reduced,ESO reduced,2,0,0,0
+es_048_reduced,ESO reduced,2,0,0,0
+es_049_reduced,ESO reduced,2,0,0,0
+es_050_reduced,ESO reduced,2,72,72,72
+es_051_reduced,ESO reduced,2,55,55,55
+es_052_reduced,ESO reduced,1,7,7,7
+es_053_reduced,ESO reduced,2,0,0,0
+es_054_reduced,ESO reduced,2,0,0,0
+es_055_reduced,ESO reduced,1,42,42,39
+es_056_reduced,ESO reduced,2,61,61,58
+es_057_reduced,ESO reduced,1,0,0,0
+es_058_reduced,ESO reduced,1,82,82,81
+es_059_reduced,ESO reduced,1,84,84,78
+es_060_reduced,ESO reduced,1,0,0,0
+es_061_reduced,ESO reduced,1,0,0,0
+es_062_reduced,ESO reduced,1,0,0,0
+es_063_reduced,ESO reduced,1,0,0,0
+es_064_reduced,ESO reduced,1,0,0,0
+es_065_reduced,ESO reduced,1,1,1,1
+es_066_reduced,ESO reduced,1,53,53,51
+es_067_reduced,ESO reduced,1,0,0,0
+es_068_reduced,ESO reduced,1,1,1,1
+es_069_reduced,ESO reduced,2,2,2,2
+es_070_reduced,ESO reduced,1,0,0,0
+es_071_reduced,ESO reduced,1,0,0,0
+es_072_reduced,ESO reduced,1,0,0,0
+es_073_reduced,ESO reduced,1,3,3,3
+es_074_reduced,ESO reduced,1,141,141,141
+es_075_reduced,ESO reduced,2,0,0,0
+es_076_reduced,ESO reduced,1,3,3,3
+es_077_reduced,ESO reduced,2,0,0,0
+es_078_reduced,ESO reduced,1,3,3,3
+es_079_reduced,ESO reduced,1,0,0,0
+es_080_reduced,ESO reduced,2,0,0,0
+es_081_reduced,ESO reduced,1,2,2,2
+es_082_reduced,ESO reduced,1,0,0,0
+es_083_reduced,ESO reduced,1,0,0,0
+es_084_reduced,ESO reduced,2,0,0,0
+es_085_reduced,ESO reduced,1,0,0,0
+es_086_reduced,ESO reduced,1,27,27,27
+es_087_reduced,ESO reduced,1,0,0,0
+es_088_reduced,ESO reduced,1,0,0,0
+es_089_reduced,ESO reduced,1,0,0,0
+es_090_reduced,ESO reduced,1,0,0,0
+es_091_reduced,ESO reduced,2,10,10,10
+es_092_reduced,ESO reduced,1,0,0,0
+es_093_reduced,ESO reduced,1,3,3,3
+es_094_reduced,ESO reduced,2,0,0,0
+es_095_reduced,ESO reduced,1,19,19,19
+es_096_reduced,ESO reduced,2,0,0,0
+es_097_reduced,ESO reduced,2,0,0,0
+es_098_reduced,ESO reduced,2,16,16,10
+es_099_reduced,ESO reduced,1,28,28,28
+es_100_reduced,ESO reduced,2,5,5,5
+es_101_reduced,ESO reduced,1,0,0,0
+es_102_reduced,ESO reduced,1,0,0,0
+es_103_reduced,ESO reduced,1,0,0,0
+es_104_reduced,ESO reduced,1,3,3,3
+es_105_reduced,ESO reduced,1,82,82,81
+es_106_reduced,ESO reduced,1,0,0,0
+es_107_reduced,ESO reduced,1,0,0,0
+es_108_reduced,ESO reduced,1,3,3,3
+es_109_reduced,ESO reduced,1,8,8,8
+es_110_reduced,ESO reduced,1,2,2,0
+es_111_reduced,ESO reduced,1,0,0,0
+es_112_reduced,ESO reduced,1,141,141,141
+es_113_reduced,ESO reduced,1,7,7,7
+es_114_reduced,ESO reduced,1,42,42,39
+es_115_reduced,ESO reduced,1,0,0,0
+es_116_reduced,ESO reduced,1,0,0,0
+es_117_reduced,ESO reduced,1,3,3,3
+es_118_reduced,ESO reduced,1,3,3,3
+es_119_reduced,ESO reduced,1,0,0,0
+es_120_reduced,ESO reduced,1,1,1,1
+es_121_reduced,ESO reduced,1,2,2,2
+es_122_reduced,ESO reduced,1,0,0,0
+es_123_reduced,ESO reduced,1,0,0,0
+es_124_reduced,ESO reduced,1,84,84,78
+es_125_reduced,ESO reduced,1,0,0,0
+es_126_reduced,ESO reduced,1,0,0,0
+es_127_reduced,ESO reduced,1,53,53,51
+es_128_reduced,ESO reduced,1,0,0,0
+es_129_reduced,ESO reduced,1,11,11,11
+es_130_reduced,ESO reduced,1,3,3,3
+es_131_reduced,ESO reduced,1,0,0,0
+es_132_reduced,ESO reduced,1,0,0,0
+es_133_reduced,ESO reduced,1,1,1,1
+es_134_reduced,ESO reduced,1,31,31,27
+es_135_reduced,ESO reduced,1,28,28,28
+es_136_reduced,ESO reduced,1,0,0,0
+es_137_reduced,ESO reduced,1,0,0,0
+es_138_reduced,ESO reduced,1,0,0,0
+es_139_reduced,ESO reduced,1,0,0,0
+es_140_reduced,ESO reduced,1,75,75,53
+k_deimos_00,KOA,39,7,0,0
+k_deimos_01,KOA,44,0,0,0
+k_deimos_02,KOA,30,0,0,0
+k_deimos_03,KOA,28,0,0,0
+k_deimos_04,KOA,26,8,8,8
+k_deimos_05,KOA,22,8,8,8
+k_deimos_06,KOA,12,0,0,0
+k_esi_00,KOA,39,5,0,0
+k_esi_01,KOA,44,1,0,0
+k_esi_02,KOA,30,15,10,9
+k_esi_03,KOA,28,0,0,0
+k_esi_04,KOA,26,0,0,0
+k_esi_05,KOA,22,1,1,0
+k_esi_06,KOA,12,0,0,0
+k_hires_00,KOA,39,0,0,0
+k_hires_01,KOA,44,0,0,0
+k_hires_02,KOA,30,109,104,103
+k_hires_03,KOA,28,97,90,90
+k_hires_04,KOA,26,81,78,78
+k_hires_05,KOA,22,218,205,205
+k_hires_06,KOA,12,21,21,21
+k_kcwi_00,KOA,39,0,0,0
+k_kcwi_01,KOA,44,0,0,0
+k_kcwi_02,KOA,30,0,0,0
+k_kcwi_03,KOA,28,0,0,0
+k_kcwi_04,KOA,26,0,0,0
+k_kcwi_05,KOA,22,0,0,0
+k_kcwi_06,KOA,12,0,0,0
+k_kpf_00,KOA,39,0,0,0
+k_kpf_01,KOA,44,0,0,0
+k_kpf_02,KOA,30,65,0,0
+k_kpf_03,KOA,28,43,28,28
+k_kpf_04,KOA,26,0,0,0
+k_kpf_05,KOA,22,38,28,28
+k_kpf_06,KOA,12,0,0,0
+k_lris_00,KOA,39,0,0,0
+k_lris_01,KOA,44,0,0,0
+k_lris_02,KOA,30,108,80,80
+k_lris_03,KOA,28,4,0,0
+k_lris_04,KOA,26,7,0,0
+k_lris_05,KOA,22,20,0,0
+k_lris_06,KOA,12,8,3,3
+k_mosfire_00,KOA,39,0,0,0
+k_mosfire_01,KOA,44,0,0,0
+k_mosfire_02,KOA,30,0,0,0
+k_mosfire_03,KOA,28,0,0,0
+k_mosfire_04,KOA,26,0,0,0
+k_mosfire_05,KOA,22,0,0,0
+k_mosfire_06,KOA,12,0,0,0
+k_nirc2_00,KOA,39,4599,4529,4526
+k_nirc2_01,KOA,44,43,42,42
+k_nirc2_02,KOA,30,1072,1072,1040
+k_nirc2_03,KOA,28,98,98,98
+k_nirc2_04,KOA,26,401,398,398
+k_nirc2_05,KOA,22,668,668,653
+k_nirc2_06,KOA,12,235,232,216
+k_nirc_00,KOA,39,0,0,0
+k_nirc_01,KOA,44,0,0,0
+k_nirc_02,KOA,30,125,0,0
+k_nirc_03,KOA,28,43,0,0
+k_nirc_04,KOA,26,43,0,0
+k_nirc_05,KOA,22,49,0,0
+k_nirc_06,KOA,12,14,0,0
+k_nires_00,KOA,39,0,0,0
+k_nires_01,KOA,44,22,22,22
+k_nires_02,KOA,30,20,20,20
+k_nires_03,KOA,28,0,0,0
+k_nires_04,KOA,26,0,0,0
+k_nires_05,KOA,22,0,0,0
+k_nires_06,KOA,12,20,20,20
+k_nirspec_00,KOA,39,1805,1488,1488
+k_nirspec_01,KOA,44,742,742,734
+k_nirspec_02,KOA,30,8304,6645,6643
+k_nirspec_03,KOA,28,4048,3211,3211
+k_nirspec_04,KOA,26,23,19,19
+k_nirspec_05,KOA,22,3360,1721,1719
+k_nirspec_06,KOA,12,5157,4310,4310
+k_osiris_00,KOA,39,70,70,70
+k_osiris_01,KOA,44,0,0,0
+k_osiris_02,KOA,30,13,13,13
+k_osiris_03,KOA,28,21,0,0
+k_osiris_04,KOA,26,53,53,53
+k_osiris_05,KOA,22,29,13,13
+k_osiris_06,KOA,12,0,0,0
+hr_00,CFHT,14,564,546,546
+hr_01,CFHT,14,8,8,8
+hr_02,CFHT,15,0,0,0
+hr_03,CFHT,16,0,0,0
+hr_04,CFHT,16,0,0,0
+hr_05,CFHT,16,0,0,0
+hr_06,CFHT,12,2,2,2
+hr_07,CFHT,8,20,20,20
+hr_08,CFHT,9,14,14,14
+hr_09,CFHT,10,2,2,2
+hr_10,CFHT,11,2,2,2
+hr_11,CFHT,9,9,9,9
+hr_12,CFHT,11,188,188,188
+hr_13,CFHT,8,0,0,0
+hr_14,CFHT,8,28,28,28
+hr_15,CFHT,8,20,20,20
+hr_16,CFHT,8,10,10,10
+hr_17,CFHT,8,191,191,191
+mast_00,MAST,16,6697,6693,6237
+mast_01,MAST,18,1115,1115,894
+mast_02,MAST,17,60,60,56
+mast_03,MAST,20,0,0,0
+mast_04,MAST,20,23,23,0
+mast_05,MAST,20,588,588,573
+mast_06,MAST,13,327,327,303
+mast_07,MAST,10,31,31,31
+mast_08,MAST,12,31,31,31
+mast_09,MAST,14,28,28,28
+mast_10,MAST,11,0,0,0
+mast_11,MAST,16,103,103,103
+mast_12,MAST,10,5,5,5
+mast_13,MAST,10,307,307,283
+mast_14,MAST,10,23,23,23
+mast_15,MAST,10,51,51,51
+mast_16,MAST,7,21,21,21

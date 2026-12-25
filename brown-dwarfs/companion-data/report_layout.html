@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@@TITLE@@</title>
+<style>
+:root{--ink:#142e47;--teal:#016d66;--rule:#cedcde;--wash:#ecf4f3;--muted:#526a78;--cream:#fff8e9;--orange:#9d411a}
+*{box-sizing:border-box}
+html{scroll-padding-top:4.6rem;color:var(--ink);font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#fcfcfa}
+body{margin:0}
+header{background:var(--ink);color:white;padding:3.2rem 0 2.7rem}
+header div,main,.topbar>div,footer>div{max-width:1190px;margin:auto;padding:0 40px}
+h1,h2{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.035em;line-height:1.13;font-weight:500}
+h1{font-size:clamp(2.15rem,5vw,3.5rem);max-width:880px;margin:.85rem 0 0}
+header small{color:#95e7dc;text-transform:uppercase;letter-spacing:.13em;font-size:.76rem;font-weight:600}
+h2{font-size:clamp(1.8rem,3vw,2.25rem);margin:2.4rem 0 1rem;padding-top:2rem;border-top:1px solid var(--rule)}
+h3{font-size:1.17rem;margin:1.65rem 0 .5rem;line-height:1.35}
+a{color:var(--teal);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--orange)}
+:focus-visible{outline:3px solid #da8836;outline-offset:2px}
+.topbar{background:#fff;position:sticky;top:0;z-index:6;border-bottom:1px solid var(--rule)}
+.topbar>div{display:flex;align-items:center;column-gap:1.6rem;height:3.45rem;overflow:auto;white-space:nowrap}
+.topbar a{font-size:.9rem;font-weight:650;text-decoration:none}
+.topbar .name{color:var(--ink);margin-right:auto}
+main{padding-top:2rem;padding-bottom:3rem}
+article,.reading{max-width:950px;margin:auto}
+article>p,article>ul,.reading>p{max-width:81ch}
+article>p:first-child{font:1.23rem/1.6 Georgia,serif;max-width:none;padding-left:1.2rem;border-left:4px solid var(--teal);margin-top:0}
+aside{margin:1.5rem auto 0;max-width:950px}
+aside details{background:var(--wash);border-radius:7px;padding:.7rem 1rem}
+summary{cursor:pointer;color:var(--teal);font-weight:650}
+nav{margin-top:.45rem;display:grid;grid-template-columns:repeat(2,1fr);gap:.27rem 1rem;font-size:.9rem}
+nav a{padding:.1rem 0}
+li{margin:.6rem 0}
+.scroll{overflow:auto;max-width:100%;margin:1.6rem 0;background:white}
+table{font-size:.91rem;line-height:1.49;width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+th,td{vertical-align:top;padding:.62rem .8rem;border-bottom:1px solid #dee6e8}
+th{font-size:.84rem;font-weight:650;line-height:1.35;background:var(--wash);color:var(--ink)}
+article th:first-child,article td:first-child{min-width:9.2rem}
+article>p:has(img){max-width:100%;margin:2.1rem 0 1.8rem}
+.graphic{display:block}
+img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:6px;background:white}
+code,pre{font-size:.9em;overflow-wrap:anywhere}
+pre{padding:1.2rem;overflow:auto;background:var(--wash)}
+#targets,#methods{scroll-margin-top:.5rem}
+#filters{display:flex;align-items:flex-end;gap:.75rem;flex-wrap:wrap;margin:1.25rem 0}
+label{display:grid;gap:.3rem;font-size:.85rem;font-weight:600}
+label:first-child{flex:1;min-width:min(17rem,100%)}
+input,select,button{font:inherit;color:inherit;border:1px solid #99b0b8;background:#fff;padding:.68rem;border-radius:4px;min-height:2.7rem;min-width:0}
+input,select{font-weight:400;font-size:.95rem}
+button{cursor:pointer;background:var(--teal);color:white;border-color:var(--teal);font-size:.88rem;font-weight:650}
+button:hover{background:var(--ink)}
+#exports{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap;margin:.5rem 0}
+#exports button{font-size:.85rem;background:#eef5f4;border:1px solid #bed4d2;color:#164e51;padding:.42rem .72rem}
+#exports button:disabled{color:#728282;background:#f5f6f6;border-color:#e2e5e5;cursor:default}
+#exports button:hover:enabled{background:#cfebe8}
+#exports span{font-weight:650;color:var(--muted);font-size:.9rem}
+#count{font-weight:650;color:var(--teal)}
+#browse{max-height:72vh;border:1px solid var(--rule);margin-top:.6rem}
+#browse th{position:sticky;top:0;background:var(--ink);color:white;z-index:3}
+#browse table{min-width:820px;table-layout:fixed;font-size:.875rem}
+#browse tr:focus-within,#browse tr:hover{background:#f5faf8}
+#browse summary{overflow-wrap:anywhere}
+#browse td:nth-child(1){font-weight:500}
+#browse small{display:block;font-size:.745rem;letter-spacing:0;font-variant-numeric:tabular-nums;color:var(--muted);line-height:1.48;margin-top:.22rem}
+#browse .rowdetail td{background:#f3f8f6;padding:1rem}
+#browse .toggle{border:0;background:none;text-align:left;color:var(--teal);min-height:0;padding:0;font-size:.95rem;overflow-wrap:anywhere}
+.rowdetail dl{display:grid;grid-template-columns:minmax(9rem,17%) 1fr;gap:.32rem .75rem;margin:0}
+.rowdetail dd{margin:0;overflow-wrap:anywhere}
+.rowdetail dt{color:var(--muted);font-weight:650}
+.tag{font-size:.76rem;padding:.1rem .37rem;background:var(--wash);display:inline-block;border-radius:3px;color:var(--teal);margin-bottom:.35rem;font-weight:600}
+.tag.archive,.tag.inventory,.tag.reference{background:#eef1f5;color:#506070}
+.tag.blend{background:var(--cream);color:var(--orange)}
+#empty{padding:1rem}
+#methods{margin-top:3rem}
+#methods>summary{font-size:1.32rem;background:var(--wash);padding:1rem}
+footer{background:var(--ink);color:white;padding:1.8rem 0;font-size:.9rem}
+footer a{color:#a8efe6}
+footer a:hover{color:white}
+@media(max-width:720px){header div,main,.topbar>div,footer>div{padding-left:1.05rem;padding-right:1.05rem}.topbar>div{column-gap:1.05rem}.topbar .name{display:none}header{padding:2rem 0}main{padding-top:1.3rem}header small{font-size:.68rem}nav{grid-template-columns:1fr}#filters label{flex:1;min-width:100%}h2{margin-top:1.7rem}article>p:first-child{font-size:1.12rem}article>p:has(img){margin:1.25rem 0}th,td{padding:.55rem .6rem}}
+@media print{.topbar,#filters,#browse,aside,footer,#count,#empty{display:none!important}header{background:white;color:var(--ink);padding:.6rem}header small{color:var(--teal)}h1{font-size:26pt}main{padding:0}html{font-size:10pt}h2,h3{break-after:avoid}img,tr,.scroll{break-inside:avoid}.scroll{overflow:visible}body{background:white}a{text-decoration:none}#targets{display:none}}
+</style></head>
+<body id="top">
+<header><div><small>@@CAPTION@@</small><h1>@@TITLE@@</h1></div></header>
+<div class="topbar"><div><a class="name" href="#top">Gaia DR4 &nbsp; / &nbsp; Companion study</a><a href="#contents">Contents</a><a href="#targets">Find a target</a><a href="#methods">Methods</a><a href="results/targets_plus.csv">CSV</a></div></div>
+<aside id="contents"><details><summary>Jump to a system or analysis</summary><nav>@@NAV@@</nav></details></aside>
+<main>
+<article>@@TEXT@@</article>
+<section id="targets">
+<h2>Which observations cover my target?</h2>
+<p>Search 132 screened components and eight additional objects by name, Gaia ID, reference, instrument or finding. Open a target name for the exact IDs and the earlier Gaia fits. The instrument columns count days with a pointing within 5″. The velocity columns give counts of usable Gaia transit RVs, including low-signal entries that require special handling.</p>
+<div id="filters">
+<label>Search<input id="query" type="search" placeholder="Try AL 189, Indi, 2M1510 or UVES"></label>
+<label>Sample<select id="sample"><option value="">All objects</option><option value="search">132 screened objects</option><option value="focus">Six priority objects</option><option value="extra">Eight additional objects</option></select></label>
+<label>Follow-up<select id="category"><option value="">All assessments</option></select></label>
+<button id="clear" type="button">Reset</button>
+<button id="save" type="button">Export selection</button>
+</div>
+<div id="count" aria-live="polite"></div>
+<div id="exports"><span>Download data for this selection</span><button id="velocities">Companion RVs</button><button id="positions">Positions</button><button id="stars">Stellar RVs</button><button id="gaiaepochs">Gaia transit RVs</button><button id="masslimits">Mass limits</button></div>
+<p><small>An exact component name or Gaia source ID selects that component. Shorter searches also match references and notes. Each count is a number of table rows. Relative measurements include both components, with one copy per row. Companion and Gaia velocities are in km/s, positions in mas and ground-based stellar velocities in m/s. Gaia transit downloads include linked references, flagged outliers and method 2 diagnostics. Check the reference frame, time standard and use flags. Stellar series can repeat observations across catalogues. For projected positions use the listed axis and one-coordinate uncertainty. Import Gaia IDs as text.</small></p>
+<p><small>Mass limits cover nine components. Use the nominal rows for the adopted models. Each row applies at one period and eccentricity. Blank mass entries identify an inconsistent fit or a limit beyond equal masses. The G 196−3 calculations use 95% confidence and the others use 99%.</small></p>
+<div id="browse" class="scroll" role="region" aria-label="Target results" tabindex="0">
+<table><colgroup><col style="width:21%"><col style="width:14%"><col style="width:14%"><col style="width:13%"><col style="width:38%"></colgroup>
+<thead><tr><th>Component</th><th>Gaia visits<br>target / ref.</th><th>Gaia RVs<br>target / ref.</th><th>Pointings<br>spec. / image</th><th>Assessment</th></tr></thead>
+<tbody id="matches"></tbody></table>
+<p id="empty" hidden>No matches. Try a shorter name or reset the filters.</p></div>
+<noscript><p>Enable JavaScript for filtering or open the <a href="results/targets_plus.csv">complete crosswalk</a>.</p></noscript>
+<p>Exported files retain the original column names. Import Gaia IDs as text to keep every digit. The prior mass and 1–300 day period refer to the screening model. An available spectrum may be blended or lack the precision to test the orbit. A blank field represents missing information.</p>
+</section>
+<details id="methods" class="reading"><summary>Methods, limitations and data sources</summary>@@METHODS@@</details>
+</main>
+<footer><div>Figures and the searchable table are embedded. To open linked data files, keep the accompanying folders beside this page. &nbsp; <a href="#top">Back to top</a></div></footer>
+<script type="application/json" id="measurements">@@MEASUREMENTS@@</script>
+<script type="application/json" id="rows">@@ROWS@@</script>
+<script>
+'use strict';
+const groups=@@GROUPS@@, el=id=>document.getElementById(id), rows=JSON.parse(el('rows').textContent);
+const norm=s=>String(s||'').normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/ε/g,'epsilon').replace(/β/g,'beta').replace(/[^a-z0-9]/g,'');
+const objectNames=rows.map(r=>[norm(r.name),norm(r.source_id)]);
+const searchable=rows.map(r=>norm(Object.values(r).join(' ')));
+const measurements=JSON.parse(el('measurements').textContent);
+const downloads=[
+ ['velocities','companion_rvs','Companion RVs'],
+ ['positions','imaging_positions','Positions'],
+ ['stars','primary_rvs','Stellar RVs'],
+ ['gaiaepochs','gaia_transits','Gaia transit RVs'],
+ ['masslimits','mass_limits','Mass limits']
+];
+function payloads(list) {
+ const ids=new Set(list.map(r=>r.source_id));
+ const stellarIDs=new Set([...ids,...list.flatMap(r=>r.reference_id.split('|').filter(Boolean))]);
+ const gaiaIDs=new Set(stellarIDs);
+ if(ids.has('602033399901490560'))gaiaIDs.add('602033301117138432'); // J0844 second reference
+ for(const [key,table,label] of downloads){
+   const sub=measurements[table].filter(r=>table==='gaia_transits'?gaiaIDs.has(r.source_id):table==='primary_rvs'?stellarIDs.has(r.source_id):ids.has(r.source_id)||ids.has(r.minus_id));
+   const b=el(key);b.textContent=label+' ('+sub.length+')';b.disabled=!sub.length;
+   b.onclick=()=>{if(sub.length)download(sub,table+'.csv');};
+ }
+}
+let visible=[];
+const txt=(tag,word,parent,cls='')=>{const n=document.createElement(tag); n.className=cls; if(word!==undefined)n.textContent=word;parent.appendChild(n);return n;};
+const links=(parent,p,label)=>{const a=txt('a',label,parent);a.href=p;return a;};
+const fmt=(x,k=2)=>x===''||x==null?'—':Number(x).toFixed(k);
+const pair=(x,y)=>(x||'—')+' / '+(y||'—');
+function details(tr,r){
+ const cell=txt('td',undefined,tr);cell.colSpan=5;
+ const dl=txt('dl',undefined,cell);
+ const item=(k,v)=>{if(v){txt('dt',k,dl);txt('dd',v,dl);}};
+ item('Gaia DR4 ID',r.source_id);
+ item('Original name',r.original_name);
+ item('Reference',r.reference_name);
+ item('Reference ID',r.reference_id);
+ item('Coordinates',fmt(r.ra,7)+'°, '+fmt(r.dec,7)+'°');
+ if(r.parallax_mas)item('Parallax',fmt(r.parallax_mas,3)+' mas');
+ if(r.sep_arcsec)item('Pair separation',fmt(r.sep_arcsec,3)+'″');
+ if(r.mass_scale_mj)item('Screening mass',fmt(r.mass_scale_mj)+' Jupiter masses ('+r.mass_basis+')');
+ item('Follow-up mass',r.external_mass_note);
+ const bounds=measurements.mass_limits.filter(t=>t.source_id===r.source_id);
+ const best=bounds.filter(t=>t.nominal==='True' && +t.ecc===0 && t.status==='ok' && ([30,100,214.48,228.46].includes(+t.period_d)));
+ if(best.length)item('Circular mass bounds',Math.round(100*best[0].confidence)+'% at each period in Jupiter masses. '+best.map(t=>t.period_d.replace(/\.0$/,'')+' d · '+fmt(t.upper_mj,+t.upper_mj<1?3:2)).join('  /  '));
+ if(bounds.length)item('Mass limit assumptions','One dark companion at a specified period. The download includes alternative error and orbit assumptions.');
+ if(r.prior_joint_d)item('Earlier short search',fmt(r.prior_joint_d,4)+' d, '+fmt(r.prior_joint_mas,3)+' mas'+(r.capped==='True'?', at the allowed amplitude limit':''));
+ if(r.prior_grouped_union)item('Earlier global p',fmt(r.prior_grouped_union,4)+' grouped, '+fmt(r.prior_independent_union,4)+' independent');
+ item('Target RV status',r.gaia_status);
+ item('Reference RV status',r.ref_gaia_status);
+ const group=measurements.gaia_transits.filter(v=>v.source_id===r.source_id);
+ if(group.length)item('Gaia transit RVs',group.length+' on this component, '+group.filter(v=>v.rv_outlier==='yes').length+' flagged as RV outliers');
+ if(r.source_id==='602033399901490560')item('Additional reference','J0844+1208 A2 · 602033301117138432 · 12 Gaia transit RVs in the download');
+ if(+r.rv_records||+r.position_records)item('Measurement rows',r.rv_records+' companion RVs or differences, '+r.position_records+' positions or residuals');
+ if(r.wise_note)item('NEOWISE',r.wise_pairs+' paired frames, '+r.wise_epochs+' passes. '+r.wise_note);
+ item('Stellar RV series',r.precision_catalogues);
+ item('Reference RV series',r.ref_precision_catalogues);
+ if(r.stellar_trial_d)item('Stellar motion test',fmt(r.stellar_trial_d,2)+' d · '+r.stellar_screen);
+ item('Spectrographs',r.spec_5inst);
+ item('Imaging',r.img_5inst);
+ item('Cubes',r.cube_5inst);
+ item('Earlier note',r.prior_note);
+ txt('dt','Files',dl);const a=txt('dd',undefined,dl);
+ const only=txt('button','Select this component',a,'toggle');
+ only.type='button';only.onclick=()=>{el('query').value=r.source_id;render();el('query').focus();};
+ txt('span','  ·  ',a);links(a,'results/'+r.details,'Detailed results');txt('span','  ·  ',a);links(a,'results/pointings.csv','All pointings');
+ for(const [flag,path,label] of [[+r.rv_records,'companion_rvs','Companion RVs'],[+r.position_records,'imaging_positions','Imaging'],[r.wise_note,'wise_quality','NEOWISE quality'],[bounds.length,'mass_limits','All mass limits']]){
+   if(flag){txt('span','  ·  ',a);links(a,'results/'+path+'.csv',label);}
+ }
+ if(r.stellar_screen){txt('span','  ·  ',a);links(a,'results/stellar_summary.csv','Stellar RV models');}
+ if(/^https?:\/\//.test(r.reference_url)){txt('span','  ·  ',a);links(a,r.reference_url,'Earlier source');}
+}
+function render(){
+ const q=norm(el('query').value),s=el('sample').value,c=el('category').value;
+ const exact=q && objectNames.some(a=>a.includes(q));
+ visible=rows.filter((r,i)=>(!q||(exact?objectNames[i].includes(q):searchable[i].includes(q)))&&(!c||r.followup===c)&&
+  (!s||(s==='focus'?!!r.focus:s==='extra'?r.role!=='search':s===r.role)));
+ payloads(visible);
+ el('count').textContent=visible.length+' of '+rows.length+' components';
+ el('empty').hidden=!!visible.length;el('save').disabled=!visible.length;
+ const all=document.createDocumentFragment();
+ visible.forEach((r,i)=>{
+ const tr=txt('tr',undefined,all),a=txt('td',undefined,tr);
+ const b=txt('button','+ '+(r.name||r.source_id),a,'toggle');
+ b.type='button';b.setAttribute('aria-expanded','false');
+ txt('small','G '+fmt(r.G)+(r.focus?'  ·  priority '+r.focus:r.role==='search'?'':'  ·  '+r.role),a);
+ const ast=txt('td',pair(r.visits,r.ref_visits),tr);
+ txt('small',r.joint_status==='test'?r.matched+' matched'+(r.matched_status==='sparse'?' (too few)':''):r.joint_status,ast);
+ const vel=txt('td',pair(r.gaia_valid,r.ref_gaia_valid),tr);txt('small',r.gaia_status,vel);
+ const obs=txt('td',pair(r.spec_5d||'0',r.img_5d||'0'),tr);
+ if(Number(r.cube_5d))txt('small',r.cube_5d+' cube days',obs);
+ const note=txt('td',undefined,tr);txt('span',groups[r.followup],note,'tag '+r.followup);txt('div',r.assessment,note);
+ const extra=txt('tr',undefined,all,'rowdetail');extra.hidden=true;extra.id='detail-'+i;b.setAttribute('aria-controls',extra.id);
+ b.onclick=()=>{if(!extra.firstChild)details(extra,r);extra.hidden=!extra.hidden;b.setAttribute('aria-expanded',String(!extra.hidden));b.textContent=(extra.hidden?'+ ':'− ')+(r.name||r.source_id);};
+ });
+ el('matches').replaceChildren(all);el('browse').scrollTop=0;
+}
+for(const [key,title] of Object.entries(groups)){const o=txt('option',title,el('category'));o.value=key;}
+for(const k of ['query','sample','category'])el(k).addEventListener('input',render);
+el('clear').onclick=()=>{for(const k of ['query','sample','category'])el(k).value='';render();el('query').focus();};
+el('save').onclick=()=>download(visible,'companion-selection.csv');
+function download(items,filename){
+ if(!items.length)return;
+ const cols=Object.keys(items[0]),quote=x=>'"'+String(x??'').replace(/"/g,'""')+'"';
+ const payload=[cols.map(quote).join(','),...items.map(r=>cols.map(k=>quote(r[k])).join(','))].join('\r\n');
+ const url=URL.createObjectURL(new Blob(['\uFEFF'+payload+'\r\n'],{type:'text/csv;charset=utf-8;'}));
+ const a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+function visit(){if(location.hash==='#methods')el('methods').open=true;}
+window.addEventListener('hashchange',visit);visit();render();
+</script>
+</body>
+</html>

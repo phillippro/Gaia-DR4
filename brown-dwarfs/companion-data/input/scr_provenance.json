@@ -1,0 +1,6 @@
+{
+  "../moons/observed/epoch_scrpair.csv": "23d6d188d57cc8aed75aa5244522d8bbacdc754a0c63be4e671b642fe01f0d58",
+  "../moons/results/scr_models.csv": "b301c4625071094ae6ec0417d9cfb1420b3e4d6e246e140c93ec01dc8e3bf441",
+  "../moons/epochs.py": "68ffaf60a42b22e1e8021f51a7d2cce6feaca71e23299cb39d15a51a83d5ddb7",
+  "../moons/scr1845.py": "37c2aa5246467b86894df4ecc88f21e1b17eab7d0d3d51551a4635630402c115"
+}

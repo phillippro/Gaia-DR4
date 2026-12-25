@@ -1,0 +1,4 @@
+key,temperature_K,logg,metallicity,band,start_nm,end_nm,delta_kms,median_native_step_kms,path,url,sha256
+model_1300,1300,5.0,0.0,nir,1175.0,1325.0,0.4,0.47953581949695945,scratch/model_1300.txt,https://svo2.cab.inta-csic.es/theory/newov2/ssap.php?model=bt-settl-cifist&fid=13&format=ascii,d0e483fe1c9e9def81bf3b719ef90f89d8e423fd8807cb5c756acb39c52978e9
+model_2200,2200,5.0,0.0,nir,1175.0,1325.0,0.4,0.47953581949695945,scratch/model_2200.txt,https://svo2.cab.inta-csic.es/theory/newov2/ssap.php?model=bt-settl-cifist&fid=97&format=ascii,e53694f94d31770c06f87477f0b40952a695da5100ba5ef3f77d94ce4c69c756
+model_2200,2200,5.0,0.0,red,620.0,960.0,2.0,0.7587568658636883,scratch/model_2200.txt,https://svo2.cab.inta-csic.es/theory/newov2/ssap.php?model=bt-settl-cifist&fid=97&format=ascii,e53694f94d31770c06f87477f0b40952a695da5100ba5ef3f77d94ce4c69c756

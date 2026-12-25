@@ -1,0 +1,123 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-24T18:35:37 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-24T18:35:37	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/AJ/163/288/table2&-out.all&-out.max=200	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+
+#RESOURCE=yCat_51630288
+#Name: J/AJ/163/288
+#Title: Absolute & relative astrometry for {epsilon} Indi B (Chen+, 2022)
+#INFO	ivoid=ivo://cds.vizier/j/aj/163/288	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/aj/163/288	    IVOID of underlying data collection
+#INFO	creator=Chen M.	    First author or institution
+#INFO	cites=bibcode:2022AJ....163..288C	    Article or Data origin sources
+#INFO	journal=AJ	    Journal name
+#INFO	original_date=2022	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AJ/163/288	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.51630288	    Dataset identifier that can be used for citation
+#INFO	publication_date=2024-02-13	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_AJ_163_288_table2:
+#Name: J/AJ/163/288/table2
+#Title: Absolute astrometry data from FORS2
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	Obs	(A10)	[2005/2016] Astrometry date, year	[ucd=time.epoch]
+#Column	Nframes	(I2)	[1/30] Number of frames	[ucd=meta.number]
+#Column	Band	(A1)	[I] Band	[ucd=instr.bandpass]
+#Column	Texp	(I3)	[20/600] Total integration	[ucd=time]
+recno	Obs	Nframes	Band	Texp
+ 	"Y:M:D"	 	 	s
+--------	----------	--	-	---
+       1	2005-05-06	10	I	200
+       2	2005-05-12	10	I	200
+       3	2005-06-08	10	I	200
+       4	2005-07-06	10	I	200
+       5	2005-07-07	10	I	200
+       6	2005-08-06	10	I	200
+       7	2005-09-07	10	I	200
+       8	2005-10-03	10	I	200
+       9	2005-10-05	10	I	200
+      10	2005-10-06	10	I	200
+      11	2005-11-25	10	I	200
+      12	2005-12-31	10	I	200
+      13	2006-04-19	10	I	200
+      14	2006-05-25	10	I	200
+      15	2006-06-21	 4	I	 80
+      16	2006-07-04	10	I	200
+      17	2006-07-19	10	I	200
+      18	2006-08-16	 2	I	 40
+      19	2006-08-17	10	I	200
+      20	2006-09-04	10	I	200
+      21	2006-09-05	10	I	200
+      22	2006-09-21	10	I	200
+      23	2006-10-16	20	I	400
+      24	2006-11-08	10	I	200
+      25	2006-11-28	20	I	400
+      26	2007-07-21	10	I	200
+      27	2007-08-02	10	I	200
+      28	2007-09-06	10	I	200
+      29	2007-09-26	10	I	200
+      30	2007-09-28	10	I	200
+      31	2007-10-11	10	I	200
+      32	2007-11-06	10	I	200
+      33	2007-11-13	10	I	200
+      34	2007-12-17	10	I	200
+      35	2008-05-08	10	I	200
+      36	2008-06-01	10	I	200
+      37	2008-07-20	 1	I	 20
+      38	2008-07-28	10	I	200
+      39	2008-08-05	10	I	200
+      40	2008-09-13	20	I	400
+      41	2008-10-11	10	I	200
+      42	2009-04-22	10	I	200
+      43	2009-05-18	10	I	200
+      44	2009-06-19	10	I	200
+      45	2009-07-26	10	I	200
+      46	2009-08-21	 1	I	 20
+      47	2009-12-03	10	I	200
+      48	2009-12-08	10	I	200
+      49	2010-06-10	10	I	200
+      50	2010-07-08	10	I	200
+      51	2010-07-22	10	I	200
+      52	2010-08-17	10	I	200
+      53	2010-08-26	30	I	600
+      54	2010-09-24	10	I	200
+      55	2010-10-15	10	I	200
+      56	2010-10-23	20	I	400
+      57	2010-12-08	10	I	200
+      58	2010-12-09	10	I	200
+      59	2011-06-12	10	I	200
+      60	2011-07-26	10	I	200
+      61	2011-08-13	20	I	400
+      62	2011-10-05	10	I	200
+      63	2011-11-01	10	I	200
+      64	2011-12-11	15	I	300
+      65	2012-07-01	10	I	200
+      66	2012-07-18	10	I	200
+      67	2012-08-21	21	I	420
+      68	2012-09-11	10	I	200
+      69	2013-07-12	10	I	200
+      70	2013-09-14	10	I	200
+      71	2013-09-30	10	I	200
+      72	2014-10-10	10	I	200
+      73	2014-12-22	10	I	200
+      74	2015-05-14	10	I	200
+      75	2015-07-17	10	I	200
+      76	2015-09-23	10	I	200
+      77	2015-10-15	10	I	200
+      78	2015-11-10	10	I	200
+      79	2015-12-13	10	I	200
+      80	2016-07-21	20	I	400
+      81	2016-07-30	10	I	200
+      82	2016-09-18	10	I	200
+      83	2016-10-10	10	I	400
+      84	2016-10-30	10	I	200
+

@@ -1,0 +1,914 @@
+{
+  "environment": {
+    "python": "3.9.0",
+    "platform": "macOS-26.7.3-x86_64-i386-64bit",
+    "packages": {
+      "numpy": "1.24.4",
+      "scipy": "1.8.0",
+      "numba": "0.60.0",
+      "pandas": "2.3.3",
+      "astropy": "6.0.1",
+      "pyerfa": "2.0.1.5",
+      "emcee": "3.1.1",
+      "matplotlib": "3.5.1",
+      "markdown": "3.3.6",
+      "beautifulsoup4": "4.10.0"
+    }
+  },
+  "scope": "Fresh result tables and figure/report rendering from frozen inputs",
+  "raw": {
+    "count": 1571,
+    "identical": 1571,
+    "differences": {}
+  },
+  "queries": {
+    "count": 3491,
+    "identical": 3491,
+    "differences": {}
+  },
+  "input": {
+    "count": 120,
+    "identical": 120,
+    "differences": {}
+  },
+  "results": {
+    "count": 348,
+    "identical": 348,
+    "differences": {}
+  },
+  "figures": {
+    "count": 15,
+    "identical": 15,
+    "differences": {}
+  },
+  "html_identical": true,
+  "steps": [
+    {
+      "stage": "survey",
+      "script": "rv_archive",
+      "seconds": 21.14,
+      "status": 0
+    },
+    {
+      "stage": "survey",
+      "script": "samplecheck",
+      "seconds": 23.03,
+      "status": 0
+    },
+    {
+      "stage": "survey",
+      "script": "host_controls",
+      "seconds": 34.96,
+      "status": 0
+    },
+    {
+      "stage": "survey",
+      "script": "archives",
+      "seconds": 66.41,
+      "status": 0
+    },
+    {
+      "stage": "survey",
+      "script": "blake",
+      "seconds": 5.81,
+      "status": 0
+    },
+    {
+      "stage": "survey",
+      "script": "sdss",
+      "seconds": 8.19,
+      "status": 0
+    },
+    {
+      "stage": "survey",
+      "script": "optical",
+      "seconds": 55.25,
+      "status": 0
+    },
+    {
+      "stage": "survey",
+      "script": "primary",
+      "seconds": 29.05,
+      "status": 0
+    },
+    {
+      "stage": "survey",
+      "script": "gaia_spectra",
+      "seconds": 30.33,
+      "status": 0
+    },
+    {
+      "stage": "survey",
+      "script": "stellar_rv",
+      "seconds": 16.67,
+      "status": 0
+    },
+    {
+      "stage": "survey",
+      "script": "j0844",
+      "seconds": 12.08,
+      "status": 0
+    },
+    {
+      "stage": "velocities",
+      "script": "spectra",
+      "seconds": 57.59,
+      "status": 0
+    },
+    {
+      "stage": "velocities",
+      "script": "reduce_uv",
+      "seconds": 36.85,
+      "status": 0
+    },
+    {
+      "stage": "velocities",
+      "script": "rv1510",
+      "seconds": 15.8,
+      "status": 0
+    },
+    {
+      "stage": "velocities",
+      "script": "uvextra",
+      "seconds": 43.91,
+      "status": 0
+    },
+    {
+      "stage": "velocities",
+      "script": "gj_sensitivity",
+      "seconds": 51.56,
+      "status": 0
+    },
+    {
+      "stage": "velocities",
+      "script": "power",
+      "seconds": 160.15,
+      "status": 0
+    },
+    {
+      "stage": "velocities",
+      "script": "nirspec",
+      "seconds": 179.71,
+      "status": 0
+    },
+    {
+      "stage": "velocities",
+      "script": "nircheck",
+      "seconds": 12.45,
+      "status": 0
+    },
+    {
+      "stage": "imaging",
+      "script": "ground",
+      "seconds": 16.0,
+      "status": 0
+    },
+    {
+      "stage": "imaging",
+      "script": "ground_test",
+      "seconds": 13.58,
+      "status": 0
+    },
+    {
+      "stage": "imaging",
+      "script": "directed",
+      "seconds": 84.69,
+      "status": 0
+    },
+    {
+      "stage": "imaging",
+      "script": "ao196",
+      "seconds": 16.46,
+      "status": 0
+    },
+    {
+      "stage": "imaging",
+      "script": "vista",
+      "seconds": 2.03,
+      "status": 0
+    },
+    {
+      "stage": "imaging",
+      "script": "sm_check",
+      "seconds": 12.91,
+      "status": 0
+    },
+    {
+      "stage": "imaging",
+      "script": "vframes",
+      "seconds": 711.87,
+      "status": 0
+    },
+    {
+      "stage": "imaging",
+      "script": "vframes --paw",
+      "seconds": 709.46,
+      "status": 0
+    },
+    {
+      "stage": "imaging",
+      "script": "vtest",
+      "seconds": 28.93,
+      "status": 0
+    },
+    {
+      "stage": "imaging",
+      "script": "vcontrol",
+      "seconds": 88.69,
+      "status": 0
+    },
+    {
+      "stage": "al",
+      "script": "aljoint",
+      "seconds": 21.14,
+      "status": 0
+    },
+    {
+      "stage": "al",
+      "script": "al_profile",
+      "seconds": 133.47,
+      "status": 0
+    },
+    {
+      "stage": "al",
+      "script": "al_profile --delete",
+      "seconds": 41.31,
+      "status": 0
+    },
+    {
+      "stage": "al",
+      "script": "al_holdout",
+      "seconds": 54.6,
+      "status": 0
+    },
+    {
+      "stage": "al",
+      "script": "al_null",
+      "seconds": 46.68,
+      "status": 0
+    },
+    {
+      "stage": "al",
+      "script": "al_short",
+      "seconds": 93.02,
+      "status": 0
+    },
+    {
+      "stage": "al",
+      "script": "al_cap",
+      "seconds": 139.35,
+      "status": 0
+    },
+    {
+      "stage": "al",
+      "script": "al_sample",
+      "seconds": 528.77,
+      "status": 0
+    },
+    {
+      "stage": "al",
+      "script": "al_plan",
+      "seconds": 36.98,
+      "status": 0
+    },
+    {
+      "stage": "al",
+      "script": "al_light",
+      "seconds": 23.74,
+      "status": 0
+    },
+    {
+      "stage": "binary",
+      "script": "measure",
+      "seconds": 53.25,
+      "status": 0
+    },
+    {
+      "stage": "binary",
+      "script": "indi",
+      "seconds": 361.91,
+      "status": 0
+    },
+    {
+      "stage": "binary",
+      "script": "indi_power",
+      "seconds": 760.94,
+      "status": 0
+    },
+    {
+      "stage": "binary",
+      "script": "indi_primary",
+      "seconds": 257.73,
+      "status": 0
+    },
+    {
+      "stage": "binary",
+      "script": "legacy",
+      "seconds": 18.58,
+      "status": 0
+    },
+    {
+      "stage": "binary",
+      "script": "legacy_rv",
+      "seconds": 28.88,
+      "status": 0
+    },
+    {
+      "stage": "binary",
+      "script": "jband",
+      "seconds": 35.57,
+      "status": 0
+    },
+    {
+      "stage": "binary",
+      "script": "luhman",
+      "seconds": 18.04,
+      "status": 0
+    },
+    {
+      "stage": "spectroscopy",
+      "script": "crires_input",
+      "seconds": 39.3,
+      "status": 0
+    },
+    {
+      "stage": "spectroscopy",
+      "script": "calibrate",
+      "seconds": 112.12,
+      "status": 0
+    },
+    {
+      "stage": "spectroscopy",
+      "script": "cd_velocity",
+      "seconds": 32.71,
+      "status": 0
+    },
+    {
+      "stage": "spectroscopy",
+      "script": "cd_refine",
+      "seconds": 234.64,
+      "status": 0
+    },
+    {
+      "stage": "spectroscopy",
+      "script": "cd_check",
+      "seconds": 21.28,
+      "status": 0
+    },
+    {
+      "stage": "spectroscopy",
+      "script": "cd_earth",
+      "seconds": 85.53,
+      "status": 0
+    },
+    {
+      "stage": "spectroscopy",
+      "script": "cr_pairs",
+      "seconds": 148.74,
+      "status": 0
+    },
+    {
+      "stage": "spectroscopy",
+      "script": "slitcheck",
+      "seconds": 30.16,
+      "status": 0
+    },
+    {
+      "stage": "joint",
+      "script": "marginal",
+      "seconds": 669.28,
+      "status": 0
+    },
+    {
+      "stage": "joint",
+      "script": "whole",
+      "seconds": 724.63,
+      "status": 0
+    },
+    {
+      "stage": "joint",
+      "script": "gj_joint",
+      "seconds": 275.49,
+      "status": 0
+    },
+    {
+      "stage": "joint",
+      "script": "gj_phase",
+      "seconds": 66.14,
+      "status": 0
+    },
+    {
+      "stage": "sips",
+      "script": "sips_rv",
+      "seconds": 172.87,
+      "status": 0
+    },
+    {
+      "stage": "sips",
+      "script": "sips_stress",
+      "seconds": 31.37,
+      "status": 0
+    },
+    {
+      "stage": "luhman",
+      "script": "lcr_lock",
+      "seconds": 696.14,
+      "status": 0
+    },
+    {
+      "stage": "luhman",
+      "script": "lcr_rv",
+      "seconds": 114.13,
+      "status": 0
+    },
+    {
+      "stage": "luhman",
+      "script": "lcr_test",
+      "seconds": 63.24,
+      "status": 0
+    },
+    {
+      "stage": "luhman",
+      "script": "lcr_joint",
+      "seconds": 237.38,
+      "status": 0
+    },
+    {
+      "stage": "luhman",
+      "script": "lcr_fast",
+      "seconds": 78.5,
+      "status": 0
+    },
+    {
+      "stage": "luhman",
+      "script": "lcr_limits",
+      "seconds": 45.36,
+      "status": 0
+    },
+    {
+      "stage": "southern",
+      "script": "uv_repeat",
+      "seconds": 94.59,
+      "status": 0
+    },
+    {
+      "stage": "southern",
+      "script": "uv_atmosphere",
+      "seconds": 96.3,
+      "status": 0
+    },
+    {
+      "stage": "southern",
+      "script": "hires_reduce",
+      "seconds": 56.41,
+      "status": 0
+    },
+    {
+      "stage": "southern",
+      "script": "hires_rv",
+      "seconds": 112.68,
+      "status": 0
+    },
+    {
+      "stage": "southern",
+      "script": "koe_joint",
+      "seconds": 124.04,
+      "status": 0
+    },
+    {
+      "stage": "southern",
+      "script": "j0219",
+      "seconds": 35.71,
+      "status": 0
+    },
+    {
+      "stage": "southern",
+      "script": "gh_extract",
+      "seconds": 75.9,
+      "status": 0
+    },
+    {
+      "stage": "southern",
+      "script": "gh_screen",
+      "seconds": 130.89,
+      "status": 0
+    },
+    {
+      "stage": "scr",
+      "script": "scr_astro",
+      "seconds": 237.89,
+      "status": 0
+    },
+    {
+      "stage": "scr",
+      "script": "scr_history",
+      "seconds": 124.93,
+      "status": 0
+    },
+    {
+      "stage": "scr",
+      "script": "scr_sdi",
+      "seconds": 58.18,
+      "status": 0
+    },
+    {
+      "stage": "scr",
+      "script": "scr_analysis",
+      "seconds": 99.51,
+      "status": 0
+    },
+    {
+      "stage": "scr",
+      "script": "scr_search",
+      "seconds": 66.53,
+      "status": 0
+    },
+    {
+      "stage": "scr",
+      "script": "scr_visual",
+      "seconds": 107.43,
+      "status": 0
+    },
+    {
+      "stage": "scr",
+      "script": "scr_limits",
+      "seconds": 47.8,
+      "status": 0
+    },
+    {
+      "stage": "scr",
+      "script": "scr_mass",
+      "seconds": 139.23,
+      "status": 0
+    },
+    {
+      "stage": "scr",
+      "script": "scr_eccentric",
+      "seconds": 202.11,
+      "status": 0
+    },
+    {
+      "stage": "scr",
+      "script": "scr_audit",
+      "seconds": 59.2,
+      "status": 0
+    },
+    {
+      "stage": "scr",
+      "script": "scr_repeat",
+      "seconds": 735.17,
+      "status": 0
+    },
+    {
+      "stage": "scr",
+      "script": "scr_slits",
+      "seconds": 17.73,
+      "status": 0
+    },
+    {
+      "stage": "scr",
+      "script": "scr_extract",
+      "seconds": 120.99,
+      "status": 0
+    },
+    {
+      "stage": "scr",
+      "script": "scr_velocity",
+      "seconds": 98.88,
+      "status": 0
+    },
+    {
+      "stage": "scr",
+      "script": "scr_primary",
+      "seconds": 22.89,
+      "status": 0
+    },
+    {
+      "stage": "timing",
+      "script": "indi_timing",
+      "seconds": 323.08,
+      "status": 0
+    },
+    {
+      "stage": "timing",
+      "script": "indi_bounds",
+      "seconds": 105.02,
+      "status": 0
+    },
+    {
+      "stage": "naco",
+      "script": "indi_colour",
+      "seconds": 11.09,
+      "status": 0
+    },
+    {
+      "stage": "naco",
+      "script": "indi_psf",
+      "seconds": 191.95,
+      "status": 0
+    },
+    {
+      "stage": "naco",
+      "script": "indi_registration",
+      "seconds": 105.17,
+      "status": 0
+    },
+    {
+      "stage": "naco",
+      "script": "indi_plate",
+      "seconds": 9.32,
+      "status": 0
+    },
+    {
+      "stage": "naco",
+      "script": "indi_extra",
+      "seconds": 22.86,
+      "status": 0
+    },
+    {
+      "stage": "naco",
+      "script": "indi_follow",
+      "seconds": 293.01,
+      "status": 0
+    },
+    {
+      "stage": "naco",
+      "script": "indi_envelope",
+      "seconds": 58.27,
+      "status": 0
+    },
+    {
+      "stage": "fors",
+      "script": "fors_input",
+      "seconds": 22.04,
+      "status": 0
+    },
+    {
+      "stage": "fors",
+      "script": "fors_field",
+      "seconds": 24.41,
+      "status": 0
+    },
+    {
+      "stage": "fors",
+      "script": "fors_pair",
+      "seconds": 62.87,
+      "status": 0
+    },
+    {
+      "stage": "fors",
+      "script": "fors_epochs",
+      "seconds": 20.22,
+      "status": 0
+    },
+    {
+      "stage": "fors",
+      "script": "fors_orbit",
+      "seconds": 342.27,
+      "status": 0
+    },
+    {
+      "stage": "external",
+      "script": "indi_audit",
+      "seconds": 18.14,
+      "status": 0
+    },
+    {
+      "stage": "external",
+      "script": "wise",
+      "seconds": 39.4,
+      "status": 0
+    },
+    {
+      "stage": "external",
+      "script": "gaia_transits",
+      "seconds": 19.15,
+      "status": 0
+    },
+    {
+      "stage": "external",
+      "script": "readings",
+      "seconds": 13.39,
+      "status": 0
+    },
+    {
+      "stage": "external",
+      "script": "rv_bounds",
+      "seconds": 33.54,
+      "status": 0
+    },
+    {
+      "stage": "external",
+      "script": "rv_eccentric",
+      "seconds": 202.02,
+      "status": 0
+    },
+    {
+      "stage": "separate",
+      "script": "indi_split",
+      "seconds": 62.45,
+      "status": 0
+    },
+    {
+      "stage": "sensitivity",
+      "script": "indi_complete",
+      "seconds": 404.52,
+      "status": 0
+    },
+    {
+      "stage": "joint_limits",
+      "script": "joint_limits",
+      "seconds": 158.1,
+      "status": 0
+    },
+    {
+      "stage": "benchmark",
+      "script": "luhman_edge",
+      "seconds": 52.68,
+      "status": 0
+    },
+    {
+      "stage": "report",
+      "script": "targets",
+      "seconds": 2.58,
+      "status": 0
+    },
+    {
+      "stage": "report",
+      "script": "mass_table",
+      "seconds": 0.75,
+      "status": 0
+    },
+    {
+      "stage": "report",
+      "script": "figures",
+      "seconds": 241.56,
+      "status": 0
+    },
+    {
+      "stage": "report",
+      "script": "explorer",
+      "seconds": 6.34,
+      "status": 0
+    },
+    {
+      "stage": "report",
+      "script": "verify",
+      "seconds": 94.48,
+      "status": 0
+    }
+  ],
+  "seconds": 14884.2,
+  "identical_code": [
+    "al_cap.py",
+    "al_holdout.py",
+    "al_light.py",
+    "al_null.py",
+    "al_plan.py",
+    "al_profile.py",
+    "al_sample.py",
+    "al_short.py",
+    "aljoint.py",
+    "ao196.py",
+    "archives.py",
+    "atmosphere.py",
+    "blake.py",
+    "calibrate.py",
+    "cd_check.py",
+    "cd_earth.py",
+    "cd_refine.py",
+    "cd_velocity.py",
+    "compare_replay.py",
+    "cr_pairs.py",
+    "crires_input.py",
+    "directed.py",
+    "download.py",
+    "early.py",
+    "explorer.py",
+    "figures.py",
+    "fors_epochs.py",
+    "fors_field.py",
+    "fors_input.py",
+    "fors_orbit.py",
+    "fors_pair.py",
+    "fors_stamps.py",
+    "gaia_spectra.py",
+    "gaia_transits.py",
+    "gcr_extract.py",
+    "gh_extract.py",
+    "gh_screen.py",
+    "gj_joint.py",
+    "gj_phase.py",
+    "gj_sensitivity.py",
+    "ground.py",
+    "ground_input.py",
+    "ground_test.py",
+    "hires_reduce.py",
+    "hires_rv.py",
+    "host_controls.py",
+    "indi.py",
+    "indi_audit.py",
+    "indi_bounds.py",
+    "indi_colour.py",
+    "indi_complete.py",
+    "indi_detector.py",
+    "indi_envelope.py",
+    "indi_extra.py",
+    "indi_extra_input.py",
+    "indi_follow.py",
+    "indi_input.py",
+    "indi_model.py",
+    "indi_plate.py",
+    "indi_power.py",
+    "indi_primary.py",
+    "indi_psf.py",
+    "indi_registration.py",
+    "indi_split.py",
+    "indi_timing.py",
+    "inventory.py",
+    "j0219.py",
+    "j0844.py",
+    "jband.py",
+    "joint_limits.py",
+    "koe_joint.py",
+    "lcr_extract.py",
+    "lcr_fast.py",
+    "lcr_joint.py",
+    "lcr_limits.py",
+    "lcr_lock.py",
+    "lcr_rv.py",
+    "lcr_test.py",
+    "legacy.py",
+    "legacy_rv.py",
+    "luhman.py",
+    "luhman_edge.py",
+    "marginal.py",
+    "mass_table.py",
+    "measure.py",
+    "model_input.py",
+    "nircheck.py",
+    "nirspec.py",
+    "optical.py",
+    "orbit3d.py",
+    "orbit_bounds.py",
+    "orbits.py",
+    "pair.py",
+    "plate.py",
+    "power.py",
+    "prepare_imaging.py",
+    "primary.py",
+    "primary_visits.py",
+    "queries.py",
+    "readings.py",
+    "reduce_uv.py",
+    "release.py",
+    "replay.py",
+    "rv1510.py",
+    "rv_archive.py",
+    "rv_bounds.py",
+    "rv_eccentric.py",
+    "samplecheck.py",
+    "satellite.py",
+    "scr_analysis.py",
+    "scr_astro.py",
+    "scr_audit.py",
+    "scr_cap.py",
+    "scr_eccentric.py",
+    "scr_eris.py",
+    "scr_extract.py",
+    "scr_history.py",
+    "scr_images.py",
+    "scr_input.py",
+    "scr_limits.py",
+    "scr_mass.py",
+    "scr_orbit.py",
+    "scr_primary.py",
+    "scr_repeat.py",
+    "scr_sdi.py",
+    "scr_search.py",
+    "scr_slits.py",
+    "scr_velocity.py",
+    "scr_visual.py",
+    "sdss.py",
+    "sips_extract.py",
+    "sips_rv.py",
+    "sips_stress.py",
+    "slitcheck.py",
+    "sm_check.py",
+    "snapshot.py",
+    "spectra.py",
+    "stellar_rv.py",
+    "targets.py",
+    "uv_atmosphere.py",
+    "uv_repeat.py",
+    "uvextra.py",
+    "vcontrol.py",
+    "verify.py",
+    "vframes.py",
+    "vista.py",
+    "vtest.py",
+    "whole.py",
+    "wise.py"
+  ],
+  "other_code": []
+}

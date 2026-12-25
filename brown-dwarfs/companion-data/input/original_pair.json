@@ -1,0 +1,50 @@
+{
+  "reference_epoch_jd_tcb": 2457936.875,
+  "reference": {
+    "id": "6212595980928732032",
+    "transits": 83,
+    "accepted_ccds": 726,
+    "span_days": 1830.1269739223644,
+    "noise_mas": 0.3709027064672359,
+    "parallax_mas": 27.66057319374718,
+    "formal_parallax_error_mas": 0.10057527919334205
+  },
+  "target": {
+    "id": "6212595980924278144",
+    "transits": 85,
+    "accepted_ccds": 739,
+    "span_days": 1830.1269585215487,
+    "noise_mas": 0.7012579715681697,
+    "parallax_mas": 27.397739700297137,
+    "formal_parallax_error_mas": 0.18859421517607855
+  },
+  "separation_east_north_mas": [
+    -3309.4222656417687,
+    -5900.024919824887
+  ],
+  "relative_pm_east_north_masyr": [
+    1.61118931349165,
+    2.8972292044289176
+  ],
+  "shared_parallax_mas": 27.602375333355962,
+  "formal_parallax_error_mas": 0.08874451550568212,
+  "matched_scans": {
+    "unique_pairs": 82,
+    "time_tolerance_s": 10,
+    "angle_tolerance_deg": 0.01,
+    "largest_gap_s": 3.07497503090417,
+    "residual_correlation": -0.23266522876679663
+  },
+  "mass_ratio": null,
+  "reference_acceleration_masyr2": null,
+  "shared_covariance": [
+    [
+      0.007875589032338254
+    ]
+  ],
+  "residual_dimensions": {
+    "target": 79,
+    "joint": 80
+  },
+  "joint_residual_scale_mas": 0.703499230988289
+}
