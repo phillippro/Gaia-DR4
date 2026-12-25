@@ -1,0 +1,13 @@
+# Small, verified package and reduced inputs included in this checkout.
+!/Snowline_postdoc_2026-12-24.zip
+!/postdoc/output/
+!/postdoc/output/pdf/
+!/postdoc/output/pdf/*.pdf
+!/postdoc/background/*.pdf
+!/postdoc/trial_inputs/
+!/rv_feasibility/inputs/*.csv
+
+# Full-replay arrays and temporary local files stay outside Git.
+*.npz
+*.parquet
+__pycache__/

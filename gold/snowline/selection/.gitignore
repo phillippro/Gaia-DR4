@@ -1,0 +1,13 @@
+!/output/
+!/output/pdf/Snowline_selection_EN.pdf
+!/inputs/checks/openorbit.csv
+__pycache__/
+*.tmp
+.checkpoints/
+
+!/inputs/dwarf_G.csv
+!/inputs/dr4/
+!/inputs/release/
+!/inputs/volume/
+/output/period-peaks.html
+!/inputs/cui/*.csv

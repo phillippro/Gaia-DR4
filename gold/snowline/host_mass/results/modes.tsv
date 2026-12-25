@@ -1,0 +1,379 @@
+sample	group	n	width_dex	quantity	mode	lo	hi
+oo_5_20	low	210	0.075	period_days	1377.20946889395	1318.25673855641	1435.48943335366
+oo_5_20	low	210	0.075	snow_days	1158.77735615513	1148.15362149688	1169.49939101987
+oo_5_20	low	210	0.075	a_over_snow	1.11429453359173	1.08143395129794	1.14551294144554
+oo_5_20	mid	163	0.075	period_days	1406.04752412991	1342.76496113786	1462.17717445672
+oo_5_20	mid	163	0.075	snow_days	1428.8939585111	1412.53754462275	1445.43977074593
+oo_5_20	mid	163	0.075	a_over_snow	0.977237220955811	0.946237161365793	1.0069316688518
+oo_5_20	high	88	0.075	period_days	1412.53754462275	1318.25673855641	1492.88044074188
+oo_5_20	high	88	0.075	snow_days	1832.31442237121	1794.73362683253	1870.6821403658
+oo_5_20	high	88	0.075	a_over_snow	0.837529282126883	0.797994687267977	0.881048873008014
+oo_5_20	low	210	0.04	period_days	1432.18789927354		
+oo_5_20	low	210	0.04	snow_days	1158.77735615513		
+oo_5_20	low	210	0.04	a_over_snow	1.12460497396693		
+oo_5_20	mid	163	0.04	period_days	1468.92627764387		
+oo_5_20	mid	163	0.04	snow_days	1428.8939585111		
+oo_5_20	mid	163	0.04	a_over_snow	1.0046157902784		
+oo_5_20	high	88	0.04	period_days	1479.10838816821		
+oo_5_20	high	88	0.04	snow_days	1815.51566277314		
+oo_5_20	high	88	0.04	a_over_snow	0.824138115013002		
+oo_5_20	low	210	0.1	period_days	1352.07256319428		
+oo_5_20	low	210	0.1	snow_days	1158.77735615513		
+oo_5_20	low	210	0.1	a_over_snow	1.10153930954141		
+oo_5_20	mid	163	0.1	period_days	1377.20946889395		
+oo_5_20	mid	163	0.1	snow_days	1428.8939585111		
+oo_5_20	mid	163	0.1	a_over_snow	0.966050878989813		
+oo_5_20	high	88	0.1	period_days	1383.56637897178		
+oo_5_20	high	88	0.1	snow_days	1832.31442237121		
+oo_5_20	high	88	0.1	a_over_snow	0.829850767514422		
+oo_0.8_23	low	322	0.075	period_days	1383.56637897178	1342.76496113786	1425.60759360219
+oo_0.8_23	low	322	0.075	snow_days	1150.80038894444	1140.24978756117	1158.77735615513
+oo_0.8_23	low	322	0.075	a_over_snow	1.12201845430196	1.09900583943252	1.14551294144554
+oo_0.8_23	mid	209	0.075	period_days	1396.36836105594	1342.76496113786	1442.11535152487
+oo_0.8_23	mid	209	0.075	snow_days	1428.8939585111	1412.53754462275	1442.11535152487
+oo_0.8_23	mid	209	0.075	a_over_snow	0.974989637717387	0.950604793656281	0.997700063822553
+oo_0.8_23	high	107	0.075	period_days	1399.58732257262	1333.52143216332	1462.17717445672
+oo_0.8_23	high	107	0.075	snow_days	1828.10021614274	1790.60585403529	1862.08713666287
+oo_0.8_23	high	107	0.075	a_over_snow	0.833681184619634	0.801678063387679	0.867011839596418
+oo_0.8_23	low	322	0.04	period_days	1435.48943335366		
+oo_0.8_23	low	322	0.04	snow_days	1150.80038894444		
+oo_0.8_23	low	322	0.04	a_over_snow	1.13501081567232		
+oo_0.8_23	mid	209	0.04	period_days	1438.79857825585		
+oo_0.8_23	mid	209	0.04	snow_days	1425.60759360219		
+oo_0.8_23	mid	209	0.04	a_over_snow	0.993116048420934		
+oo_0.8_23	high	107	0.04	period_days	1435.48943335366		
+oo_0.8_23	high	107	0.04	snow_days	1807.17412601093		
+oo_0.8_23	high	107	0.04	a_over_snow	0.829850767514422		
+oo_0.8_23	low	322	0.1	period_days	1358.31344658715		
+oo_0.8_23	low	322	0.1	snow_days	1150.80038894444		
+oo_0.8_23	low	322	0.1	a_over_snow	1.11173172728159		
+oo_0.8_23	mid	209	0.1	period_days	1370.88176616485		
+oo_0.8_23	mid	209	0.1	snow_days	1428.8939585111		
+oo_0.8_23	mid	209	0.1	a_over_snow	0.966050878989813		
+oo_0.8_23	high	107	0.1	period_days	1377.20946889395		
+oo_0.8_23	high	107	0.1	snow_days	1828.10021614274		
+oo_0.8_23	high	107	0.1	a_over_snow	0.827942163712334		
+oo_4_10	low	195	0.075	period_days	1374.04197501251		
+oo_4_10	low	195	0.075	snow_days	1158.77735615513		
+oo_4_10	low	195	0.075	a_over_snow	1.11173172728159		
+oo_4_10	mid	120	0.075	period_days	1402.81370456196		
+oo_4_10	mid	120	0.075	snow_days	1442.11535152487		
+oo_4_10	mid	120	0.075	a_over_snow	0.974989637717387		
+oo_4_10	high	53	0.075	period_days	1435.48943335366		
+oo_4_10	high	53	0.075	snow_days	1815.51566277314		
+oo_4_10	high	53	0.075	a_over_snow	0.860993752184601		
+oo_4_10	low	195	0.04	period_days	1419.05752168909		
+oo_4_10	low	195	0.04	snow_days	1161.44861384034		
+oo_4_10	low	195	0.04	a_over_snow	1.12201845430196		
+oo_4_10	mid	120	0.04	period_days	1455.45908058197		
+oo_4_10	mid	120	0.04	snow_days	1442.11535152487		
+oo_4_10	mid	120	0.04	a_over_snow	0.995405417351527		
+oo_4_10	high	53	0.04	period_days	1496.23565609443		
+oo_4_10	high	53	0.04	snow_days	1798.87091512879		
+oo_4_10	high	53	0.04	a_over_snow	0.885115609830835		
+oo_4_10	low	195	0.1	period_days	1355.18941235104		
+oo_4_10	low	195	0.1	snow_days	1158.77735615513		
+oo_4_10	low	195	0.1	a_over_snow	1.10407861990207		
+oo_4_10	mid	120	0.1	period_days	1380.38426460289		
+oo_4_10	mid	120	0.1	snow_days	1442.11535152487		
+oo_4_10	mid	120	0.1	a_over_snow	0.96382902362397		
+oo_4_10	high	53	0.1	period_days	1409.28879842187		
+oo_4_10	high	53	0.1	snow_days	1815.51566277314		
+oo_4_10	high	53	0.1	a_over_snow	0.851138038202376		
+oo_5_10	low	156	0.075	period_days	1389.95263121335		
+oo_5_10	low	156	0.075	snow_days	1161.44861384034		
+oo_5_10	low	156	0.075	a_over_snow	1.11686324778056		
+oo_5_10	mid	108	0.075	period_days	1409.28879842187		
+oo_5_10	mid	108	0.075	snow_days	1445.43977074593		
+oo_5_10	mid	108	0.075	a_over_snow	0.977237220955811		
+oo_5_10	high	47	0.075	period_days	1422.32878712282		
+oo_5_10	high	47	0.075	snow_days	1819.70085860998		
+oo_5_10	high	47	0.075	a_over_snow	0.853100114017589		
+oo_5_10	low	156	0.04	period_days	1445.43977074593		
+oo_5_10	low	156	0.04	snow_days	1161.44861384034		
+oo_5_10	low	156	0.04	a_over_snow	1.12460497396693		
+oo_5_10	mid	108	0.04	period_days	1472.31250243272		
+oo_5_10	mid	108	0.04	snow_days	1445.43977074593		
+oo_5_10	mid	108	0.04	a_over_snow	1.0069316688518		
+oo_5_10	high	47	0.04	period_days	1503.14196609002		
+oo_5_10	high	47	0.04	snow_days	1803.01774085957		
+oo_5_10	high	47	0.04	a_over_snow	0.847227414140596		
+oo_5_10	low	156	0.1	period_days	1367.72882559585		
+oo_5_10	low	156	0.1	snow_days	1161.44861384034		
+oo_5_10	low	156	0.1	a_over_snow	1.1091748152624		
+oo_5_10	mid	108	0.1	period_days	1383.56637897178		
+oo_5_10	mid	108	0.1	snow_days	1445.43977074593		
+oo_5_10	mid	108	0.1	a_over_snow	0.966050878989813		
+oo_5_10	high	47	0.1	period_days	1393.1568029453		
+oo_5_10	high	47	0.1	snow_days	1819.70085860998		
+oo_5_10	high	47	0.1	a_over_snow	0.843334757764275		
+oo_10_20	low	54	0.075	period_days	1330.45441797809		
+oo_10_20	low	54	0.075	snow_days	1148.15362149688		
+oo_10_20	low	54	0.075	a_over_snow	1.09647819614319		
+oo_10_20	mid	55	0.075	period_days	1396.36836105594		
+oo_10_20	mid	55	0.075	snow_days	1399.58732257262		
+oo_10_20	mid	55	0.075	a_over_snow	0.977237220955811		
+oo_10_20	high	41	0.075	period_days	1396.36836105594		
+oo_10_20	high	41	0.075	snow_days	1845.01541917947		
+oo_10_20	high	41	0.075	a_over_snow	0.820351544329818		
+oo_10_20	low	54	0.04	period_days	1386.75582887189		
+oo_10_20	low	54	0.04	snow_days	1148.15362149688		
+oo_10_20	low	54	0.04	a_over_snow	1.12460497396693		
+oo_10_20	mid	55	0.04	period_days	1465.54784095591		
+oo_10_20	mid	55	0.04	snow_days	1396.36836105594		
+oo_10_20	mid	55	0.04	a_over_snow	1		
+oo_10_20	high	41	0.04	period_days	1465.54784095591		
+oo_10_20	high	41	0.04	snow_days	1828.10021614274		
+oo_10_20	high	41	0.04	a_over_snow	0.812830516164099		
+oo_10_20	low	54	0.1	period_days	1291.21927361353		
+oo_10_20	low	54	0.1	snow_days	1148.15362149688		
+oo_10_20	low	54	0.1	a_over_snow	1.07646521362983		
+oo_10_20	mid	55	0.1	period_days	1355.18941235104		
+oo_10_20	mid	55	0.1	snow_days	1399.58732257262		
+oo_10_20	mid	55	0.1	a_over_snow	0.96382902362397		
+oo_10_20	high	41	0.1	period_days	1370.88176616485		
+oo_10_20	high	41	0.1	snow_days	1849.26861897808		
+oo_10_20	high	41	0.1	a_over_snow	0.816582371358592		
+oo_outside_gold	low	79	0.075	period_days	1402.81370456196	1330.45441797809	1472.31250243272
+oo_outside_gold	low	79	0.075	snow_days	1158.77735615513	1140.24978756117	1177.60597352081
+oo_outside_gold	low	79	0.075	a_over_snow	1.13240036323556	1.09389346552651	1.17219536554813
+oo_outside_gold	mid	90	0.075	period_days	1428.8939585111	1364.58313658892	1492.794409579
+oo_outside_gold	mid	90	0.075	snow_days	1448.77185354476	1422.32878712282	1472.31250243272
+oo_outside_gold	mid	90	0.075	a_over_snow	0.984011105761134	0.946237161365793	1.01859138805412
+oo_outside_gold	high	88	0.075	period_days	1412.53754462275	1312.1998990192	1492.88044074188
+oo_outside_gold	high	88	0.075	snow_days	1832.31442237121	1794.6304325126	1870.6821403658
+oo_outside_gold	high	88	0.075	a_over_snow	0.837529282126883	0.796159350417319	0.879073175735312
+oo_outside_gold	low	79	0.04	period_days	1428.8939585111		
+oo_outside_gold	low	79	0.04	snow_days	1161.44861384034		
+oo_outside_gold	low	79	0.04	a_over_snow	1.1297959146728		
+oo_outside_gold	mid	90	0.04	period_days	1482.51808514595		
+oo_outside_gold	mid	90	0.04	snow_days	1448.77185354476		
+oo_outside_gold	mid	90	0.04	a_over_snow	1.00925288607668		
+oo_outside_gold	high	88	0.04	period_days	1479.10838816821		
+oo_outside_gold	high	88	0.04	snow_days	1815.51566277314		
+oo_outside_gold	high	88	0.04	a_over_snow	0.824138115013002		
+oo_outside_gold	low	79	0.1	period_days	1389.95263121335		
+oo_outside_gold	low	79	0.1	snow_days	1158.77735615513		
+oo_outside_gold	low	79	0.1	a_over_snow	1.12719745617551		
+oo_outside_gold	mid	90	0.1	period_days	1402.81370456196		
+oo_outside_gold	mid	90	0.1	snow_days	1448.77185354476		
+oo_outside_gold	mid	90	0.1	a_over_snow	0.972747223776965		
+oo_outside_gold	high	88	0.1	period_days	1383.56637897178		
+oo_outside_gold	high	88	0.1	snow_days	1832.31442237121		
+oo_outside_gold	high	88	0.1	a_over_snow	0.829850767514422		
+oo_within_200pc	low	166	0.075	period_days	1374.04197501251		
+oo_within_200pc	low	166	0.075	snow_days	1153.45325782109		
+oo_within_200pc	low	166	0.075	a_over_snow	1.11429453359173		
+oo_within_200pc	mid	117	0.075	period_days	1422.32878712282		
+oo_within_200pc	mid	117	0.075	snow_days	1432.18789927354		
+oo_within_200pc	mid	117	0.075	a_over_snow	0.974989637717387		
+oo_within_200pc	high	60	0.075	period_days	1370.88176616485		
+oo_within_200pc	high	60	0.075	snow_days	1857.8044550917		
+oo_within_200pc	high	60	0.075	a_over_snow	0.81846478813479		
+oo_within_200pc	low	166	0.04	period_days	1455.45908058197		
+oo_within_200pc	low	166	0.04	snow_days	1153.45325782109		
+oo_within_200pc	low	166	0.04	a_over_snow	1.13240036323556		
+oo_within_200pc	mid	117	0.04	period_days	1479.10838816821		
+oo_within_200pc	mid	117	0.04	snow_days	1432.18789927354		
+oo_within_200pc	mid	117	0.04	a_over_snow	0.990831944892768		
+oo_within_200pc	high	60	0.04	period_days	1389.95263121335		
+oo_within_200pc	high	60	0.04	snow_days	1845.01541917947		
+oo_within_200pc	high	60	0.04	a_over_snow	0.809095899178382		
+oo_within_200pc	low	166	0.1	period_days	1339.67668742593		
+oo_within_200pc	low	166	0.1	snow_days	1153.45325782109		
+oo_within_200pc	low	166	0.1	a_over_snow	1.09900583943252		
+oo_within_200pc	mid	117	0.1	period_days	1393.1568029453		
+oo_within_200pc	mid	117	0.1	snow_days	1432.18789927354		
+oo_within_200pc	mid	117	0.1	a_over_snow	0.966050878989813		
+oo_within_200pc	high	60	0.1	period_days	1345.86035405595		
+oo_within_200pc	high	60	0.1	snow_days	1857.8044550917		
+oo_within_200pc	high	60	0.1	a_over_snow	0.809095899178382		
+oo_common_q	low	120	0.075	period_days	1406.04752412991		
+oo_common_q	low	120	0.075	snow_days	1156.1122421921		
+oo_common_q	low	120	0.075	a_over_snow	1.12719745617551		
+oo_common_q	mid	83	0.075	period_days	1428.8939585111		
+oo_common_q	mid	83	0.075	snow_days	1425.60759360219		
+oo_common_q	mid	83	0.075	a_over_snow	0.995405417351527		
+oo_common_q	high	44	0.075	period_days	1455.45908058197		
+oo_common_q	high	44	0.075	snow_days	1807.17412601093		
+oo_common_q	high	44	0.075	a_over_snow	0.851138038202376		
+oo_common_q	low	120	0.04	period_days	1475.70653327589		
+oo_common_q	low	120	0.04	snow_days	1156.1122421921		
+oo_common_q	low	120	0.04	a_over_snow	1.13240036323556		
+oo_common_q	mid	83	0.04	period_days	1472.31250243272		
+oo_common_q	mid	83	0.04	snow_days	1422.32878712282		
+oo_common_q	mid	83	0.04	a_over_snow	1.02801629812647		
+oo_common_q	high	44	0.04	period_days	1513.56124843621		
+oo_common_q	high	44	0.04	snow_days	1786.48757485205		
+oo_common_q	high	44	0.04	a_over_snow	0.826037949577179		
+oo_common_q	low	120	0.1	period_days	1377.20946889395		
+oo_common_q	low	120	0.1	snow_days	1156.1122421921		
+oo_common_q	low	120	0.1	a_over_snow	1.11943788346715		
+oo_common_q	mid	83	0.1	period_days	1399.58732257262		
+oo_common_q	mid	83	0.1	snow_days	1425.60759360219		
+oo_common_q	mid	83	0.1	a_over_snow	0.981747943019984		
+oo_common_q	high	44	0.1	period_days	1428.8939585111		
+oo_common_q	high	44	0.1	snow_days	1811.3400926196		
+oo_common_q	high	44	0.1	a_over_snow	0.849180475036314		
+oo_equal_thirds	low	154	0.075	period_days	1364.58313658892		
+oo_equal_thirds	low	154	0.075	snow_days	1122.01845430196		
+oo_equal_thirds	low	154	0.075	a_over_snow	1.13501081567232		
+oo_equal_thirds	mid	153	0.075	period_days	1419.05752168909		
+oo_equal_thirds	mid	153	0.075	snow_days	1324.34153519466		
+oo_equal_thirds	mid	153	0.075	a_over_snow	1.0471285480509		
+oo_equal_thirds	high	154	0.075	period_days	1396.36836105594		
+oo_equal_thirds	high	154	0.075	snow_days	1686.55302538874		
+oo_equal_thirds	high	154	0.075	a_over_snow	0.881048873008014		
+oo_equal_thirds	low	154	0.04	period_days	1415.79377995708		
+oo_equal_thirds	low	154	0.04	snow_days	1122.01845430196		
+oo_equal_thirds	low	154	0.04	a_over_snow	1.15080038894444		
+oo_equal_thirds	mid	153	0.04	period_days	1472.31250243272		
+oo_equal_thirds	mid	153	0.04	snow_days	1324.34153519466		
+oo_equal_thirds	mid	153	0.04	a_over_snow	1.07894672222983		
+oo_equal_thirds	high	154	0.04	period_days	1462.17717445672		
+oo_equal_thirds	high	154	0.04	snow_days	1648.16239152551		
+oo_equal_thirds	high	154	0.04	a_over_snow	0.897428794500748		
+oo_equal_thirds	low	154	0.1	period_days	1342.76496113786		
+oo_equal_thirds	low	154	0.1	snow_days	1122.01845430196		
+oo_equal_thirds	low	154	0.1	a_over_snow	1.12460497396693		
+oo_equal_thirds	mid	153	0.1	period_days	1386.75582887189		
+oo_equal_thirds	mid	153	0.1	snow_days	1324.34153519466		
+oo_equal_thirds	mid	153	0.1	a_over_snow	1.0327614057614		
+oo_equal_thirds	high	154	0.1	period_days	1370.88176616485		
+oo_equal_thirds	high	154	0.1	snow_days	1694.33780044733		
+oo_equal_thirds	high	154	0.1	a_over_snow	0.870963589956081		
+oo_paired	low	148	0.075	period_days	1279.38130415753		
+oo_paired	low	148	0.075	snow_days	1153.45325782109		
+oo_paired	low	148	0.075	a_over_snow	1.06169555719872		
+oo_paired	mid	102	0.075	period_days	1282.33058265602		
+oo_paired	mid	102	0.075	snow_days	1432.18789927354		
+oo_paired	mid	102	0.075	a_over_snow	0.91411324147025		
+oo_paired	high	59	0.075	period_days	1336.59551654644		
+oo_paired	high	59	0.075	snow_days	1845.01541917947		
+oo_paired	high	59	0.075	a_over_snow	0.809095899178382		
+oo_paired	low	148	0.04	period_days	1318.25673855641		
+oo_paired	low	148	0.04	snow_days	1153.45325782109		
+oo_paired	low	148	0.04	a_over_snow	1.07151930523761		
+oo_paired	mid	102	0.04	period_days	1355.18941235104		
+oo_paired	mid	102	0.04	snow_days	1432.18789927354		
+oo_paired	mid	102	0.04	a_over_snow	0.924698173938223		
+oo_paired	high	59	0.04	period_days	1399.58732257262		
+oo_paired	high	59	0.04	snow_days	1832.31442237121		
+oo_paired	high	59	0.04	a_over_snow	0.807235030248838		
+oo_paired	low	148	0.1	period_days	1253.14117494142		
+oo_paired	low	148	0.1	snow_days	1153.45325782109		
+oo_paired	low	148	0.1	a_over_snow	1.04954242865232		
+oo_paired	mid	102	0.1	period_days	1258.92541179417		
+oo_paired	mid	102	0.1	snow_days	1432.18789927354		
+oo_paired	mid	102	0.1	a_over_snow	0.9057326008982		
+oo_paired	high	59	0.1	period_days	1309.18192299941		
+oo_paired	high	59	0.1	snow_days	1845.01541917947		
+oo_paired	high	59	0.1	a_over_snow	0.797994687267977		
+nss_paired	low	148	0.075	period_days	1276.43880881134		
+nss_paired	low	148	0.075	snow_days	1153.45325782109		
+nss_paired	low	148	0.075	a_over_snow	1.06169555719872		
+nss_paired	mid	102	0.075	period_days	1279.38130415753		
+nss_paired	mid	102	0.075	snow_days	1432.18789927354		
+nss_paired	mid	102	0.075	a_over_snow	0.91411324147025		
+nss_paired	high	59	0.075	period_days	1342.76496113786		
+nss_paired	high	59	0.075	snow_days	1845.01541917947		
+nss_paired	high	59	0.075	a_over_snow	0.807235030248838		
+nss_paired	low	148	0.04	period_days	1318.25673855641		
+nss_paired	low	148	0.04	snow_days	1153.45325782109		
+nss_paired	low	148	0.04	a_over_snow	1.07398941234124		
+nss_paired	mid	102	0.04	period_days	1352.07256319428		
+nss_paired	mid	102	0.04	snow_days	1432.18789927354		
+nss_paired	mid	102	0.04	a_over_snow	0.920449571753171		
+nss_paired	high	59	0.04	period_days	1409.28879842187		
+nss_paired	high	59	0.04	snow_days	1832.31442237121		
+nss_paired	high	59	0.04	a_over_snow	0.799834255007028		
+nss_paired	low	148	0.1	period_days	1253.14117494142		
+nss_paired	low	148	0.1	snow_days	1153.45325782109		
+nss_paired	low	148	0.1	a_over_snow	1.04954242865232		
+nss_paired	mid	102	0.1	period_days	1256.02996369488		
+nss_paired	mid	102	0.1	snow_days	1432.18789927354		
+nss_paired	mid	102	0.1	a_over_snow	0.9057326008982		
+nss_paired	high	59	0.1	period_days	1312.1998990192		
+nss_paired	high	59	0.1	snow_days	1845.01541917947		
+nss_paired	high	59	0.1	a_over_snow	0.797994687267977		
+gold_5_20	low	179	0.075	period_days	1393.1568029453	1250.25903021772	1520.63516033411
+gold_5_20	low	179	0.075	snow_days	1164.12602941049	1153.45325782109	1174.89755493953
+gold_5_20	low	179	0.075	a_over_snow	1.08642562361707	1.01859138805412	1.1561122421921
+gold_5_20	mid	245	0.075	period_days	1377.20946889395	1276.43880881134	1469.01093326359
+gold_5_20	mid	245	0.075	snow_days	1425.60759360219	1412.53754462275	1435.48943335366
+gold_5_20	mid	245	0.075	a_over_snow	0.952796164023652	0.903649473722301	1.0023052380779
+gold_5_20	high	23	0.075	period_days	1306.17088813184	1071.51930523761	1577.61126969935
+gold_5_20	high	23	0.075	snow_days	1667.24721255106	1651.96179822901	1686.55302538874
+gold_5_20	high	23	0.075	a_over_snow	0.85703784523037	0.749894209332456	0.961612278383665
+gold_5_20	low	179	0.04	period_days	1482.51808514595		
+gold_5_20	low	179	0.04	snow_days	1166.80961706096		
+gold_5_20	low	179	0.04	a_over_snow	1.09395636627209		
+gold_5_20	mid	245	0.04	period_days	1428.8939585111		
+gold_5_20	mid	245	0.04	snow_days	1425.60759360219		
+gold_5_20	mid	245	0.04	a_over_snow	0.968277856261249		
+gold_5_20	high	23	0.04	period_days	1339.67668742593		
+gold_5_20	high	23	0.04	snow_days	1667.24721255106		
+gold_5_20	high	23	0.04	a_over_snow	0.907820530178186		
+gold_5_20	low	179	0.1	period_days	1342.76496113786		
+gold_5_20	low	179	0.1	snow_days	1164.12602941049		
+gold_5_20	low	179	0.1	a_over_snow	1.07398941234124		
+gold_5_20	mid	245	0.1	period_days	1342.76496113786		
+gold_5_20	mid	245	0.1	snow_days	1425.60759360219		
+gold_5_20	mid	245	0.1	a_over_snow	0.946237161365793		
+gold_5_20	high	23	0.1	period_days	1300.16957803329		
+gold_5_20	high	23	0.1	snow_days	1667.24721255106		
+gold_5_20	high	23	0.1	a_over_snow	0.851138038202376		
+gold_known_distance	low	143	0.075	period_days	1361.44468246595		
+gold_known_distance	low	143	0.075	snow_days	1164.12602941049		
+gold_known_distance	low	143	0.075	a_over_snow	1.07398941234124		
+gold_known_distance	mid	197	0.075	period_days	1300.16957803329		
+gold_known_distance	mid	197	0.075	snow_days	1425.60759360219		
+gold_known_distance	mid	197	0.075	a_over_snow	0.91201083935591		
+gold_known_distance	high	18	0.075	period_days	1199.49930314938		
+gold_known_distance	high	18	0.075	snow_days	1671.09061431071		
+gold_known_distance	high	18	0.075	a_over_snow	0.812830516164099		
+gold_known_distance	low	143	0.04	period_days	1485.93564228701		
+gold_known_distance	low	143	0.04	snow_days	1166.80961706096		
+gold_known_distance	low	143	0.04	a_over_snow	1.11429453359173		
+gold_known_distance	mid	197	0.04	period_days	1364.58313658892		
+gold_known_distance	mid	197	0.04	snow_days	1422.32878712282		
+gold_known_distance	mid	197	0.04	a_over_snow	0.928966386779936		
+gold_known_distance	high	18	0.04	period_days	1073.98941234125		
+gold_known_distance	high	18	0.04	snow_days	1671.09061431071		
+gold_known_distance	high	18	0.04	a_over_snow	0.749894209332456		
+gold_known_distance	low	143	0.1	period_days	1291.21927361353		
+gold_known_distance	low	143	0.1	snow_days	1164.12602941049		
+gold_known_distance	low	143	0.1	a_over_snow	1.04954242865232		
+gold_known_distance	mid	197	0.1	period_days	1264.73634747115		
+gold_known_distance	mid	197	0.1	snow_days	1425.60759360219		
+gold_known_distance	mid	197	0.1	a_over_snow	0.9057326008982		
+gold_known_distance	high	18	0.1	period_days	1202.26443461741		
+gold_known_distance	high	18	0.1	snow_days	1671.09061431071		
+gold_known_distance	high	18	0.1	a_over_snow	0.809095899178382		
+gold_proxy_flag	low	71	0.075	period_days	1445.43977074593		
+gold_proxy_flag	low	71	0.075	snow_days	1153.45325782109		
+gold_proxy_flag	low	71	0.075	a_over_snow	1.08143395129794		
+gold_proxy_flag	mid	77	0.075	period_days	1458.81426027535		
+gold_proxy_flag	mid	77	0.075	snow_days	1432.18789927354		
+gold_proxy_flag	mid	77	0.075	a_over_snow	0.988553094656939		
+gold_proxy_flag	high	8	0.075	period_days	1531.08746168203		
+gold_proxy_flag	high	8	0.075	snow_days	1678.80401812256		
+gold_proxy_flag	high	8	0.075	a_over_snow	0.939723310564638		
+gold_proxy_flag	low	71	0.04	period_days	1686.55302538874		
+gold_proxy_flag	low	71	0.04	snow_days	1158.77735615513		
+gold_proxy_flag	low	71	0.04	a_over_snow	1.29121927361353		
+gold_proxy_flag	mid	77	0.04	period_days	1499.68483550237		
+gold_proxy_flag	mid	77	0.04	snow_days	1432.18789927354		
+gold_proxy_flag	mid	77	0.04	a_over_snow	0.977237220955811		
+gold_proxy_flag	high	8	0.04	period_days	1636.81652142781		
+gold_proxy_flag	high	8	0.04	snow_days	1678.80401812256		
+gold_proxy_flag	high	8	0.04	a_over_snow	0.97050996724549		
+gold_proxy_flag	low	71	0.1	period_days	1291.21927361353		
+gold_proxy_flag	low	71	0.1	snow_days	1153.45325782109		
+gold_proxy_flag	low	71	0.1	a_over_snow	1.03992016582906		
+gold_proxy_flag	mid	77	0.1	period_days	1422.32878712282		
+gold_proxy_flag	mid	77	0.1	snow_days	1432.18789927354		
+gold_proxy_flag	mid	77	0.1	a_over_snow	0.977237220955811		
+gold_proxy_flag	high	8	0.1	period_days	1503.14196609002		
+gold_proxy_flag	high	8	0.1	snow_days	1678.80401812256		
+gold_proxy_flag	high	8	0.1	a_over_snow	0.93110787546783		

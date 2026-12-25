@@ -1,4 +1,43 @@
-# Snow-line pile-up in Gaia DR4 GOLD and OpenOrbit
+# Does the giant-companion peak follow the water snow line?
+
+[Research plan](postdoc/output/pdf/Snowline_research_plan.pdf) · [Working paper](postdoc/output/pdf/Snowline_paper.pdf) · [Selection report](selection/output/pdf/Snowline_selection_EN.pdf) · [Wide-orbit report](outer_orbits/output/pdf/Outer_orbits_EN.pdf) · [GOLD project](../)
+
+**24 December 2026.** The detected period peak stays close to 1,400 days across stellar masses of 0.6–1.4 solar masses. The data do not yet establish an intrinsic excess at the water snow line.
+
+The [nearby survey](selection/README.md) starts with 339,385 stars. It contains 448 unflagged OpenOrbit detections with fitted companion masses from 5 to below 20 Jupiter masses. The [measured period peaks](selection/results/volume_scaling.tsv) are 1,396, 1,426 and 1,348 days in order of increasing stellar mass. The high-to-low ratio is **0.966** (95% host bootstrap interval 0.876–1.063). The reference snow line at 2.7 au per solar mass would give 1.62 before selection.
+
+At fixed period, Kepler’s law already makes orbital radius grow roughly as the cube root of host mass. The measured radius exponent of 0.275 (0.162–0.403) is consistent with this effect. Of the 448 detections, 204 lie within ±0.075 dex of the reference line. [Exchanging periods among similar detections](selection/results/local_shuffle.tsv) predicts 206.83. Poor recovery of longer periods limits the test, particularly for higher-mass stars.
+
+## Start the RV and astrometry investigation
+
+[Download the postdoc package (5.8 MB)](https://raw.githubusercontent.com/phillippro/Gaia-DR4/main/gold/snowline/Snowline_postdoc_2026-12-24.zip) · [SHA-256](Snowline_postdoc_2026-12-24.zip.sha256) · [First tasks](postdoc/START_HERE.md) · [Proposed protocol](postdoc/PROTOCOL.md)
+
+The [California Legacy Survey pilot](rv_feasibility/README.md) begins with 546 RV targets. Of these, 490 have at least 13 retained Gaia transits, contributing 84,612 velocities and 36,502 transits. The [inner](rv_feasibility/results/warm_targets.tsv) and [outer](rv_feasibility/results/cold_targets.tsv) target lists contain published RV companions. The full survey fit and the search for additional companions remain open.
+
+The package includes the [editable plan](postdoc/Research_plan.md), [LaTeX manuscript](postdoc/Snowline_paper.tex), reduced pilot data, worklists and synthetic trials. After extraction, run `python3 -B tools/verify.py` from `Snowline_postdoc/`. Keep the synthetic trial inputs separate from the observed sample.
+
+## Inspect and reproduce the results
+
+Run these offline checks with Python 3.9 or newer from `gold/snowline/` in a checkout. They use the standard library.
+
+```sh
+python3 -B release_data.py
+python3 -B check_summary.py
+python3 -B postdoc/tools/verify.py
+```
+
+See the [reproduction guide](REPLAY.md) for the scope of each check and the separate archive needed to repeat the full fits.
+
+| Research question | Evidence and methods |
+|---|---|
+| Does the peak move with stellar mass? | [Study summary](UPDATE.md) · [Host-mass tests](host_mass/README.md) · [Nearby sample and selection](selection/README.md) |
+| Could selection conceal a second population? | [Period recovery](recovery/README.md) · [Two-component analysis](selection/mass_mix/README.md) · [Gilbert et al. comparison](selection/gilbert.md) |
+| Which wide companions belong in the sample? | [Joint orbit fits](outer_orbits/README.md) · [Inventory and observing priorities](outer_orbits/inventory/README.md) · [Eccentricity tests](eccentricity/README.md) |
+| How can RVs and Gaia probe both sides of the peak? | [Survey coverage](rv_feasibility/README.md) · [Pilot methods](rv_feasibility/METHODS.md) · [Worklists](postdoc/worklists/) |
+
+The nearby and original samples use different selection criteria. OpenOrbit and Gaia NSS also share observations. Their catalogue counts cannot be added as independent detections.
+
+## Original GOLD and OpenOrbit study
 
 [English report](Gaia_GOLD_OpenOrbit_Snowline_EN.pdf) · [Reproducibility package](Snowline_OpenOrbit_repro.zip) · [GOLD project](../) · [All projects](../../)
 
@@ -6,7 +45,7 @@
 
 Pages U1–U3 present the OpenOrbit v2.4 and Gaia DR4 NSS cross-match. The original five-page GOLD study follows. The archive reproduces the catalogue diagnostics on U1–U3. It contains selected candidates only. Inferring occurrence rates still requires non-detections and injection–recovery tests.
 
-## Reproduce the catalogue diagnostics
+### Reproduce the catalogue diagnostics
 
 Run the following from `gold/snowline/` with Python 3.12. Choose a fresh working directory for each run. The ZIP contains the script, both input tables and the reference outputs. After installing dependencies, the analysis runs offline.
 
@@ -26,7 +65,7 @@ The script regenerates `profiles.csv` and `unflagged.csv` in the run directory. 
 - [Reference summary](summary.txt) includes overlap counts, the three permutation experiments and the warning-bit table.
 - [Reference profiles](profiles.csv) gives the bin counts and eccentricity contrasts for each selection. The archive also includes the 461-host table.
 
-## Data and attribution
+### Data and attribution
 
 The input snapshot uses a 1,800-row GOLD working list and 109,140 candidate hosts from the OpenOrbit–NSS comparison. Each catalogue can select the same Gaia source. Their fits use shared Gaia observations. Credit ESA/Gaia/DPAC and [El-Badry et al. (2026), OpenOrbit](https://arxiv.org/abs/2612.30798). The report lists the GOLD and comparison studies.
 

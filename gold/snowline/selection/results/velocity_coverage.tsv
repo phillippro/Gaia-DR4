@@ -1,0 +1,4 @@
+case	n	epochs	valid	used	usable	split	both_valid	double
+target	461	19396	18887	18875	459	0	0	0
+survey	448	17201	17117	17112	448	2	77	2
+unique	609	24712	24163	24149	607	2	77	2

@@ -1,0 +1,41 @@
+family	centre	width	strength	trend	log_likelihood	delta_deviance	experiment
+smooth			0	rising	-952.996900415	18.8223936647	survey
+period	3.05	0.12	1	turnover	-943.865663786	0.559920406306	survey
+radius	3.05	0.12	1	turnover	-944.549548046	1.92768892718	survey
+shallow	3.45	0.12	1	turnover	-943.585703582	0	survey
+linear	3.45	0.12	1	turnover	-943.808829387	0.446251608523	survey
+four_thirds	3.9	0.12	1	turnover	-944.608136895	2.04486662497	survey
+five_thirds	3.9	0.12	1	turnover	-946.396426661	5.62144615654	survey
+quadratic	3.9	0.12	0.5	rising	-949.284794011	11.3981808567	survey
+smooth			0	rising	-951.954612716	19.4654563258	survey_residual
+period	3.05	0.12	1	turnover	-942.223788866	0.00380862644465	survey_residual
+radius	3.05	0.12	1	turnover	-943.124405348	1.80504159035	survey_residual
+shallow	3.05	0.075	1	turnover	-942.221884553	0	survey_residual
+linear	3.45	0.12	1	turnover	-942.679273933	0.914778758679	survey_residual
+four_thirds	3.9	0.12	1	turnover	-943.587256609	2.73074411201	survey_residual
+five_thirds	3.9	0.12	1	turnover	-945.105368908	5.76696870946	survey_residual
+quadratic	3.9	0.12	0.5	rising	-947.709566042	10.9753629781	survey_residual
+smooth			0	rising	-952.642082125	21.598308703	survey_distance
+period	3.05	0.12	1	turnover	-942.114544127	0.543232707045	survey_distance
+radius	3.05	0.12	1	turnover	-942.900108991	2.11436243604	survey_distance
+shallow	3.05	0.075	1	turnover	-941.842927773	0	survey_distance
+linear	3.45	0.12	1	turnover	-942.256837322	0.82781909703	survey_distance
+four_thirds	3.9	0.12	1	turnover	-943.314912173	2.94396879861	survey_distance
+five_thirds	3.9	0.12	1	turnover	-945.116375948	6.54689635001	survey_distance
+quadratic	3.9	0.12	1	turnover	-948.501673069	13.3174905917	survey_distance
+smooth			0	rising	-953.571286188	20.3023201562	survey_sky_a
+period	3.05	0.12	1	turnover	-943.469457955	0.0986636902487	survey_sky_a
+radius	3.05	0.12	1	turnover	-944.356372197	1.87249217443	survey_sky_a
+shallow	3.45	0.12	1	turnover	-943.515289948	0.190327675486	survey_sky_a
+linear	3.45	0.12	1	turnover	-943.42012611	0	survey_sky_a
+four_thirds	3.9	0.12	2	turnover	-943.766542169	0.692832118117	survey_sky_a
+five_thirds	3.9	0.12	2	turnover	-944.699840142	2.5594280646	survey_sky_a
+quadratic	3.9	0.12	1	rising	-946.596461174	6.35267012811	survey_sky_a
+smooth			0	rising	-950.216721483	18.8083628035	survey_sky_b
+period	3.05	0.12	1	turnover	-940.991898686	0.3587172102	survey_sky_b
+radius	3.05	0.12	1	turnover	-941.829341366	2.03360257084	survey_sky_b
+shallow	3.05	0.075	1	turnover	-940.812540081	0	survey_sky_b
+linear	3.45	0.12	1	turnover	-940.933569161	0.242058160624	survey_sky_b
+four_thirds	3.9	0.12	1	turnover	-941.36042176	1.09576335903	survey_sky_b
+five_thirds	3.9	0.12	1	turnover	-943.082812498	4.5405448337	survey_sky_b
+quadratic	3.9	0.12	0.5	rising	-946.383032177	11.1409841925	survey_sky_b

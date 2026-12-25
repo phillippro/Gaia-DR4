@@ -1,0 +1,25 @@
+family	centre	width	strength	trend	log_likelihood	delta_deviance	experiment
+smooth			0	rising	-953.725538458	18.3870299828	intact
+period	3.05	0.12	1	turnover	-945.032515814	1.00098469481	intact
+radius	3.05	0.12	1	turnover	-946.037399058	3.01075118306	intact
+shallow	3.05	0.075	1	turnover	-944.532023467	0	intact
+linear	3.45	0.12	1	turnover	-945.033186473	1.00232601228	intact
+four_thirds	3.9	0.12	1	turnover	-945.801775716	2.53950449762	intact
+five_thirds	3.9	0.12	1	turnover	-947.868281765	6.6725165963	intact
+quadratic	3.9	0.12	1	rising	-949.386779991	9.70951304833	intact
+smooth			0	rising	-953.73336448	18.1942747059	synthetic
+period	3.05	0.12	1	turnover	-945.041400696	0.810347138078	synthetic
+radius	3.05	0.12	1	turnover	-945.476586835	1.68071941643	synthetic
+shallow	3.45	0.12	1	turnover	-944.636227127	0	synthetic
+linear	3.45	0.12	1	turnover	-945.032246334	0.792038414031	synthetic
+four_thirds	3.9	0.12	1	turnover	-945.620762523	1.96907079322	synthetic
+five_thirds	3.9	0.12	1	turnover	-947.388927808	5.50540136314	synthetic
+quadratic	3.9	0.12	0.5	rising	-950.389011092	11.5055679306	synthetic
+smooth			0	rising	-953.343632245	20.1764838009	residual
+period	3.05	0.12	1	turnover	-943.255390344	0	residual
+radius	2.7	0.12	1	turnover	-943.889196094	1.26761150022	residual
+shallow	3.05	0.12	1	turnover	-943.586196315	0.661611941866	residual
+linear	3.45	0.12	1	turnover	-944.07775485	1.64472901216	residual
+four_thirds	3.9	0.12	1	turnover	-945.133172245	3.75556380112	residual
+five_thirds	3.9	0.12	1	turnover	-946.575902301	6.6410239144	residual
+quadratic	3.9	0.12	1	rising	-948.686341468	10.8619022474	residual

@@ -1,0 +1,127 @@
+sample	width_dex	quantity	high_over_low	lo	hi
+oo_5_20	0.075	period_days	1.02565192625141	0.946237161365793	1.10153930954142
+oo_5_20	0.075	snow_days	1.58124803927038	1.54525443953841	1.62181009735893
+oo_5_20	0.075	a_over_snow	0.751622894018205	0.711213513653329	0.799834255007028
+oo_5_20	0.04	period_days	1.0327614057614		
+oo_5_20	0.04	snow_days	1.56675107010815		
+oo_5_20	0.04	a_over_snow	0.732824533138904		
+oo_5_20	0.1	period_days	1.02329299228075		
+oo_5_20	0.1	snow_days	1.58124803927038		
+oo_5_20	0.1	a_over_snow	0.753355563733717		
+oo_0.8_23	0.075	period_days	1.0115794542599	0.954937675471491	1.06665759018007
+oo_0.8_23	0.075	snow_days	1.58854674859778	1.5558761660639	1.62181009735893
+oo_0.8_23	0.075	a_over_snow	0.743019137896701	0.711213513653329	0.778036551039804
+oo_0.8_23	0.04	period_days	1		
+oo_0.8_23	0.04	snow_days	1.57036280433355		
+oo_0.8_23	0.04	a_over_snow	0.731139083483417		
+oo_0.8_23	0.1	period_days	1.01391138573668		
+oo_0.8_23	0.1	snow_days	1.58854674859778		
+oo_0.8_23	0.1	a_over_snow	0.744731973905989		
+oo_4_10	0.075	period_days	1.0447202192208		
+oo_4_10	0.075	snow_days	1.56675107010815		
+oo_4_10	0.075	a_over_snow	0.774461797802519		
+oo_4_10	0.04	period_days	1.05438689639126		
+oo_4_10	0.04	snow_days	1.54881661891248		
+oo_4_10	0.04	a_over_snow	0.788860117618554		
+oo_4_10	0.1	period_days	1.03992016582906		
+oo_4_10	0.1	snow_days	1.56675107010815		
+oo_4_10	0.1	a_over_snow	0.77090346906443		
+oo_5_10	0.075	period_days	1.02329299228075		
+oo_5_10	0.075	snow_days	1.56675107010815		
+oo_5_10	0.075	a_over_snow	0.763835783577691		
+oo_5_10	0.04	period_days	1.03992016582906		
+oo_5_10	0.04	snow_days	1.55238700995808		
+oo_5_10	0.04	a_over_snow	0.753355563733717		
+oo_5_10	0.1	period_days	1.01859138805412		
+oo_5_10	0.1	snow_days	1.56675107010815		
+oo_5_10	0.1	a_over_snow	0.760326276940182		
+oo_10_20	0.075	period_days	1.04954242865232		
+oo_10_20	0.075	snow_days	1.60694125301288		
+oo_10_20	0.075	a_over_snow	0.748169500511154		
+oo_10_20	0.04	period_days	1.05681750921366		
+oo_10_20	0.04	snow_days	1.59220872705117		
+oo_10_20	0.04	a_over_snow	0.72276980360217		
+oo_10_20	0.1	period_days	1.06169555719872		
+oo_10_20	0.1	snow_days	1.61064563517827		
+oo_10_20	0.1	a_over_snow	0.758577575029184		
+oo_outside_gold	0.075	period_days	1.0069316688518	0.924698173938222	1.08143395129794
+oo_outside_gold	0.075	snow_days	1.58124803927038	1.53815464030303	1.62181009735893
+oo_outside_gold	0.075	a_over_snow	0.739605275058238	0.695024317588797	0.783429642766212
+oo_outside_gold	0.04	period_days	1.03514216667934		
+oo_outside_gold	0.04	snow_days	1.56314764264095		
+oo_outside_gold	0.04	a_over_snow	0.729457510254569		
+oo_outside_gold	0.1	period_days	0.995405417351527		
+oo_outside_gold	0.1	snow_days	1.58124803927038		
+oo_outside_gold	0.1	a_over_snow	0.736207097494736		
+oo_within_200pc	0.075	period_days	0.997700063822553		
+oo_within_200pc	0.075	snow_days	1.61064563517827		
+oo_within_200pc	0.075	a_over_snow	0.734513868157115		
+oo_within_200pc	0.04	period_days	0.954992586021436		
+oo_within_200pc	0.04	snow_days	1.59955802861467		
+oo_within_200pc	0.04	a_over_snow	0.714496326075513		
+oo_within_200pc	0.1	period_days	1.0046157902784		
+oo_within_200pc	0.1	snow_days	1.61064563517827		
+oo_within_200pc	0.1	a_over_snow	0.736207097494736		
+oo_common_q	0.075	period_days	1.03514216667934		
+oo_common_q	0.075	snow_days	1.56314764264095		
+oo_common_q	0.075	a_over_snow	0.755092227665434		
+oo_common_q	0.04	period_days	1.02565192625141		
+oo_common_q	0.04	snow_days	1.54525443953841		
+oo_common_q	0.04	a_over_snow	0.729457510254569		
+oo_common_q	0.1	period_days	1.03752841581801		
+oo_common_q	0.1	snow_days	1.56675107010815		
+oo_common_q	0.1	a_over_snow	0.758577575029184		
+oo_equal_thirds	0.075	period_days	1.02329299228075		
+oo_equal_thirds	0.075	snow_days	1.50314196609002		
+oo_equal_thirds	0.075	a_over_snow	0.776247116628692		
+oo_equal_thirds	0.04	period_days	1.0327614057614		
+oo_equal_thirds	0.04	snow_days	1.46892627764387		
+oo_equal_thirds	0.04	a_over_snow	0.779830110523259		
+oo_equal_thirds	0.1	period_days	1.02093948370768		
+oo_equal_thirds	0.1	snow_days	1.51008015416415		
+oo_equal_thirds	0.1	a_over_snow	0.774461797802519		
+oo_paired	0.075	period_days	1.0447202192208		
+oo_paired	0.075	snow_days	1.59955802861467		
+oo_paired	0.075	a_over_snow	0.762079010025412		
+oo_paired	0.04	period_days	1.06169555719872		
+oo_paired	0.04	snow_days	1.58854674859778		
+oo_paired	0.04	a_over_snow	0.753355563733717		
+oo_paired	0.1	period_days	1.0447202192208		
+oo_paired	0.1	snow_days	1.59955802861467		
+oo_paired	0.1	a_over_snow	0.760326276940182		
+nss_paired	0.075	period_days	1.05196187382322		
+nss_paired	0.075	snow_days	1.59955802861467		
+nss_paired	0.075	a_over_snow	0.760326276940182		
+nss_paired	0.04	period_days	1.06905487922266		
+nss_paired	0.04	snow_days	1.58854674859778		
+nss_paired	0.04	a_over_snow	0.744731973905989		
+nss_paired	0.1	period_days	1.0471285480509		
+nss_paired	0.1	snow_days	1.59955802861467		
+nss_paired	0.1	a_over_snow	0.760326276940182		
+gold_5_20	0.075	period_days	0.93756200692588	0.762079010025412	1.17760597352081
+gold_5_20	0.075	snow_days	1.43218789927354	1.41253754462276	1.45211161758774
+gold_5_20	0.075	a_over_snow	0.788860117618554	0.679203632617185	0.9057326008982
+gold_5_20	0.04	period_days	0.903649473722301		
+gold_5_20	0.04	snow_days	1.4288939585111		
+gold_5_20	0.04	a_over_snow	0.829850767514422		
+gold_5_20	0.1	period_days	0.968277856261249		
+gold_5_20	0.1	snow_days	1.43218789927354		
+gold_5_20	0.1	a_over_snow	0.792501330480472		
+gold_known_distance	0.075	period_days	0.881048873008015		
+gold_known_distance	0.075	snow_days	1.43548943335366		
+gold_known_distance	0.075	a_over_snow	0.756832895020974		
+gold_known_distance	0.04	period_days	0.72276980360217		
+gold_known_distance	0.04	snow_days	1.43218789927354		
+gold_known_distance	0.04	a_over_snow	0.672976656284318		
+gold_known_distance	0.1	period_days	0.93110787546783		
+gold_known_distance	0.1	snow_days	1.43548943335366		
+gold_known_distance	0.1	a_over_snow	0.77090346906443		
+gold_proxy_flag	0.075	period_days	1.05925372517729		
+gold_proxy_flag	0.075	snow_days	1.45545908058197		
+gold_proxy_flag	0.075	a_over_snow	0.868960429286302		
+gold_proxy_flag	0.04	period_days	0.97050996724549		
+gold_proxy_flag	0.04	snow_days	1.44877185354476		
+gold_proxy_flag	0.04	a_over_snow	0.751622894018205		
+gold_proxy_flag	0.1	period_days	1.16412602941049		
+gold_proxy_flag	0.1	snow_days	1.45545908058197		
+gold_proxy_flag	0.1	a_over_snow	0.895364765549594		

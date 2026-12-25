@@ -1,0 +1,14 @@
+table	complement	quarter	n	rows	hosts
+nss_two_body_orbit	False		52100	52100	52100
+nss_two_body_orbit_supp	False		2236	2236	2236
+nss_multiple_orbits	False		7614	7614	7614
+nss_multiple_orbits_supp	False		634	634	634
+nss_two_body_orbit	True	0.0	10791	10791	10791
+nss_two_body_orbit	True	1.0	11085	11085	11085
+nss_two_body_orbit	True	2.0	10302	10302	10302
+nss_two_body_orbit	True	9.0	4127	4127	4127
+nss_two_body_orbit	True	10.0	3908	3908	3908
+nss_two_body_orbit	True	11.0	3682	3682	3682
+nss_two_body_orbit_supp	True		865	865	865
+nss_multiple_orbits	True		0	0	0
+nss_multiple_orbits_supp	True		0	0	0

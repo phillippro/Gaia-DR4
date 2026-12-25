@@ -1,0 +1,49 @@
+family	centre	width	strength	trend	log_likelihood	delta_deviance	experiment
+smooth			0	rising	-958.024397289	83.5975362645	target_matched
+period	2.7	0.075	2	turnover	-917.318660366	2.18606241778	target_matched
+radius	2.44920539484	0.075	2	turnover	-922.29311979	12.1349812655	target_matched
+shallow	2.7	0.075	2	turnover	-916.225629157	0	target_matched
+linear	3.05	0.12	4	turnover	-918.493595131	4.53593194802	target_matched
+four_thirds	3.45	0.12	4	turnover	-921.65418623	10.8571141463	target_matched
+five_thirds	3.9	0.12	4	turnover	-924.383811493	16.3163646725	target_matched
+quadratic	3.9	0.12	4	turnover	-927.69051145	22.9297645863	target_matched
+smooth			0	turnover	-960.462896974	86.2213620009	target_sky_a
+period	2.7	0.075	2	turnover	-919.085748096	3.46706424344	target_sky_a
+radius	2.44920539484	0.075	2	turnover	-923.186812264	11.6691925805	target_sky_a
+shallow	2.7	0.075	2	turnover	-917.352215974	0	target_sky_a
+linear	3.05	0.12	4	turnover	-920.254132474	5.80383299944	target_sky_a
+four_thirds	3.45	0.12	4	turnover	-924.027587249	13.3507425494	target_sky_a
+five_thirds	3.9	0.12	4	turnover	-927.183286289	19.6621406295	target_sky_a
+quadratic	3.9	0.12	4	turnover	-929.525357995	24.3462840417	target_sky_a
+smooth			0	turnover	-957.562170767	82.8959774626	target_sky_b
+period	2.7	0.075	2	turnover	-917.930256665	3.632149259	target_sky_b
+radius	2.44920539484	0.075	2	turnover	-920.943302767	9.65824146144	target_sky_b
+shallow	2.7	0.075	2	turnover	-916.114182036	0	target_sky_b
+linear	3.05	0.075	2	turnover	-919.635253509	7.04214294616	target_sky_b
+four_thirds	3.45	0.12	2	turnover	-924.237588039	16.2468120057	target_sky_b
+five_thirds	3.9	0.12	2	turnover	-927.730137282	23.2319104913	target_sky_b
+quadratic	3.9	0.12	4	turnover	-930.547054403	28.8657447332	target_sky_b
+smooth			0	turnover	-985.474376278	109.431505364	target_pooled
+period	2.44920539484	0.075	4	turnover	-932.602160129	3.68707306588	target_pooled
+radius	2.44920539484	0.12	4	turnover	-939.133192756	16.7491383201	target_pooled
+shallow	2.7	0.075	4	turnover	-930.758623596	0	target_pooled
+linear	3.05	0.12	4	turnover	-935.66247878	9.80771036827	target_pooled
+four_thirds	3.45	0.12	4	turnover	-940.421924456	19.3266017204	target_pooled
+five_thirds	3.9	0.12	4	turnover	-944.851391477	28.185535762	target_pooled
+quadratic	3.9	0.12	4	turnover	-948.051884085	34.5865209782	target_pooled
+smooth			0	rising	-937.14854222	50.8257922238	target_knee
+period	2.7	0.12	2	turnover	-912.794058348	2.11682447999	target_knee
+radius	2.7	0.12	2	turnover	-915.747614184	8.0239361519	target_knee
+shallow	2.7	0.075	2	turnover	-911.780819559	0.0903469010073	target_knee
+linear	3.05	0.075	2	turnover	-911.735646108	0	target_knee
+four_thirds	3.45	0.12	2	turnover	-913.642433682	3.8135751473	target_knee
+five_thirds	3.9	0.12	2	turnover	-914.875450095	6.27960797415	target_knee
+quadratic	3.9	0.12	2	turnover	-918.049559168	12.6278261192	target_knee
+smooth			0	rising	-969.234850619	98.7527263913	target_residual
+period	2.7	0.12	4	turnover	-921.634101244	3.55122764131	target_residual
+radius	2.44920539484	0.075	2	turnover	-926.897225742	14.0774766379	target_residual
+shallow	2.7	0.075	4	turnover	-919.858487423	0	target_residual
+linear	3.05	0.12	4	turnover	-922.380512389	5.04404993248	target_residual
+four_thirds	3.45	0.12	4	turnover	-925.301315784	10.8856567214	target_residual
+five_thirds	3.9	0.12	4	turnover	-929.262042225	18.8071096032	target_residual
+quadratic	3.9	0.12	4	turnover	-933.214733252	26.7124916567	target_residual

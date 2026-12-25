@@ -1,0 +1,4 @@
+# Only for optional refitting, with the GSL build dependencies of gaiamock
+-r requirements.txt
+astropy==5.3.4
+gaiamock @ git+https://github.com/kareemelbadry/gaiamock.git@f1408a65d13e35694644ebaf0933a15570ba815d

@@ -1,0 +1,15 @@
+group	support	noise	draws	stars	detections	p5	recovery
+low	all	empirical	355	191	53	24	0.0676056338028169
+low	all	synthetic	355	191	62	26	0.0732394366197183
+low	full_outer	empirical	355	191	53	24	0.0676056338028169
+low	full_outer	synthetic	355	191	62	26	0.0732394366197183
+mid	all	empirical	633	223	70	13	0.0205371248025276
+mid	all	synthetic	633	223	87	9	0.014218009478673
+mid	full_outer	empirical	633	223	70	13	0.0205371248025276
+mid	full_outer	synthetic	633	223	87	9	0.014218009478673
+high	all	empirical	722	140	22	1	0.00138504155124654
+high	all	synthetic	722	140	28	4	0.00554016620498615
+high	full_outer	empirical	354	79	14	1	0.00282485875706215
+high	full_outer	synthetic	354	79	26	4	0.0112994350282486
+high	limited	empirical	368	62	8	0	0
+high	limited	synthetic	368	62	2	0	0

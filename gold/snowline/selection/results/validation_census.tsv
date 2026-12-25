@@ -1,0 +1,5 @@
+group	hosts	regions	admitted	missed	below_triage
+all	564	5	49	515	366
+low	231	5	15	216	156
+mid	210	5	23	187	127
+high	123	4	11	112	83

@@ -1,0 +1,10 @@
+catalogue	solution_type	n
+nss_multiple_orbits	OrbitalAlternativeAcceleration	11
+nss_multiple_orbits	OrbitalAlternativeJerk	1
+nss_multiple_orbits_supp	OrbitalAlternativeAcceleration	3
+nss_two_body_orbit	Orbital	162
+nss_two_body_orbit	OrbitalAlternative	217
+nss_two_body_orbit	OrbitalPoorlyConstrained	10
+nss_two_body_orbit_supp	Orbital	9
+nss_two_body_orbit_supp	OrbitalAlternative	7
+nss_two_body_orbit_supp	OrbitalPoorlyConstrained	1

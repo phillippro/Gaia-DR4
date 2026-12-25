@@ -1,0 +1,33 @@
+family	centre	width	strength	trend	log_likelihood	delta_deviance	experiment
+smooth			0	turnover	-320.717421362	18.386403441	target_synthetic
+period	2.44920539484	0.045	2	turnover	-311.524219642	0	target_synthetic
+radius	2.44920539484	0.075	2	turnover	-313.516684243	3.98492920203	target_synthetic
+shallow	2.7	0.075	2	turnover	-311.715466578	0.382493872549	target_synthetic
+linear	2.7	0.12	2	turnover	-313.204668861	3.36089843705	target_synthetic
+four_thirds	3.05	0.12	2	turnover	-314.239830186	5.43122108719	target_synthetic
+five_thirds	3.45	0.12	2	turnover	-315.662888082	8.27733688077	target_synthetic
+quadratic	3.9	0.12	1	turnover	-316.734338678	10.4202380713	target_synthetic
+smooth			0	turnover	-324.869993249	23.2632535943	target_residual
+period	2.44920539484	0.045	2	turnover	-313.238366452	0	target_residual
+radius	2.44920539484	0.075	2	turnover	-316.291586252	6.10643960015	target_residual
+shallow	2.7	0.075	2	turnover	-314.00355797	1.53038303706	target_residual
+linear	2.7	0.12	8	flat	-314.923929753	3.37112660196	target_residual
+four_thirds	3.05	0.12	2	turnover	-316.024705524	5.57267814399	target_residual
+five_thirds	3.05	0.12	2	turnover	-317.638719782	8.80070666007	target_residual
+quadratic	3.45	0.12	2	turnover	-318.99862287	11.5205128368	target_residual
+smooth			0	rising	-357.526982083	1.02392526352	survey_synthetic
+period	3.45	0.045	1	turnover	-357.596238349	1.16243779483	survey_synthetic
+radius	3.45	0.075	1	turnover	-357.299986155	0.56993340692	survey_synthetic
+shallow	1.75	0.12	0.5	rising	-357.565807747	1.10157659178	survey_synthetic
+linear	1.75	0.12	0.5	rising	-357.176573785	0.323108668293	survey_synthetic
+four_thirds	1.75	0.12	0.5	rising	-357.015019451	0	survey_synthetic
+five_thirds	1.75	0.12	0.5	rising	-357.040724482	0.051410062382	survey_synthetic
+quadratic	1.75	0.12	0.5	rising	-357.174788927	0.319538951253	survey_synthetic
+smooth			0	rising	-357.766503757	1.64633381117	survey_residual
+period	1.75	0.12	0.5	rising	-358.44955088	3.01242805668	survey_residual
+radius	2.44920539484	0.045	0.5	rising	-357.717685141	1.54869657913	survey_residual
+shallow	1.75	0.12	0.5	rising	-357.716391556	1.54610941034	survey_residual
+linear	1.75	0.12	0.5	rising	-357.2440559	0.601438097163	survey_residual
+four_thirds	1.75	0.12	0.5	rising	-356.992307353	0.097941003604	survey_residual
+five_thirds	1.75	0.12	0.5	rising	-356.943336851	0	survey_residual
+quadratic	1.75	0.12	0.5	rising	-357.050834254	0.214994806184	survey_residual

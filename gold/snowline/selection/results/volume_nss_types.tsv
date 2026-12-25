@@ -1,0 +1,16 @@
+table	solution_type	rows	sources	positive_parallax	above5
+nss_multiple_orbits	OrbitalAlternativeAcceleration	2922	2922	2922	2025
+nss_multiple_orbits	OrbitalAlternativeJerk	1563	1563	1563	940
+nss_multiple_orbits	OrbitalAlternativeMultiple	388	388	388	297
+nss_multiple_orbits_supp	OrbitalAlternativeAcceleration	326	326	326	193
+nss_multiple_orbits_supp	OrbitalAlternativeJerk	145	145	145	78
+nss_multiple_orbits_supp	OrbitalAlternativeMultiple	14	14	14	8
+nss_two_body_orbit	AstroSpectroSB1	10062	10062	10062	10062
+nss_two_body_orbit	AstroSpectroSB2	10	10	10	10
+nss_two_body_orbit	Orbital	18183	18183	18183	18183
+nss_two_body_orbit	OrbitalAlternative	34119	34119	34119	28845
+nss_two_body_orbit	OrbitalPoorlyConstrained	214	214	214	0
+nss_two_body_orbit_supp	AstroSpectroSB1	189	189	189	189
+nss_two_body_orbit_supp	Orbital	325	325	325	325
+nss_two_body_orbit_supp	OrbitalAlternative	1965	1965	1965	483
+nss_two_body_orbit_supp	OrbitalPoorlyConstrained	155	155	155	0

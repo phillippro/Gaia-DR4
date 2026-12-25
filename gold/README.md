@@ -7,7 +7,15 @@
 在一太阳质量处分组，对周期和质量比取十进制对数后按整数分箱。用完备率倒数加权，计算加权计数、金属丰度均值和有效样本量。
 
 
-## 雪线附近的巨行星堆积 · OpenOrbit v2.4
+## 巨行星的周期峰是否随恒星质量移动？
+
+[雪线研究主页](snowline/) · [选择效应报告](snowline/selection/output/pdf/Snowline_selection_EN.pdf) · [宽轨道联合拟合](snowline/outer_orbits/output/pdf/Outer_orbits_EN.pdf) · [博士后研究计划](snowline/postdoc/output/pdf/Snowline_research_plan.pdf) · [交接包](snowline/Snowline_postdoc_2026-12-24.zip)
+
+在 339,385 颗近邻恒星中，448 个无警告的 OpenOrbit 候选体符合质量筛选条件。三个恒星质量组的周期峰均在约 1,400 天。落在参考雪线附近的有 204 个，在相似候选体之间随机交换周期后，期望值约为 207 个。长周期轨道的回收率有限，目前还不能确认雪线附近存在内禀的发生率峰值。
+
+[径向速度与天体测量的可行性分析](snowline/rv_feasibility/)从加州遗产巡天的 546 颗目标星出发，其中 490 颗各有至少 13 次可用的 Gaia 观测。下一步将联合分析原始时间序列，并检验雪线内外的探测效率。
+
+### 最初的 GOLD 与 OpenOrbit v2.4 样本
 
 [英文报告](snowline/Gaia_GOLD_OpenOrbit_Snowline_EN.pdf) · [分析代码与复现步骤](snowline/) · [含输入表的复现包](snowline/Snowline_OpenOrbit_repro.zip)
 

@@ -1,0 +1,41 @@
+family	centre	width	strength	trend	log_likelihood	delta_deviance	experiment
+smooth			0	falling	-470.628740499	2.89827802586	target_matched
+period	3.45	0.045	2	falling	-470.282357264	2.20551155495	target_matched
+radius	3.9	0.045	4	falling	-470.021911464	1.68461995654	target_matched
+shallow	3.05	0.075	2	falling	-469.286946093	0.21468921355	target_matched
+linear	3.05	0.075	1	falling	-469.353618344	0.348033715293	target_matched
+four_thirds	3.45	0.075	0.5	falling	-469.262356245	0.16550951847	target_matched
+five_thirds	3.45	0.045	0.5	falling	-469.179601486	0	target_matched
+quadratic	3.9	0.075	0.5	falling	-469.347675284	0.336147595257	target_matched
+smooth			0	falling	-471.473136174	2.63115178898	target_sky_a
+period	2.44920539484	0.045	8	falling	-470.157560279	0	target_sky_a
+radius	3.9	0.045	1	falling	-471.283555371	2.25199018401	target_sky_a
+shallow	2.7	0.075	0.5	falling	-470.973950214	1.63277986931	target_sky_a
+linear	3.05	0.075	0.5	falling	-470.711763818	1.10840707732	target_sky_a
+four_thirds	3.45	0.075	0.5	rising	-470.67901617	1.04291178115	target_sky_a
+five_thirds	3.45	0.075	0.5	rising	-470.552298493	0.789476426044	target_sky_a
+quadratic	3.9	0.075	0.5	rising	-470.385724928	0.456329296894	target_sky_a
+smooth			0	falling	-467.430258933	2.16058770539	target_sky_b
+period	2.25	0.045	32	falling	-466.700673856	0.701417552832	target_sky_b
+radius	3.9	0.045	1	falling	-467.369011757	2.03809335332	target_sky_b
+shallow	3.05	0.075	1	falling	-466.892318461	1.08470676194	target_sky_b
+linear	3.45	0.12	1	falling	-466.70744502	0.714959880561	target_sky_b
+four_thirds	3.45	0.075	0.5	falling	-466.490362769	0.280795377346	target_sky_b
+five_thirds	3.45	0.045	0.5	falling	-466.373369743	0.0468093265123	target_sky_b
+quadratic	3.9	0.045	0.5	falling	-466.34996508	0	target_sky_b
+smooth			0	falling	-474.284250982	5.430807176	target_knee
+period	2.44920539484	0.045	32	falling	-472.759893403	2.38209201749	target_knee
+radius	3.05	0.045	0.5	falling	-474.26946476	5.40123473138	target_knee
+shallow	3.05	0.075	4	falling	-471.850586215	0.563477641167	target_knee
+linear	3.05	0.045	1	falling	-471.827126159	0.516557528809	target_knee
+four_thirds	3.45	0.075	1	falling	-471.855553659	0.573412530205	target_knee
+five_thirds	3.45	0.045	1	falling	-471.750240069	0.362785349473	target_knee
+quadratic	3.9	0.045	1	falling	-471.568847394	0	target_knee
+smooth			0	falling	-470.243231763	1.35056335367	target_residual
+period	3.45	0.045	32	falling	-469.6053566	0.074813028906	target_residual
+radius	3.9	0.045	2	falling	-469.96043365	0.7849671296	target_residual
+shallow	3.05	0.12	2	falling	-469.689474092	0.243048013623	target_residual
+linear	3.05	0.075	0.5	falling	-469.568404532	0.000908893534756	target_residual
+four_thirds	3.05	0.045	0.5	falling	-469.621187301	0.106474431067	target_residual
+five_thirds	3.45	0.045	0.5	falling	-469.578898614	0.0218970564669	target_residual
+quadratic	3.45	0.045	0.5	falling	-469.567950086	0	target_residual

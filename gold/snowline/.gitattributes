@@ -1,0 +1,14 @@
+# Respect checksummed package bytes on hosts with automatic newline conversion.
+postdoc/** -text
+rv_feasibility/** -text
+*.pdf binary
+*.png binary
+*.zip binary
+*.gz binary
+*.npz binary
+*.parquet binary
+# Empty fields at the end of a row are part of the data.
+*.tsv -text whitespace=-blank-at-eol,-space-before-tab
+*.csv -text whitespace=-blank-at-eol,-space-before-tab
+*.json -text
+*.adql -text

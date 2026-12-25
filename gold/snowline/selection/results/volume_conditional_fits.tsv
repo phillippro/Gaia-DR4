@@ -1,0 +1,17 @@
+family	centre	width	strength	trend	log_likelihood	delta_deviance	experiment
+smooth			0	falling	-473.477857278	3.66950960851	survey_distance
+period	3.05	0.045	32	falling	-472.004988379	0.723771810304	survey_distance
+radius	3.45	0.045	1	falling	-473.016949165	2.7476933831	survey_distance
+shallow	3.05	0.12	2	falling	-472.163777288	1.04134962805	survey_distance
+linear	3.05	0.045	0.5	falling	-471.924637056	0.563069165396	survey_distance
+four_thirds	3.05	0.045	0.5	falling	-471.643102474	0	survey_distance
+five_thirds	3.05	0.045	0.5	falling	-471.980108008	0.674011068678	survey_distance
+quadratic	3.45	0.045	0.5	falling	-472.103933819	0.92166268989	survey_distance
+smooth			0	falling	-468.401062084	3.40172965492	survey_distance_residual
+period	2.7	0.045	32	falling	-466.700197256	0	survey_distance_residual
+radius	2.44920539484	0.045	0.5	falling	-468.214293485	3.02819245769	survey_distance_residual
+shallow	3.05	0.045	0.5	falling	-467.790250142	2.18010577164	survey_distance_residual
+linear	3.05	0.045	0.5	falling	-467.865240076	2.33008563904	survey_distance_residual
+four_thirds	3.05	0.045	0.5	falling	-467.87492588	2.34945724793	survey_distance_residual
+five_thirds	3.45	0.045	0.5	falling	-467.564029102	1.72766369048	survey_distance_residual
+quadratic	3.45	0.045	0.5	falling	-467.633336898	1.86627928355	survey_distance_residual

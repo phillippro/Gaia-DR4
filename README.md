@@ -128,7 +128,7 @@ python refit/verify.py
 | [wide-binaries](wide-binaries/) | 宽距双星引力检验与未分辨伴星污染 | [下载](wide-binaries/download.py) · [代码](wide-binaries/analysis.py) · [报告](wide-binaries/report.pdf) · [自检](wide-binaries/test_demo.py) |
 | [wd-accelerations](wd-accelerations/) | 从白矮星加速度解约束长周期轨道 | [下载](wd-accelerations/download.py) · [代码](wd-accelerations/analysis.py) · [报告](wd-accelerations/report.pdf) · [自检](wd-accelerations/test_demo.py) |
 | [neutron-stars](neutron-stars/) | 中子星候选体的天测筛选 | [下载](neutron-stars/download.py) · [代码](neutron-stars/analysis.py) · [报告](neutron-stars/report.pdf) · [自检](neutron-stars/test_demo.py) |
-| [gold](gold/) | GOLD 样本的质量比、轨道周期、金属丰度与雪线附近的伴星分布 | [下载](gold/download.py) · [代码](gold/analysis.py) · [报告](gold/report.pdf) · [自检](gold/test_demo.py) · [雪线英文报告](gold/snowline/Gaia_GOLD_OpenOrbit_Snowline_EN.pdf) · [复现包](gold/snowline/Snowline_OpenOrbit_repro.zip) |
+| [gold](gold/) | GOLD 样本的质量比、轨道周期、金属丰度与雪线附近的伴星分布 | [下载](gold/download.py) · [代码](gold/analysis.py) · [报告](gold/report.pdf) · [自检](gold/test_demo.py) · [雪线英文报告](gold/snowline/Gaia_GOLD_OpenOrbit_Snowline_EN.pdf) · [复现包](gold/snowline/Snowline_OpenOrbit_repro.zip) · [雪线新分析与博士后研究计划](gold/snowline/) |
 | [obliquity](obliquity/) | 恒星自转倾角与外伴星系统结构 | [下载](obliquity/download.py) · [代码](obliquity/analysis.py) · [报告](obliquity/report.pdf) · [自检](obliquity/test_demo.py) |
 | [xray-binaries](xray-binaries/) | X 射线双星的动力学质量 | [下载](xray-binaries/download.py) · [代码](xray-binaries/analysis.py) · [报告](xray-binaries/report.pdf) · [自检](xray-binaries/test_demo.py) |
 | [kepler-long-transits](kepler-long-transits/) | 利用 Gaia 振幅与 Kepler 双次凌星周期别名 | [下载](kepler-long-transits/download.py) · [代码](kepler-long-transits/analysis.py) · [报告](kepler-long-transits/report.pdf) · [自检](kepler-long-transits/test_demo.py) |

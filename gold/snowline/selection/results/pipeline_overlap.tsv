@@ -1,0 +1,17 @@
+group	selection	eligible	union	oo	nss	both	agree	oo_only	nss_only	neither
+all	union		4198	3017	2400	1219	1009	1798	1181	
+all	clean		1514	1125	839	450	367	675	389	
+all	clean_zero_oo		928	461	839	372	309	89	467	
+all	hip_all_mass	1164	161	66	120	25		41	95	1003
+low	union		1269	946	747	424	367	522	323	
+low	clean		620	492	331	203	170	289	128	
+low	clean_zero_oo		365	210	331	176	148	34	155	
+low	hip_all_mass	99	14	7	8	1		6	7	85
+mid	union		1650	1215	880	445	371	770	435	
+mid	clean		606	430	329	153	122	277	176	
+mid	clean_zero_oo		366	163	329	126	102	37	203	
+mid	hip_all_mass	327	38	13	31	6		7	25	289
+high	union		1279	856	773	350	271	506	423	
+high	clean		288	203	179	94	75	109	85	
+high	clean_zero_oo		197	88	179	70	59	18	109	
+high	hip_all_mass	738	109	46	81	18		28	63	629

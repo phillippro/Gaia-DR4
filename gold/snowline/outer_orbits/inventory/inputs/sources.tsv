@@ -1,0 +1,10 @@
+key	url
+vout2	https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/A%2bA/702/A68/tablea1&-out.all&-out.max=2000&Name=HD72659
+vout3	https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/A%2bA/702/A68/tablea1&-out.all&-out.max=2000&Name=HD156279
+vb142	https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/A%2bA/636/A74/rvbank&-out.all&-out.max=1000&Name=HD142A
+vb1	https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/A%2bA/636/A74/rvbank&-out.all&-out.max=1000&Name=HD62364
+vb2	https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/A%2bA/636/A74/rvbank&-out.all&-out.max=1000&Name=HD72659
+vb3	https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/A%2bA/636/A74/rvbank&-out.all&-out.max=1000&Name=HD204313
+aaps2	https://arxiv.org/src/1205.2765
+other50	https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/A%2bA/585/A134/hd204313&-out.all&-out.max=500
+fengplanets.tsv	https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJS/262/21/table3&-out.all&-out.max=500

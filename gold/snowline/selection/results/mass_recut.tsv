@@ -1,0 +1,4 @@
+sample	n	low	mid	high	centre	gain	lost	median_host	median_comp
+overlap	204	131	73	0	111	0	0	0.77086838256	7.89784136496
+mass_replaced	204	93	108	3	113	0	0	0.806966525	7.94835278144
+reselected	208	93	112	3	116	5	1	0.80880382	7.86593371046

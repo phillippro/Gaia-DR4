@@ -1,0 +1,6 @@
+numpy==1.26.4
+pandas==1.3.4
+scipy==1.13.1
+pyarrow==21.0.0
+# Optional direct FITS audit and its two reader tests
+astropy==5.3.4

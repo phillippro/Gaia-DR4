@@ -1,0 +1,8 @@
+__pycache__/
+*.so
+*.tmp
+!/output/
+!/output/pdf/
+!/output/pdf/Outer_orbits_EN.pdf
+!/inputs/*.json
+!/inventory/inputs/*.json

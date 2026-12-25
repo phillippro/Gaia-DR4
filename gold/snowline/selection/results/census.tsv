@@ -1,0 +1,9 @@
+sample	group	stars	admitted	missed	below_triage	zero	fit5_20	zero5_20	nss_ast	both	decision_agree	mask_agree	max_relative_period_error
+field	all	735	52	683	465								
+field	low	313	17	296	210								
+field	mid	274	23	251	159								
+field	high	148	12	136	96								
+hip	all	1164	66	1098	114	26	26	6	120	25	1164	66	2.63376835896e-08
+hip	low	99	7	92	6	1	3	0	8	1	99	7	1.52389614261e-08
+hip	mid	327	13	314	27	4	5	0	31	6	327	13	2.39799802237e-08
+hip	high	738	46	692	81	21	18	6	81	18	738	46	2.63376835896e-08

@@ -1,0 +1,256 @@
+% Standalone manuscript for discussion. No external figures or BibTeX required.
+% Build with pdflatex Snowline_paper.tex twice. Update dates and authors before circulation.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\usepackage[margin=24mm,top=24mm,bottom=25mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage{xcolor,fancyhdr,titlesec}
+\definecolor{accent}{HTML}{08665F}
+\definecolor{blueink}{HTML}{152F42}
+\definecolor{quiet}{HTML}{456172}
+\usepackage[unicode,colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,
+pdftitle={Is the concentration of giant companions tied to the water snow line?},
+pdfauthor={Gaia DR4 snow-line project}]{hyperref}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{quiet}\textsc{Gaia DR4 \quad / \quad Planet demographics}}
+\fancyhead[R]{\small\color{quiet}Working paper \quad 24 December 2026}
+\fancyfoot[L]{\small\color{quiet}Pilot measurements and proposed analysis}
+\fancyfoot[R]{\small\color{quiet}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\titleformat{\section}{\large\bfseries\color{blueink}}{\thesection}{.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{accent}}{\thesubsection}{.55em}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 1pt}{3.4pt}
+\setlength{\parskip}{4.3pt plus .6pt}
+\setlength{\parindent}{0pt}
+\linespread{1.09}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.18}
+\raggedbottom
+\newcommand{\ms}{M_\odot}
+\newcommand{\mj}{M_{\rm J}}
+\newcommand{\au}{\,\mathrm{au}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\yr}{\,\mathrm{yr}}
+\newcommand{\dex}{\,\mathrm{dex}}
+\newcommand{\sma}{a_{\rm s}}
+\newcommand{\fstar}{M_\star}
+\newcommand{\refline}[3]{\bibitem{#1} #2. \href{https://arxiv.org/abs/#3}{arXiv\,#3}.}
+\newcommand{\tnote}[1]{\par{\small\color{quiet}#1\par}}
+\newcommand{\tabtitle}[1]{\refstepcounter{table}\par\smallskip\textbf{Table \thetable.}\enspace #1\par}
+\begin{document}
+
+{\color{accent}\small\textsc{Research draft for discussion}\par}
+{\fontsize{22}{25.5}\selectfont\bfseries\color{blueink}
+Is the concentration of giant companions\\ tied to the water snow line?\par}
+{\large Radial velocities and epoch astrometry across stellar mass\par}
+
+\subsection*{Abstract}
+A concentration in orbital period can produce an apparent increase of orbital radius with stellar mass even if the characteristic period is constant.
+We use a nearby Gaia DR4 sample and a radial-velocity (RV) survey to examine what can distinguish this effect from an excess near the water snow line.
+Among 339,385 eligible Gaia sources, 448 have unflagged OpenOrbit solutions with inferred dark-companion masses of $5$ to below $20\,\mj$.
+The ratio of period modes for the highest and lowest stellar masses is 0.966 (95\% host bootstrap interval 0.876 to 1.063).
+Of these companions, 204 fall within $0.075\dex$ in radius of $\sma=2.7(\fstar/\ms)\au$. Permuting periods among comparable detections predicts 206.8.
+In simulations, recovery of longer periods declines sharply with stellar mass at the outer comparison radii.
+For 490 California Legacy Survey targets with retained Gaia observations, 488 RV series span one trial orbit at $1.41\,\sma$, compared with 20 Gaia series.
+The baseline gain motivates a joint analysis of measurements on all survey targets.
+We specify a test of an additional concentration against smooth and fixed-period alternatives, including calibration with paired injections and evaluation on a separate observing programme.
+These pilot measurements leave the intrinsic radial distribution unresolved.
+
+\section{Motivation}
+The giant-planet occurrence rate increases toward separations of a few au, with evidence for a broad turnover \cite{fernandes,cls2}. The distinction between a turnover and a narrow peak matters. A local concentration associated with the water condensation front would constrain where giant companions accumulate relative to an evolving disk structure. A smooth distribution could also turn over because of a change in growth efficiency, dynamical evolution or the mixing of distinct populations. Long-period orbits can remain uncertain even in extended RV data sets \cite{lagrange}.
+
+Let $M=\fstar/\ms$ and let $m$ be the companion mass in Jupiter units. A candidate scale $a_{\rm p}=a_0 M^\alpha$ predicts, to two-body accuracy in astronomical units,
+\begin{equation}
+  \frac{P_{\rm p}}{1\yr} =
+  \left[\frac{(a_0/(1\au))^3 M^{3\alpha}}{M+m/1047.35}\right]^{1/2}.
+  \label{eq:period}
+\end{equation}
+At low mass ratio the period exponent is $(3\alpha-1)/2$. A fixed period gives $\alpha\simeq1/3$, while the reference snow line gives $\alpha=1$. The two predictions can agree at a particular mass. Identifying a slope therefore requires leverage on both sides of that crossing and sufficient sensitivity to the corresponding orbits.
+
+We adopt the simple linear radius law to connect the experiment to the existing catalogue analysis. Disk heating by irradiation and accretion evolves with time \cite{kennedy}. An observed relation between present-day orbital scale and host mass can be compared with disk models, but cannot by itself specify a birth radius or a migration history.
+
+\newpage
+\section{Catalogue measurements}
+\subsection{Parent sample and mass intervals}
+The nearby sample uses measured parallax $\varpi\geq5$ mas, $\varpi/\sigma_\varpi\geq10$, $6\leq G<15$, $0.3\leq G_{\rm BP}-G_{\rm RP}<2.1$ and a colour tolerance of 0.15 mag about the adopted dwarf sequence. Photometric host masses are restricted to $0.6\leq M\leq1.4$.
+These criteria define a nominal 200 pc sample. Astrometric quality, extinction and unresolved multiplicity can affect inclusion. The catalogue yield depends on all these cuts. We use the term \emph{detection} for a source that passes a specified pipeline and its adopted candidate cuts.
+
+We matched the parent sample to OpenOrbit v2.4 \cite{openorbit}. We retained zero-warning solutions whose bias-corrected mass functions imply a companion in $[5,20)\,\mj$ under the dark-companion approximation. This yields 448 candidate hosts, including 169 in $[10,20)\,\mj$. A luminous secondary shifts the photocentre and can mimic a low-mass solution. The fitted mass cut consequently defines a candidate selection. The intrinsic mass distribution is a separate inference.
+
+\subsection{Period concentration and local alignment}
+We smoothed $\log_{10}P$ with a Gaussian of standard deviation $0.1125\dex$, equivalent to $0.075\dex$ in $\log_{10}a$ at fixed total mass. We estimated the mode in three host groups and resampled hosts to quantify sampling variation. We also counted objects with $-w\leq x<w$, using
+\begin{equation}
+ x=\log_{10}(a/\sma),\qquad \sma=2.7M\au,\qquad w=0.075.
+ \label{eq:coordinate}
+\end{equation}
+The comparison intervals are $[-3w,-w)$ and $[w,3w)$. We reassigned measured periods within groups defined by distance and fitted companion mass, recalculating $a$ at the receiving system's masses. This procedure retains the detected period distribution within each group.
+
+\tabtitle{Observed modes and conditional expectations in the nearby OpenOrbit sample.}\label{tab:gaia}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Stellar mass & Eligible & Detections & Mode (d) & Central & Expected\\
+\midrule
+$[0.6,0.8)$ &166,657&181&1,396&78&82.63\\
+$[0.8,1.0)$ &103,232&150&1,426&86&81.95\\
+$[1.0,1.4]$&69,496&117&1,348&40&42.25\\
+\midrule
+All &339,385&448&1,394&204&206.83\\
+\bottomrule
+\end{tabular*}
+\tnote{Expected counts average over the allowed period donors. The central 95\% of 10,000 randomized total counts spans 190 to 223. This diagnostic is conditional on detection.}
+
+The detected radius exponent with a free intercept is $0.275$ (95\% host interval $0.162$ to $0.403$), compatible with the constant-period scaling. The nominal high-to-low period ratio of 1.622 precedes selection. It cannot be compared directly with the measured confidence interval as a rejection test. The heavier subgroup alone gives 1.26 (0.73 to 2.18).
+
+An alternative selection of 837 astrometry-only Gaia non-single-star (NSS) orbits with a significance threshold of five and the same mass limits gives a mode ratio of 1.037 (0.973 to 1.102). It shares 412 selected sources with OpenOrbit. The two catalogues use overlapping scans, and the full Gaia pipeline selection was not reproduced \cite{nss}. We therefore use NSS as a consistency check.
+
+In an exploratory comparison that already includes a common period peak, adding a second component tied to $\sma$ improved predictions in 129 of 462 sky partitions with simulated noise and 127 with resampled residuals. These partitions reuse the same targets. The fractions quantify sensitivity to the division of sky regions.
+
+\newpage
+\section{The RV comparison and the observing window}
+\subsection{An RV-selected starting point}
+We retained 546 of the 719 California Legacy Survey (CLS) targets \cite{cls1} by applying the same stellar mass range and $\log g>3.9$. We find 87,771 archived RV rows with a median host baseline of 21.5 years. An identity check based on identifiers, positions and parallaxes links 493 targets. Of these, 490 have at least 13 retained Gaia transits, contributing 84,612 RV rows and 36,502 transits.
+The remaining 56 require individual checks or have sparse astrometry. The 546 entries remain in the sampling frame pending resolution of possible aliases.
+
+The count includes repeated rows. We found 255 groups of observations sharing a target, instrument and time. Across 37 targets there are 251 extra records identical except for the archive index. Five groups include distinct values. The likelihood will use exposure-level identities and account for uncertain duplication. None of these records has been removed from the pilot.
+
+\tabtitle{Published RV orbits and archived RV recovery fractions.}\label{tab:rv}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Radius (au) & Orbits & Matched & Period agrees & $[0.3,5)\,\mj$ & $[5,20)\,\mj$\\
+\midrule
+$[0.1,1)$ &20&18&0&85\%&93\%\\
+$[1,5)$   &49&49&6&66\%&88\%\\
+$[5,10)$  &10&10&0&30\%&68\%\\
+$[10,20)$ &5&5&0&11\%&39\%\\
+\bottomrule
+\end{tabular*}
+\tnote{Counts use published CLS known and candidate solutions with minimum mass $0.3\leq m\sin i<20$. Agreement means an OpenOrbit period within 20\% of the RV value. Fractions use archived RV injections, requiring a recovered period within 5\% and fitted minimum mass in the same range. These diagnostics have different denominators.}
+
+The 84 orbits in Table~\ref{tab:rv} occupy 61 systems. Among the 59 hosts with matched astrometry only seven have OpenOrbit entries. For HD~145675 the OpenOrbit solution near 1,716 days is consistent with the inner orbit. The outer CLS value near 24,712 days differs from the estimate near 14,716 days in the joint study of Handley et al.\ \cite{handley}. Such alternatives can move a companion between radial bins.
+
+\subsection{An opportunity at intermediate radii}
+For each paired host we calculated the orbital period at $\sma 10^{0.15}$ for a $10\,\mj$ test companion. The median period is 2,495 days. The RV baseline spans this period for 488 of 490 hosts, compared with 20 for Gaia. Requiring in addition a maximum gap of one quarter cycle in the folded schedule gives 465 and 20, respectively. For a fixed 1,400 days both baselines cover a full cycle for all 490 stars. At $10\au$ the corresponding counts are 12 and zero. These comparisons describe the observing windows alone.
+
+For the published RV minimum masses, the inner, central and outer counts defined by equation~\eqref{eq:coordinate} are 13, 5 and 12 at $[0.3,5)\,\mj$ and 1, 2 and 1 at $[5,20)\,\mj$. The pooled sample contains 34 orbits on 31 stars. With $w=0.10$, the corresponding pooled counts become 12, 14 and 13. The dependence on width and the small number in the original interval preclude a confident claim of either a localized peak or a deficit.
+
+\subsection{Leverage in stellar mass}
+Within the full radial and minimum-mass limits of Table~\ref{tab:rv}, the three groups contain 1, 31 and 52 published orbits on 142, 220 and 184 monitored stars, respectively. With only one such orbit at $M<0.8$, the low-mass end is particularly poorly constrained. We will prioritize a separate roster of well-monitored K dwarfs while retaining hosts at higher mass where the Gaia time window most strongly limits sensitivity.
+
+\newpage
+\section{Proposed joint orbital analysis}
+We will analyse the registered targets regardless of previous detection status. The first comparison will fit the RV and astrometric measurements separately and jointly. The joint model will share the stellar mass, parallax and orbital elements across the observables. Published catalogue orbits will be used for checks and alternative starting points. We will retain solutions from blind searches separately from fits initialized at a published period.
+
+\subsection{Forward model}
+For each companion we define the relative orbit from the primary to the secondary. Its period $P$, eccentricity $e$, argument of periastron $\omega$, ascending node $\Omega$, inclination $i$ and mean anomaly at a common epoch specify the three-dimensional trajectory. Let $B=m/(1047.35M+m)$ be the companion mass fraction and $\beta$ its light fraction in the Gaia passband. For a two-body orbit the velocity semi-amplitude of the primary is
+\begin{equation}
+ K=\frac{2\pi aB\sin i}{P\sqrt{1-e^2}}.
+\end{equation}
+At true anomaly $\nu$ the predicted primary velocity relative to the barycentre is
+$K[\cos(\nu+\omega+\pi)+e\cos(\omega+\pi)]$ for positive receding velocities.
+Each instrument and observing era will have its own velocity offset and excess variance. We will compare models for activity and correlated noise, including checks against observing season, hardware changes and available activity indices.
+
+Let $\boldsymbol r(t)$ be the relative orbital displacement in au, projected on the tangent plane. In the unresolved limit the angular photocentre shift in mas is
+$\boldsymbol\theta_{\rm ph}(t)=\varpi(\beta-B)\boldsymbol r(t)$, using the numerical parallax in mas.
+For the supplied scan convention define $\boldsymbol s_j=(\sin\psi_j,\cos\psi_j)$ in east and north coordinates. The model of the $j$th along-scan observation is
+\begin{equation}
+ \eta_j=\boldsymbol s_j\!\cdot\!
+ \left[\boldsymbol\theta_0+\boldsymbol\mu\Delta t_j+
+ \boldsymbol\theta_{\rm persp}(t_j)+\boldsymbol\theta_{\rm ph}(t_j)\right]
+ +\varpi f_j+c_j .
+\end{equation}
+Here $f_j$ is the along-scan parallax factor, $c_j$ represents residual field calibration, and the perspective term accounts for changing distance. We will calibrate the formal errors and time-dependent residuals on control stars. For luminous companions we will test velocity blending and the validity of the unresolved-photocentre approximation.
+
+\subsection{Historical information and multiple companions}
+The Hipparcos--Gaia Catalog of Accelerations (HGCA) provides cross-calibrated motion summaries \cite{hgca}. Its Gaia EDR3 measurements overlap Gaia DR4. We will initially use the summaries to flag systems requiring attention and seek Hipparcos intermediate measurements for a separate historical likelihood with frame uncertainties. Combining the complete HGCA summary and DR4 time series requires a validated model of their covariance.
+
+We will compare no-companion, acceleration, single-orbit, multiple-orbit and luminous companion models. The absolute sky motion and velocity share the same physical companion assignment. Weakly interacting reflex motions may be superposed in a consistent coordinate convention. We will test dynamical fits where interactions affect the data. We will retain poorly constrained inclinations and long-period alternatives through marginalization. A partial arc can then contribute information without being assigned to a single radial bin.
+
+We will test the generality of the fit on a stratified sample of 27 systems selected by stellar mass and RV count. This sample allows the rate of numerical failures and the cost of ambiguous solutions to be estimated before the full analysis. Known systems selected for their diagnostic value will be evaluated separately.
+
+\newpage
+\section{Proposed population test}
+\subsection{What the data must distinguish}
+Let $b(a,m,e\mid M,Z)$ denote the smooth occurrence intensity per star per $\mathrm d\log_{10}a\,\mathrm d\log_{10}m\,\mathrm de$, conditional on stellar mass and metallicity $Z$. We will compare a smooth broken power law and a regularized spline, allowing the background shape and companion mass distribution to vary with the host \cite{vanzandt,chachan}. Define $G(z;w)=\exp[-z^2/(2w^2)]$ and $u=(2/3)\log_{10}[P/(1400\dd)]$. Our primary intensity will be
+\begin{equation}
+ \lambda=b(a,m,e\mid M,Z)
+ \left[1+A_P G(u;w_P)+A_{\rm s}G(x;w_{\rm s})\right].
+ \label{eq:pop}
+\end{equation}
+The principal question is whether $A_{\rm s}>0$ improves prediction when $A_P$ may already be positive. The reference fit fixes both widths at $0.075\dex$. Competing models include a fixed radius, a free common period, a free radial slope and intercept, and an externally specified distribution of snow-line radii at formation. We will average the latter over disk histories and scatter. When the components coincide or the amplitude vanishes, separate slopes and amplitudes may be unidentified.
+
+Our primary range is $5\leq m<20$ with a separate lower-mass analysis at $0.3\leq m<5$. We will model the joint distribution of $e$ and mass, including a continuous mass-ratio alternative. The classifications of Gilbert et al.\ \cite{gilbert} motivate this check. In our comparison 162 of the 252 classified candidates satisfy the main host and companion mass criteria, and only five lie in the highest host mass group. In the local band we find 80 of these 162, compared with 79.3 expected when permuting periods within class and distance groups. The published labels are a diagnostic based on overlapping Gaia information.
+
+\subsection{Likelihood and selection}
+For each target let $D_i$ be its available data, $S$ its physical and nuisance parameters, $k$ its number of companions, $X_i$ its recorded covariates and $\Lambda$ the population parameters. Conditional on a documented, ignorable observing design, the likelihood contribution is
+\begin{equation}
+ {\cal L}_i(\Lambda)=\sum_{k\geq0}\int
+ p(D_i\mid S,k,X_i)\,p(S,k\mid X_i,\Lambda)\,\mathrm dS .
+\end{equation}
+The system distribution must specify multiplicity and within-system correlations as well as the marginal intensity in equation~\eqref{eq:pop}. We will include non-detections, stellar companions and missing astrometry. We will account for target inclusion and signal-triggered follow-up where required. A restricted sample with documented selection provides a sensitivity test if complete histories cannot be recovered.
+
+When using interim orbit samples from prior $\pi_{ik}$ and fit evidence $Z_{ik}$, the contribution is approximated by
+\begin{equation}
+ {\cal L}_i(\Lambda)\simeq
+ \sum_k \frac{Z_{ik}}{N_{ik}}\sum_{j=1}^{N_{ik}}
+ \frac{p(S_{ikj},k\mid X_i,\Lambda)}{\pi_{ik}(S_{ikj})}.
+\end{equation}
+We will check prior support and weight concentration. For programmes available only as search outputs we will instead integrate a calibrated response, including the probability of an empty search result \cite{mandel}. Applying an additional catalogue completeness factor to the full time-series likelihood would count selection twice.
+
+\newpage
+\section{Calibration, replication and interpretation}
+\subsection{Measure which signals are recovered}
+In the existing nearby Gaia experiment, synthetic companions with $5\leq m<20$ just outside the nominal line satisfied the catalogue cuts and a 5\% period tolerance in 20.98\%, 3.97\% and 0.18\% of weighted trials across increasing host mass. Archived CLS injections in the corresponding \emph{minimum}-mass interval pass the RV recovery criteria in 86.5\%, 88.1\% and 78.4\% of trials in the outer band. The samples and definitions differ. This gradient can suppress the apparent shift of a physical peak. The response belongs to the OpenOrbit experiment. A joint search requires a separate calibration.
+
+We will inject each physical orbit into both observables at their own epochs and compare the joint search with the union of the two single-channel searches at matched false-alarm rates. Null data, activity, binary contamination, additional planets and triggered observations will be included. The response will record erroneous associations, aliases and transfers across mass and radius intervals. For occurrence inference we distinguish finding a signal, measuring its period and classifying its mass.
+We will predict withheld epochs for orbit validation and withhold independent systems for population validation.
+
+\subsection{External test and feasible conclusions}
+In an illustrative conditional calculation, the pooled RV efficiencies and a flat background per log radius give a central probability of 0.338. A unit-amplitude Gaussian excess of width $0.075\dex$ raises it to 0.442. At 34 independent companions, the exact one-sided 5\% test rejects for 17 or more central objects and has 30\% power. About 150 local companions would provide roughly 80\% power under these assumptions. Host multiplicity, uncertain selection and searching over locations require separate end-to-end survey experiments.
+
+We will measure separately the power to recover an excess and to distinguish stellar-mass slopes. We will reserve a disjoint RV programme with documented non-detections where available and calibrate the largest planned score improvement under the competing nulls. A robust measurement requires an improvement in external prediction, stability under plausible selection models and the ability to reproduce the measured trend in simulated observations. If a feature cannot be localized, we will report limits as a function of assumed width and location. We will withhold claims about an intrinsic excess when the data do not support the required selection model.
+
+The same analysis can compare inner companions at $0.1$ to $1\au$ with those at $5$ to $20\au$. We will test whether the latter require a distinct component \cite{cui} after allowing for the dependence of eccentricity and mass on host properties. This comparison will retain uncertainty in long-period orbits and the probability of having both an inner and an outer companion.
+
+\subsection*{Data and analysis status}
+The numerical results in Sections 2 and 3 and the reported Gaia recovery and planning calculations are exploratory project measurements or simulations. Sections 4 and 5 specify proposed methods. The full joint survey, calibrated injections and external prediction remain to be completed. This work builds on the \href{https://github.com/phillippro/Gaia-DR4/tree/276237137fd00f856f264c757869f0c2f315faac/gold/snowline}{original snow-line project}. The companion package contains the reduced CLS observations, Gaia transit subset, motion summaries, offline checks and an explicit trial design. We acknowledge ESA, Gaia DPAC, the AIP Gaia service and the teams that released OpenOrbit, HGCA and CLS data.
+
+\newpage
+\section*{Sources and reproducibility}
+\addcontentsline{toc}{section}{Sources and reproducibility}
+The numerical archive accompanying this working paper identifies the input versions. The research plan describes the next experiment and the proposed validation requirements. To reproduce the exploratory comparisons, use the pinned
+\href{https://github.com/leerosenthalj/CLSI/tree/689d49178f8cab5a0c8d5291035786423c530953}{CLS release},
+the retained OpenOrbit v2.4 results, the
+\href{https://gea.esac.esa.int/archive/}{ESA Gaia Archive}
+and the \href{https://gaia.aip.de/}{AIP Gaia service} as documented there.
+The links below identify the preprints used in this draft. Dates refer to first posting.
+
+\renewcommand{\refname}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{5pt}
+\setlength{\parskip}{0pt}
+\refline{fernandes}{Fernandes, R. B., et al. (2018). Hints for a turnover at the snow line in the giant planet occurrence rate}{1812.05569}
+\refline{cls2}{Fulton, B. J., et al. (2021). The California Legacy Survey II. Occurrence of giant planets beyond the ice line}{2105.11584}
+\refline{lagrange}{Lagrange, A.-M., et al. (2023). On the radial distribution of giant exoplanets at Solar System scales}{2305.00047}
+\refline{kennedy}{Kennedy, G. M., \& Kenyon, S. J. (2007). Planet formation around stars of various masses. The snow line and the frequency of giant planets}{0710.1065}
+\refline{openorbit}{El-Badry, K., et al. (2026). OpenOrbit. Four million binaries and 45 black hole candidates from Gaia DR4 astrometry}{2612.30798}
+\refline{nss}{Sahlmann, J., et al. (2026). Gaia Data Release 4. Astrometric orbit determination for exoplanet discovery}{2612.02820}
+\refline{cls1}{Rosenthal, L. J., et al. (2021). The California Legacy Survey I. A catalog of 178 planets from precision radial velocity monitoring of 719 nearby stars over three decades}{2105.11583}
+\refline{handley}{Handley, L. B., et al. (2026). CLS-Gaia II. Mutual inclinations of giant planets}{2612.06266}
+\refline{hgca}{Brandt, T. D. (2021). The Hipparcos--Gaia Catalog of Accelerations. Gaia EDR3 edition}{2105.11662}
+\refline{vanzandt}{Van Zandt, J., \& Bowler, B. (2026). The giant planet mass function across stellar mass and metallicity. Massive stars make massive planets}{2611.03613}
+\refline{chachan}{Chachan, Y., Blunt, S., \& Fortney, J. J. (2026). Gaia DR4 hints at giant planet mass dependence on stellar mass}{2612.33023}
+\refline{gilbert}{Gilbert, G. J., Howard, A. W., Handley, L. B., \& Giacalone, S. (2026). Eccentricities of the Gaia DR4 Gold sample. Evidence for distinct giant and super-giant planet populations}{2612.37650}
+\refline{mandel}{Mandel, I., Farr, W. M., \& Gair, J. R. (2018). Extracting distribution parameters from multiple uncertain observations with selection biases}{1809.02063}
+\refline{cui}{Cui, K., et al. (2026). A universal brown dwarf desert formed between planets and stars}{2603.01808}
+\end{thebibliography}
+\end{document}

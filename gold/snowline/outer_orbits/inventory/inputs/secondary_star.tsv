@@ -1,0 +1,2 @@
+source_id	ra	dec	phot_g_mean_mag	bp_rp	parallax	parallax_error	tentative_parallax_bias	pmra	pmdec	radial_velocity	radial_velocity_error	rv_used_in_astrometry	ruwe	ipd_frac_multi_peak	ipd_frac_odd_win	ipd_gof_harmonic_amplitude	visibility_periods_used	raw	transits
+4976894960284725632	1.5839904636736037	-49.07644832083373	10.621469	1.7331467	38.125056009769054	0.0135248825	-0.05723220844679854	567.0785622776591	-17.2128990517329	9.493695	0.35275325	0.0	1.4278548	0	0	0.47481	42	133	104
