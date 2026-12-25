@@ -1,0 +1,5 @@
+source_id,name,tier,state,raw_transits,blended,visits_unblended,multi,choice,visits,ccd,blocks7,span_days,median_sigma,long_orbit_days
+1857525389328342784,G 210-26 B,nearby,search,232,0,220,0,single,220,1931,51,1900.471611,0.5901556387,
+531859307943635200,LSR J0124+6819 faint source,nearby,search,129,19,66,66,mixed,66,569,39,1874.567713,0.2347950337,
+5606193224898464128,2MASS J07111405-3001156,nearby,search,81,0,77,0,single,77,664,44,1862.993294,2.280588285,
+6150200345317455872,HD 107692 faint companion,nearby,search,94,0,87,0,single,87,765,27,1785.069506,0.6377574477,

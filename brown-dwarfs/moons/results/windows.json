@@ -1,0 +1,13 @@
+{
+  "n_sources": 93,
+  "n_windows": 3,
+  "draws": 9999,
+  "wild_one_cycle_99": 8.19601411025007,
+  "wild_short_99": 8.305890557872655,
+  "wild_two_cycles_99": 7.315308078650632,
+  "wild_union_99": 8.587133106002977,
+  "gaussian_one_cycle_99": 5.014462604993659,
+  "gaussian_short_99": 5.739798436859021,
+  "gaussian_two_cycles_99": 4.908015768224354,
+  "gaussian_union_99": 5.80244336756448
+}

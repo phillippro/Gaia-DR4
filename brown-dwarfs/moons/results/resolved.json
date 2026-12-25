@@ -1,0 +1,27 @@
+{
+  "n_sources": 91,
+  "n_windows": 3,
+  "draws": 9999,
+  "wild_one_cycle_99": 6.297050067841844,
+  "wild_short_99": 8.228525969772571,
+  "wild_two_cycles_99": 5.906392496304978,
+  "wild_union_99": 8.228525969772571,
+  "gaussian_one_cycle_99": 5.021596107241655,
+  "gaussian_short_99": 5.734399466425955,
+  "gaussian_two_cycles_99": 4.954187849382069,
+  "gaussian_union_99": 5.796619186197886,
+  "pairs": 81,
+  "formal": {
+    "n_sources": 24,
+    "n_windows": 3,
+    "draws": 9999,
+    "wild_one_cycle_99": 5.896031072390385,
+    "wild_short_99": 8.228525969772571,
+    "wild_two_cycles_99": 5.869482747333525,
+    "wild_union_99": 8.228525969772571,
+    "gaussian_one_cycle_99": 4.490499961695317,
+    "gaussian_short_99": 5.492052970077221,
+    "gaussian_two_cycles_99": 4.412897988023313,
+    "gaussian_union_99": 5.525100891355941
+  }
+}

@@ -1,0 +1,13 @@
+source_id,name,mass_mj,mass_basis,comment,url
+4914632365579874432,Delorme 1 (AB)b,13,literature,Young companion at the planet to brown dwarf boundary. Midpoint of the 12–14 Jupiter mass estimate. The DR4 position is flagged.,https://arxiv.org/abs/1303.4525
+5176144780975151104,2M0215−0929 C,50,literature,Young M7. The reference is one member of the inner multiple. Midpoint of the 40–60 Jupiter mass range.,https://arxiv.org/abs/1505.01494
+149629479408410240,FU Tau B,15.71,literature,Young M9.25. Scale from the original 0.015 solar mass estimate. The primary parallax differs somewhat.,https://arxiv.org/abs/0902.0425
+3345757365849863552,HD 253662 B,77.5,UCS model,L0.5 near the stellar boundary. Broad model uncertainty of 31 Jupiter masses.,https://zenodo.org/records/15802304
+1030882109130101376,LT UMa B,50,fiducial,M9. No individual mass is assumed known.,https://zenodo.org/records/15802304
+602033399901490560,SDSS J084457.38+120825.4,50,fiducial,L0. One reference component of the brighter pair is used.,https://zenodo.org/records/15802304
+1566378730380179712,SDSS J131633.79+573549.1,50,fiducial,L0. No individual mass is assumed known.,https://zenodo.org/records/15802304
+6326753222355963008,G 124−62 BC (3008),75.41,literature,One Gaia source in the close DENIS-P J1441 pair. The cross-identification within BC is uncertain.,https://arxiv.org/abs/astro-ph/0505350
+6326753222355962880,G 124−62 BC (2880),75.41,literature,Other Gaia source in the close DENIS-P J1441 pair. Treat multipeak data with caution.,https://arxiv.org/abs/astro-ph/0505350
+1384769478538401280,2M1559+4403 B,43,literature,Young lithium-bearing M7.5 with a model mass of 43 ± 9 Jupiter masses.,https://arxiv.org/pdf/1505.01494#page=30
+6245761404854620416,USco 1610−1913 B,49,literature,Overluminous young M9. Midpoint of a broad 28–70 Jupiter mass model range. Multiplicity is a concern.,https://authors.library.caltech.edu/records/w7zjh-ern63
+2868476822978471680,1RXS J2351+3127 B,39.39,UCS model,Young L0 companion with sparse Gaia data.,https://zenodo.org/records/15802304

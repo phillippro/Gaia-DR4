@@ -1,0 +1,32 @@
+{
+  "templates": 13,
+  "total_grid_points": 14733420,
+  "joint_shapes": {
+    "n_sources": 124,
+    "n_windows": 3,
+    "draws": 9999,
+    "wild_one_cycle_99": 6.805148341858584,
+    "wild_short_99": 8.931068475097634,
+    "wild_two_cycles_99": 6.580670769777485,
+    "wild_union_99": 8.931068475097634,
+    "gaussian_one_cycle_99": 5.718244136976235,
+    "gaussian_short_99": 6.19420690306775,
+    "gaussian_two_cycles_99": 5.61944485800284,
+    "gaussian_union_99": 6.356630242947569,
+    "pairs": 108
+  },
+  "joint_shapes_formal": {
+    "n_sources": 57,
+    "n_windows": 3,
+    "draws": 9999,
+    "wild_one_cycle_99": 6.6562284750288425,
+    "wild_short_99": 8.931068475097634,
+    "wild_two_cycles_99": 6.580670769777485,
+    "wild_union_99": 8.931068475097634,
+    "gaussian_one_cycle_99": 5.291251437380783,
+    "gaussian_short_99": 5.955435982606437,
+    "gaussian_two_cycles_99": 5.177738089503176,
+    "gaussian_union_99": 6.0352998700739215,
+    "pairs": 44
+  }
+}

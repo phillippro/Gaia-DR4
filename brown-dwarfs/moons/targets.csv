@@ -1,0 +1,35 @@
+source_id,label,tier,mass_mj,comment,url
+6439125097428575360,SCR J1845-6357 B,benchmark,45,T6 companion. Midpoint of the atmospheric 40-50 MJ estimate.,https://arxiv.org/abs/0706.3824
+824017070904063488,G 196-3 B,benchmark,25,Young lithium-bearing L dwarf. Discovery mass used for scale only.,https://arxiv.org/pdf/astro-ph/9811413#page=9
+5877057330286155648,Beta Cir B,benchmark,58.65,L1. Isochrone mass 0.056 +/- 0.007 solar.,https://arxiv.org/abs/1509.09226
+6212595980924278144,2M1510 B,benchmark,41.79,The wide tertiary in the Triaud convention. UCDC mass used. Also called C.,https://arxiv.org/pdf/2001.07175#page=3
+579379032258351488,2M0915+0422 A,benchmark,,L6+L6. No individual dynamical mass adopted.,https://arxiv.org/pdf/1612.02824#page=79
+579379032258066432,2M0915+0422 B,benchmark,,L6+L6. No individual dynamical mass adopted.,https://arxiv.org/pdf/1612.02824#page=79
+1341903196662424320,G 203-50 B,benchmark,69.13,Blue L5. The model upper range touches the stellar boundary.,https://arxiv.org/pdf/0808.1575#page=8
+2885863400350524160,CD-35 2722 B,reference,37,Previously studied RV host. Scale follows the project convention.,https://arxiv.org/abs/1101.2893
+5302788969816553472,SCR 0838-5855 B,boundary,73.59,Unflagged Gaia secondary near the stellar boundary. Total dynamical mass used as scale.,https://arxiv.org/pdf/2612.03650
+4364185160742355200,2M1707-0558 B,boundary,,L3. Published range 0.064-0.077 solar.,https://arxiv.org/abs/astro-ph/0608143
+4364185165038935040,2M1707-0558 A,boundary,,M9. Published range 0.072-0.083 solar.,https://arxiv.org/abs/astro-ph/0608143
+6000386835153463680,2M1520-4422 B,boundary,,L4.5 companion.,https://arxiv.org/abs/astro-ph/0611697
+6000386835164904192,2M1520-4422 A,boundary,,L1.5 component.,https://arxiv.org/abs/astro-ph/0611697
+4963614887043331072,2M0219-3925 B,boundary,13.9,L4 gamma near planet/BD transition.,https://arxiv.org/abs/1505.01747
+5495052596695849088,AB Pic b,boundary,,L1 near planet/BD transition.,https://arxiv.org/abs/2408.07024
+6348511080000131072,2M2126-8140,boundary,,Very wide young L3. Bound status needs care.,https://arxiv.org/abs/2408.07024
+1176717792386251648,GD 165 B,model,,L4. Close duplicate Gaia entry without a parallax.,https://arxiv.org/abs/2408.07024
+2633449095780158720,HD 221356 D,boundary,,L1. The UCDC mass interval straddles the stellar limit.,https://arxiv.org/pdf/2106.05049#page=4
+6616442994033876480,DENIS 2200-3038 A,boundary,,M9 or early L in a resolved pair.,https://arxiv.org/abs/astro-ph/0510579
+6616442994033876352,DENIS 2200-3038 B,boundary,,L0 in a resolved pair.,https://arxiv.org/abs/astro-ph/0510579
+4996141155411984128,GJ 1001 BC,composite,,Gaia separates A from the BC photocentre. B and C are unresolved by Gaia.,https://arxiv.org/abs/astro-ph/0406664
+761918578311083264,Gl 417 BC,composite,,Gaia separates A from the BC photocentre. B and C are unresolved by Gaia.,https://arxiv.org/abs/1406.1184
+6212595980928732032,2M1510 AaAb,composite,,Eclipsing brown dwarf pair. Not an individual host.,https://arxiv.org/abs/2001.07175
+2633426216489127296,HD 221356 BC,composite,,The blended BC source is distinct from A and D.,https://arxiv.org/abs/2408.07024
+2322561156530353280,LHS 1070 BC,composite,,Only one further Gaia entry. No B versus C assignment.,https://arxiv.org/abs/2408.07024
+4594186745415135616,LP 388-55 component 1,ambiguous,,MROnly. Component label uncertain.,https://arxiv.org/abs/2408.07024
+4594186745415135744,LP 388-55 component 2,ambiguous,,MROnly. Component label uncertain.,https://arxiv.org/abs/2408.07024
+5809399363316632064,2M1633-6808 A,composite,,DR4 has a very large long-period photocentre orbit.,https://arxiv.org/abs/2408.07024
+5809399363316630912,2M1633-6808 B,model,,M8.5 with a conditional moving-group mass.,https://arxiv.org/abs/2408.07024
+5125415028162047488,GJ 1048 B,ultracool,,Also HD 16270 B. L1 near the hydrogen-burning boundary.,https://arxiv.org/abs/astro-ph/0012445
+804745827531820288,HD 89744 B,ultracool,,Early L companion near the stellar boundary. UCDC J1022+4114.,https://iopscience.iop.org/article/10.3847/1538-4357/ad1f6d
+4649547258951535232,2M0525-7425 B,ultracool,,AL 189 companion. 2MASS J05253876-7426008 and UCDC J0525-7426.,https://iopscience.iop.org/article/10.1088/0004-6256/144/6/180
+6659099681507716736,L 347-72 B,ultracool,,UCDC J1927-4833. Catalogue type L2.4 from the SPECULOOS list. A spectrum and individual mass are unconfirmed here.,https://arxiv.org/abs/2408.07024
+4992141475709008128,Koenigstuhl 1 B,model,,UCDC J0021-4244. M9.5 with conditional age and mass.,https://arxiv.org/abs/2408.07024

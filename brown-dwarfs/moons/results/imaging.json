@@ -1,0 +1,19 @@
+{
+  "source_id": "4111704752338441856",
+  "primary_id": "4111704752334176384",
+  "ps1_id": "80842616688812461",
+  "primary_pa_deg_j2017_5": 72.24220333105453,
+  "ps1_nearest_arcsec": 0.2172844503356928,
+  "ps1_next_arcsec": 4.3252572537272505,
+  "n_detections": 5,
+  "n_ext_limit": 5,
+  "n_on_burntool": 3,
+  "ps1_z_y_minutes": 29.423231994733214,
+  "ps1_y_minus_z_pa_deg": 75.36297914316322,
+  "ps1_y_minus_z_arcsec": 0.26697842416406137,
+  "n_comparisons": 2,
+  "largest_reference_shift_arcsec": 0.013328120806037068,
+  "parallax_assumption_mas": 22.830701281013162,
+  "virac_sources": 0,
+  "virac_rejected": 0
+}

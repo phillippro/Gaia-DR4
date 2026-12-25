@@ -1,0 +1,15 @@
+{
+  "n_systems": 86,
+  "sources": 99,
+  "transits": 6344,
+  "ccd": 55151,
+  "counts": {
+    "open": 99,
+    "limited": 93
+  },
+  "n_null": 9999,
+  "open_wild_99": 12.68636125588225,
+  "open_gaussian_99": 7.786707201616058,
+  "limited_wild_99": 8.348487360685786,
+  "limited_gaussian_99": 5.708728343036037
+}

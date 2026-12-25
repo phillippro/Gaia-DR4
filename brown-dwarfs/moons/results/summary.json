@@ -1,0 +1,38 @@
+{
+  "n_targets": 115,
+  "n_systems": 68,
+  "pair_consistent": 89,
+  "states": {
+    "pair motion": 14,
+    "pair parallax": 5,
+    "sparse": 7,
+    "search": 81,
+    "pair very wide": 6,
+    "no visits": 1,
+    "pair unverified": 1
+  },
+  "n_search": 81,
+  "n_benchmark": 7,
+  "n_null": 9999,
+  "seed": 24122026,
+  "period_days": [
+    1.0,
+    300.0
+  ],
+  "python": "3.9.0",
+  "numpy": "1.24.4",
+  "scipy": "1.8.0",
+  "pandas": "2.3.3",
+  "calibration": {
+    "wild": {
+      "all_99": 12.536236457916761,
+      "benchmark_99": 6.606452031614185
+    },
+    "gaussian": {
+      "all_99": 7.711455012990387,
+      "benchmark_99": 6.555040091208193
+    }
+  },
+  "transits": 5123,
+  "ccd": 44501
+}

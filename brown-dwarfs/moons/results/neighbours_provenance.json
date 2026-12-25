@@ -1,0 +1,18 @@
+[
+  {
+    "name": "j17field_ast.csv",
+    "utc": "2026-12-23T17:09:43.122567+00:00",
+    "url": "https://gea.esac.esa.int/data-server/data?ID=4111704756647327616,4111704687953891840,4111704752334176384&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+    "sha256": "ae1ba11feb933df2f9dc5f275f68604992998203c3ac397a7475f47531db5815",
+    "rows": 138,
+    "missing_ids": []
+  },
+  {
+    "name": "j17field_phot.csv",
+    "utc": "2026-12-23T17:09:18.562200+00:00",
+    "url": "https://gea.esac.esa.int/data-server/data?ID=4111704756647327616,4111704687953891840,4111704752334176384&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_PHOTOMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+    "sha256": "46d5224074836bc2e0698507ef1542d841e73e8feeea06537b0efdaacbbe34f4",
+    "rows": 138,
+    "missing_ids": []
+  }
+]

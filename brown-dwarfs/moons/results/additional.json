@@ -1,0 +1,65 @@
+{
+  "additional_controls": {
+    "n_sources": 9,
+    "n_windows": 3,
+    "draws": 9999,
+    "wild_one_cycle_99": 5.111838089124501,
+    "wild_short_99": 7.254255581386969,
+    "wild_two_cycles_99": 5.1002391353243395,
+    "wild_union_99": 7.254255581386969,
+    "gaussian_one_cycle_99": 4.1548805347544375,
+    "gaussian_short_99": 5.589313067550564,
+    "gaussian_two_cycles_99": 4.091781347143155,
+    "gaussian_union_99": 5.606567865507587
+  },
+  "additional": {
+    "n_sources": 33,
+    "n_windows": 3,
+    "draws": 9999,
+    "wild_one_cycle_99": 4.07394746325629,
+    "wild_short_99": 3.409615463368106,
+    "wild_two_cycles_99": 3.9261830815047563,
+    "wild_union_99": 4.120171083426727,
+    "gaussian_one_cycle_99": 4.447555703100605,
+    "gaussian_short_99": 4.183572882806123,
+    "gaussian_two_cycles_99": 4.339290714555543,
+    "gaussian_union_99": 4.586288513043783
+  },
+  "expanded": {
+    "n_sources": 126,
+    "n_windows": 3,
+    "draws": 9999,
+    "wild_one_cycle_99": 8.19601411025007,
+    "wild_short_99": 8.305890557872655,
+    "wild_two_cycles_99": 7.315308078650632,
+    "wild_union_99": 8.587133106002977,
+    "gaussian_one_cycle_99": 5.16312711553127,
+    "gaussian_short_99": 5.745726648480738,
+    "gaussian_two_cycles_99": 5.063127076924068,
+    "gaussian_union_99": 5.82402458754923
+  },
+  "mass-ratio control": {
+    "screened": 10,
+    "states": {
+      "search": 9,
+      "pair parallax": 1
+    },
+    "components": 9,
+    "systems": 6,
+    "single": 0,
+    "visits": 560,
+    "ccd": 4702
+  },
+  "photometric": {
+    "screened": 42,
+    "states": {
+      "search": 33,
+      "sparse": 9
+    },
+    "components": 33,
+    "systems": 27,
+    "single": 17,
+    "visits": 1350,
+    "ccd": 11797
+  }
+}

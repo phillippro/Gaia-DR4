@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Gaia DR4 · Resolved companion search</title>
+<style>
+:root{--ink:#152f46;--faint:#50677c;--teal:#006c64;--border:#d3dfe3;--sky:#f3f7f8;--rust:#994015;--blue:#365ea2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sky);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1340px;margin:auto;padding:26px clamp(12px,3.6vw,54px) 44px}
+h1,h2,h3,p{margin:0 0 9px}h1{font-size:clamp(24px,3vw,34px);line-height:1.18;letter-spacing:-.8px}
+h2{font-size:26px;line-height:1.22;overflow-wrap:anywhere}h3{font-size:16px;line-height:1.3}
+.kicker{color:var(--teal);font-size:11.5px;letter-spacing:1.6px;font-weight:750;text-transform:uppercase;margin:0 0 6px}
+.meta,.fine,small{color:var(--faint)} .fine{font-size:13px}header>p{max-width:890px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #b45e24;outline-offset:2px}
+.wrap{display:grid;grid-template-columns:minmax(260px,28.5%) 1fr;gap:19px;align-items:start;margin:22px 0 18px}
+aside,article{border-radius:12px;border:1px solid var(--border);background:white;min-width:0;box-shadow:0 3px 10px #142e4604}
+article{padding:clamp(16px,2.1vw,28px)}.filters{padding:15px;display:grid;gap:9px;border-bottom:1px solid var(--border)}
+input,select{width:100%;border:1px solid #acbdc7;border-radius:6px;background:#fff;font-size:14px;padding:8px}
+label{display:block;font-size:13px;font-weight:600}.filtercount{font-size:13px;color:var(--faint)}
+#list{max-height:690px;overflow-y:auto;scrollbar-width:thin;padding:0 3px 6px}
+.source{display:block;width:100%;border:none;border-left:3px solid transparent;border-bottom:1px solid #ebf0f2;text-align:left;padding:10px 10px 10px 12px;background:none;overflow-wrap:anywhere}
+.source:hover{background:#f4f9f8}.source[aria-current=true]{background:#e1f3ef;border-left-color:var(--teal)}
+.source b{display:block;font-size:14px}.source span{font-size:12px;color:var(--faint)}
+.grd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:19px 0}
+.metric{background:var(--sky);padding:10px;border-radius:7px;min-width:0}
+.metric b{display:block;font-size:clamp(17px,1.5vw,22px);white-space:nowrap}
+.metric span{font-size:12px;color:var(--faint)}
+.sid{overflow-wrap:anywhere;color:var(--faint);font-size:13px;letter-spacing:.15px}
+.note{background:#e6f4f1;color:#164a4a;border-radius:7px;padding:12px 14px;font-size:14px;margin:16px 0}
+.warn{background:#fff3e9;color:#7c3913}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap;margin:0 0 12px}
+th,td{text-align:right;padding:9px 6px;border-bottom:1px solid #dee7ea}td:first-child,th:first-child{text-align:left;padding-left:0}
+th{font-size:12px;color:var(--faint)}td:first-child{font-weight:650}
+.big{color:var(--teal);font-weight:700}
+.visits{margin-bottom:20px}.visits summary{margin-bottom:9px}
+.visitBar{display:flex;align-items:center;gap:7px;justify-content:space-between;flex-wrap:wrap;font-size:13px}
+.visitBar select{width:auto;max-width:100%;font-size:13px}.orbitLine{color:var(--rust)}
+#visitReadout{display:block;background:var(--sky);padding:10px;white-space:pre-line;font-size:13px;overflow-wrap:anywhere;margin:3px 0 9px}
+#visitRange{padding:0;accent-color:var(--teal);margin:5px 0}#visitsChart{cursor:crosshair}
+.block{margin-top:21px;padding-top:18px;border-top:1px solid var(--border)}
+figcaption{font-size:13px;color:var(--faint)}svg{width:100%;height:auto;display:block;margin-top:6px;touch-action:pan-y}
+#probe{display:block;color:var(--teal);font-size:13px;font-weight:600;margin:3px 0 6px}
+footer{color:var(--faint);font-size:13px;padding:0 2px}
+a{color:var(--teal)}summary{cursor:pointer;font-weight:650}
+dl{display:grid;grid-template-columns:auto 1fr;column-gap:15px;font-size:14px}
+dt,dd{margin:0;padding:4px 0;border-bottom:1px solid #edf1f3}dd{overflow-wrap:anywhere}
+@media(max-width:790px){main{padding:17px 12px}.wrap{display:block}aside{margin-bottom:13px}
+.filters{grid-template-columns:1fr 1fr}.filters>label,.filtercount{grid-column:1/-1}
+#list{max-height:148px}.grd{grid-template-columns:1fr 1fr}table{font-size:13px}h2{font-size:22px}}
+@media print{body{background:white}.wrap{display:block}aside{display:none}article{border:0;padding:0}main{padding:0}.block{break-inside:avoid}}
+</style>
+<main>
+<header>
+<div class="kicker">Gaia DR4 &nbsp; / &nbsp; Epoch astrometry</div>
+<h1>Wobbles in resolved ultracool systems</h1>
+<p class="meta">We searched __NALL__ sources in __NTOTALSYSTEM__ systems, including __NFORMAL__ components with a formal Gaia resolved-pair solution. No signal passes all the satellite checks. Some targets may be stars or unresolved binaries. The control sample is separate.</p>
+</header>
+<section class="wrap">
+<aside>
+<div class="filters">
+<label for="query">Find a source</label>
+<input type="search" id="query" placeholder="Name or Gaia ID" autocomplete="off" aria-label="Find a source by name or ID">
+<select id="filter" aria-label="Sample">
+<option value="bench">7 benchmarks</option><option value="searched">All searched · __NALL__</option><option value="gaia">All searched Gaia pairs · __NFORMAL__</option><option value="pairs">Formal pair differences · 39</option><option value="differences">All pair differences · 102</option><option value="global">Core searches · __NSOURCE__</option><option value="formal">Core Gaia pairs · 27</option><option value="clean">Single peaks, reliable · 70</option><option value="all">Main search · 81</option><option value="near">Nearby additions · 4</option><option value="xp">RP spectra · 5</option>
+<option value="ucs">Literature sample · 12</option><option value="broad">Further Gaia candidates · 42</option><option value="control">Mass-ratio controls · 10</option><option value="review">Follow-up</option><option value="skipped">Core exclusions</option><option value="total">All screened · __NCHECK__</option>
+</select>
+<select id="order" aria-label="Sort list"><option value="score">All-window circular score</option><option value="visits">Most visits</option>
+<option value="joint">Joint score · 13 shapes</option><option value="relative">Relative score · 13 shapes</option><option value="raw">Open score</option><option value="name">Name</option></select>
+<div id="count" class="filtercount" aria-live="polite"></div>
+</div>
+<div id="list" aria-label="Source list"></div>
+</aside>
+<article id="info" aria-live="polite"></article>
+</section>
+<footer>
+<p><b>How to read this search.</b> Smaller false-alarm rates indicate rarer maxima under the stated noise model. The grouped test resamples whole observing runs. The Gaussian test assumes independent visits. All reported rates are conditional on the target list and analysis. A period alone cannot establish an orbit.</p>
+<p>Data from ESA Gaia and DPAC, with the Ultracool Dwarf Companion Catalogue by Baig et al. (2024) alongside UltracoolSheet v2.1.0 and 2MASS. <a href="../output/pdf/gaia-companion-search.pdf">Survey report</a> · <a href="../README.md">Results</a> · <a href="../HOSTS.md">Host guide</a> · <a href="../METHODS.md">Methods</a> · <a href="gaia_pairs.csv">45 Gaia pairs</a> · <a href="searched.csv">132 searched components</a> · <a href="expanded_shapes.csv">Combined eccentric fits</a> · <a href="expanded_joint.csv">Joint circular fits</a> · <a href="joint_shapes.csv">Joint eccentric fits</a> · <a href="relative_shapes.csv">Relative fits</a> · <a href="relative_visits.csv">Matched visits</a> · <a href="expanded_recovery.csv">Blind recovery by source</a> · <a href="expanded_sensitivity.csv">Recovery totals</a> · <a href="all_sources.csv">All sources</a> · <a href="scales.csv">Angular scales</a> · <a href="forecast.csv">Prediction checks</a> · <a href="companions.csv">Core companions</a> · <a href="additional_sources.csv">Further pairs</a> · <a href="expanded.csv">Expanded trials</a> · <a href="shapes.csv">Eccentric survey</a> · <a href="mass_scenarios.csv">Mass tests</a> · <a href="optimal.csv">Optimised orbits</a> · <a href="optimal_residuals.csv">Catalogue orbit checks</a> · <a href="near_search.csv">Nearby additions</a> · <a href="xp_search.csv">RP additions</a> · <a href="ucs_search.csv">Literature additions</a> · <a href="combined.csv">Combined trials</a> · <a href="../WIDE.md">2M1510 B</a> · <a href="../J1726.md">J1726</a> · <a href="one_cycle.csv">Long search</a> · <a href="windows.csv">Pooled search</a> · <a href="resolved.csv">Joint astrometry</a> · <a href="evidence_bounds.csv">Evidence bounds</a> · <a href="eccentric.csv">Eccentric tests</a> · <a href="long_recovery.csv">Long simulations</a> · <a href="survey.csv">Measured peaks</a> · <a href="constrained_all.csv">Amplitude-limited results</a> · <a href="combined_recovery.csv">Simulations</a></p>
+</footer>
+</main>
+<script id="catalog" type="application/json">__RECORDS__</script>
+<script>
+"use strict";
+const $ = id=>document.getElementById(id);
+const all = JSON.parse($("catalog").textContent);
+const escapeHTML = s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = (v,n=2)=>v==null||v===""?"—":Number(v).toFixed(n);
+const pct = v=>v==null||v===""?"—":fmt(v*100,v<.1?2:1)+"%";
+const intro = {
+"2885863400350524160":"The published 171-day RV candidate was checked separately. A signal of the predicted 0.224 mas at edge-on inclination would be very hard to detect in 16 visits. The fit with independent error scales for the two sources is inconclusive.",
+"4914632365579874432":"Gaia separates the faint object from its host by 1.81 arcseconds. The brighter source has no clean reference visits. No periodic displacement stands out in the 27 selected visits to the companion.",
+"149629479408410240":"The 1.12-day peak exceeds the amplitude possible for the adopted satellite mass range. Its grouped, single-target false-alarm probability is 7.83%.",
+"6326753222355963008":"The 28.2-day open peak is too large to fit a satellite. Noise realisations with grouped visits produce comparable or larger peaks 14% of the time. Gaia resolves two close sources here, so centroid blending is a concern.",
+"6212595980924278144":"The 82-day feature is the strongest benchmark lead. The two main noise tests miss the 1% threshold. Its apparent significance changes with field corrections and scan modelling. The circular fit recurs in two of five nominal time splits and four after field correction. Allowing eccentricity recovers about 82 days in four nominal splits. A correlated noise simulation gives an adjusted tail area of 17.9% for the combined correction. Three Keck velocities vary less than the best Gaia fit predicts.",
+"5809399363316630912":"The 32-day feature weakens considerably when closely spaced observations can share errors. It weakens after differencing with the primary. This M8.5 source has a model-dependent mass.",
+"6616442994033876480":"The large 206-day wobble matches a Gaia non-single-star solution. It is too large for the satellite interpretation at the adopted host mass.",
+"824017070904063488":"The 228.46-day variation suggested by earlier infrared astrometry does not recur significantly in these Gaia optical measurements.",
+"4996141155411984128":"The two inner components are unresolved by Gaia. The 717-day motion is fitted as a nuisance orbit. The Gaia candidate paper flags the planetary interpretation as a false positive.",
+"1566378730380179712":"The large relative signal spans the full time series. Most of this displacement comes from the brighter M3 reference, which already had anomalous astrometry in Gaia DR3. A fit to this star alone predicts the majority of the long relative feature. The peak cannot establish a moon around the ultracool source.",
+"4111704752338441856":"A roughly 957-day feature persists when differencing with the brighter pair. Its amplitude exceeds the circular satellite ceiling. A linear drift and eccentric orbit give about 1,221 days. A red neighbour complicates the source classification.",
+"4649547258951535232":"The longer search points to a roughly 749-day wobble. A circular dark companion interpretation would imply about 38 Jupiter masses using the primary’s parallax and a 50 Jupiter mass host.",
+"6659099681507716736":"The longer search points to a roughly 449-day wobble. Its large amplitude suggests a more massive object or systematic effects. The periodogram depends on scan-angle modelling.",
+"4364185165038935040":"Several competing peaks fit this source. Including the catalogue’s short-period motion and jerk substantially reduces the evidence.",
+"6439125097428575360":"The short time baseline and a few influential observations make the fitted orbit particularly uncertain.",
+"5302788969816553472":"All retained observations have multiple image peaks. A joint fit with the primary also found no compelling satellite signal.",
+"579379032258066432":"The two noise models disagree on the individual peak. It does not pass the seven-source threshold or the paired check."
+};
+let selected = "6212595980924278144";
+function getRows(){
+ const text=$("query").value.trim().toLowerCase().replaceAll("−","-");
+ const f=$("filter").value;
+ const rows=all.filter(r=>{
+   if(text)return [r.name,r.literature_name,r.companion,r.companion_id,r.source_id,r.comment,r.ucs_name,r.spt_opt,r.spt_ir,r.dr3_source_id,r.tmass_link].join(" ").toLowerCase().replaceAll("−","-").includes(text);
+   if(f==="pairs"||f==="differences")return r.relative?.source_id===r.source_id&&(f==="differences"||r.relative.circular.formal);
+   if(f==="searched"||f==="gaia")return r.supplement?r.family==="broad"&&r.state==="search":r.open&&(f==="searched"||r.formal_pair==="True");
+   if(r.supplement)return f==="total"||f===r.family;
+   return f==="total"||(f==="formal"&&r.open&&r.formal_pair==="True")||(f==="clean"&&r.open&&r.clean_single==="True")||(f==="global"&&r.open)||(f==="bench"&&r.tier==="benchmark")||(f==="all"&&r.open&&!r.family)||(f===r.family)||(f==="skipped"&&!r.open)||(f==="review"&&intro[r.source_id]);
+ });
+ const order=$("order").value;
+ const rank=r=>order==="joint"?+(r.complete?.joint_eccentric?.score??-1):order==="relative"?+(r.relative?.eccentric?.score??-1):order==="raw"?+(r.open?.grid_score??-1):order==="visits"?+r.visits:+(r.complete?.circular?.score??r.capped?.score??r.trials?.find(s=>s.winner==="True")?.score??-1);
+ return rows.sort((a,b)=>order==="name"?a.name.localeCompare(b.name):rank(b)-rank(a)||a.name.localeCompare(b.name));
+}
+function drawChart(r){
+ const data=r.profile, w=780, h=222, l=32, b=h-31, t=13, right=w-18;
+ const xmax=Math.log(300), ymax=Math.ceil(+r.open.grid_score+.3);
+ const X=p=>l+Math.log(p)/xmax*(right-l);
+ const Y=v=>b-v/ymax*(b-t);
+ const ticks=[1,3,10,30,100,300];
+ const label=(a,x,y,anchor)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="13" fill="#50677c">'+a+'</text>';
+ let body='';
+ for(let j=0;j<=ymax;j+=Math.max(1,Math.ceil(ymax/4))){
+  body+='<path d="M'+l+' '+Y(j)+'H'+right+'" stroke="#d5e1e5"/>'+label(j,l-8,Y(j)+4,"end");
+ }
+ body+=ticks.map(k=>label(k,X(k),b+20,"middle")).join("");
+ const d=data.map(([p,v],i)=>(i?"L":"M")+X(p).toFixed(2)+" "+Y(v).toFixed(2)).join("");
+ body+='<path d="'+d+'" stroke="#067469" stroke-width="1.9" fill="none" stroke-linejoin="round"/>';
+ const peak=data.reduce((a,z)=>a[1]>z[1]?a:z);
+ body+='<circle id="dot" r="5" cx="'+X(peak[0])+'" cy="'+Y(peak[1])+'" fill="#b4531d" stroke="white"/>';
+ const chart=$("chart");
+ chart.innerHTML=body;
+ const probe=q=>{
+   $("dot").setAttribute("cx",X(q[0]));$("dot").setAttribute("cy",Y(q[1]));
+   $("probe").textContent=fmt(q[0],4)+" days    ·    score "+fmt(q[1],3);
+ };
+ probe(peak);
+ chart.addEventListener("pointermove",event=>{
+  const box=chart.getBoundingClientRect();
+  const px=(event.clientX-box.left)/box.width*w;
+  probe(data.reduce((a,z)=>Math.abs(X(a[0])-px)<Math.abs(X(z[0])-px)?a:z));
+ });
+ chart.addEventListener("pointerleave",()=>probe(peak));
+}
+function visitCaption(r,relative){
+ const m=relative?r.relative.eccentric:r.astrometry;
+ const mode=relative?("Difference between Gaia "+escapeHTML(r.relative.source_id)+" and "+escapeHTML(r.relative.companion_id)+", in that order. Best of 13 shapes at e = "+fmt(m.ecc,1)+". Either component could move"):
+     m.search==="expanded"?"Circular fit across all three windows":"Unrestricted circular fit over 1–300 days, with no satellite mass estimate";
+ const cap=m.at_cap==="True"?" The fit reaches the allowed mass ceiling.":"";
+ return mode+". The best peak can be noise."+cap+" Each visit measures a different direction on the sky. The plot uses each visit’s adopted uncertainty as one vertical unit.";
+}
+function visitPanel(r){
+ const m=r.astrometry;
+ if(!m)return "";
+ const choice=r.relative?'<label for="visitSignal">Measurement series</label><select id="visitSignal"><option value="individual">Target · '+r.visits+' visits</option><option value="relative">Pair difference · '+r.relative.matched+' matched visits</option></select>':"";
+ return '<details '+(r.relative&&isPairView()?'open ':'')+'class="block visits"><summary>Measured visits and fitted motion · <span id="visitPeriod">'+fmt(m.grid_day,3)+' days</span></summary>'+
+  choice+'<p id="visitCaption" class="fine">'+visitCaption(r,false)+'</p>'+
+  '<div class="visitBar"><span><b class="big">●</b> Baseline residual ± 1σ &nbsp; <b class="orbitLine">━</b> Fitted displacement</span>'+
+  '<select id="visitMode" aria-label="Horizontal axis for Gaia visits"><option value="index">Visit number</option><option value="time">TCB days from J2010.0</option><option value="phase">Orbital phase</option></select></div>'+
+  '<svg id="visitsChart" viewBox="0 0 760 226" role="img" aria-label="Along-scan residuals and the fitted signal after refitting the baseline"></svg>'+
+  '<label for="visitRange">Inspect a visit in time order</label><input type="range" id="visitRange" min="1" max="'+m.points.length+'" step="1" value="1">'+
+  '<output id="visitReadout" for="visitRange"></output>'+
+  '<p class="fine">The fitted displacement is the change in prediction after refitting the baseline. The χ² gain is positive when the orbital fit improves that visit. The phase origin is J2017.5. <a href="astrometry.csv">Transit measurements</a> · <a href="astrometry_fits.csv">Fit coefficients</a>'+(r.relative?' · <a href="relative_visits.csv">Matched differences</a> · <a href="relative_shapes.csv">Pair fits</a>':'')+'</p></details>';
+}
+function drawVisits(r,relative=!!r.relative&&isPairView(),keepAxis=false){
+ if(!r.astrometry)return;
+ const data=relative?r.relative.points:r.astrometry.points,svg=$("visitsChart"),range=$("visitRange"),mode=$("visitMode");
+ if(r.relative){
+   const select=$("visitSignal");
+   select.value=relative?"relative":"individual";
+   select.onchange=()=>drawVisits(r,select.value==="relative",true);
+   $("visitPeriod").textContent=fmt((relative?r.relative.eccentric:r.astrometry).grid_day,3)+" days";
+   $("visitCaption").innerHTML=visitCaption(r,relative);
+ }
+ range.setAttribute("max",String(data.length));
+ const w=760,left=45,right=738,top=12,bottom=196;
+ const z=data.map(d=>d[3]/d[2]),model=data.map(d=>d[4]/d[2]);
+ const edge=Math.max(2,...model.map(Math.abs),...z.map(d=>Math.abs(d)+1));
+ const step=Math.ceil(edge/3),amp=step*3,Y=v=>bottom-(v+amp)*(bottom-top)/(2*amp);
+ const label=(x,y,a,what)=>'<text x="'+x+'" y="'+y+'" font-size="13" fill="#50677c" text-anchor="'+a+'">'+what+'</text>';
+ let chosen=data.reduce((best,d,j)=>d[5]>data[best][5]?j:best,0);
+ let pos=[];
+ const select=j=>{
+   chosen=j;range.value=String(j+1);
+   const d=data[j];
+   $("visitGuide").setAttribute("x1",pos[j]);$("visitGuide").setAttribute("x2",pos[j]);
+   $("visitFocus").setAttribute("cx",pos[j]);$("visitFocus").setAttribute("cy",Y(z[j]));
+   $("visitReadout").textContent="Visit "+(j+1)+" / "+data.length+" · Day "+fmt(d[0],4)+" · Phase "+fmt(d[1],3)+" · ID "+d[7]+(relative?" minus "+d[8]:"")+(d[6]?" · Multiple peaks":"")+
+     "\nObserved residual "+fmt(d[3],3)+" ± "+fmt(d[2],3)+" mas · Model "+fmt(d[4],3)+" mas · χ² gain "+fmt(d[5],2);
+ };
+ function paint(){
+   const phase=mode.value==="phase",time=mode.value==="time";
+   const start=phase?0:time?data[0][0]:1,end=phase?1:time?data[data.length-1][0]:data.length;
+   const X=t=>left+(right-left)*(t-start)/(end-start);
+   pos=data.map((d,j)=>X(phase?d[1]:time?d[0]:j+1));
+   let html="";
+   for(let a=-amp;a<=amp;a+=step){
+     html+='<path d="M'+left+' '+Y(a)+'H'+right+'" stroke="'+(a===0?"#7a94a0":"#d5e1e5")+'"/>'+label(left-8,Y(a)+4,"end",a);
+   }
+   for(let i=0;i<=4;i++){
+     let a=start+i*(end-start)/4;
+     if(!phase&&!time)a=Math.round(a);
+     html+=label(X(a),bottom+21,"middle",fmt(a,phase?2:0));
+   }
+   html+='<line id="visitGuide" y1="'+top+'" y2="'+bottom+'" stroke="#44507c" stroke-dasharray="3 3"/>';
+   for(let j=0;j<data.length;j++){
+     html+='<path d="M'+pos[j]+' '+Y(z[j]-1)+'V'+Y(z[j]+1)+'" stroke="#8bafb0"/><circle cx="'+pos[j]+'" cy="'+Y(z[j])+'" r="2.95" fill="#006c64"/>';
+   }
+   for(let j=0;j<data.length;j++){
+     html+='<path d="M'+(pos[j]-3.5)+' '+Y(model[j])+'h7" stroke="#b3440b" stroke-width="2.4"/>';
+   }
+   svg.innerHTML=html+'<circle id="visitFocus" r="5.5" stroke="#343764" fill="none" stroke-width="2"/>';
+   select(chosen);
+ }
+ if(!keepAxis)mode.value="index";
+ mode.onchange=paint;
+ range.oninput=()=>select(Number(range.value)-1);
+ svg.onpointermove=ev=>{
+    const box=svg.getBoundingClientRect(),p=(ev.clientX-box.left)*w/box.width;
+    select(pos.reduce((best,x,j)=>Math.abs(x-p)<Math.abs(pos[best]-p)?j:best,0));
+ };
+ paint();
+}
+function combinedTests(r){
+ if(!r.complete)return "";
+ const items=[["circular","Circular"],["eccentric","13 shapes"],["joint","Joint circular"],["joint_eccentric","Joint shapes"]];
+ const render=(formal,series=r.complete)=>{
+   let part='<div class="scroll"><table><thead><tr><th>Search</th><th>Days</th><th>Axis (mas)</th><th>Grouped</th><th>Gaussian</th></tr></thead><tbody>';
+   for(const [key,label] of items){
+    const value=series[key];
+    if(!value)continue;
+    const trial=formal?value.formal:value;
+    if(!trial)continue;
+    part+='<tr><td>'+label+(key.endsWith("eccentric")?" · e = "+fmt(value.ecc,1):"")+'</td><td>'+fmt(value.grid_day,2)+'</td><td>'+fmt(value.axis_mas,3)+(value.at_cap==="True"?"*":"")+'</td><td>'+pct(trial.wild_union)+'</td><td>'+pct(trial.gaussian_union)+'</td></tr>';
+   }
+   return part+'</tbody></table></div>';
+ };
+ let html='<details open class="block"><summary>Combined survey of 126 candidates</summary><p class="fine">Each row gives the peak across three windows from one day to the observing span, with any modelled catalogue orbit fitted. False-alarm probabilities cover all periods, shapes and targets for that test. Both joint searches share a parallax with the other component and cover 124 targets. An asterisk marks the mass ceiling.</p>'+render(false);
+ if(r.complete.circular.formal)html+='<p class="fine"><b>Formal Gaia pairs alone</b> · The same peaks after correcting only for the 57 individually modelled sources in joint Gaia solutions.</p>'+render(true);
+ html+='</details>';
+ if(r.relative){
+    const pair=r.relative;
+    html+='<details '+(isPairView()?'open ':'')+'class="block"><summary>Relative motion · '+pair.matched+' matched visits</summary><p class="fine">The search used the difference between the components. It counts each pair once and cannot assign a peak to one star. Switch to <b>Pair difference</b> in the visits chart to see the measurements.</p><p class="fine"><b>All 102 pairs with sufficient overlap</b></p>'+render(false,pair);
+    if(pair.circular.formal)html+='<p class="fine"><b>39 formal Gaia pairs alone</b></p>'+render(true,pair);
+    html+='<p class="fine">* The fitted displacement reaches the assumed ceiling. Both rows include all three period windows. <a href="relative.csv">Circular results</a> · <a href="relative_shapes.csv">All shapes</a></p>';
+    html+='<h3>Which source carries the signal?</h3><p class="fine">We applied the highest-scoring relative orbit from the 13 shapes to each source separately. If the first source alone moves, expect responses of +1 and 0. If the second alone moves, expect 0 and −1. The errors assume this waveform is known and omit the uncertainty from choosing it.</p>';
+    html+='<div class="scroll"><table><thead><tr><th>Gaia DR4 source</th><th>Visits</th><th>Response</th><th>Free score</th></tr></thead><tbody>';
+    for(const [view,id] of [["target",pair.source_id],["reference",pair.companion_id]]){
+      const x=pair.response[view];
+      html+='<tr><td>'+escapeHTML(id)+'</td><td>'+x.n+'</td><td>'+fmt(x.response,3)+' ± '+fmt(x.response_sigma,3)+'</td><td>'+fmt(x.free_score,2)+'</td></tr>';
+    }
+    html+='</tbody></table></div><p class="fine">The free score allows the amount and direction of motion to change at the fitted period, eccentricity and phase. <a href="pair_transfer.csv">Signed displacements</a></p>';
+    if(pair.predictions){
+       const p=pair.predictions;
+       html+='<p class="fine"><b>Testing the long signal on omitted visits</b></p><p class="fine">We fit each source on its own and left each observing group out in turn. The total weighted squared error in the differences was '+fmt(p.null.error,1)+' with smooth motion, '+fmt(p.target.error,1)+' with an orbit on the first source and '+fmt(p.reference.error,1)+' with an orbit on the second source. Lower is better. These tests use quadratic drift. The result can change with longer gaps. <a href="attribution.csv">Prediction tests</a> · <a href="../RELATIVE.md">Interpretation</a></p>';
+    }
+    html+='</details>';
+ }
+ if(r.blindRecovery){
+    html+='<details class="block"><summary>Blind recovery across all three windows</summary><p class="fine">We injected 256 circular orbits per cell and searched the full frequency range. A success exceeds the survey threshold and returns the injected frequency within half a cycle over the observing span. A dash means too few cycles or a mass above the ceiling.</p>';
+    for(const [scope,label] of [["expanded","Full survey of 126"],["formal","Gaia subset of 57"]]){
+      const x=r.blindRecovery.filter(t=>t.scope===scope);
+      if(!x.length)continue;
+      html+='<h3>'+label+'</h3><div class="scroll"><table><thead><tr><th>Days</th><th>1 Jupiter mass</th><th>5 Jupiter masses</th></tr></thead><tbody>';
+      for(const p of ["100","300","800"]){
+        const showCell=m=>{
+           const value=x.find(t=>t.period_d===p&&t.moon_mj===m);
+           return value?pct(value.fraction)+' ('+value.correct+'/'+value.n+')':"—";
+        };
+        html+='<tr><td>'+p+'</td><td>'+showCell("1")+'</td><td>'+showCell("5")+'</td></tr>';
+      }
+      html+='</tbody></table></div>';
+    }
+    html+='<p class="fine">Where shown, the Gaia subset uses its own threshold on the same trials. Noise alone can return a matching period. See the <a href="expanded_recovery.csv">paired trials</a> for the counts without a signal.</p></details>';
+ }
+  if(r.floor){
+   const f=r.floor;
+   html+='<details class="block"><summary>How much motion can these data support?</summary><p class="fine">For a '+fmt(f.host_mj,2)+' Jupiter mass host and periods up to '+fmt(f.max_period_d,0)+' days, a dark secondary would need at least '+fmt(f.folded_floor_mj,3)+' Jupiter masses to reach the reference score of '+fmt(f.threshold,2)+'. For a circular orbit the lower bound is '+fmt(f.circular_floor_mj,3)+' Jupiter masses. Even at the most favourable eccentricity a Neptune-mass object scores at most '+fmt(f.neptune_folded_score_upper,3)+'. These are conservative bounds on evidence in the single-source data. Smaller moons could be present.</p></details>';
+  }
+ return html;
+}
+function angularScales(r){
+ if(!r.scaleRows)return "";
+ const x=r.scaleRows;
+ let html='<details class="block"><summary>How large would the wobble be?</summary><p class="fine">Expected reflex semimajor axis in <b>microarcseconds</b> for a dark companion. A typical visit has an adopted uncertainty of '+fmt(1000*x[0].median_visit_mas,0)+' microarcseconds.</p>';
+ html+='<div class="scroll"><table><thead><tr><th>Days</th><th>Earth mass</th><th>Neptune mass</th><th>Jupiter mass</th><th>Neptune power</th></tr></thead><tbody>';
+ for(const p of ["7","30","100","300","800"]){
+   const get=m=>x.find(t=>t.period_d===p&&t.moon_mj===m);
+   const small=get("0.003146"),mid=get("0.054"),big=get("1");
+   html+='<tr><td>'+p+'</td><td>'+fmt(small.axis_uas,3)+'</td><td>'+fmt(mid.axis_uas,2)+'</td><td>'+fmt(big.axis_uas,1)+'</td><td>'+pct(mid.ideal_max_power)+'</td></tr>';
+ }
+ return html+'</tbody></table></div><p class="fine">Power is the chance of passing a one-sided 1% test if the best possible circular waveform were known in advance. This example assumes independent Gaussian visit errors and the same baseline fit. Power near 1% is indistinguishable from chance. Blind recovery is more demanding.</p></details>';
+}
+function directLinks(r){
+ const pair=r.relative?' · <a href="#pair-'+escapeHTML(r.relative.source_id)+'">Pair difference</a>':'';
+ return '<div class="fine">Direct links · <a href="#source-'+escapeHTML(r.source_id)+'">Source</a>'+pair+'</div>';
+}
+function moreDetail(r){
+ const e=escapeHTML;
+ const isControl=r.family==="control";
+ const searched=r.state==="search";
+ let html='<div class="kicker">Supplementary sample &nbsp; / &nbsp; '+e(r.sample)+'</div><h2>'+e(r.name)+'</h2>';
+ html+='<div class="sid">Gaia DR4 '+e(r.source_id)+' &nbsp; · &nbsp; comparison '+e(r.companion_id)+'</div>'+directLinks(r);
+ html+='<p class="fine">'+e(r.solution)+' &nbsp; · &nbsp; '+fmt(r.sep_arcsec,3)+'″ separation &nbsp; · &nbsp; '+fmt(r.projected_au,2)+' au in projection</p>';
+ html+='<div class="note'+(isControl?' warn':'')+'">'+(isControl?'Gaia flags this resolved orbit as giving only a mass ratio. Its tabulated component masses are unreliable. This diagnostic is excluded from the candidate survey.':'The broader Gaia selection includes faint pair members of uncertain spectral type and mass. Any available literature type may describe the combined light of a close pair.')+'</div>';
+ const pair=(n,t)=>'<dt>'+n+'</dt><dd>'+e(t||"—")+'</dd>';
+ if(!searched)html+='<div class="note warn">Excluded from the period search · '+e(r.state)+'</div>';
+ if(r.choice==="mixed"||r.unreliable==="True") html+='<div class="note warn">'+(r.choice==="mixed"?"The fit includes multipeak visits. ":"")+(r.unreliable==="True"?"Gaia flags the astrometry as unreliable.":"")+'</div>';
+ if(searched){
+   html+=visitPanel(r)+combinedTests(r)+angularScales(r);
+   const windows={"short":"1–300 days","two cycles":"Two cycles","one cycle":"One cycle"};
+   const win=r.trials.find(t=>t.winner==="True");
+   html+='<h3>Supplementary circular search</h3><p class="fine">The host mass is uncertain. The search assumes a 50 Jupiter mass host and a dark satellite of at most 13 Jupiter masses. Rates include all three windows for '+(isControl?"__NCONTROL__ controls":"__NBROAD__ additional candidates")+'.</p>';
+   html+='<div class="scroll"><table><thead><tr><th>Window</th><th>Days</th><th>Axis (mas)</th><th>Grouped FAP</th><th>Gaussian FAP</th></tr></thead><tbody>';
+   for(const t of r.trials)html+='<tr><td>'+windows[t.window]+(t.at_cap==="True"?" · cap":"")+'</td><td>'+fmt(t.grid_day,3)+'</td><td>'+fmt(t.axis_mas,3)+'</td><td>'+pct(t.wild_union)+'</td><td>'+pct(t.gaussian_union)+'</td></tr>';
+   html+='</tbody></table></div><p class="fine">The largest score occurs at '+fmt(win.grid_day,3)+' days. Its single-source trial rates are '+pct(win.wild_source_union)+' grouped and '+pct(win.gaussian_source_union)+' Gaussian. A cap indicates the fitted angular size reached the allowed limit.</p>';
+   if(r.expanded)html+='<p class="note">Combining all __NEXP__ individual targets gives '+pct(r.expanded.wild_union)+' grouped and '+pct(r.expanded.gaussian_union)+' Gaussian at this peak.</p>';
+   if(win.diff_status==="test")html+='<p class="fine">Subtracting '+e(win.matched)+' matched comparison visits gives a free-amplitude score of '+fmt(win.selected_diff_score,2)+' at the same fixed period.</p>';
+ }
+ html+='<div class="block"><h3>Source identity and data quality</h3><dl>'+pair("Selected / raw visits",r.visits+" / "+r.raw_transits)+pair("Time span in days",fmt(r.span_days,0))+pair("Visit selection",r.choice)+pair("Pair parallax (mas)",fmt(r.parallax_mas,3))+pair("Consistency check",r.pair_check)+pair("Absolute G magnitude",fmt(r.abs_g,2))+pair("Multipeak images",r.multi_percent?fmt(r.multi_percent,0)+"%":"—")+pair("RP temperature (K)",r.teff_espucd?fmt(r.teff_espucd,0)+" ± "+fmt(r.teff_espucd_uncertainty,0):"—")+pair("ESP-UCD quality",r.flags_espucd)+pair("Literature spectral type",[r.spt_opt,r.spt_ir].filter(Boolean).join(" / "))+pair("Gaia DR3 link",r.dr3_source_id)+pair("2MASS link",r.tmass_link)+pair("Gaia unreliable flag",r.unreliable||"Missing")+pair("RUWE",fmt(r.ruwe,2))+'</dl></div>';
+ $("info").innerHTML=html;
+ drawVisits(r);
+}
+function show(r){
+ if(r.supplement){moreDetail(r);return;}
+ const e=escapeHTML;
+ const status=r.open?"Searched":r.state;
+ const manual = intro[r.source_id];
+ let html='<div class="kicker">'+e(r.tier)+" &nbsp; / &nbsp; "+e(status)+'</div><h2>'+e(r.name)+'</h2>';
+ html+='<div class="sid">Gaia DR4 '+r.source_id+' &nbsp; · &nbsp; comparison '+e(r.companion||r.companion_id)+'</div>'+directLinks(r);
+ html+='<div class="fine">'+(r.resolved_pair?'Gaia resolved-pair solution · '+e(r.resolved_pair):'Separate Gaia detections · no joint resolved-pair entry for these two IDs')+'</div>';
+ if(r.comment) html+='<p class="fine">'+e(r.comment)+'</p>';
+ if(manual)html+='<div class="note">'+e(manual)+'</div>';
+ if(!r.open||r.choice==="mixed"||r.unreliable==="True"){
+  html+='<div class="note warn">'+(!r.open?"Excluded from the period search. See the selection state above. ":"")+(r.choice==="mixed"?"The fit includes multipeak visits. ":"")+(r.unreliable==="True"?"Gaia flags the source astrometry as unreliable.":"")+'</div>';
+ }
+ const metric=(n,s)=>'<div class="metric"><b>'+n+'</b><span>'+s+'</span></div>';
+ html+='<div class="grd">'+metric(r.visits+" / "+r.raw_transits,"Selected / total visits")+metric(fmt(r.span_days,0),"Baseline in days")+metric(fmt(r.separation_arcsec,2)+"″","Pair separation")+metric(fmt(r.parallax_mas,2),"Adopted parallax (mas)")+'</div>';
+ if(r.open){
+  html+=visitPanel(r)+combinedTests(r)+angularScales(r);
+  const line=(label,p,a,b,c)=>'<tr><td>'+label+'</td><td>'+fmt(p,p<10?4:2)+'</td><td>'+fmt(a,3)+'</td><td>'+pct(b)+'</td><td>'+pct(c)+'</td></tr>';
+  const g=r.open,m=r.capped,z=r.longer;
+  html+='<h3>Core sample · 1–300 days</h3><div class="scroll"><table><thead><tr><th>Test and sample</th><th>Days</th><th>Axis (mas)</th><th>Grouped FAP</th><th>Gaussian FAP</th></tr></thead><tbody>';
+  const c=r.full;
+  if(m)html+=line("Combined limited · __NCAP__",m.grid_day,m.alpha_mas,c.limited_wild_all,c.limited_gaussian_all);
+  html+=line("Combined open · __NSOURCE__",g.day,g.alpha_mas,c.open_wild_all,c.open_gaussian_all);
+  if(m)for(const test of r.cuts){
+   html+=line((test.subset==="formal_pair"?"Pair solutions":"Single peaks, reliable")+" · "+test.count,m.grid_day,m.alpha_mas,test.wild_subset,test.gaussian_subset);
+  }
+  if(r.family){
+   html+=line("Limited · "+r.size,m.grid_day,m.alpha_mas,m.wild_all,m.gaussian_all)+line("Open · "+r.size,g.day,g.alpha_mas,g.wild_all,g.gaussian_all)+'</tbody></table></div>';
+   html+='<p class="fine">Both searches span 1–300 days. The combined rows cover the core sample. The last two rows cover this group of '+r.size+' sources separately.</p>';
+  }else{
+  if(m?.wild_bench)html+=line("Limited · 7",m.grid_day,m.alpha_mas,m.wild_bench,m.gaussian_bench);
+  if(m)html+=line("Limited · 75",m.grid_day,m.alpha_mas,m.wild_all,m.gaussian_all);
+  html+=line("Open · 81",g.day,g.alpha_mas,g.wild_all,g.gaussian_all)+'</tbody></table></div>';
+  html+='<p class="fine">Each false-alarm probability (FAP) covers all frequencies and sources in its row. Open and limited searches span 1–300 days. The open period is refined locally. All probabilities use the search grid.</p>';
+  }
+  if(m) html+='<p class="fine">Rows for pair solutions and reliable single peaks use the limited fit. The reliability subset requires an explicit false value for Gaia’s unreliable flag and single-peak visits.</p>';
+  if(m) html+='<p class="fine">A second trial correction ranks each limited score against that source’s own noise simulations before combining all __NCAP__ targets. It gives '+pct(c.limited_wild_rank_all)+' grouped and '+pct(c.limited_gaussian_rank_all)+' Gaussian.</p>';
+  if(m) html+='<p class="fine">The limited fit uses a '+fmt(r.mass_for_sim_mj,1)+' Jupiter mass host ('+e(r.mass_basis)+'). '+(m.at_cap==="True"?"The fit reaches the adopted ceiling of "+fmt(m.cap_mj,1)+" Jupiter masses.":"The nominal signal corresponds to "+fmt(m.scale_mj,2)+" Jupiter masses for a completely dark companion.")+' This is a conditional scale.</p>';
+  else html+='<p class="fine">No individual host mass was assigned to this blended or ambiguous source.</p>';
+  if(m){
+   const o=r.optimal,d=r.residual;
+   html+='<details class="block"><summary>Refitting the orbit inside the mass limit</summary><p class="fine">The main search scales down the best ellipse when necessary. Here the orientation, phase and inclination can also change. Both rows use __NCAP__ targets and new trial corrections.</p>';
+   html+='<div class="scroll"><table><thead><tr><th>Optimised test</th><th>Days</th><th>Axis (mas)</th><th>Grouped FAP</th><th>Gaussian FAP</th></tr></thead><tbody>';
+   for(const [label,x] of [["Original baseline",o],["Catalogue orbits",d]])html+=line(label+(x.at_cap==="True"?" · cap":""),x.grid_day,x.axis_mas,x.wild_all,x.gaussian_all);
+   html+='</tbody></table></div><p class="fine">The second row also fits the short orbits of three known systems. '+(o.nuisance_period!==d.nuisance_period?"Here that removes a "+fmt(d.nuisance_period,3)+"-day template.":"For this object only the survey-wide correction can change.")+'</p>';
+   html+='<p class="fine">Below one day, any allowed circular signal scores at most '+fmt(o.subday_score_upper,3)+' under the original baseline. The false-alarm rates in an expanded search would be at least '+pct(o.wild_subday_floor)+' grouped and '+pct(o.gaussian_subday_floor)+' Gaussian. These bounds apply to the test statistic. They do not constrain satellite occurrence.</p></details>';
+   html+='<details class="block"><summary>How the assumed mass changes the search</summary><p class="fine">Each row covers __NCAP__ sources. The 1% and 10% rows limit satellite mass relative to host mass. The envelope allows the largest motion possible at any host mass under the 13 Jupiter mass and 30% caps.</p><div class="scroll"><table><thead><tr><th>Assumption</th><th>Days</th><th>Axis (mas)</th><th>Grouped FAP</th><th>Gaussian FAP</th></tr></thead><tbody>';
+   const labels={"one percent":"1% of host","ten percent":"10% of host","alternative":"Revised host","envelope":"Envelope"};
+   for(const x of r.scenarios){
+    html+=line(labels[x.scenario]+(x.scenario==="alternative"?" · "+fmt(x.host_mj,1)+" MJ":"")+(x.at_cap==="True"?" · cap":""),x.grid_day,x.axis_mas,x.wild_all,x.gaussian_all);
+   }
+   html+='</tbody></table></div><p class="fine">The same visits enter all rows. See the mass tests table for adjustments across assumptions.</p></details>';
+  }
+  html+='<div class="block"><h3>Unrestricted periodogram</h3><svg id="chart" viewBox="0 0 780 222" role="img" aria-label="Unrestricted score against log period in days"></svg><output id="probe"></output><div class="fine">Period in days on a log scale. Each displayed point is the highest score in a narrow bin. Move across the plot to inspect values.</div></div>';
+  const longs = (test,x) => !x?"":line(test+(x.at_cap==="True"?" · cap":"")+(x.edge==="True"?" · edge":"")+(x.near_annual==="True"?" · annual":""),x.grid_day,x.alpha_mas,x.wild_all,x.gaussian_all);
+  html+='<div class="block"><h3>Exploratory long periods</h3><div class="scroll"><table><thead><tr><th>Search window</th><th>Days</th><th>Axis (mas)</th><th>Grouped FAP</th><th>Gaussian FAP</th></tr></thead><tbody>'+
+  longs("Two cycles · open",z)+longs("Two cycles · limited",r.longLimited)+longs("One cycle · open",r.oneCycle)+longs("One cycle · limited",r.cycleLimited)+'</tbody></table></div>';
+  html+='<p class="fine">All searches start at 300 days. The two-cycle window ends at '+fmt(z.upper_d,0)+' days and the one-cycle window reaches '+fmt(r.oneCycle.upper_d,0)+' days. Each row covers __NSOURCE__ sources for open tests or __NCAP__ for limited tests. Flags mark the mass ceiling, a grid endpoint or a peak near one year. Overlapping windows reuse the same observations.</p></div>';
+  if (r.pooled) {
+   const q=r.pooled;
+   const name={"short":"1–300 days","two cycles":"Two or more cycles","one cycle":"One or more cycles"}[q.window];
+   const flags=(q.at_cap==="True"?" · cap":"")+(q.edge==="True"?" · edge":"")+(q.near_annual==="True"?" · annual":"");
+   html+='<div class="block"><h3>Combined short and long search</h3><div class="scroll"><table><thead><tr><th>Best window</th><th>Days</th><th>Axis (mas)</th><th>Grouped FAP</th><th>Gaussian FAP</th></tr></thead><tbody>';
+   html+=line(name+flags,q.grid_day,q.axis_mas,q.wild_union,q.gaussian_union)+'</tbody></table></div>';
+   html+='<p class="fine">The angular fit is optimised within the mass ceiling. The test includes catalogue orbital templates and counts all three overlapping windows for __NCAP__ hosts together. Ranking each source against its own noise distribution gives '+pct(q.wild_rank_union)+' grouped and '+pct(q.gaussian_rank_union)+' Gaussian after correction across targets. A fit at the cap can absorb part of a larger signal.</p></div>';
+  }
+  if(r.expanded){
+   html+='<p class="fine">Adding the supplementary Gaia pairs brings the circular trial correction to __NEXP__ targets. The rates for the same peak become '+pct(r.expanded.wild_union)+' grouped and '+pct(r.expanded.gaussian_union)+' Gaussian.</p>';
+  }
+  if(r.allShapes){
+   const z=r.allShapes;
+   html+='<details class="block"><summary>All periods and eccentricities</summary><p class="fine">The best of all three windows and 13 shapes is at '+fmt(z.grid_day,2)+' days with eccentricity '+fmt(z.ecc,1)+' and orbital scale '+fmt(z.axis_mas,3)+' mas'+(z.at_cap==="True"?" at the cap":"")+'. Including every template in all __NCAP__ targets gives '+pct(z.wild_union)+' grouped and '+pct(z.gaussian_union)+' Gaussian. The correction by within-source ranks gives '+pct(z.wild_rank_union)+' and '+pct(z.gaussian_rank_union)+'. This grid cannot represent every possible eccentric shape.</p></details>';
+  }
+  if(r.joint){
+   const j=r.joint;
+   const cap=j.at_cap==="True"?" · cap":"";
+   html+='<details class="block"><summary>Joint fit with the resolved companion</summary><p class="fine">The fit shares a parallax with Gaia DR4 '+e(j.companion_id)+' using '+j.reference_visits+' reference visits. Each series has its own smooth motion and noise scale. All three period windows are included.</p>';
+   html+='<div class="scroll"><table><thead><tr><th>Test and sample</th><th>Days</th><th>Axis (mas)</th><th>Grouped FAP</th><th>Gaussian FAP</th></tr></thead><tbody>';
+   html+=line("Joint fit · 91"+cap,j.grid_day,j.axis_mas,j.wild_union,j.gaussian_union);
+   if(j.formal) html+=line("Gaia pairs · 24"+cap,j.grid_day,j.axis_mas,j.formal.wild_union,j.formal.gaussian_union);
+   html+='</tbody></table></div>';
+   if(j.diff_status==="test"){
+    html+='<p class="fine">At this fixed period, the free-amplitude score is '+fmt(j.free_score,2)+' in the joint fit and '+fmt(j.joint_diff_score,2)+' after differencing '+j.matched+' matched pairs of visits. A score depends on the data and degrees of freedom used. These comparisons share observations.</p>';
+   }else html+='<p class="fine">There is insufficient coverage for a separate matched-visit check.</p>';
+   html+='</details>';
+  }else if(r.jointStatus){
+   html+='<p class="fine">No usable comparison visits were available for a joint fit.</p>';
+  }
+  if (r.eccentric) {
+   const v=r.eccentric;
+   const bench=!!v.wild_bench;
+   html+='<details class="block"><summary>Eccentricity and orbital phase</summary><p class="fine">The best of 13 templates has e = '+fmt(v.ecc,1)+' at '+fmt(v.grid_day,2)+' days. Its fitted orbit has an angular scale of '+fmt(v.axis_mas,3)+' mas'+(v.at_cap==="True"?" at the mass ceiling":"")+'. Including all periods and shapes for this one source gives '+pct(v.wild_source)+' grouped and '+pct(v.gaussian_source)+' Gaussian. ';
+   html+=(bench?"Across seven benchmarks the probabilities are "+pct(v.wild_bench)+" and "+pct(v.gaussian_bench)+".":"This diagnostic was selected after the circular search.")+' The grid samples eccentricities of 0, 0.3 and 0.6.</p>';
+   if(r.eccentricPredictive){
+    const p=r.eccentricPredictive;
+    html+='<p class="fine">With an estimated mixture of independent and shared errors, '+pct(p.single_tail)+' of posterior predictive searches for this source reach the same score or higher. '+(p.bench_tail?"The seven-source comparison gives "+pct(p.bench_tail)+". ":"")+'These tail areas depend on the noise prior.</p>';
+   }
+   html+='</details>';
+  }
+  if(r.forecasts){
+    const t=r.forecasts, a=t.wild;
+    html+='<details class="block"><summary>Blind prediction across time</summary><p class="fine">A fresh search on four time intervals improved prediction of the fifth in '+a.n_positive+' of 5 splits. The largest cluster of similar training frequencies contains '+a.overlap+' of 5 winners. The orbital predictions '+(+a.improvement>0?"reduced":"increased")+' the total withheld squared error by '+pct(Math.abs(+a.improvement))+'.</p>';
+    html+='<div class="scroll"><table><thead><tr><th>Simulations</th><th>One target</th><th>Seven benchmarks</th></tr></thead><tbody>';
+    for(const k of ["wild","gaussian","correlated"])html+='<tr><td>'+({wild:"Grouped",gaussian:"Gaussian",correlated:"Shared errors"})[k]+'</td><td>'+pct(t[k].individual_tail)+'</td><td>'+pct(t[k].benchmark_tail)+'</td></tr>';
+    html+='</tbody></table></div><p class="fine">Each rate counts how often simulated noise yielded at least this fractional improvement. The shared-error model uses a posterior predictive test. The splits reuse training data.</p></details>';
+  }
+  if(r.sensitivity){
+   const v=r.sensitivity;
+   html+='<div class="block"><h3>Simulated recovery across the __NCAP__-source search</h3><p class="fine">With grouped noise, a 5 Jupiter mass injection was recovered at the correct period in <b>'+pct(v.mass_5_at_100d)+'</b> of trials at 100 days and <b>'+pct(v.mass_5_at_300d)+'</b> at 300 days. For 1 Jupiter mass at 300 days the rate is <b>'+pct(v.mass_1_at_300d)+'</b>. A dash marks a trial outside the mass ceiling. Each cell uses 256 simulated orbits.</p></div>';
+   if(r.long_recovery){
+    const w=r.long_recovery;
+    html+='<details class="block"><summary>Simulated recovery at longer periods</summary><div class="scroll"><table><thead><tr><th>Days</th><th>1 Jupiter mass</th><th>5 Jupiter masses</th></tr></thead><tbody>';
+    for(const p of ["365.25","500","650","800"])html+='<tr><td>'+p+'</td><td>'+pct(w["1_"+p])+'</td><td>'+pct(w["5_"+p])+'</td></tr>';
+    html+='</tbody></table></div><p class="fine">The two-cycle search uses an optimised angular fit with grouped noise. A dash indicates that the period or mass exceeds the search limits.</p></details>';
+   }
+  }
+ }
+ const record=(a,b)=>'<dt>'+a+'</dt><dd>'+e(b||"—")+'</dd>';
+ html+='<details class="block"><summary>Source identity and data quality</summary><dl>'+record("Other name",r.literature_name)+record("Companion ID",r.companion_id)+record("Target / companion parallax (mas)",fmt(r.catalogue_parallax_mas,3)+" / "+fmt(r.other_parallax_mas,3))+record("Joint parallax (mas)",fmt(r.pair_parallax_mas,3))+record("Projected separation (au)",fmt(r.projected_au,1))+record("Gaia unreliable flag",r.unreliable||"Missing")+record("UltracoolSheet",r.ucs_name)+record("Evolutionary mass (MJ)",r.ucs_evo_mj?fmt(r.ucs_evo_mj,2)+" ± "+fmt(r.ucs_evo_sigma,2):"—")+record("Spectral type",[r.spt_opt,r.spt_ir].filter(Boolean).join(" / "))+record("Input selection",r.selection)+record("Gaia G magnitude",fmt(r.g,3))+record("RP temperature (K)",r.teff_espucd?fmt(r.teff_espucd,0)+" ± "+fmt(r.teff_espucd_uncertainty,0):"—")+record("ESP-UCD quality",r.flags_espucd)+record("Visit selection",r.choice)+record("Observing groups",r.blocks7)+record("RUWE",fmt(r.ruwe,2))+record("Baseline RMS (mas)",fmt(r.rms0_mas,3))+record("Catalogue orbit (d)",fmt(r.nss_period,3))+'</dl></details>';
+ $("info").innerHTML=html;
+ drawVisits(r);
+ if(r.open)drawChart(r);
+}
+function isPairView(){
+ return !$("query").value.trim()&&["pairs","differences"].includes($("filter").value);
+}
+function render(){
+ const rows=getRows();
+ $("count").textContent=rows.length+(isPairView()?" pair":" source")+(rows.length===1?"":"s")+($("query").value.trim()?" across all samples":"");
+ if(!rows.some(x=>x.source_id===selected))selected=rows[0]?.source_id;
+ $("list").replaceChildren();
+ for(const r of rows){
+  const b=document.createElement("button");
+  b.className="source";b.setAttribute("aria-current",selected===r.source_id?"true":"false");
+  const detail=isPairView()?r.relative.matched+" matches · "+fmt(r.relative.eccentric.grid_day,2)+" d":escapeHTML(r.open?r.tier:r.state)+" · "+r.visits+" visits";
+  b.innerHTML="<b>"+escapeHTML(r.name)+"</b><span>"+detail+"</span>";
+  b.onclick=()=>{selected=r.source_id;for(const c of $("list").children)c.setAttribute("aria-current",c===b?"true":"false");show(r)};
+  $("list").appendChild(b);
+ }
+ if(rows.length)show(rows.find(x=>x.source_id===selected));
+ else $("info").textContent="No matches. Try another source name or Gaia identifier.";
+}
+$("query").oninput=render;
+$("order").onchange=render;
+$("filter").onchange=()=>{
+ $("query").value="";
+ if(isPairView()&&$("order").value==="score")$("order").value="relative";
+ else if(!isPairView()&&$("order").value==="relative")$("order").value="score";
+ render();
+};
+function openLink(fragment){
+ const match=/^#(source|pair)-(\d{1,19})$/.exec(fragment);
+ if(!match)return false;
+ const r=all.find(a=>a.source_id===match[2]);
+ if(!r)return false;
+ if(match[1]==="pair"){
+   if(!r.relative)return false;
+   selected=r.relative.source_id;
+   $("query").value="";
+   $("filter").value=r.relative.circular.formal?"pairs":"differences";
+   $("order").value="relative";
+ }else{
+   selected=r.source_id;
+   $("filter").value="total";
+   $("query").value=selected;
+   $("order").value="score";
+ }
+ render();
+ $("list").querySelector?.('[aria-current="true"]')?.scrollIntoView?.({block:"nearest"});
+ return true;
+}
+if(typeof window!=="undefined")window.addEventListener("hashchange",()=>openLink(window.location.hash));
+if(typeof window==="undefined"||!openLink(window.location.hash))render();
+</script>
+</html>

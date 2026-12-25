@@ -1,0 +1,50 @@
+[
+  {
+    "name": "ref1726.csv",
+    "utc": "2026-12-23T16:02:14.624679+00:00",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+source_id%2Cra%2Cdec%2Cphot_g_mean_mag%2Cphot_rp_mean_mag%2Cruwe%2Cipd_frac_multi_peak%2Cparallax%2Castrometric_n_good_obs_al+FROM+gaiadr4.gaia_source+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C261.668791%2C-22.631661%2C0.08%29%29+AND+phot_g_mean_mag+BETWEEN+18.754+AND+20.254+AND+ruwe+BETWEEN+0.7+AND+1.25+AND+parallax+IS+NOT+NULL+AND+ipd_frac_multi_peak%3C%3D2+AND+astrometric_n_good_obs_al%3E%3D200",
+    "sha256": "1981b3e495b2164c291a3bba2c1cbf59356bffcd5dc7896905ecab21d64dd71b",
+    "rows": 1853,
+    "missing_ids": []
+  },
+  {
+    "name": "near1726.csv",
+    "utc": "2026-12-23T16:02:35.102026+00:00",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+source_id%2Cra%2Cdec%2Cparallax%2Cparallax_error%2Cpmra%2Cpmdec%2Cphot_g_mean_mag%2Cphot_rp_mean_mag%2Cruwe%2Cipd_frac_multi_peak%2Castrometric_n_good_obs_al%2Cvisibility_periods_used%2Cb+FROM+gaiadr4.gaia_source+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C261.668791%2C-22.631661%2C0.00555556%29%29",
+    "sha256": "624cb6ac1b33dd0092b6a8973cc5a274f25353c1a93fe89fc3e709303562b3dc",
+    "rows": 35,
+    "missing_ids": []
+  },
+  {
+    "name": "mass1726.csv",
+    "utc": "2026-12-23T16:02:44.175044+00:00",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+%2A+FROM+gaiadr4.nss_masses+WHERE+source_id+IN+%284111704752334176384%2C4111704752338441856%29",
+    "sha256": "06fae4f42c9a7a671b54e71fc82d5f7228c84e7945aac84eb149a81babb2fdcb",
+    "rows": 1,
+    "missing_ids": []
+  },
+  {
+    "name": "flux1726.csv",
+    "utc": "2026-12-23T16:03:48.632933+00:00",
+    "url": "https://gea.esac.esa.int/data-server/data?ID=4111704752338441856&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_PHOTOMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+    "sha256": "3fde31d60eaeef02b1769ac7430a67eb0c08f7bb5bcb239facf604873fd121f4",
+    "rows": 51,
+    "missing_ids": []
+  },
+  {
+    "name": "ref17_epoch0.csv",
+    "utc": "2026-12-23T16:06:46.332362+00:00",
+    "url": "https://gea.esac.esa.int/data-server/data?RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&ID=4111703966364748800,4111704687919354880,4111703932005046400,4111704997157106560,4111704653594164608,4111704580539746432,4111704653564836992,4111706470325363968&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+    "sha256": "3322df1c3bc4c9218bea57d312f75176b315f522513065d581b9ce3654fc22fb",
+    "rows": 428,
+    "missing_ids": []
+  },
+  {
+    "name": "ref17_epoch1.csv",
+    "utc": "2026-12-23T16:06:35.643538+00:00",
+    "url": "https://gea.esac.esa.int/data-server/data?ID=4111704653557980672,4111706199747824512,4111706268467339136,4111705027216340352,4111704717978709504,4111704859752609536,4111704614916922112,4111704924137123968&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+    "sha256": "c9871201cf6b62e18acc7bfc5a6a582c02739ab5a43b20b96933c7972c894c60",
+    "rows": 451,
+    "missing_ids": []
+  }
+]

@@ -1,0 +1,61 @@
+{
+  "templates": 13,
+  "total_grid_points": 12029758,
+  "matched_visits": 5638,
+  "relative": {
+    "n_sources": 102,
+    "n_windows": 3,
+    "draws": 9999,
+    "wild_one_cycle_99": 6.153962224022385,
+    "wild_short_99": 6.807669510779664,
+    "wild_two_cycles_99": 6.053264676852941,
+    "wild_union_99": 6.866235218893936,
+    "gaussian_one_cycle_99": 4.936710256039357,
+    "gaussian_short_99": 5.559147881471821,
+    "gaussian_two_cycles_99": 4.849231411311912,
+    "gaussian_union_99": 5.645124568293315,
+    "pairs": 102
+  },
+  "relative_formal": {
+    "n_sources": 39,
+    "n_windows": 3,
+    "draws": 9999,
+    "wild_one_cycle_99": 4.864359253520921,
+    "wild_short_99": 6.790269338429037,
+    "wild_two_cycles_99": 4.812585810985604,
+    "wild_union_99": 6.807669510779664,
+    "gaussian_one_cycle_99": 4.465692026871241,
+    "gaussian_short_99": 5.201028513855966,
+    "gaussian_two_cycles_99": 4.354275521660973,
+    "gaussian_union_99": 5.276877158516657,
+    "pairs": 39
+  },
+  "relative_shapes": {
+    "n_sources": 102,
+    "n_windows": 3,
+    "draws": 9999,
+    "wild_one_cycle_99": 6.589770652575283,
+    "wild_short_99": 7.350341038119431,
+    "wild_two_cycles_99": 6.447253399400076,
+    "wild_union_99": 7.423149765142954,
+    "gaussian_one_cycle_99": 5.610926620902116,
+    "gaussian_short_99": 6.065343693115211,
+    "gaussian_two_cycles_99": 5.532208476821639,
+    "gaussian_union_99": 6.187023275306121,
+    "pairs": 102
+  },
+  "relative_shapes_formal": {
+    "n_sources": 39,
+    "n_windows": 3,
+    "draws": 9999,
+    "wild_one_cycle_99": 5.707990511569814,
+    "wild_short_99": 7.350341038119431,
+    "wild_two_cycles_99": 5.6307113621901115,
+    "wild_union_99": 7.3792098473421115,
+    "gaussian_one_cycle_99": 5.1100586169676445,
+    "gaussian_short_99": 5.67818699372866,
+    "gaussian_two_cycles_99": 4.966425340941958,
+    "gaussian_union_99": 5.778578087955742,
+    "pairs": 39
+  }
+}

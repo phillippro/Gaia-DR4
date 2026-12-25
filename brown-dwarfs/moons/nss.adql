@@ -1,0 +1,15 @@
+SELECT p.source_id AS id1,p.source_id_secondary AS id2,p.parallax AS plx,p.parallax_error AS eplx,p.solution_type,p.flags,
+       s1.ra AS ra1,s1.dec AS dec1,s1.parallax AS parallax1,s1.parallax_error AS parallax_error1,
+       s1.pmra AS pmra1,s1.pmdec AS pmdec1,s1.pmra_error AS pmra_error1,s1.pmdec_error AS pmdec_error1,
+       s1.phot_g_mean_mag AS phot_g_mean_mag1,s1.phot_rp_mean_mag AS phot_rp_mean_mag1,s1.ruwe AS ruwe1,s1.visibility_periods_used AS visibility_periods_used1,s1.astrometric_n_good_obs_al AS astrometric_n_good_obs_al1,
+       s1.ipd_frac_multi_peak AS ipd_frac_multi_peak1,s1.unreliable_astrometry AS unreliable_astrometry1,s1.b AS b1,
+       s2.ra AS ra2,s2.dec AS dec2,s2.parallax AS parallax2,s2.parallax_error AS parallax_error2,
+       s2.pmra AS pmra2,s2.pmdec AS pmdec2,s2.pmra_error AS pmra_error2,s2.pmdec_error AS pmdec_error2,
+       s2.phot_g_mean_mag AS phot_g_mean_mag2,s2.phot_rp_mean_mag AS phot_rp_mean_mag2,s2.ruwe AS ruwe2,s2.visibility_periods_used AS visibility_periods_used2,s2.astrometric_n_good_obs_al AS astrometric_n_good_obs_al2,
+       s2.ipd_frac_multi_peak AS ipd_frac_multi_peak2,s2.unreliable_astrometry AS unreliable_astrometry2,s2.b AS b2
+FROM gaiadr4.nss_resolved_pair AS p
+LEFT OUTER JOIN gaiadr4.gaia_source AS s1 ON s1.source_id=p.source_id
+LEFT OUTER JOIN gaiadr4.gaia_source AS s2 ON s2.source_id=p.source_id_secondary
+WHERE p.parallax>10 AND p.parallax>8*p.parallax_error
+AND ((s1.phot_g_mean_mag+5*LOG10(p.parallax)-10>16 AND (s1.phot_g_mean_mag-s1.phot_rp_mean_mag>1.4 OR s1.phot_rp_mean_mag IS NULL))
+     OR (s2.phot_g_mean_mag+5*LOG10(p.parallax)-10>16 AND (s2.phot_g_mean_mag-s2.phot_rp_mean_mag>1.4 OR s2.phot_rp_mean_mag IS NULL)))

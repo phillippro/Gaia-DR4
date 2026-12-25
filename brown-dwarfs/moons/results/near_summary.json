@@ -1,0 +1,24 @@
+{
+  "parent_sources": 13339,
+  "candidate_sources": 284,
+  "distinct_pairs": 19,
+  "matched_components": 21,
+  "disposition": {
+    "survey": 17,
+    "additional": 4
+  },
+  "n_new_series": 4,
+  "n_new_visits": 450,
+  "n_null": 9999,
+  "cut_open_limited": {
+    "wild": [
+      5.996708470029634,
+      3.720805195904655
+    ],
+    "gaussian": [
+      6.399601400831227,
+      4.552976464191503
+    ]
+  },
+  "n_inject": 256
+}

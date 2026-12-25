@@ -1,0 +1,22 @@
+{
+  "optimal": {
+    "wild_all_99": 8.377353427474239,
+    "wild_bench_99": 3.755690979314026,
+    "gaussian_all_99": 5.739798436859021,
+    "gaussian_bench_99": 4.395056778484822,
+    "sources": 93,
+    "benchmarks": 7,
+    "both_below_1pct": 0,
+    "subday_unresolved": 0
+  },
+  "optimal_residuals": {
+    "wild_all_99": 8.305890557872655,
+    "wild_bench_99": 3.755690979314026,
+    "gaussian_all_99": 5.739798436859021,
+    "gaussian_bench_99": 4.395056778484822,
+    "sources": 93,
+    "benchmarks": 7,
+    "both_below_1pct": 0,
+    "subday_unresolved": 0
+  }
+}

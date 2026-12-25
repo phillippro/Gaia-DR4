@@ -1,0 +1,553 @@
+{
+  "verified_responses": 208,
+  "rows_in_responses": 110931,
+  "checked_raw_bytes": true,
+  "combined": {
+    "n_systems": 86,
+    "sources": 99,
+    "transits": 6344,
+    "ccd": 55151,
+    "counts": {
+      "open": 99,
+      "limited": 93
+    },
+    "n_null": 9999,
+    "open_wild_99": 12.68636125588225,
+    "open_gaussian_99": 7.786707201616058,
+    "limited_wild_99": 8.348487360685786,
+    "limited_gaussian_99": 5.708728343036037
+  },
+  "additional": {
+    "near": {
+      "searched": 4,
+      "transits": 450,
+      "ccd": 3929,
+      "injection_cells": 288
+    },
+    "xp": {
+      "searched": 5,
+      "transits": 253,
+      "ccd": 2193,
+      "injection_cells": 360
+    },
+    "ucs": {
+      "searched": 9,
+      "transits": 518,
+      "ccd": 4528,
+      "injection_cells": 648
+    }
+  },
+  "further_pairs": {
+    "additional": {
+      "hosts": 33,
+      "both": 0
+    },
+    "additional_controls": {
+      "hosts": 9,
+      "both": 0
+    },
+    "expanded": {
+      "hosts": 126,
+      "both": 1
+    }
+  },
+  "unified": {
+    "expanded_formal": {
+      "hosts": 57,
+      "both_below_1pct": 0
+    },
+    "expanded_shapes": {
+      "hosts": 126,
+      "both_below_1pct": 1
+    },
+    "expanded_shapes_formal": {
+      "hosts": 57,
+      "both_below_1pct": 0
+    },
+    "expanded_joint": {
+      "hosts": 124,
+      "both_below_1pct": 0
+    },
+    "expanded_joint_formal": {
+      "hosts": 57,
+      "both_below_1pct": 0
+    }
+  },
+  "pair_search": {
+    "relative_visits": 5638,
+    "joint_grid_points": 14733420,
+    "joint_grid_fits": 4836,
+    "joint_shapes": {
+      "tests": 124,
+      "pairs": 108,
+      "both_below_1pct": 0
+    },
+    "joint_shapes_formal": {
+      "tests": 57,
+      "pairs": 44,
+      "both_below_1pct": 0
+    },
+    "relative_grid_points": 12029758,
+    "relative_grid_fits": 3978,
+    "relative": {
+      "tests": 102,
+      "pairs": 102,
+      "both_below_1pct": 2
+    },
+    "relative_formal": {
+      "tests": 39,
+      "pairs": 39,
+      "both_below_1pct": 0
+    },
+    "relative_shapes": {
+      "tests": 102,
+      "pairs": 102,
+      "both_below_1pct": 2
+    },
+    "relative_shapes_formal": {
+      "tests": 39,
+      "pairs": 39,
+      "both_below_1pct": 0
+    },
+    "paired_predictions": {
+      "fixed_transfers": 620,
+      "6212595980924278144": {
+        "retained": 0,
+        "folds": 5,
+        "improved": 1
+      },
+      "5809399363316630912": {
+        "retained": 1,
+        "folds": 5,
+        "improved": 1
+      }
+    },
+    "attribution": {
+      "pairs": 3,
+      "predictions": 1128,
+      "regressions": 492
+    },
+    "certificates": {
+      "single_all_neptune_below": 126,
+      "single_formal_neptune_below": 57,
+      "joint_all_neptune_below": 124,
+      "joint_formal_neptune_below": 57,
+      "relative_all_neptune_below": 102,
+      "relative_formal_neptune_below": 39,
+      "bounds": 1582,
+      "summaries": 364
+    },
+    "max_scaled_stationarity_gap": 1.2275400628839046e-07,
+    "conditional_sizes": {
+      "pairs": 102,
+      "sign_trials": 1019898,
+      "group_deletions": 2901,
+      "raw_refits": 102
+    },
+    "size_predictions": {
+      "pairs": 3,
+      "fits": 1230,
+      "verified_from_visits": 1230
+    }
+  },
+  "membership": {
+    "targets": 136,
+    "distinct_members": 240,
+    "formal_pairs": 18,
+    "subset_rows": 188,
+    "sensitivity_rows": 6714,
+    "mass_tests": 465
+  },
+  "transit_series": {
+    "sources": 132,
+    "mass_limited": 126,
+    "unrestricted": 6,
+    "transits": 7694,
+    "multi": 1113,
+    "ccd": 66948
+  },
+  "optimal": {
+    "optimal": {
+      "wild_all_99": 8.377353427474239,
+      "wild_bench_99": 3.755690979314026,
+      "gaussian_all_99": 5.739798436859021,
+      "gaussian_bench_99": 4.395056778484822,
+      "sources": 93,
+      "benchmarks": 7,
+      "both_below_1pct": 0,
+      "subday_unresolved": 0
+    },
+    "optimal_residuals": {
+      "wild_all_99": 8.305890557872655,
+      "wild_bench_99": 3.755690979314026,
+      "gaussian_all_99": 5.739798436859021,
+      "gaussian_bench_99": 4.395056778484822,
+      "sources": 93,
+      "benchmarks": 7,
+      "both_below_1pct": 0,
+      "subday_unresolved": 0
+    }
+  },
+  "windows": {
+    "windows": 279,
+    "jointly_significant": 1,
+    "long_cells": 6324,
+    "injections": 1618944
+  },
+  "shapes": {
+    "hosts": 93,
+    "grid_rows": 3627,
+    "total_fits": 11109839,
+    "both_below_1pct": 1,
+    "formal_both": 0,
+    "bench_both": 0
+  },
+  "evidence": {
+    "cells": 882,
+    "hosts": 126,
+    "min_circular_mj": 0.303267455806,
+    "min_box_mj": 0.0423036781157,
+    "min_arbitrary_mj": 0.067169396075,
+    "max_neptune_score": 6.46434205956
+  },
+  "eccentric": {
+    "hosts": 10,
+    "templates": 13,
+    "benchmark_both": 0
+  },
+  "eccentric_diagnostics": {
+    "hosts": 10,
+    "predictive_draws": 19999,
+    "velocity_tests": 104,
+    "joint_models": 96,
+    "mixture_max_ratio": 1.033320632
+  },
+  "eccentric_splits": {
+    "6212595980924278144": {
+      "n_near": 4,
+      "n_positive": 5
+    },
+    "5809399363316630912": {
+      "n_near": 2,
+      "n_positive": 2
+    }
+  },
+  "forecast": {
+    "components": 8,
+    "predictions": 40,
+    "simulations_per_model": 9999,
+    "summaries": {
+      "1341903196662424320": {
+        "improvement": -0.234217,
+        "positive": 1,
+        "overlap": 2
+      },
+      "579379032258351488": {
+        "improvement": -0.110526,
+        "positive": 2,
+        "overlap": 2
+      },
+      "824017070904063488": {
+        "improvement": -0.277029,
+        "positive": 2,
+        "overlap": 2
+      },
+      "5809399363316630912": {
+        "improvement": -0.449093,
+        "positive": 2,
+        "overlap": 2
+      },
+      "6212595980924278144": {
+        "improvement": 0.204951,
+        "positive": 5,
+        "overlap": 4
+      },
+      "5877057330286155648": {
+        "improvement": -0.339551,
+        "positive": 1,
+        "overlap": 1
+      },
+      "6439125097428575360": {
+        "improvement": -8.325912,
+        "positive": 0,
+        "overlap": 3
+      },
+      "579379032258066432": {
+        "improvement": -0.242473,
+        "positive": 1,
+        "overlap": 2
+      }
+    }
+  },
+  "scales": {
+    "hosts": 126,
+    "periods": 9,
+    "masses": 4,
+    "best_neptune_power_7": 0.0115691247,
+    "best_neptune_power_100": 0.02096448976,
+    "best_neptune_power_300": 0.04937550103,
+    "best_neptune_power_800": 0.1425438559
+  },
+  "expanded_recovery": {
+    "cells": 4277,
+    "orbits": 752384,
+    "one_mj": {
+      "7.0": {
+        "recovered": 0,
+        "trials": 32256,
+        "reference": 0
+      },
+      "30.0": {
+        "recovered": 0,
+        "trials": 32256,
+        "reference": 0
+      },
+      "100.0": {
+        "recovered": 11,
+        "trials": 32256,
+        "reference": 0
+      },
+      "300.0": {
+        "recovered": 216,
+        "trials": 32256,
+        "reference": 0
+      },
+      "365.25": {
+        "recovered": 195,
+        "trials": 32256,
+        "reference": 0
+      },
+      "500.0": {
+        "recovered": 265,
+        "trials": 32256,
+        "reference": 0
+      },
+      "650.0": {
+        "recovered": 333,
+        "trials": 30976,
+        "reference": 0
+      },
+      "800.0": {
+        "recovered": 409,
+        "trials": 29440,
+        "reference": 0
+      }
+    }
+  },
+  "joint": {
+    "hosts": 91,
+    "systems": 81,
+    "formal_hosts": 24,
+    "both": 0,
+    "formal_both": 0,
+    "differential": 88
+  },
+  "sips": {
+    "variants": 6,
+    "injections": 139264
+  },
+  "n_main_sources": 81,
+  "n_systems": 68,
+  "n_benchmarks": 7,
+  "n_main_peaks": 405,
+  "n_main_injection_cells": 7434,
+  "python": "3.9.0",
+  "versions": {
+    "numpy": "1.24.4",
+    "scipy": "1.8.0",
+    "pandas": "2.3.3",
+    "matplotlib": "3.5.1",
+    "requests": "2.32.5",
+    "numba": "0.60.0",
+    "reportlab": "5.0.1"
+  },
+  "reproduced_csv": {
+    "additional.csv": "identical",
+    "additional_bounds.csv": "identical",
+    "additional_controls.csv": "identical",
+    "additional_links.csv": "identical",
+    "additional_shape_grid.csv": "identical",
+    "additional_sources.csv": "identical",
+    "aliases.csv": "identical",
+    "all_sources.csv": "identical",
+    "amplitude_screen.csv": "identical",
+    "astrometry.csv": "identical",
+    "astrometry_fits.csv": "identical",
+    "attribution.csv": "identical",
+    "attribution_fits.csv": "identical",
+    "attribution_visits.csv": "identical",
+    "bound_summary.csv": "identical",
+    "catalog_checks.csv": "identical",
+    "catalog_orbits.csv": "identical",
+    "ccd_split.csv": "identical",
+    "cd_check.csv": "identical",
+    "cd_scales.csv": "identical",
+    "checks.csv": "identical",
+    "combined.csv": "identical",
+    "combined_longer.csv": "identical",
+    "combined_recovery.csv": "identical",
+    "combined_sensitivity.csv": "identical",
+    "companions.csv": "identical",
+    "conditional.csv": "identical",
+    "constrained.csv": "identical",
+    "constrained_all.csv": "identical",
+    "control_shifts.csv": "identical",
+    "control_stars.csv": "identical",
+    "control_tests.csv": "identical",
+    "correlation.csv": "identical",
+    "crossmatch.csv": "identical",
+    "dynamical_screen.csv": "identical",
+    "eb_checks.csv": "identical",
+    "eccentric.csv": "identical",
+    "eccentric_checks.csv": "identical",
+    "eccentric_covariance.csv": "identical",
+    "eccentric_cv.csv": "identical",
+    "eccentric_grid.csv": "identical",
+    "eccentric_joint.csv": "identical",
+    "eccentric_predictive.csv": "identical",
+    "eccentric_velocities.csv": "identical",
+    "envelopes.csv": "identical",
+    "evidence_bounds.csv": "identical",
+    "expanded.csv": "identical",
+    "expanded_formal.csv": "identical",
+    "expanded_joint.csv": "identical",
+    "expanded_joint_formal.csv": "identical",
+    "expanded_joint_inputs.csv": "identical",
+    "expanded_recovery.csv": "identical",
+    "expanded_sensitivity.csv": "identical",
+    "expanded_shapes.csv": "identical",
+    "expanded_shapes_formal.csv": "identical",
+    "field_held_out.csv": "identical",
+    "field_search.csv": "identical",
+    "field_splits.csv": "identical",
+    "fitted_visits.csv": "identical",
+    "followup_cv.csv": "identical",
+    "followup_details.csv": "identical",
+    "followup_variants.csv": "identical",
+    "forecast.csv": "identical",
+    "forecast_folds.csv": "identical",
+    "g196_band.csv": "identical",
+    "g196_test.csv": "identical",
+    "gaia_pairs.csv": "identical",
+    "gj1001_checks.csv": "identical",
+    "harmonics.csv": "identical",
+    "held_out.csv": "identical",
+    "instrumental.csv": "identical",
+    "integrated.csv": "identical",
+    "integrated_eccentric.csv": "identical",
+    "j1726_alignment.csv": "identical",
+    "j1726_checks.csv": "identical",
+    "j1726_chromatic.csv": "identical",
+    "j1726_conditional.csv": "identical",
+    "j1726_controls.csv": "identical",
+    "j1726_delete.csv": "identical",
+    "j1726_eccentric.csv": "identical",
+    "j1726_field_checks.csv": "identical",
+    "j1726_field_flux.csv": "identical",
+    "j1726_field_visits.csv": "identical",
+    "j1726_imaging.csv": "identical",
+    "j1726_mass.csv": "identical",
+    "j1726_neighbours.csv": "identical",
+    "j1726_photometry.csv": "identical",
+    "j1726_profiles.csv": "identical",
+    "j1726_residual.csv": "identical",
+    "j1726_vhs.csv": "identical",
+    "j1726_visits.csv": "identical",
+    "joint_shape_grid.csv": "identical",
+    "joint_shapes.csv": "identical",
+    "joint_shapes_formal.csv": "identical",
+    "limits.csv": "identical",
+    "long_checks.csv": "identical",
+    "long_delete.csv": "identical",
+    "long_physics.csv": "identical",
+    "long_profiles.csv": "identical",
+    "long_recovery.csv": "identical",
+    "long_sensitivity.csv": "identical",
+    "long_variants.csv": "identical",
+    "longer.csv": "identical",
+    "mass_scenarios.csv": "identical",
+    "mode_comparison.csv": "identical",
+    "near_envelopes.csv": "identical",
+    "near_infrared.csv": "identical",
+    "near_pairs.csv": "identical",
+    "near_population.csv": "identical",
+    "near_search.csv": "identical",
+    "near_visits.csv": "identical",
+    "negative_controls.csv": "identical",
+    "negative_summary.csv": "identical",
+    "nss_screen.csv": "identical",
+    "one_cycle.csv": "identical",
+    "optimal.csv": "identical",
+    "optimal_residuals.csv": "identical",
+    "pair_bounds.csv": "identical",
+    "pair_checks.csv": "identical",
+    "pair_size.csv": "identical",
+    "pair_transfer.csv": "identical",
+    "paired_folds.csv": "identical",
+    "paired_models.csv": "identical",
+    "paired_search.csv": "identical",
+    "peaks.csv": "identical",
+    "photometry.csv": "identical",
+    "population.csv": "identical",
+    "predictive_models.csv": "identical",
+    "predictive_noise.csv": "identical",
+    "predictive_search.csv": "identical",
+    "profiles.csv": "identical",
+    "recovery.csv": "identical",
+    "reference_draws.csv": "identical",
+    "reference_fits.csv": "identical",
+    "reference_sets.csv": "identical",
+    "reference_splits.csv": "identical",
+    "relative.csv": "identical",
+    "relative_formal.csv": "identical",
+    "relative_holdout.csv": "identical",
+    "relative_inputs.csv": "identical",
+    "relative_shape_grid.csv": "identical",
+    "relative_shapes.csv": "identical",
+    "relative_shapes_formal.csv": "identical",
+    "relative_visits.csv": "identical",
+    "resampling.csv": "identical",
+    "resolved.csv": "identical",
+    "resolved_formal.csv": "identical",
+    "resolved_inputs.csv": "identical",
+    "rv_fixed.csv": "identical",
+    "rv_predictions.csv": "identical",
+    "rv_predictive.csv": "identical",
+    "scales.csv": "identical",
+    "scr_models.csv": "identical",
+    "scr_search.csv": "identical",
+    "searched.csv": "identical",
+    "sensitivity.csv": "identical",
+    "shape_grid.csv": "identical",
+    "shapes.csv": "identical",
+    "shapes_bench.csv": "identical",
+    "shapes_formal.csv": "identical",
+    "sips.csv": "identical",
+    "sips_recovery.csv": "identical",
+    "size_forecast.csv": "identical",
+    "size_predictions.csv": "identical",
+    "spectra.csv": "identical",
+    "subsets.csv": "identical",
+    "survey.csv": "identical",
+    "targets.csv": "identical",
+    "ucs_citations.csv": "identical",
+    "ucs_envelopes.csv": "identical",
+    "ucs_models.csv": "identical",
+    "ucs_pairs.csv": "identical",
+    "ucs_population.csv": "identical",
+    "ucs_screen.csv": "identical",
+    "ucs_search.csv": "identical",
+    "ucs_spectra.csv": "identical",
+    "ucs_visits.csv": "identical",
+    "vb10.csv": "identical",
+    "visits.csv": "identical",
+    "windows.csv": "identical",
+    "xp_envelopes.csv": "identical",
+    "xp_infrared.csv": "identical",
+    "xp_pairs.csv": "identical",
+    "xp_population.csv": "identical",
+    "xp_screen.csv": "identical",
+    "xp_search.csv": "identical",
+    "xp_visits.csv": "identical"
+  }
+}

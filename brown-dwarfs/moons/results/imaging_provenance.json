@@ -1,0 +1,42 @@
+[
+  {
+    "name": "j17_ps1.csv",
+    "utc": "2026-12-23T16:54:02.333872+00:00",
+    "url": "https://catalogs.mast.stsci.edu/api/v0.1/panstarrs/dr2/mean.csv?ra=261.66879059&dec=-22.63166064&radius=0.00277778",
+    "sha256": "c616593ee43a75dad3e0e42542f5911d112b2c836a4d6d7c7128f950f1c78602",
+    "rows": 21,
+    "missing_ids": []
+  },
+  {
+    "name": "j17_ps1obs.csv",
+    "utc": "2026-12-23T16:54:03.164112+00:00",
+    "url": "https://catalogs.mast.stsci.edu/api/v0.1/panstarrs/dr2/detection.csv?ra=261.66879059&dec=-22.63166064&radius=0.00166667",
+    "sha256": "8002f5d27d538e230930c520b7f2c203d80834916a8aa80ad0e28bee951677e1",
+    "rows": 186,
+    "missing_ids": []
+  },
+  {
+    "name": "v17_vhs.csv",
+    "utc": "2026-12-23T17:01:55.300431+00:00",
+    "url": "https://archive.eso.org/tap_cat/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+%2A+FROM+safcat.VHS_CAT_V3+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2CRA2000%2CDEC2000%29%2CCIRCLE%28%27ICRS%27%2C261.66879059%2C-22.63166064%2C0.003%29%29",
+    "sha256": "01f3e890504232a233dd385b964a1fd1fbd84177ffb18de4b5d1299161a644bb",
+    "rows": 20,
+    "missing_ids": []
+  },
+  {
+    "name": "v17_virac.csv",
+    "utc": "2026-12-23T17:01:46.471838+00:00",
+    "url": "https://archive.eso.org/tap_cat/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+%2A+FROM+safcat.VVVX_VIRAC_V2_SOURCES+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cde%29%2CCIRCLE%28%27ICRS%27%2C261.66879059%2C-22.63166064%2C0.003%29%29",
+    "sha256": "a0bfb1371945cddb6fd0f4dbc052b27db37f1c33be30351dc46ec4f03ce28868",
+    "rows": 0,
+    "missing_ids": []
+  },
+  {
+    "name": "v17_reject.csv",
+    "utc": "2026-12-23T17:01:48.567967+00:00",
+    "url": "https://archive.eso.org/tap_cat/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+%2A+FROM+safcat.VVVX_VIRAC_V2_REJECTED_SOURCES+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cde%29%2CCIRCLE%28%27ICRS%27%2C261.66879059%2C-22.63166064%2C0.003%29%29",
+    "sha256": "a0bfb1371945cddb6fd0f4dbc052b27db37f1c33be30351dc46ec4f03ce28868",
+    "rows": 0,
+    "missing_ids": []
+  }
+]

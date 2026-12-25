@@ -1,0 +1,15 @@
+observed/
+__pycache__/
+replay/
+scratch/
+!results/*.csv
+!results/*.pdf
+!targets.csv
+!inputs.csv
+!nirspec.csv
+
+!sheet_hosts.csv
+!pair_inputs.csv
+!additional_ids.csv
+tmp/
+!output/pdf/*.pdf

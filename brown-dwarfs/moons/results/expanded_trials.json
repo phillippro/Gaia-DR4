@@ -1,0 +1,69 @@
+{
+  "expanded_formal": {
+    "n_sources": 57,
+    "n_windows": 3,
+    "draws": 9999,
+    "wild_one_cycle_99": 5.800940660615915,
+    "wild_short_99": 8.305890557872655,
+    "wild_two_cycles_99": 5.770411450044437,
+    "wild_union_99": 8.305890557872655,
+    "gaussian_one_cycle_99": 4.726544484523574,
+    "gaussian_short_99": 5.586301189769887,
+    "gaussian_two_cycles_99": 4.655162120447445,
+    "gaussian_union_99": 5.658010992011913
+  },
+  "expanded_shapes": {
+    "n_sources": 126,
+    "n_windows": 3,
+    "draws": 9999,
+    "wild_one_cycle_99": 8.723620336009184,
+    "wild_short_99": 9.173200561694518,
+    "wild_two_cycles_99": 7.770284397399398,
+    "wild_union_99": 9.296736242593276,
+    "gaussian_one_cycle_99": 5.818738925131019,
+    "gaussian_short_99": 6.224004325914695,
+    "gaussian_two_cycles_99": 5.683989164255725,
+    "gaussian_union_99": 6.391689006502816
+  },
+  "expanded_shapes_formal": {
+    "n_sources": 57,
+    "n_windows": 3,
+    "draws": 9999,
+    "wild_one_cycle_99": 6.709533293714661,
+    "wild_short_99": 9.173200561694518,
+    "wild_two_cycles_99": 6.565869985579085,
+    "wild_union_99": 9.173200561694518,
+    "gaussian_one_cycle_99": 5.417360878088764,
+    "gaussian_short_99": 6.043382842939536,
+    "gaussian_two_cycles_99": 5.325991282788281,
+    "gaussian_union_99": 6.1087181475645975
+  },
+  "expanded_joint": {
+    "n_sources": 124,
+    "n_windows": 3,
+    "draws": 9999,
+    "wild_one_cycle_99": 6.297050067841844,
+    "wild_short_99": 8.228525969772571,
+    "wild_two_cycles_99": 5.906392496304978,
+    "wild_union_99": 8.228525969772571,
+    "gaussian_one_cycle_99": 5.107038205673059,
+    "gaussian_short_99": 5.748742946554986,
+    "gaussian_two_cycles_99": 5.012406825068904,
+    "gaussian_union_99": 5.804525447294248,
+    "pairs": 108
+  },
+  "expanded_joint_formal": {
+    "n_sources": 57,
+    "n_windows": 3,
+    "draws": 9999,
+    "wild_one_cycle_99": 5.896031072390385,
+    "wild_short_99": 8.228525969772571,
+    "wild_two_cycles_99": 5.869482747333525,
+    "wild_union_99": 8.228525969772571,
+    "gaussian_one_cycle_99": 4.730985259773436,
+    "gaussian_short_99": 5.525100891355941,
+    "gaussian_two_cycles_99": 4.653550578191478,
+    "gaussian_union_99": 5.559003881762235,
+    "pairs": 44
+  }
+}

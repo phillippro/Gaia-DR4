@@ -1,0 +1,242 @@
+[
+  {
+    "name": "field1510.csv",
+    "utc": "2026-12-23T14:29:00.133468+00:00",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+source_id%2Cra%2Cdec%2Cphot_g_mean_mag%2Cphot_rp_mean_mag%2Cruwe%2Cipd_frac_multi_peak%2Cparallax%2Castrometric_n_good_obs_al+FROM+gaiadr4.gaia_source+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C227.697705%2C-28.306738%2C0.15%29%29+AND+phot_g_mean_mag+BETWEEN+18.074+AND+19.574+AND+ruwe+BETWEEN+0.7+AND+1.25+AND+parallax+IS+NOT+NULL+AND+ipd_frac_multi_peak%3C%3D2+AND+astrometric_n_good_obs_al%3E%3D200",
+    "sha256": "396a68400794f5ec9024af0ed20e91ab3b70bc37d32a106811d8cfe617dbf1ef",
+    "rows": 423,
+    "missing_ids": []
+  },
+  {
+    "name": "control1510_0.csv",
+    "utc": "2026-12-23T14:33:08.639005+00:00",
+    "url": "https://gea.esac.esa.int/data-server/data?ID=6212595220715016960,6212595083276043392,6212595117635790080,6212596079708498048,6212596148427968640,6212595151995521536,6212594224284166784,6212596114068219776&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+    "sha256": "8ab88c8bd0eacdc85a7d220a2a7107f47f9cfe0bafc2dd2938a15de8e5257cf3",
+    "rows": 738,
+    "missing_ids": []
+  },
+  {
+    "name": "control1510_1.csv",
+    "utc": "2026-12-23T14:36:12.362852+00:00",
+    "url": "https://gea.esac.esa.int/data-server/data?ID=6212595843490780544,6212594293002048384,6212593330929362560,6212599309523939712,6212594877117601024,6212594499160488064,6212595255074754688,6212599378243419392&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+    "sha256": "c183f9c16efb6e25243252a5d4831c12072dd45d2c1c53cc74773b2aa611b7c3",
+    "rows": 747,
+    "missing_ids": []
+  },
+  {
+    "name": "field1633.csv",
+    "utc": "2026-12-23T14:29:19.733397+00:00",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+source_id%2Cra%2Cdec%2Cphot_g_mean_mag%2Cphot_rp_mean_mag%2Cruwe%2Cipd_frac_multi_peak%2Cparallax%2Castrometric_n_good_obs_al+FROM+gaiadr4.gaia_source+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C248.454394%2C-68.148559%2C0.15%29%29+AND+phot_g_mean_mag+BETWEEN+15.197+AND+16.697+AND+ruwe+BETWEEN+0.7+AND+1.25+AND+parallax+IS+NOT+NULL+AND+ipd_frac_multi_peak%3C%3D2+AND+astrometric_n_good_obs_al%3E%3D200",
+    "sha256": "394cce92793ddde7a338f754697285939275424b071a0c2d19976e8a54e54942",
+    "rows": 362,
+    "missing_ids": []
+  },
+  {
+    "name": "control1633_0.csv",
+    "utc": "2026-12-23T14:40:19.599799+00:00",
+    "url": "https://gea.esac.esa.int/data-server/data?ID=5809399294597139456,5809398160725734016,5809400909504882560,5809399741273698816,5809402215174929792,5809398774894743552,5809401871578137856,5809399638195139072&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+    "sha256": "cb449d9334dd8a013b1c9a67aa17e4c0003e345c4a313a050b781b90e422ac50",
+    "rows": 1433,
+    "missing_ids": []
+  },
+  {
+    "name": "control1633_1.csv",
+    "utc": "2026-12-23T14:43:50.805115+00:00",
+    "url": "https://gea.esac.esa.int/data-server/data?ID=5809398573042609536,5809398229445204608,5809400875145130368,5809402215174921088,5809399328956885888,5809398985359483008,5809400737706161664,5809400806425649024&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+    "sha256": "ae05811daa12de1226e8b7108d942200ddc0495de4e0d5178bacd3bddf97ab0e",
+    "rows": 1463,
+    "missing_ids": []
+  },
+  {
+    "name": "field2200.csv",
+    "utc": "2026-12-23T14:29:25.847923+00:00",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+source_id%2Cra%2Cdec%2Cphot_g_mean_mag%2Cphot_rp_mean_mag%2Cruwe%2Cipd_frac_multi_peak%2Cparallax%2Castrometric_n_good_obs_al+FROM+gaiadr4.gaia_source+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C330.009824%2C-30.642867%2C0.15%29%29+AND+phot_g_mean_mag+BETWEEN+17.687+AND+19.187+AND+ruwe+BETWEEN+0.7+AND+1.25+AND+parallax+IS+NOT+NULL+AND+ipd_frac_multi_peak%3C%3D2+AND+astrometric_n_good_obs_al%3E%3D200",
+    "sha256": "2477a75b667c36398616324bab114fd1dad679da4fed644c3194403f5e949878",
+    "rows": 94,
+    "missing_ids": []
+  },
+  {
+    "name": "control2200_0.csv",
+    "utc": "2026-12-23T14:47:46.983272+00:00",
+    "url": "https://gea.esac.esa.int/data-server/data?ID=6616442474343162240,6616442955379520896,6616443092818487680,6616446219554691840,6616448659096092160,6616441585284853888,6616447628303925504,6616452339882969344&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+    "sha256": "f1f9e847606396221f48af2f5dbdef54170ba841445ad38450c58f151bc9db88",
+    "rows": 576,
+    "missing_ids": []
+  },
+  {
+    "name": "control2200_1.csv",
+    "utc": "2026-12-23T14:50:54.062119+00:00",
+    "url": "https://gea.esac.esa.int/data-server/data?ID=6616447181627394048,6616447559584440192,6616441958947094912,6616452060710239744,6616448865254546048,6616448697750696192,6616441890227601408,6616449483729861888&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+    "sha256": "4dd2dd38e02cac70eb3c7c49a1014f2675c11a9a2b617ec5e8a34a03ab27f4d9",
+    "rows": 576,
+    "missing_ids": []
+  },
+  {
+    "name": "field0525.csv",
+    "utc": "2026-12-23T14:41:59.753032+00:00",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+source_id%2Cra%2Cdec%2Cphot_g_mean_mag%2Cphot_rp_mean_mag%2Cruwe%2Cipd_frac_multi_peak%2Cparallax%2Castrometric_n_good_obs_al+FROM+gaiadr4.gaia_source+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C81.416918%2C-74.431968%2C0.15%29%29+AND+phot_g_mean_mag+BETWEEN+20.158+AND+20.798+AND+ruwe+BETWEEN+0.7+AND+1.25+AND+parallax+IS+NOT+NULL+AND+ipd_frac_multi_peak%3C%3D2+AND+astrometric_n_good_obs_al%3E%3D130",
+    "sha256": "21e0d753fe833ae8ed529a13f5532e064ca7aaefe3cbd9d2494cc6e81e885f02",
+    "rows": 1065,
+    "missing_ids": []
+  },
+  {
+    "name": "control0525_0.csv",
+    "utc": "2026-12-23T14:45:28.640258+00:00",
+    "url": "https://gea.esac.esa.int/data-server/data?ID=4649553237546000768,4648796567385957632,4649553203185227520,4649547568189176320,4649546880995570176,4649547465109965568,4649547911788052736,4648802752140833920&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+    "sha256": "106fe2486cc35d5c4ca9b646b6092d5cfac3609c221fff24ef4f72549e7cf1bd",
+    "rows": 392,
+    "missing_ids": []
+  },
+  {
+    "name": "control0525_1.csv",
+    "utc": "2026-12-23T14:54:14.023185+00:00",
+    "url": "https://gea.esac.esa.int/data-server/data?ID=4648796567389581824,4648802305464238080,4648803061380079616,4649546915353107584,4648802442903104256,4649547465109964288,4648802339820727296,4649547082855673344&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+    "sha256": "e4507002f2d452ec18e3c4ab2af69f3a9134e5afe6ad1865a1a230c57cf710fa",
+    "rows": 414,
+    "missing_ids": []
+  },
+  {
+    "name": "field1927.csv",
+    "utc": "2026-12-23T14:41:44.301481+00:00",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+source_id%2Cra%2Cdec%2Cphot_g_mean_mag%2Cphot_rp_mean_mag%2Cruwe%2Cipd_frac_multi_peak%2Cparallax%2Castrometric_n_good_obs_al+FROM+gaiadr4.gaia_source+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C291.882042%2C-48.566378%2C0.15%29%29+AND+phot_g_mean_mag+BETWEEN+20.154+AND+20.794+AND+ruwe+BETWEEN+0.7+AND+1.25+AND+parallax+IS+NOT+NULL+AND+ipd_frac_multi_peak%3C%3D2+AND+astrometric_n_good_obs_al%3E%3D130",
+    "sha256": "35d4da77ccb46101dc8d04d9b3c2255e12e701845752098bb3db4724690461ee",
+    "rows": 382,
+    "missing_ids": []
+  },
+  {
+    "name": "control1927_0.csv",
+    "utc": "2026-12-23T14:50:50.792039+00:00",
+    "url": "https://gea.esac.esa.int/data-server/data?ID=6659099303548581760,6659099578427078656,6659099475347502976,6659099333614576896,6659099337908898816,6659122187134936448,6659122084055346944,6659099647146126080&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+    "sha256": "735e268e416fd7a0c11f389c156b11477136b292284066e4e9314add374a31fe",
+    "rows": 428,
+    "missing_ids": []
+  },
+  {
+    "name": "control1927_1.csv",
+    "utc": "2026-12-23T14:54:24.092057+00:00",
+    "url": "https://gea.esac.esa.int/data-server/data?ID=6659850338710440960,6659099612786457984,6659099406629858432,6659099234829682048,6659099681507741824,6659098650713541504,6659099269189420672,6659098581994058240&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+    "sha256": "605b419fcb688b2c2a9cd7e6702069afc218726626cd444b78d223ba4fcbae55",
+    "rows": 442,
+    "missing_ids": []
+  },
+  {
+    "name": "fieldg203.csv",
+    "utc": "2026-12-23T14:46:40.532163+00:00",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+source_id%2Cra%2Cdec%2Cphot_g_mean_mag%2Cphot_rp_mean_mag%2Cruwe%2Cipd_frac_multi_peak%2Cparallax%2Castrometric_n_good_obs_al+FROM+gaiadr4.gaia_source+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C257.941703%2C40.483125%2C0.15%29%29+AND+phot_g_mean_mag+BETWEEN+19.434+AND+20.934+AND+ruwe+BETWEEN+0.7+AND+1.25+AND+parallax+IS+NOT+NULL+AND+ipd_frac_multi_peak%3C%3D2+AND+astrometric_n_good_obs_al%3E%3D130",
+    "sha256": "9d2fece0285bd44963e4dbd9dfdc7fbc869ecd741971147357359fd5ef81a6b5",
+    "rows": 238,
+    "missing_ids": []
+  },
+  {
+    "name": "controlg203_0.csv",
+    "utc": "2026-12-23T14:57:59.374612+00:00",
+    "url": "https://gea.esac.esa.int/data-server/data?ID=1341902917494436480,1341903158007355008,1341903261086845440,1341902917489630208,1341903261086846208,1341915218279810816,1341902780050230016,1341904738557638144&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+    "sha256": "32b9bac975f345ba6c400915283e4c705110d229a94473f169854920f9e96884",
+    "rows": 603,
+    "missing_ids": []
+  },
+  {
+    "name": "controlg203_1.csv",
+    "utc": "2026-12-23T15:01:38.486274+00:00",
+    "url": "https://gea.esac.esa.int/data-server/data?ID=1341902814410413184,1341902436452841728,1341902780052399744,1341914874678427008,1341903020568478848,1341914840318403456,1341902745690490624,1341902676971012736&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+    "sha256": "cc4210fa432d69cb38d6baec3b8742121f48a7ed224400e6fa411f6013f05cea",
+    "rows": 560,
+    "missing_ids": []
+  },
+  {
+    "name": "fieldg196.csv",
+    "utc": "2026-12-23T14:47:03.305528+00:00",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+source_id%2Cra%2Cdec%2Cphot_g_mean_mag%2Cphot_rp_mean_mag%2Cruwe%2Cipd_frac_multi_peak%2Cparallax%2Castrometric_n_good_obs_al+FROM+gaiadr4.gaia_source+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C151.084945%2C50.382169%2C0.15%29%29+AND+phot_g_mean_mag+BETWEEN+19.330+AND+20.830+AND+ruwe+BETWEEN+0.7+AND+1.25+AND+parallax+IS+NOT+NULL+AND+ipd_frac_multi_peak%3C%3D2+AND+astrometric_n_good_obs_al%3E%3D130",
+    "sha256": "ad7fd8fa871671bbf97ba76e77f075ec3b81ec0d7eb4d9889c91afa7275b6d81",
+    "rows": 79,
+    "missing_ids": []
+  },
+  {
+    "name": "controlg196_0.csv",
+    "utc": "2026-12-23T14:50:58.453860+00:00",
+    "url": "https://gea.esac.esa.int/data-server/data?ID=824016826089762944,824017341487210624,824016379413162240,824013561914615680,824017547645685888,824013531851134848,827019901582778624,827019867225054976&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+    "sha256": "0cfb474126963d37bab73173e2f02c4d670dfc5f85cd0395053e92dfbbd880ec",
+    "rows": 706,
+    "missing_ids": []
+  },
+  {
+    "name": "controlg196_1.csv",
+    "utc": "2026-12-23T14:54:29.690699+00:00",
+    "url": "https://gea.esac.esa.int/data-server/data?ID=824013287036707328,824017788162438144,827019695424343168,824014390844478848,824015387277007488,827020176462696448,824012741577034752,827018527193240448&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+    "sha256": "86507e87c993c2df3d884dd11acba0d466e1c85377bf3433ef9cbeb9c6b6e1d4",
+    "rows": 837,
+    "missing_ids": []
+  },
+  {
+    "name": "fieldbeta.csv",
+    "utc": "2026-12-23T14:47:24.287548+00:00",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+source_id%2Cra%2Cdec%2Cphot_g_mean_mag%2Cphot_rp_mean_mag%2Cruwe%2Cipd_frac_multi_peak%2Cparallax%2Castrometric_n_good_obs_al+FROM+gaiadr4.gaia_source+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C229.339105%2C-58.858936%2C0.15%29%29+AND+phot_g_mean_mag+BETWEEN+18.703+AND+20.203+AND+ruwe+BETWEEN+0.7+AND+1.25+AND+parallax+IS+NOT+NULL+AND+ipd_frac_multi_peak%3C%3D2+AND+astrometric_n_good_obs_al%3E%3D130",
+    "sha256": "2b501d72fc88698e7c66a013397bb93c7ee4060b8fc5dcb2d393e857b44b7135",
+    "rows": 5985,
+    "missing_ids": []
+  },
+  {
+    "name": "controlbeta_0.csv",
+    "utc": "2026-12-23T15:01:08.885833+00:00",
+    "url": "https://gea.esac.esa.int/data-server/data?ID=5877057360352342528,5877057360352341504,5876869691808725376,5876869653103264896,5877057325992601984,5877057394712071552,5877057360352336384,5876869691785973888&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+    "sha256": "189b9355168bf04079751090c39567a5b105a5d26b5a1c871dcdb11975eb65ad",
+    "rows": 989,
+    "missing_ids": []
+  },
+  {
+    "name": "controlbeta_1.csv",
+    "utc": "2026-12-23T15:00:51.685077+00:00",
+    "url": "https://gea.esac.esa.int/data-server/data?ID=5877057227239107712,5877057399037591808,5877057227210357376,5876869721822751232,5877057192850622720,5877057600870493312,5876869657426197376,5877057532151031936&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+    "sha256": "4e6fd69cfd8f5623848724660c0dd16c631a3fbf239988eaef29401729241096",
+    "rows": 888,
+    "missing_ids": []
+  },
+  {
+    "name": "field1845.csv",
+    "utc": "2026-12-23T14:46:30.531865+00:00",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+source_id%2Cra%2Cdec%2Cphot_g_mean_mag%2Cphot_rp_mean_mag%2Cruwe%2Cipd_frac_multi_peak%2Cparallax%2Castrometric_n_good_obs_al+FROM+gaiadr4.gaia_source+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C281.299596%2C-63.960227%2C0.15%29%29+AND+phot_g_mean_mag+BETWEEN+18.995+AND+20.495+AND+ruwe+BETWEEN+0.7+AND+1.25+AND+parallax+IS+NOT+NULL+AND+ipd_frac_multi_peak%3C%3D2+AND+astrometric_n_good_obs_al%3E%3D130",
+    "sha256": "aaf20537171a723625ed6882fd12aea22d3d9105c477ae41aaea0f8fbbc9daba",
+    "rows": 766,
+    "missing_ids": []
+  },
+  {
+    "name": "control1845_0.csv",
+    "utc": "2026-12-23T15:04:30.442267+00:00",
+    "url": "https://gea.esac.esa.int/data-server/data?ID=6439122520444871424,6439125368005387776,6439125475379940864,6439124959982109696,6439122275628900608,6439125368005812352,6439122241269142016,6439125368005382912&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+    "sha256": "6b00845d815f006e4a9ce8c23bedddbcedebcf0960733a3ce9f98394ae4d8667",
+    "rows": 879,
+    "missing_ids": []
+  },
+  {
+    "name": "control1845_1.csv",
+    "utc": "2026-12-23T15:07:18.343286+00:00",
+    "url": "https://gea.esac.esa.int/data-server/data?ID=6439122383003070976,6439121420928941952,6439121863311985536,6439125475379525504,6439126574895898112,6439125166141180288,6439122516147070336,6439125406662932224&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+    "sha256": "20691007f20af834d4d18181eaf73b36f55df02cd79858d214a74f17f0fddb88",
+    "rows": 857,
+    "missing_ids": []
+  },
+  {
+    "name": "field0915.csv",
+    "utc": "2026-12-23T14:47:45.162457+00:00",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+source_id%2Cra%2Cdec%2Cphot_g_mean_mag%2Cphot_rp_mean_mag%2Cruwe%2Cipd_frac_multi_peak%2Cparallax%2Castrometric_n_good_obs_al+FROM+gaiadr4.gaia_source+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C138.891726%2C4.367939%2C0.15%29%29+AND+phot_g_mean_mag+BETWEEN+19.846+AND+21.346+AND+ruwe+BETWEEN+0.7+AND+1.25+AND+parallax+IS+NOT+NULL+AND+ipd_frac_multi_peak%3C%3D2+AND+astrometric_n_good_obs_al%3E%3D130",
+    "sha256": "09ad00f8506fae02cb2e7af2cd0cd877b68059163f0d3b9732f70302fa0dcf4e",
+    "rows": 95,
+    "missing_ids": []
+  },
+  {
+    "name": "control0915_0.csv",
+    "utc": "2026-12-23T15:04:36.389344+00:00",
+    "url": "https://gea.esac.esa.int/data-server/data?ID=579378959243376896,579379062324800384,579379268483213568,579379169696508160,579375901226647168,579379612078752384,579374355038414720,579375660710755840&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+    "sha256": "1efe9a9d236482501601aaf9f6665193263ab75414aac7521424365c7a8e4e24",
+    "rows": 260,
+    "missing_ids": []
+  },
+  {
+    "name": "control0915_1.csv",
+    "utc": "2026-12-23T15:10:49.656964+00:00",
+    "url": "https://gea.esac.esa.int/data-server/data?ID=579376111679487232,579380608513007104,579380780311684096,579374939154368768,579375695068213248,579377619215703808,579380505431641344,579379131042071040&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+    "sha256": "941ad72b8c0efd2875d7147ff0c3fe9d9f3651906b8b7265bac3dd14702e5184",
+    "rows": 275,
+    "missing_ids": []
+  }
+]

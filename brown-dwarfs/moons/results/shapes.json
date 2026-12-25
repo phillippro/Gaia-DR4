@@ -1,0 +1,41 @@
+{
+  "n_sources": 93,
+  "n_windows": 3,
+  "draws": 9999,
+  "wild_one_cycle_99": 8.723620336009184,
+  "wild_short_99": 9.173200561694518,
+  "wild_two_cycles_99": 7.770284397399398,
+  "wild_union_99": 9.296736242593276,
+  "gaussian_one_cycle_99": 5.708885791950347,
+  "gaussian_short_99": 6.214817936352839,
+  "gaussian_two_cycles_99": 5.581235873223323,
+  "gaussian_union_99": 6.342304193204323,
+  "templates": 13,
+  "total_grid_points": 11109839,
+  "formal": {
+    "n_sources": 24,
+    "n_windows": 3,
+    "draws": 9999,
+    "wild_one_cycle_99": 6.709533293714661,
+    "wild_short_99": 9.173200561694518,
+    "wild_two_cycles_99": 6.565869985579085,
+    "wild_union_99": 9.173200561694518,
+    "gaussian_one_cycle_99": 5.143084005495088,
+    "gaussian_short_99": 6.030681989356418,
+    "gaussian_two_cycles_99": 5.032664798784624,
+    "gaussian_union_99": 6.0732521476284145
+  },
+  "bench": {
+    "n_sources": 7,
+    "n_windows": 3,
+    "draws": 9999,
+    "wild_one_cycle_99": 4.003949888325609,
+    "wild_short_99": 4.1134233161718905,
+    "wild_two_cycles_99": 3.9565688830962524,
+    "wild_union_99": 4.243875696945684,
+    "gaussian_one_cycle_99": 4.666442513919593,
+    "gaussian_short_99": 4.8001679949773015,
+    "gaussian_two_cycles_99": 4.606379551321668,
+    "gaussian_union_99": 5.0085154026541625
+  }
+}

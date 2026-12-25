@@ -1,0 +1,6 @@
+SELECT source_id,ra,dec,parallax,parallax_error,pmra,pmra_error,pmdec,pmdec_error,
+phot_g_mean_mag,phot_rp_mean_mag,astrometric_n_good_obs_al,visibility_periods_used,
+ruwe,unreliable_astrometry,ipd_frac_multi_peak,teff
+FROM gaiadr4.gaia_source
+WHERE parallax>=28 AND parallax>=5*parallax_error
+AND pmra*pmra+pmdec*pmdec>400 AND unreliable_astrometry='false'

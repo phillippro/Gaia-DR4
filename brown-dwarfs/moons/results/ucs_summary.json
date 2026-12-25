@@ -1,0 +1,24 @@
+{
+  "parent_sources": 3890,
+  "candidate_sources": 262,
+  "distinct_pairs": 12,
+  "matched_components": 12,
+  "disposition": {
+    "additional": 11,
+    "companion audit": 1
+  },
+  "n_new_series": 9,
+  "n_new_visits": 518,
+  "n_null": 9999,
+  "cut_open_limited": {
+    "wild": [
+      11.649288254971136,
+      3.0393918733571694
+    ],
+    "gaussian": [
+      6.733223901970755,
+      4.369861365187374
+    ]
+  },
+  "n_inject": 256
+}

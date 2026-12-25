@@ -1,0 +1,2 @@
+source_id,assumed_plx,day,gain,score,alpha_mas,parallax_fit,rms_mas,cos_E,sin_E,cos_N,sin_N,grid_day,grid_score,grid_gain,grid_condition,before_fast,after_fast,n_null,short_d,short_alpha_mas,short_score,wild_short_fap,gaussian_short_fap
+4111704752338441856,22.83070128,956.9400851,230.6278342,12.1827988,4.904013976,23.11404348,1.140684777,-0.5760051997,-0.3097676735,3.903633148,2.896901686,955.188646,12.18216625,230.6239267,1.512801245,9.151129435,1.056191786,9999,1.30028997,3.102533379,4.577160602,0.0559,0.0562

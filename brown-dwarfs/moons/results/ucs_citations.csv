@@ -1,0 +1,1283 @@
+ucs_name,field,reference_code,ads,source
+CWISE J000229.93+635217.0,ref_discovery,Meis20b,2020ApJ...899..123M,UltracoolSheet v2.1.0
+CWISE J000229.93+635217.0,ref_spt_ir,Meis20b,2020ApJ...899..123M,UltracoolSheet v2.1.0
+CWISE J000229.93+635217.0,ref_pm_formula,Meis20b,2020ApJ...899..123M,UltracoolSheet v2.1.0
+2MASSI J0003422-282241,ref_discovery,Cruz07,2007AJ....133..439C,UltracoolSheet v2.1.0
+2MASSI J0003422-282241,ref_spt_opt,Cruz07,2007AJ....133..439C,UltracoolSheet v2.1.0
+2MASSI J0003422-282241,ref_spt_ir,Alle13a,2013ApJ...772...79A,UltracoolSheet v2.1.0
+2MASSI J0003422-282241,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASSI J0003422-282241,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+LHS 102BC,ref_discovery,Eros99c,1999A&A...351L...5E,UltracoolSheet v2.1.0
+LHS 102BC,ref_spt_opt,Kirk01a,2001AJ....121.3235K,UltracoolSheet v2.1.0
+LHS 102BC,ref_spt_ir,Knap04,2004AJ....127.3553K,UltracoolSheet v2.1.0
+LHS 102BC,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+LHS 102BC,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J00135882-1816462,ref_discovery,Baro15,2015ApJ...802...37B,UltracoolSheet v2.1.0
+2MASS J00135882-1816462,ref_spt_opt,Baro15,2015ApJ...802...37B,UltracoolSheet v2.1.0
+2MASS J00135882-1816462,ref_spt_ir,Best15,2015ApJ...814..118B,UltracoolSheet v2.1.0
+2MASS J00135882-1816462,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J00135882-1816462,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 984 B,ref_discovery,Mesh15b,2015MNRAS.453.2378M,UltracoolSheet v2.1.0
+HD 984 B,ref_spt_ir,Mesh15b,2015MNRAS.453.2378M,UltracoolSheet v2.1.0
+HD 984 B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 984 B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J00150206+2959323,ref_discovery,Kirk10,2010ApJS..190..100K,UltracoolSheet v2.1.0
+2MASS J00150206+2959323,ref_spt_opt,Kirk10,2010ApJS..190..100K,UltracoolSheet v2.1.0
+2MASS J00150206+2959323,ref_spt_ir,Kirk10,2010ApJS..190..100K,UltracoolSheet v2.1.0
+2MASS J00150206+2959323,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J00150206+2959323,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 1160B,ref_discovery,Niel12,2012ApJ...750...53N,UltracoolSheet v2.1.0
+HD 1160B,ref_spt_ir,Garc17a,2017ApJ...834..162G,UltracoolSheet v2.1.0
+HD 1160B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 1160B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+NLTT 1011B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+NLTT 1011B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+NLTT 1011B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+NLTT 1011B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+Koenigstuhl 1B,ref_discovery,Tinn98b,1998A&A...338.1066T,UltracoolSheet v2.1.0
+Koenigstuhl 1B,ref_spt_opt,Basr00,2000ApJ...538..363B,UltracoolSheet v2.1.0
+Koenigstuhl 1B,ref_spt_ir,Gagn15c,2015ApJS..219...33G,UltracoolSheet v2.1.0
+Koenigstuhl 1B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+Koenigstuhl 1B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASSI J0025036+475919,ref_discovery,Cruz07,2007AJ....133..439C,UltracoolSheet v2.1.0
+2MASSI J0025036+475919,ref_spt_opt,Cruz07,2007AJ....133..439C,UltracoolSheet v2.1.0
+2MASSI J0025036+475919,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASSI J0025036+475919,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 2562 B,ref_discovery,Kono16,2016ApJ...829L...4K,UltracoolSheet v2.1.0
+HD 2562 B,ref_spt_ir,Kono16,2016ApJ...829L...4K,UltracoolSheet v2.1.0
+HD 2562 B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 2562 B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+DENIS-P J003006.2-373948,ref_discovery,DayJ08,2008MNRAS.388..838D,UltracoolSheet v2.1.0
+DENIS-P J003006.2-373948,ref_spt_ir,DayJ08,2008MNRAS.388..838D,UltracoolSheet v2.1.0
+DENIS-P J003006.2-373948,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+DENIS-P J003006.2-373948,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 2397B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 2397B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 2397B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 2397B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 3651B,ref_discovery,Mugr06b,2006MNRAS.373L..31M,UltracoolSheet v2.1.0
+HD 3651B,ref_spt_ir,Luhm07a,2007ApJ...654..570L,UltracoolSheet v2.1.0
+HD 3651B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 3651B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 3861B,ref_discovery,Scho16,2016A&A...587A..51S,UltracoolSheet v2.1.0
+HD 3861B,ref_spt_ir,Scho16,2016A&A...587A..51S,UltracoolSheet v2.1.0
+HD 3861B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 3861B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J004154.54+134135.5,ref_discovery,Hawl02,2002AJ....123.3409H,UltracoolSheet v2.1.0
+SDSS J004154.54+134135.5,ref_spt_opt,Hawl02,2002AJ....123.3409H,UltracoolSheet v2.1.0
+SDSS J004154.54+134135.5,ref_spt_ir,Bard14,2014ApJ...794..143B,UltracoolSheet v2.1.0
+SDSS J004154.54+134135.5,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J004154.54+134135.5,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 4113 C,ref_discovery,Chee18b,2018A&A...614A..16C,UltracoolSheet v2.1.0
+HD 4113 C,ref_spt_ir,Chee18b,2018A&A...614A..16C,UltracoolSheet v2.1.0
+HD 4113 C,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 4113 C,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 4747 B,ref_discovery,Crep16,2016ApJ...831..136C,UltracoolSheet v2.1.0
+HD 4747 B,ref_spt_ir,Pere19,2019A&A...631A.107P,UltracoolSheet v2.1.0
+HD 4747 B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 4747 B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+LSPM J0055+5948B,ref_discovery,Meis20b,2020ApJ...899..123M,UltracoolSheet v2.1.0
+LSPM J0055+5948B,ref_spt_ir,Meis20b,2020ApJ...899..123M,UltracoolSheet v2.1.0
+LSPM J0055+5948B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+LSPM J0055+5948B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J01033563-5515561(AB)b,ref_discovery,Delo13,2013A&A...553L...5D,UltracoolSheet v2.1.0
+2MASS J01033563-5515561(AB)b,ref_pm_formula,Ried14,2014AJ....147...85R,UltracoolSheet v2.1.0
+2MASS J01033563-5515561(AB)b,ref_plx_formula,Ried14,2014AJ....147...85R,UltracoolSheet v2.1.0
+GU Psc b,ref_discovery,Naud14,2014ApJ...787....5N,UltracoolSheet v2.1.0
+GU Psc b,ref_spt_ir,Naud14,2014ApJ...787....5N,UltracoolSheet v2.1.0
+GU Psc b,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+GU Psc b,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 6217C,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 6217C,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 6217C,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 6217C,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 6407B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 6407B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 6407B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 6407B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J01225093-2439505B,ref_discovery,Bowl13,2013ApJ...774...55B,UltracoolSheet v2.1.0
+2MASS J01225093-2439505B,ref_spt_ir,Hink15,2015ApJ...805L..10H,UltracoolSheet v2.1.0
+2MASS J01225093-2439505B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J01225093-2439505B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J01385967+8110079,ref_discovery,Maro20b,2020MNRAS.494.4891M,UltracoolSheet v2.1.0
+2MASS J01385967+8110079,ref_spt_ir,Maro20b,2020MNRAS.494.4891M,UltracoolSheet v2.1.0
+2MASS J01385967+8110079,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J01385967+8110079,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J01390900+8109597,ref_discovery,Maro20b,2020MNRAS.494.4891M,UltracoolSheet v2.1.0
+2MASS J01390900+8109597,ref_spt_ir,Maro20b,2020MNRAS.494.4891M,UltracoolSheet v2.1.0
+2MASS J01390900+8109597,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J01390900+8109597,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASSW J0147334+345311,ref_discovery,Kirk99a,1999ApJ...519..802K,UltracoolSheet v2.1.0
+2MASSW J0147334+345311,ref_spt_opt,Kirk99a,1999ApJ...519..802K,UltracoolSheet v2.1.0
+2MASSW J0147334+345311,ref_spt_ir,Bard14,2014ApJ...794..143B,UltracoolSheet v2.1.0
+2MASSW J0147334+345311,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASSW J0147334+345311,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+GSC 08047-00232B,ref_discovery,Chau03a,2003A&A...404..157C,UltracoolSheet v2.1.0
+GSC 08047-00232B,ref_discovery,Neuh04a,2004A&A...420..647N,UltracoolSheet v2.1.0
+GSC 08047-00232B,ref_spt_opt,Chau05a,2005A&A...430.1027C,UltracoolSheet v2.1.0
+GSC 08047-00232B,ref_spt_ir,Alle13a,2013ApJ...772...79A,UltracoolSheet v2.1.0
+GSC 08047-00232B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+GSC 08047-00232B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+GD 280B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+GD 280B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+GD 280B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+GD 280B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 9269B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 9269B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 9269B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 9269B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J020735.60+135556.3,ref_discovery,Hawl02,2002AJ....123.3409H,UltracoolSheet v2.1.0
+SDSS J020735.60+135556.3,ref_spt_opt,Hawl02,2002AJ....123.3409H,UltracoolSheet v2.1.0
+SDSS J020735.60+135556.3,ref_spt_ir,Knap04,2004AJ....127.3553K,UltracoolSheet v2.1.0
+SDSS J020735.60+135556.3,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J020735.60+135556.3,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 13724 B,ref_discovery,Rick19,2019A&A...625A..71R,UltracoolSheet v2.1.0
+HD 13724 B,ref_discovery,Rick20,2020A&A...635A.203R,UltracoolSheet v2.1.0
+HD 13724 B,ref_spt_ir,Rick20,2020A&A...635A.203R,UltracoolSheet v2.1.0
+HD 13724 B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 13724 B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J02132062+3648506C,ref_discovery,Deac17a,2017MNRAS.467.1126D,UltracoolSheet v2.1.0
+2MASS J02132062+3648506C,ref_spt_ir,Deac17a,2017MNRAS.467.1126D,UltracoolSheet v2.1.0
+2MASS J02132062+3648506C,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J02132062+3648506C,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J02155892-0929121 C,ref_discovery,Berg10,2010A&A...520A..54B,UltracoolSheet v2.1.0
+2MASS J02155892-0929121 C,ref_discovery,Bowl15b,2015ApJ...806...62B,UltracoolSheet v2.1.0
+2MASS J02155892-0929121 C,ref_spt_ir,Bowl15b,2015ApJ...806...62B,UltracoolSheet v2.1.0
+2MASS J02155892-0929121 C,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J02155892-0929121 C,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J02192210-3925225B,ref_discovery,Arti15,2015ApJ...806..254A,UltracoolSheet v2.1.0
+2MASS J02192210-3925225B,ref_spt_ir,Arti15,2015ApJ...806..254A,UltracoolSheet v2.1.0
+2MASS J02192210-3925225B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J02192210-3925225B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+Ross 19B,ref_discovery,Schn21,2021ApJ...921..140S,UltracoolSheet v2.1.0
+Ross 19B,ref_spt_ir,Schn21,2021ApJ...921..140S,UltracoolSheet v2.1.0
+Ross 19B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+Ross 19B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 11161B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 11161B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 11161B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 11161B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J02235464-5815067,ref_discovery,Reid08b,2008AJ....136.1290R,UltracoolSheet v2.1.0
+2MASS J02235464-5815067,ref_spt_opt,Cruz09,2009AJ....137.3345C,UltracoolSheet v2.1.0
+2MASS J02235464-5815067,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J02235464-5815067,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J02251947-5837295,ref_discovery,Reid08b,2008AJ....136.1290R,UltracoolSheet v2.1.0
+2MASS J02251947-5837295,ref_spt_opt,Fahe16,2016ApJS..225...10F,UltracoolSheet v2.1.0
+2MASS J02251947-5837295,ref_spt_ir,Fahe16,2016ApJS..225...10F,UltracoolSheet v2.1.0
+2MASS J02251947-5837295,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J02251947-5837295,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+PSO J036.9069+08.5025,ref_discovery,Sang23,2023ApJ...959...63S,UltracoolSheet v2.1.0
+PSO J036.9069+08.5025,ref_spt_ir,Sang23,2023ApJ...959...63S,UltracoolSheet v2.1.0
+PSO J036.9069+08.5025,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+PSO J036.9069+08.5025,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+NLTT 8245B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+NLTT 8245B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+NLTT 8245B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+NLTT 8245B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+GJ 1048B,ref_discovery,Gizi01a,2001AJ....121.2185G,UltracoolSheet v2.1.0
+GJ 1048B,ref_spt_opt,Gizi01a,2001AJ....121.2185G,UltracoolSheet v2.1.0
+GJ 1048B,ref_spt_ir,Gizi01a,2001AJ....121.2185G,UltracoolSheet v2.1.0
+GJ 1048B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+GJ 1048B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+Gl 105 C,ref_discovery,Goli95a,1995ApJ...444L.101G,UltracoolSheet v2.1.0
+Gl 105 C,ref_discovery,Goli95b,1995ApJ...452L.125G,UltracoolSheet v2.1.0
+Gl 105 C,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+Gl 105 C,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+LSPM J0241+2553B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+LSPM J0241+2553B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+LSPM J0241+2553B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+LSPM J0241+2553B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 13589B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 13589B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 13589B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 13589B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 19467B,ref_discovery,Crep15,2015ApJ...798L..43C,UltracoolSheet v2.1.0
+HD 19467B,ref_spt_ir,Mesa20,2020MNRAS.495.4279M,UltracoolSheet v2.1.0
+HD 19467B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 19467B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J03184214+0828002,ref_discovery,Luhm12d,2012ApJ...760..152L,UltracoolSheet v2.1.0
+2MASS J03184214+0828002,ref_spt_ir,Mann14,2014AJ....147..160M,UltracoolSheet v2.1.0
+2MASS J03184214+0828002,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J03184214+0828002,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+1RXS J034231.8+121622 B,ref_discovery,Bowl15a,2015ApJS..216....7B,UltracoolSheet v2.1.0
+1RXS J034231.8+121622 B,ref_spt_ir,Bowl15a,2015ApJS..216....7B,UltracoolSheet v2.1.0
+1RXS J034231.8+121622 B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+1RXS J034231.8+121622 B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+COCONUTS-1B,ref_discovery,Zhan20,2020ApJ...891..171Z,UltracoolSheet v2.1.0
+COCONUTS-1B,ref_spt_ir,Zhan20,2020ApJ...891..171Z,UltracoolSheet v2.1.0
+COCONUTS-1B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+COCONUTS-1B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+Hya03,ref_discovery,Lodi14b,2014MNRAS.445.3908L,UltracoolSheet v2.1.0
+Hya03,ref_spt_opt,Lodi14b,2014MNRAS.445.3908L,UltracoolSheet v2.1.0
+Hya03,ref_spt_ir,Robe16,2016ApJ...830..144R,UltracoolSheet v2.1.0
+Hya03,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+Hya03,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+LP 714-37 B,ref_discovery,Phan05a,2005A&A...439L..19P,UltracoolSheet v2.1.0
+LP 714-37 B,ref_spt_opt,Phan05a,2005A&A...439L..19P,UltracoolSheet v2.1.0
+LP 714-37 B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+LP 714-37 B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+FU Tau B,ref_discovery,Luhm09a,2009ApJ...691.1265L,UltracoolSheet v2.1.0
+FU Tau B,ref_spt_opt,Luhm09a,2009ApJ...691.1265L,UltracoolSheet v2.1.0
+FU Tau B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+FU Tau B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+DH Tau B,ref_discovery,Itoh05,2005ApJ...620..984I,UltracoolSheet v2.1.0
+DH Tau B,ref_spt_ir,Bonn14b,2014A&A...562A.127B,UltracoolSheet v2.1.0
+DH Tau B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+DH Tau B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J04305157-0849007,ref_discovery,Cruz03,2003AJ....126.2421C,UltracoolSheet v2.1.0
+2MASS J04305157-0849007,ref_spt_opt,Cruz03,2003AJ....126.2421C,UltracoolSheet v2.1.0
+2MASS J04305157-0849007,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J04305157-0849007,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J04372171+2651014 b,ref_discovery,Gaid22,2022MNRAS.512..583G,UltracoolSheet v2.1.0
+2MASS J04372171+2651014 b,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J04372171+2651014 b,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+51 Eri b,ref_discovery,Maci15,2015Sci...350...64M,UltracoolSheet v2.1.0
+51 Eri b,ref_spt_ir,Raja17,2017AJ....154...10R,UltracoolSheet v2.1.0
+51 Eri b,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+51 Eri b,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+LkCa 15 b,ref_discovery,Krau12,2012ApJ...745....5K,UltracoolSheet v2.1.0
+LkCa 15 b,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+LkCa 15 b,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+Hya04,ref_discovery,Lodi14b,2014MNRAS.445.3908L,UltracoolSheet v2.1.0
+Hya04,ref_spt_opt,Lodi14b,2014MNRAS.445.3908L,UltracoolSheet v2.1.0
+Hya04,ref_spt_ir,Sang23,2023ApJ...959...63S,UltracoolSheet v2.1.0
+Hya04,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+Hya04,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+Gaia DR2 4818823808553134592,ref_discovery,Zhan19c,2019MNRAS.489.1423Z,UltracoolSheet v2.1.0
+Gaia DR2 4818823808553134592,ref_spt_opt,Zhan19c,2019MNRAS.489.1423Z,UltracoolSheet v2.1.0
+Gaia DR2 4818823808553134592,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+Gaia DR2 4818823808553134592,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+AB Aur b,ref_discovery,Curr22,2022NatAs...6..751C,UltracoolSheet v2.1.0
+AB Aur b,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+AB Aur b,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+Hya08,ref_discovery,Lodi14b,2014MNRAS.445.3908L,UltracoolSheet v2.1.0
+Hya08,ref_spt_opt,Lodi14b,2014MNRAS.445.3908L,UltracoolSheet v2.1.0
+Hya08,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+Hya08,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 33632 Ab,ref_discovery,Curr20,2020ApJ...904L..25C,UltracoolSheet v2.1.0
+HD 33632 Ab,ref_spt_ir,Curr20,2020ApJ...904L..25C,UltracoolSheet v2.1.0
+HD 33632 Ab,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 33632 Ab,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J05184616-2756457,ref_discovery,Cruz07,2007AJ....133..439C,UltracoolSheet v2.1.0
+2MASS J05184616-2756457,ref_spt_opt,Fahe13,2013AJ....145....2F,UltracoolSheet v2.1.0
+2MASS J05184616-2756457,ref_spt_ir,Alle13a,2013ApJ...772...79A,UltracoolSheet v2.1.0
+2MASS J05184616-2756457,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J05184616-2756457,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J05253876-7426008,ref_discovery,Kirk10,2010ApJS..190..100K,UltracoolSheet v2.1.0
+2MASS J05253876-7426008,ref_spt_opt,Kirk10,2010ApJS..190..100K,UltracoolSheet v2.1.0
+2MASS J05253876-7426008,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J05253876-7426008,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+AF Lep b,ref_discovery,DeRo23,2023A&A...672A..94D,UltracoolSheet v2.1.0
+AF Lep b,ref_discovery,Fran23,2023ApJ...950L..19F,UltracoolSheet v2.1.0
+AF Lep b,ref_discovery,Mesa23,2023A&A...672A..93M,UltracoolSheet v2.1.0
+AF Lep b,ref_spt_ir,DeRo23,2023A&A...672A..94D,UltracoolSheet v2.1.0
+AF Lep b,ref_spt_ir,Mesa23,2023A&A...672A..93M,UltracoolSheet v2.1.0
+AF Lep b,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+AF Lep b,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+MWC 758 b,ref_discovery,Wagn23,2023NatAs...7.1208W,UltracoolSheet v2.1.0
+MWC 758 b,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+MWC 758 b,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 26653B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 26653B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 26653B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 26653B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+beta Pic b,ref_discovery,Lagr10,2010Sci...329...57L,UltracoolSheet v2.1.0
+beta Pic b,ref_spt_ir,Bonn14c,2014A&A...567L...9B,UltracoolSheet v2.1.0
+beta Pic b,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+beta Pic b,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+beta Pic c,ref_discovery,Lagr19,2019NatAs...3.1135L,UltracoolSheet v2.1.0
+beta Pic c,ref_discovery,Nowa20,2020A&A...642L...2N,UltracoolSheet v2.1.0
+beta Pic c,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+beta Pic c,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+CD-35 2722B,ref_discovery,Wahh11,2011ApJ...729..139W,UltracoolSheet v2.1.0
+CD-35 2722B,ref_spt_ir,Alle13a,2013ApJ...772...79A,UltracoolSheet v2.1.0
+CD-35 2722B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+CD-35 2722B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+Gl 229B,ref_discovery,Naka95b,1995Natur.378..463N,UltracoolSheet v2.1.0
+Gl 229B,ref_spt_ir,Burg06b,2006ApJ...637.1067B,UltracoolSheet v2.1.0
+Gl 229B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+Gl 229B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 253662B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HD 253662B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HD 253662B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 253662B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+AB Pic b,ref_discovery,Chau05c,2005A&A...438L..29C,UltracoolSheet v2.1.0
+AB Pic b,ref_spt_ir,Alle13a,2013ApJ...772...79A,UltracoolSheet v2.1.0
+AB Pic b,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+AB Pic b,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+LSPM J0632+5053B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+LSPM J0632+5053B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+LSPM J0632+5053B,ref_pm_formula,Best18,2018ApJS..234....1B,UltracoolSheet v2.1.0
+HD 46588B,ref_discovery,Lout11,2011ApJ...739...81L,UltracoolSheet v2.1.0
+HD 46588B,ref_spt_ir,Lout11,2011ApJ...739...81L,UltracoolSheet v2.1.0
+HD 46588B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 46588B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 49197B,ref_discovery,Metc04a,2004ApJ...617.1330M,UltracoolSheet v2.1.0
+HD 49197B,ref_spt_ir,Metc04a,2004ApJ...617.1330M,UltracoolSheet v2.1.0
+HD 49197B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 49197B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 32728B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 32728B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 32728B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 32728B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J07193188-5051410,ref_discovery,Reid08b,2008AJ....136.1290R,UltracoolSheet v2.1.0
+2MASS J07193188-5051410,ref_spt_opt,Reid08b,2008AJ....136.1290R,UltracoolSheet v2.1.0
+2MASS J07193188-5051410,ref_spt_ir,Maro13,2013AJ....146..161M,UltracoolSheet v2.1.0
+2MASS J07193188-5051410,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J07193188-5051410,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 37283B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 37283B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 37283B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 37283B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J07394386+1305070,ref_discovery,Lepi02b,2002AJ....124.1190L,UltracoolSheet v2.1.0
+2MASS J07394386+1305070,ref_spt_opt,Cruz07,2007AJ....133..439C,UltracoolSheet v2.1.0
+2MASS J07394386+1305070,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J07394386+1305070,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+LHS 234,ref_discovery,Bess91b,1991AJ....101..662B,UltracoolSheet v2.1.0
+LHS 234,ref_spt_opt,Henr04,2004AJ....128.2460H,UltracoolSheet v2.1.0
+LHS 234,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+LHS 234,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+COCONUTS-2b,ref_discovery,Kirk11,2011ApJS..197...19K,UltracoolSheet v2.1.0
+COCONUTS-2b,ref_discovery,Zhan21c,2021ApJ...916L..11Z,UltracoolSheet v2.1.0
+COCONUTS-2b,ref_spt_ir,Kirk11,2011ApJS..197...19K,UltracoolSheet v2.1.0
+COCONUTS-2b,ref_pm_formula,Kirk19,2019ApJS..240...19K,UltracoolSheet v2.1.0
+COCONUTS-2b,ref_plx_formula,Kirk19,2019ApJS..240...19K,UltracoolSheet v2.1.0
+HD 65216BC,ref_discovery,Mugr07b,2007MNRAS.378.1328M,UltracoolSheet v2.1.0
+HD 65216BC,ref_spt_ir,Mugr07b,2007MNRAS.378.1328M,UltracoolSheet v2.1.0
+HD 65216BC,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 65216BC,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+NLTT 18587B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+NLTT 18587B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+NLTT 18587B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+NLTT 18587B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 38939B,ref_discovery,Deac12a,2012ApJ...755...94D,UltracoolSheet v2.1.0
+HIP 38939B,ref_spt_ir,Deac12a,2012ApJ...755...94D,UltracoolSheet v2.1.0
+HIP 38939B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 38939B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J080549.90+511312.6,ref_discovery,Schm10b,2010AJ....139.1808S,UltracoolSheet v2.1.0
+SDSS J080549.90+511312.6,ref_spt_opt,Schm10b,2010AJ....139.1808S,UltracoolSheet v2.1.0
+SDSS J080549.90+511312.6,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J080549.90+511312.6,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+WD 0806-661B,ref_discovery,Luhm11,2011ApJ...730L...9L,UltracoolSheet v2.1.0
+WD 0806-661B,ref_spt_ir,Kirk19,2019ApJS..240...19K,UltracoolSheet v2.1.0
+WD 0806-661B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+WD 0806-661B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+NLTT 19109B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+NLTT 19109B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+NLTT 19109B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+NLTT 19109B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+NLTT 19472,ref_discovery,Luyt79b,1979nlcs.book.....L,UltracoolSheet v2.1.0
+NLTT 19472,ref_spt_opt,Reid03c,2003AJ....126.3007R,UltracoolSheet v2.1.0
+NLTT 19472,ref_spt_ir,Mann14,2014AJ....147..160M,UltracoolSheet v2.1.0
+NLTT 19472,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+NLTT 19472,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+eta Cnc B,ref_discovery,Zhan10,2010MNRAS.404.1817Z,UltracoolSheet v2.1.0
+eta Cnc B,ref_spt_ir,Zhan10,2010MNRAS.404.1817Z,UltracoolSheet v2.1.0
+eta Cnc B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+eta Cnc B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 72946 B,ref_discovery,Bouc16,2016A&A...585A..46B,UltracoolSheet v2.1.0
+HD 72946 B,ref_discovery,Mair20a,2020A&A...633L...2M,UltracoolSheet v2.1.0
+HD 72946 B,ref_spt_ir,Mair20a,2020A&A...633L...2M,UltracoolSheet v2.1.0
+HD 72946 B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 72946 B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J083646.35+052642.6,ref_discovery,West08,2008AJ....135..785W,UltracoolSheet v2.1.0
+SDSS J083646.35+052642.6,ref_spt_opt,West08,2008AJ....135..785W,UltracoolSheet v2.1.0
+SDSS J083646.35+052642.6,ref_spt_ir,Bard14,2014ApJ...794..143B,UltracoolSheet v2.1.0
+SDSS J083646.35+052642.6,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J083646.35+052642.6,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+eta Pyx B,ref_discovery,Viga12,2012A&A...544A...9V,UltracoolSheet v2.1.0
+eta Pyx B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+eta Pyx B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+LT UMa B,ref_discovery,Maro20b,2020MNRAS.494.4891M,UltracoolSheet v2.1.0
+LT UMa B,ref_spt_ir,Maro20b,2020MNRAS.494.4891M,UltracoolSheet v2.1.0
+LT UMa B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+LT UMa B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J084457.38+120825.4,ref_discovery,Kima19,2019AJ....157..231K,UltracoolSheet v2.1.0
+SDSS J084457.38+120825.4,ref_spt_opt,Kima19,2019AJ....157..231K,UltracoolSheet v2.1.0
+SDSS J084457.38+120825.4,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J084457.38+120825.4,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASSW J0850359+105716,ref_discovery,Kirk99a,1999ApJ...519..802K,UltracoolSheet v2.1.0
+2MASSW J0850359+105716,ref_spt_opt,Kirk99a,1999ApJ...519..802K,UltracoolSheet v2.1.0
+2MASSW J0850359+105716,ref_spt_ir,Gagn15c,2015ApJS..219...33G,UltracoolSheet v2.1.0
+2MASSW J0850359+105716,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASSW J0850359+105716,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HR 3549 B,ref_discovery,Mawe15,2015ApJ...811..103M,UltracoolSheet v2.1.0
+HR 3549 B,ref_spt_ir,Mesa16,2016A&A...593A.119M,UltracoolSheet v2.1.0
+HR 3549 B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HR 3549 B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J085637.49+374614.1,ref_discovery,West08,2008AJ....135..785W,UltracoolSheet v2.1.0
+SDSS J085637.49+374614.1,ref_spt_opt,Kima19,2019AJ....157..231K,UltracoolSheet v2.1.0
+SDSS J085637.49+374614.1,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J085637.49+374614.1,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J085836.98+271050.8,ref_discovery,West08,2008AJ....135..785W,UltracoolSheet v2.1.0
+SDSS J085836.98+271050.8,ref_spt_opt,West08,2008AJ....135..785W,UltracoolSheet v2.1.0
+SDSS J085836.98+271050.8,ref_spt_ir,Bard14,2014ApJ...794..143B,UltracoolSheet v2.1.0
+SDSS J085836.98+271050.8,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J085836.98+271050.8,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+PSO J135.0395+32.0845,ref_discovery,Best15,2015ApJ...814..118B,UltracoolSheet v2.1.0
+PSO J135.0395+32.0845,ref_spt_ir,Best15,2015ApJ...814..118B,UltracoolSheet v2.1.0
+PSO J135.0395+32.0845,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+PSO J135.0395+32.0845,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J090737.68+450935.7,ref_discovery,West08,2008AJ....135..785W,UltracoolSheet v2.1.0
+SDSS J090737.68+450935.7,ref_spt_opt,West08,2008AJ....135..785W,UltracoolSheet v2.1.0
+SDSS J090737.68+450935.7,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J090737.68+450935.7,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+Gl 337CD,ref_discovery,Wils01b,2001AJ....122.1989W,UltracoolSheet v2.1.0
+Gl 337CD,ref_spt_opt,Wils01b,2001AJ....122.1989W,UltracoolSheet v2.1.0
+Gl 337CD,ref_spt_ir,Burg06b,2006ApJ...637.1067B,UltracoolSheet v2.1.0
+Gl 337CD,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+Gl 337CD,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J09153413+0422045,ref_discovery,Reid08b,2008AJ....136.1290R,UltracoolSheet v2.1.0
+2MASS J09153413+0422045,ref_spt_opt,Reid08b,2008AJ....136.1290R,UltracoolSheet v2.1.0
+2MASS J09153413+0422045,ref_spt_ir,Schn14,2014AJ....147...34S,UltracoolSheet v2.1.0
+2MASS J09153413+0422045,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J09153413+0422045,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+NLTT 22073B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+NLTT 22073B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+NLTT 22073B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+NLTT 22073B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+LSPM J0942+2351,ref_discovery,Luyt79b,1979nlcs.book.....L,UltracoolSheet v2.1.0
+LSPM J0942+2351,ref_spt_opt,West11,2011AJ....141...97W,UltracoolSheet v2.1.0
+LSPM J0942+2351,ref_spt_ir,Mann14,2014AJ....147..160M,UltracoolSheet v2.1.0
+LSPM J0942+2351,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+LSPM J0942+2351,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+ULAS J095047.28+011734.3,ref_discovery,Burn13,2013MNRAS.433..457B,UltracoolSheet v2.1.0
+ULAS J095047.28+011734.3,ref_spt_ir,Mace13a,2013ApJS..205....6M,UltracoolSheet v2.1.0
+ULAS J095047.28+011734.3,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+ULAS J095047.28+011734.3,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+LP 261-75B,ref_discovery,Kirk00,2000AJ....120..447K,UltracoolSheet v2.1.0
+LP 261-75B,ref_spt_opt,Kirk00,2000AJ....120..447K,UltracoolSheet v2.1.0
+LP 261-75B,ref_spt_ir,Liu_16,2016ApJ...833...96L,UltracoolSheet v2.1.0
+LP 261-75B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+LP 261-75B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 49046B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 49046B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 49046B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 49046B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+20 LMi B,ref_discovery,Gizi00a,2000MNRAS.311..385G,UltracoolSheet v2.1.0
+20 LMi B,ref_spt_opt,Gizi00a,2000MNRAS.311..385G,UltracoolSheet v2.1.0
+20 LMi B,ref_spt_ir,Mann14,2014AJ....147..160M,UltracoolSheet v2.1.0
+20 LMi B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+20 LMi B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+G 196-3B,ref_discovery,Rebo98,1998Sci...282.1309R,UltracoolSheet v2.1.0
+G 196-3B,ref_spt_opt,Cruz09,2009AJ....137.3345C,UltracoolSheet v2.1.0
+G 196-3B,ref_spt_ir,Alle13a,2013ApJ...772...79A,UltracoolSheet v2.1.0
+G 196-3B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+G 196-3B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASSW J1004392-333518,ref_discovery,Gizi02b,2002ApJ...575..484G,UltracoolSheet v2.1.0
+2MASSW J1004392-333518,ref_spt_opt,Gizi02b,2002ApJ...575..484G,UltracoolSheet v2.1.0
+2MASSW J1004392-333518,ref_spt_ir,Maro13,2013AJ....146..161M,UltracoolSheet v2.1.0
+2MASSW J1004392-333518,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASSW J1004392-333518,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+NLTT 23716B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+NLTT 23716B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+NLTT 23716B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+NLTT 23716B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J10215386+3704166,ref_discovery,Baro15,2015ApJ...802...37B,UltracoolSheet v2.1.0
+2MASS J10215386+3704166,ref_spt_opt,Baro15,2015ApJ...802...37B,UltracoolSheet v2.1.0
+2MASS J10215386+3704166,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J10215386+3704166,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 89744B,ref_discovery,Wils01b,2001AJ....122.1989W,UltracoolSheet v2.1.0
+HD 89744B,ref_spt_opt,Wils01b,2001AJ....122.1989W,UltracoolSheet v2.1.0
+HD 89744B,ref_spt_ir,Schn14,2014AJ....147...34S,UltracoolSheet v2.1.0
+HD 89744B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 89744B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 91324B,ref_discovery,Luhm12d,2012ApJ...760..152L,UltracoolSheet v2.1.0
+HD 91324B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 91324B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 51877B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 51877B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 51877B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 51877B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+GJ 3629 B,ref_discovery,Bowl12,2012ApJ...753..142B,UltracoolSheet v2.1.0
+GJ 3629 B,ref_spt_ir,Bowl15a,2015ApJS..216....7B,UltracoolSheet v2.1.0
+GJ 3629 B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+GJ 3629 B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 95086b,ref_discovery,Rame13a,2013ApJ...772L..15R,UltracoolSheet v2.1.0
+HD 95086b,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 95086b,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SSSPM J1102-3431,ref_discovery,Scho05a,2005A&A...430L..49S,UltracoolSheet v2.1.0
+SSSPM J1102-3431,ref_spt_opt,Fahe12,2012ApJ...752...56F,UltracoolSheet v2.1.0
+SSSPM J1102-3431,ref_spt_ir,Alle13a,2013ApJ...772...79A,UltracoolSheet v2.1.0
+SSSPM J1102-3431,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SSSPM J1102-3431,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+CT Cha B,ref_discovery,Schm08b,2008A&A...491..311S,UltracoolSheet v2.1.0
+CT Cha B,ref_spt_ir,Wu__15a,2015ApJ...801....4W,UltracoolSheet v2.1.0
+CT Cha B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+CT Cha B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+PM I11055+4331,ref_discovery,Joy_54,1954PASP...66....5J,UltracoolSheet v2.1.0
+PM I11055+4331,ref_spt_opt,Lepi13,2013AJ....145..102L,UltracoolSheet v2.1.0
+PM I11055+4331,ref_spt_ir,Mann14,2014AJ....147..160M,UltracoolSheet v2.1.0
+PM I11055+4331,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+PM I11055+4331,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+CHXR 73B,ref_discovery,Luhm06d,2006ApJ...649..894L,UltracoolSheet v2.1.0
+CHXR 73B,ref_spt_ir,Luhm06d,2006ApJ...649..894L,UltracoolSheet v2.1.0
+CHXR 73B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+CHXR 73B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+CD-28 8692 B,ref_discovery,Maro20b,2020MNRAS.494.4891M,UltracoolSheet v2.1.0
+CD-28 8692 B,ref_spt_ir,Maro20b,2020MNRAS.494.4891M,UltracoolSheet v2.1.0
+CD-28 8692 B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+CD-28 8692 B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+Gl 417BC,ref_discovery,Kirk00,2000AJ....120..447K,UltracoolSheet v2.1.0
+Gl 417BC,ref_spt_opt,Kirk00,2000AJ....120..447K,UltracoolSheet v2.1.0
+Gl 417BC,ref_spt_ir,Alle13a,2013ApJ...772...79A,UltracoolSheet v2.1.0
+Gl 417BC,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+Gl 417BC,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+NLTT 26746B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+NLTT 26746B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+NLTT 26746B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+NLTT 26746B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+CFBDS J111807-064016,ref_discovery,Reyl14,2014A&A...561A..66R,UltracoolSheet v2.1.0
+CFBDS J111807-064016,ref_spt_ir,Reyl14,2014A&A...561A..66R,UltracoolSheet v2.1.0
+CFBDS J111807-064016,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+CFBDS J111807-064016,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+WISE J111838.70+312537.9,ref_discovery,Wrig13,2013AJ....145...84W,UltracoolSheet v2.1.0
+WISE J111838.70+312537.9,ref_spt_ir,Wrig13,2013AJ....145...84W,UltracoolSheet v2.1.0
+WISE J111838.70+312537.9,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+WISE J111838.70+312537.9,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+WISEPC J112254.73+255021.5,ref_discovery,Kirk11,2011ApJS..197...19K,UltracoolSheet v2.1.0
+WISEPC J112254.73+255021.5,ref_spt_ir,Kirk11,2011ApJS..197...19K,UltracoolSheet v2.1.0
+WISEPC J112254.73+255021.5,ref_pm_formula,Kirk19,2019ApJS..240...19K,UltracoolSheet v2.1.0
+WISEPC J112254.73+255021.5,ref_plx_formula,Kirk19,2019ApJS..240...19K,UltracoolSheet v2.1.0
+YSES 2 b,ref_discovery,Bohn21,2021A&A...648A..73B,UltracoolSheet v2.1.0
+YSES 2 b,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+YSES 2 b,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+TWA 5B,ref_discovery,Lowr99,1999ApJ...512L..69L,UltracoolSheet v2.1.0
+TWA 5B,ref_discovery,Webb99,1999ApJ...512L..63W,UltracoolSheet v2.1.0
+TWA 5B,ref_spt_opt,Neuh00b,2000A&A...360L..39N,UltracoolSheet v2.1.0
+TWA 5B,ref_spt_ir,Alle13a,2013ApJ...772...79A,UltracoolSheet v2.1.0
+TWA 5B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+TWA 5B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+TWA 8B,ref_discovery,Webb99,1999ApJ...512L..63W,UltracoolSheet v2.1.0
+TWA 8B,ref_spt_opt,Webb99,1999ApJ...512L..63W,UltracoolSheet v2.1.0
+TWA 8B,ref_spt_ir,Alle13a,2013ApJ...772...79A,UltracoolSheet v2.1.0
+TWA 8B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+TWA 8B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+NLTT 27966B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+NLTT 27966B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+NLTT 27966B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+NLTT 27966B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J114144.14+411656.8,ref_discovery,West08,2008AJ....135..785W,UltracoolSheet v2.1.0
+SDSS J114144.14+411656.8,ref_spt_opt,West08,2008AJ....135..785W,UltracoolSheet v2.1.0
+SDSS J114144.14+411656.8,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J114144.14+411656.8,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+NLTT 28453,ref_discovery,Luyt79b,1979nlcs.book.....L,UltracoolSheet v2.1.0
+NLTT 28453,ref_spt_opt,Phan06a,2006A&A...446..515P,UltracoolSheet v2.1.0
+NLTT 28453,ref_spt_ir,Mann14,2014AJ....147..160M,UltracoolSheet v2.1.0
+NLTT 28453,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+NLTT 28453,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASSW J1200329+204851,ref_discovery,Gizi00c,2000AJ....120.1085G,UltracoolSheet v2.1.0
+2MASSW J1200329+204851,ref_spt_opt,Gizi00c,2000AJ....120.1085G,UltracoolSheet v2.1.0
+2MASSW J1200329+204851,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASSW J1200329+204851,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J120250.00+420452.2,ref_discovery,West08,2008AJ....135..785W,UltracoolSheet v2.1.0
+SDSS J120250.00+420452.2,ref_spt_opt,West08,2008AJ....135..785W,UltracoolSheet v2.1.0
+SDSS J120250.00+420452.2,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J120250.00+420452.2,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+NLTT 29395B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+NLTT 29395B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+NLTT 29395B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+NLTT 29395B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 58918B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 58918B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 58918B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 58918B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 59310B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 59310B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 59310B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 59310B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+ULAS J121238.72+000721.9,ref_discovery,Maro15,2015MNRAS.449.3651M,UltracoolSheet v2.1.0
+ULAS J121238.72+000721.9,ref_spt_ir,Maro15,2015MNRAS.449.3651M,UltracoolSheet v2.1.0
+ULAS J121238.72+000721.9,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+ULAS J121238.72+000721.9,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 59933B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 59933B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 59933B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 59933B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 106906 b,ref_discovery,Bail14,2014ApJ...780L...4B,UltracoolSheet v2.1.0
+HD 106906 b,ref_spt_ir,Daem17a,2017A&A...608A..71D,UltracoolSheet v2.1.0
+HD 106906 b,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 106906 b,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+ULAS J121932.54+015433.0,ref_discovery,Maro17,2017MNRAS.470.4885M,UltracoolSheet v2.1.0
+ULAS J121932.54+015433.0,ref_spt_ir,Maro17,2017MNRAS.470.4885M,UltracoolSheet v2.1.0
+ULAS J121932.54+015433.0,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+ULAS J121932.54+015433.0,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+NLTT 30510B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+NLTT 30510B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+NLTT 30510B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+NLTT 30510B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+LHS 330,ref_discovery,Bess91b,1991AJ....101..662B,UltracoolSheet v2.1.0
+LHS 330,ref_spt_opt,Bess91b,1991AJ....101..662B,UltracoolSheet v2.1.0
+LHS 330,ref_spt_ir,Geba02,2002ApJ...564..466G,UltracoolSheet v2.1.0
+LHS 330,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+LHS 330,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J123112.97+405027.9,ref_discovery,West08,2008AJ....135..785W,UltracoolSheet v2.1.0
+SDSS J123112.97+405027.9,ref_spt_opt,Schm10b,2010AJ....139.1808S,UltracoolSheet v2.1.0
+SDSS J123112.97+405027.9,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J123112.97+405027.9,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J123815.59+621925.9,ref_discovery,Schm10b,2010AJ....139.1808S,UltracoolSheet v2.1.0
+SDSS J123815.59+621925.9,ref_spt_opt,Schm10b,2010AJ....139.1808S,UltracoolSheet v2.1.0
+SDSS J123815.59+621925.9,ref_pm_formula,Magn20,2020ApJS..251....6M,UltracoolSheet v2.1.0
+2MASSW J1239272+551537,ref_discovery,Kirk00,2000AJ....120..447K,UltracoolSheet v2.1.0
+2MASSW J1239272+551537,ref_spt_opt,Kirk00,2000AJ....120..447K,UltracoolSheet v2.1.0
+2MASSW J1239272+551537,ref_spt_ir,Schn14,2014AJ....147...34S,UltracoolSheet v2.1.0
+2MASSW J1239272+551537,ref_pm_formula,Dupu12,2012ApJS..201...19D,UltracoolSheet v2.1.0
+2MASSW J1239272+551537,ref_plx_formula,Dupu12,2012ApJS..201...19D,UltracoolSheet v2.1.0
+NLTT 31450B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+NLTT 31450B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+NLTT 31450B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+NLTT 31450B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+BD+60 1417B,ref_discovery,Fahe21,2021ApJ...923...48F,UltracoolSheet v2.1.0
+BD+60 1417B,ref_spt_ir,Fahe21,2021ApJ...923...48F,UltracoolSheet v2.1.0
+BD+60 1417B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+BD+60 1417B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J124514.95+120442.0,ref_discovery,Schm10b,2010AJ....139.1808S,UltracoolSheet v2.1.0
+SDSS J124514.95+120442.0,ref_spt_opt,Schm10b,2010AJ....139.1808S,UltracoolSheet v2.1.0
+SDSS J124514.95+120442.0,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J124514.95+120442.0,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+VVV J12564163-6202039,ref_discovery,Smit18,2018MNRAS.474.1826S,UltracoolSheet v2.1.0
+VVV J12564163-6202039,ref_spt_opt,Zhan19a,2019MNRAS.486.1840Z,UltracoolSheet v2.1.0
+VVV J12564163-6202039,ref_spt_ir,Zhan19a,2019MNRAS.486.1840Z,UltracoolSheet v2.1.0
+VVV J12564163-6202039,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+VVV J12564163-6202039,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J12594167+1001380,ref_discovery,Baro15,2015ApJ...802...37B,UltracoolSheet v2.1.0
+2MASS J12594167+1001380,ref_spt_ir,Baro15,2015ApJ...802...37B,UltracoolSheet v2.1.0
+2MASS J12594167+1001380,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J12594167+1001380,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+Ross 458C,ref_discovery,Gold10,2010MNRAS.405.1140G,UltracoolSheet v2.1.0
+Ross 458C,ref_spt_ir,Cush11,2011ApJ...743...50C,UltracoolSheet v2.1.0
+Ross 458C,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+Ross 458C,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 63506C,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 63506C,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 63506C,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 63506C,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J130433.16+090706.9,ref_discovery,Schm10b,2010AJ....139.1808S,UltracoolSheet v2.1.0
+SDSS J130433.16+090706.9,ref_spt_opt,Schm10b,2010AJ....139.1808S,UltracoolSheet v2.1.0
+SDSS J130433.16+090706.9,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J130433.16+090706.9,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASSI J1305410+204639,ref_discovery,Cruz03,2003AJ....126.2421C,UltracoolSheet v2.1.0
+2MASSI J1305410+204639,ref_spt_opt,Gome13,2013MNRAS.431.2745G,UltracoolSheet v2.1.0
+2MASSI J1305410+204639,ref_spt_ir,Bard14,2014ApJ...794..143B,UltracoolSheet v2.1.0
+2MASSI J1305410+204639,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASSI J1305410+204639,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 114762B,ref_discovery,Pati02b,2002ApJ...581..654P,UltracoolSheet v2.1.0
+HD 114762B,ref_spt_ir,Bowl09,2009ApJ...706.1114B,UltracoolSheet v2.1.0
+HD 114762B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 114762B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J131633.79+573549.1,ref_discovery,West08,2008AJ....135..785W,UltracoolSheet v2.1.0
+SDSS J131633.79+573549.1,ref_spt_opt,Kima19,2019AJ....157..231K,UltracoolSheet v2.1.0
+SDSS J131633.79+573549.1,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J131633.79+573549.1,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+GJ 504 B,ref_discovery,Kuzu13,2013ApJ...774...11K,UltracoolSheet v2.1.0
+GJ 504 B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+GJ 504 B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 64892 B,ref_discovery,Chee18a,2018A&A...615A.160C,UltracoolSheet v2.1.0
+HIP 64892 B,ref_spt_ir,Chee18a,2018A&A...615A.160C,UltracoolSheet v2.1.0
+HIP 64892 B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 64892 B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J13204159+0957506,ref_discovery,Reid08b,2008AJ....136.1290R,UltracoolSheet v2.1.0
+2MASS J13204159+0957506,ref_spt_opt,Reid08b,2008AJ....136.1290R,UltracoolSheet v2.1.0
+2MASS J13204159+0957506,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J13204159+0957506,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J13204427+0409045,ref_discovery,Reid08b,2008AJ....136.1290R,UltracoolSheet v2.1.0
+2MASS J13204427+0409045,ref_spt_opt,Reid08b,2008AJ....136.1290R,UltracoolSheet v2.1.0
+2MASS J13204427+0409045,ref_spt_ir,Bard14,2014ApJ...794..143B,UltracoolSheet v2.1.0
+2MASS J13204427+0409045,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J13204427+0409045,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 65423B,ref_discovery,Jans12a,2012ApJ...758L...2J,UltracoolSheet v2.1.0
+HIP 65423B,ref_spt_ir,Jans12a,2012ApJ...758L...2J,UltracoolSheet v2.1.0
+HIP 65423B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 65423B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 65426 b,ref_discovery,Chau17,2017A&A...605L...9C,UltracoolSheet v2.1.0
+HIP 65426 b,ref_spt_ir,Chau17,2017A&A...605L...9C,UltracoolSheet v2.1.0
+HIP 65426 b,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 65426 b,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+YSES 1 c,ref_discovery,Bohn20b,2020ApJ...898L..16B,UltracoolSheet v2.1.0
+YSES 1 c,ref_spt_ir,Bohn20b,2020ApJ...898L..16B,UltracoolSheet v2.1.0
+YSES 1 c,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+YSES 1 c,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+YSES 1 b,ref_discovery,Bohn20a,2020MNRAS.492..431B,UltracoolSheet v2.1.0
+YSES 1 b,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+YSES 1 b,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 65517B,ref_discovery,Jans12a,2012ApJ...758L...2J,UltracoolSheet v2.1.0
+HIP 65517B,ref_spt_ir,Jans12a,2012ApJ...758L...2J,UltracoolSheet v2.1.0
+HIP 65517B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 65517B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 65706B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 65706B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 65706B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 65706B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J132834.72+080819.0,ref_discovery,Zhan10,2010MNRAS.404.1817Z,UltracoolSheet v2.1.0
+SDSS J132834.72+080819.0,ref_spt_opt,Zhan10,2010MNRAS.404.1817Z,UltracoolSheet v2.1.0
+SDSS J132834.72+080819.0,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J132834.72+080819.0,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+G 255-34B,ref_discovery,Gome13,2013MNRAS.431.2745G,UltracoolSheet v2.1.0
+G 255-34B,ref_spt_opt,Gome13,2013MNRAS.431.2745G,UltracoolSheet v2.1.0
+G 255-34B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+G 255-34B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+LSPM J1336+2541B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+LSPM J1336+2541B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+LSPM J1336+2541B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+LSPM J1336+2541B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+ULAS J133943.79+010436.4,ref_discovery,Burn13,2013MNRAS.433..457B,UltracoolSheet v2.1.0
+ULAS J133943.79+010436.4,ref_spt_ir,Burn13,2013MNRAS.433..457B,UltracoolSheet v2.1.0
+ULAS J133943.79+010436.4,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+ULAS J133943.79+010436.4,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+PM I13410+0542B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+PM I13410+0542B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+PM I13410+0542B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+PM I13410+0542B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J13475911-7610054,ref_discovery,Kend07a,2007MNRAS.374..445K,UltracoolSheet v2.1.0
+2MASS J13475911-7610054,ref_spt_opt,Phan08a,2008MNRAS.383..831P,UltracoolSheet v2.1.0
+2MASS J13475911-7610054,ref_spt_ir,Kend07a,2007MNRAS.374..445K,UltracoolSheet v2.1.0
+2MASS J13475911-7610054,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J13475911-7610054,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+LHS 2803B,ref_discovery,Deac12b,2012ApJ...757..100D,UltracoolSheet v2.1.0
+LHS 2803B,ref_spt_ir,Deac12b,2012ApJ...757..100D,UltracoolSheet v2.1.0
+LHS 2803B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+LHS 2803B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+WISEA J134824.42-422744.9,ref_discovery,Kirk16,2016ApJS..224...36K,UltracoolSheet v2.1.0
+WISEA J134824.42-422744.9,ref_spt_ir,Kirk16,2016ApJS..224...36K,UltracoolSheet v2.1.0
+WISEA J134824.42-422744.9,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+WISEA J134824.42-422744.9,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+PM I13518+4157B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+PM I13518+4157B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+PM I13518+4157B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+PM I13518+4157B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+NLTT 35593B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+NLTT 35593B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+NLTT 35593B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+NLTT 35593B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+PDS 70b,ref_discovery,Kepp18,2018A&A...617A..44K,UltracoolSheet v2.1.0
+PDS 70b,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+PDS 70b,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+PDS 70c,ref_discovery,Haff19,2019NatAs...3..749H,UltracoolSheet v2.1.0
+PDS 70c,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+PDS 70c,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J141126.20+200911.1B,ref_discovery,Litt14,2014MNRAS.445.2106L,UltracoolSheet v2.1.0
+SDSS J141126.20+200911.1B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J141126.20+200911.1B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+NLTT 36549,ref_discovery,Luyt79b,1979nlcs.book.....L,UltracoolSheet v2.1.0
+NLTT 36549,ref_spt_ir,Mann14,2014AJ....147..160M,UltracoolSheet v2.1.0
+NLTT 36549,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+NLTT 36549,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J141659.78+500626.4,ref_discovery,Chiu06,2006AJ....131.2722C,UltracoolSheet v2.1.0
+SDSS J141659.78+500626.4,ref_spt_ir,Fahe10,2010AJ....139..176F,UltracoolSheet v2.1.0
+SDSS J141659.78+500626.4,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J141659.78+500626.4,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+BD +01 2920B,ref_discovery,Pinf12,2012MNRAS.422.1922P,UltracoolSheet v2.1.0
+BD +01 2920B,ref_spt_ir,Mace13a,2013ApJS..205....6M,UltracoolSheet v2.1.0
+BD +01 2920B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+BD +01 2920B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+GD 165B,ref_discovery,Beck88,1988Natur.336..656B,UltracoolSheet v2.1.0
+GD 165B,ref_spt_opt,Kirk99a,1999ApJ...519..802K,UltracoolSheet v2.1.0
+GD 165B,ref_spt_ir,Knap04,2004AJ....127.3553K,UltracoolSheet v2.1.0
+GD 165B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+GD 165B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 70849B,ref_discovery,Lodi14a,2014A&A...569A.120L,UltracoolSheet v2.1.0
+HIP 70849B,ref_spt_ir,Lodi14a,2014A&A...569A.120L,UltracoolSheet v2.1.0
+HIP 70849B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 70849B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+Proxima Centauri,ref_discovery,Inne15-,1915CiUO...30..235I,UltracoolSheet v2.1.0
+Proxima Centauri,ref_spt_opt,Henr97,1997AJ....114..388H,UltracoolSheet v2.1.0
+Proxima Centauri,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+Proxima Centauri,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J143317.78+101123.3B,ref_discovery,Litt08,2008MNRAS.388.1582L,UltracoolSheet v2.1.0
+SDSS J143317.78+101123.3B,ref_discovery,Litt13,2013MNRAS.431.2820L,UltracoolSheet v2.1.0
+SDSS J143317.78+101123.3B,ref_spt_ir,Hern16,2016Natur.533..366H,UltracoolSheet v2.1.0
+SDSS J143317.78+101123.3B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J143317.78+101123.3B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J14412565+1856484,ref_discovery,Baro15,2015ApJ...802...37B,UltracoolSheet v2.1.0
+2MASS J14412565+1856484,ref_spt_ir,Baro15,2015ApJ...802...37B,UltracoolSheet v2.1.0
+2MASS J14412565+1856484,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J14412565+1856484,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+DENIS-P J144137.2-094558,ref_discovery,Mart99e,1999AJ....118.2466M,UltracoolSheet v2.1.0
+DENIS-P J144137.2-094558,ref_spt_opt,Kirk08,2008ApJ...689.1295K,UltracoolSheet v2.1.0
+DENIS-P J144137.2-094558,ref_spt_ir,Liu_16,2016ApJ...833...96L,UltracoolSheet v2.1.0
+DENIS-P J144137.2-094558,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+DENIS-P J144137.2-094558,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+b Cen (AB) b,ref_discovery,Jans21a,2021Natur.600..231J,UltracoolSheet v2.1.0
+b Cen (AB) b,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+b Cen (AB) b,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+G 239-25B,ref_discovery,Goli04b,2004AJ....128.1733G,UltracoolSheet v2.1.0
+G 239-25B,ref_discovery,Forv04,2004A&A...427L...1F,UltracoolSheet v2.1.0
+G 239-25B,ref_spt_ir,Forv04,2004A&A...427L...1F,UltracoolSheet v2.1.0
+G 239-25B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+G 239-25B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 72099B,ref_discovery,Jans12a,2012ApJ...758L...2J,UltracoolSheet v2.1.0
+HIP 72099B,ref_spt_ir,Jans12a,2012ApJ...758L...2J,UltracoolSheet v2.1.0
+HIP 72099B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 72099B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+NLTT 38489B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+NLTT 38489B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+NLTT 38489B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+NLTT 38489B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 130948BC,ref_discovery,Pott02,2002ApJ...567L.133P,UltracoolSheet v2.1.0
+HD 130948BC,ref_spt_ir,Goto02,2002ApJ...567L..59G,UltracoolSheet v2.1.0
+HD 130948BC,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 130948BC,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J145017.31+461739.4,ref_discovery,West08,2008AJ....135..785W,UltracoolSheet v2.1.0
+SDSS J145017.31+461739.4,ref_spt_opt,Schm10b,2010AJ....139.1808S,UltracoolSheet v2.1.0
+SDSS J145017.31+461739.4,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J145017.31+461739.4,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SIMP J14534687-2744275,ref_discovery,Robe16,2016ApJ...830..144R,UltracoolSheet v2.1.0
+SIMP J14534687-2744275,ref_spt_ir,Robe16,2016ApJ...830..144R,UltracoolSheet v2.1.0
+SIMP J14534687-2744275,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SIMP J14534687-2744275,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+Gl 569B,ref_discovery,Skru87b,1987BAAS...19.1128S,UltracoolSheet v2.1.0
+Gl 569B,ref_spt_opt,Henr90,1990ApJ...354L..29H,UltracoolSheet v2.1.0
+Gl 569B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+Gl 569B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J145447.76+371823.1,ref_discovery,West08,2008AJ....135..785W,UltracoolSheet v2.1.0
+SDSS J145447.76+371823.1,ref_spt_opt,Schm10b,2010AJ....139.1808S,UltracoolSheet v2.1.0
+SDSS J145447.76+371823.1,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J145447.76+371823.1,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+LP 441-34,ref_discovery,Kirk91,1991ApJS...77..417K,UltracoolSheet v2.1.0
+LP 441-34,ref_spt_opt,Kirk10,2010ApJS..190..100K,UltracoolSheet v2.1.0
+LP 441-34,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+LP 441-34,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 73169B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 73169B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 73169B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 73169B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+Gliese 570D,ref_discovery,Burg00a,2000ApJ...531L..57B,UltracoolSheet v2.1.0
+Gliese 570D,ref_spt_opt,Burg03d,2003ApJ...594..510B,UltracoolSheet v2.1.0
+Gliese 570D,ref_spt_ir,Burg06b,2006ApJ...637.1067B,UltracoolSheet v2.1.0
+Gliese 570D,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+Gliese 570D,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+ULAS J145935.25+085751.2,ref_discovery,Burn10b,2010MNRAS.406.1885B,UltracoolSheet v2.1.0
+ULAS J145935.25+085751.2,ref_discovery,Albe11,2011AJ....141..203A,UltracoolSheet v2.1.0
+ULAS J145935.25+085751.2,ref_spt_ir,Reyl10,2010A&A...522A.112R,UltracoolSheet v2.1.0
+ULAS J145935.25+085751.2,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+ULAS J145935.25+085751.2,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 73786B,ref_discovery,Scho10b,2010A&A...515A..92S,UltracoolSheet v2.1.0
+HIP 73786B,ref_discovery,Murr11,2011MNRAS.414..575M,UltracoolSheet v2.1.0
+HIP 73786B,ref_spt_ir,Zhan19b,2019MNRAS.486.1260Z,UltracoolSheet v2.1.0
+HIP 73786B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 73786B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+NLTT 39312B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+NLTT 39312B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+NLTT 39312B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+NLTT 39312B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J15104761-2818234,ref_discovery,Gizi02b,2002ApJ...575..484G,UltracoolSheet v2.1.0
+2MASS J15104761-2818234,ref_spt_opt,Gizi02b,2002ApJ...575..484G,UltracoolSheet v2.1.0
+2MASS J15104761-2818234,ref_spt_ir,Tria20,2020NatAs...4..650T,UltracoolSheet v2.1.0
+2MASS J15104761-2818234,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J15104761-2818234,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J15104786-2818174,ref_discovery,Gizi02b,2002ApJ...575..484G,UltracoolSheet v2.1.0
+2MASS J15104786-2818174,ref_spt_opt,Reid08b,2008AJ....136.1290R,UltracoolSheet v2.1.0
+2MASS J15104786-2818174,ref_spt_ir,Gagn15c,2015ApJS..219...33G,UltracoolSheet v2.1.0
+2MASS J15104786-2818174,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J15104786-2818174,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+beta Cir B,ref_discovery,Smit15,2015MNRAS.454.4476S,UltracoolSheet v2.1.0
+beta Cir B,ref_spt_ir,Smit15,2015MNRAS.454.4476S,UltracoolSheet v2.1.0
+beta Cir B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+beta Cir B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J15200224-4422419,ref_discovery,Kend07a,2007MNRAS.374..445K,UltracoolSheet v2.1.0
+2MASS J15200224-4422419,ref_spt_opt,Phan08a,2008MNRAS.383..831P,UltracoolSheet v2.1.0
+2MASS J15200224-4422419,ref_spt_ir,Burg07b,2007ApJ...658..557B,UltracoolSheet v2.1.0
+2MASS J15200224-4422419,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J15200224-4422419,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 75056 A b,ref_discovery,Wagn20,2020ApJ...902L...6W,UltracoolSheet v2.1.0
+HIP 75056 A b,ref_spt_ir,Wagn20,2020ApJ...902L...6W,UltracoolSheet v2.1.0
+HIP 75056 A b,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 75056 A b,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+Gl 584C,ref_discovery,Kirk00,2000AJ....120..447K,UltracoolSheet v2.1.0
+Gl 584C,ref_spt_opt,Kirk00,2000AJ....120..447K,UltracoolSheet v2.1.0
+Gl 584C,ref_spt_ir,Geba02,2002ApJ...564..466G,UltracoolSheet v2.1.0
+Gl 584C,ref_pm_formula,VanL07,2007A&A...474..653V,UltracoolSheet v2.1.0
+Gl 584C,ref_plx_formula,VanL07,2007A&A...474..653V,UltracoolSheet v2.1.0
+HIP 76456B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 76456B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 76456B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 76456B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+GQ Lup b,ref_discovery,Neuh05a,2005A&A...435L..13N,UltracoolSheet v2.1.0
+GQ Lup b,ref_spt_ir,Lavi09,2009ApJ...704.1098L,UltracoolSheet v2.1.0
+GQ Lup b,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+GQ Lup b,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J15500845+1455180,ref_discovery,Cruz07,2007AJ....133..439C,UltracoolSheet v2.1.0
+2MASS J15500845+1455180,ref_spt_opt,Burg09c,2009AJ....138.1563B,UltracoolSheet v2.1.0
+2MASS J15500845+1455180,ref_spt_ir,Schn14,2014AJ....147...34S,UltracoolSheet v2.1.0
+2MASS J15500845+1455180,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J15500845+1455180,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+USco1556 B,ref_discovery,Chin20,2020A&A...633A.152C,UltracoolSheet v2.1.0
+USco1556 B,ref_spt_opt,Chin20,2020A&A...633A.152C,UltracoolSheet v2.1.0
+USco1556 B,ref_spt_ir,Chin20,2020A&A...633A.152C,UltracoolSheet v2.1.0
+USco1556 B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+USco1556 B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+WISE J155755.29+591425.3,ref_discovery,Thom13,2013PASP..125..809T,UltracoolSheet v2.1.0
+WISE J155755.29+591425.3,ref_spt_ir,Thom13,2013PASP..125..809T,UltracoolSheet v2.1.0
+WISE J155755.29+591425.3,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+WISE J155755.29+591425.3,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J15594729+4403595 B,ref_discovery,Jans12b,2012ApJ...754...44J,UltracoolSheet v2.1.0
+2MASS J15594729+4403595 B,ref_discovery,Bowl15a,2015ApJS..216....7B,UltracoolSheet v2.1.0
+2MASS J15594729+4403595 B,ref_spt_opt,Bowl15b,2015ApJ...806...62B,UltracoolSheet v2.1.0
+2MASS J15594729+4403595 B,ref_spt_ir,Bowl15a,2015ApJS..216....7B,UltracoolSheet v2.1.0
+2MASS J15594729+4403595 B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J15594729+4403595 B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 78530B,ref_discovery,Kouw05,2005A&A...430..137K,UltracoolSheet v2.1.0
+HIP 78530B,ref_discovery,Lafr11,2011ApJ...730...42L,UltracoolSheet v2.1.0
+HIP 78530B,ref_spt_ir,Lach15,2015ApJ...802...61L,UltracoolSheet v2.1.0
+HIP 78530B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 78530B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 78916B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 78916B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 78916B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 78916B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 78923B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 78923B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 78923B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 78923B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+1RXS J160929.1-210524B,ref_discovery,Lafr08,2008ApJ...689L.153L,UltracoolSheet v2.1.0
+1RXS J160929.1-210524B,ref_spt_ir,Lach15,2015ApJ...802...61L,UltracoolSheet v2.1.0
+1RXS J160929.1-210524B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+1RXS J160929.1-210524B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+Usco J161031.9-191305B,ref_discovery,Krau09a,2009ApJ...703.1511K,UltracoolSheet v2.1.0
+Usco J161031.9-191305B,ref_discovery,Alle13b,2013ApJ...773...63A,UltracoolSheet v2.1.0
+Usco J161031.9-191305B,ref_spt_ir,Lach15,2015ApJ...802...61L,UltracoolSheet v2.1.0
+Usco J161031.9-191305B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+Usco J161031.9-191305B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HR 6037Bab,ref_discovery,Huel10a,2010A&A...521L..54H,UltracoolSheet v2.1.0
+HR 6037Bab,ref_spt_ir,Huel10a,2010A&A...521L..54H,UltracoolSheet v2.1.0
+HR 6037Bab,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HR 6037Bab,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+GJ 618.1B,ref_discovery,Wils01b,2001AJ....122.1989W,UltracoolSheet v2.1.0
+GJ 618.1B,ref_spt_opt,Wils01b,2001AJ....122.1989W,UltracoolSheet v2.1.0
+GJ 618.1B,ref_spt_ir,Bard14,2014ApJ...794..143B,UltracoolSheet v2.1.0
+GJ 618.1B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+GJ 618.1B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+USco1621 B,ref_discovery,Chin20,2020A&A...633A.152C,UltracoolSheet v2.1.0
+USco1621 B,ref_spt_opt,Chin20,2020A&A...633A.152C,UltracoolSheet v2.1.0
+USco1621 B,ref_spt_ir,Chin20,2020A&A...633A.152C,UltracoolSheet v2.1.0
+USco1621 B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+USco1621 B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+GSC 06214-00210B,ref_discovery,Irel11a,2011ApJ...726..113I,UltracoolSheet v2.1.0
+GSC 06214-00210B,ref_spt_ir,Lach15,2015ApJ...802...61L,UltracoolSheet v2.1.0
+GSC 06214-00210B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+GSC 06214-00210B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+ROXs 12 b,ref_discovery,Krau14a,2014ApJ...781...20K,UltracoolSheet v2.1.0
+ROXs 12 b,ref_spt_ir,Bowl17b,2017AJ....154..165B,UltracoolSheet v2.1.0
+ROXs 12 b,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+ROXs 12 b,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+LSPM J1627+3328B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+LSPM J1627+3328B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+LSPM J1627+3328B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+LSPM J1627+3328B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SR12 C,ref_discovery,Kuzu11,2011AJ....141..119K,UltracoolSheet v2.1.0
+SR12 C,ref_spt_ir,Kuzu11,2011AJ....141..119K,UltracoolSheet v2.1.0
+SR12 C,ref_spt_ir,Bowl14,2014ApJ...784...65B,UltracoolSheet v2.1.0
+SR12 C,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SR12 C,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+ROXs 42Bb,ref_discovery,Curr14a,2014ApJ...780L..30C,UltracoolSheet v2.1.0
+ROXs 42Bb,ref_discovery,Krau14a,2014ApJ...781...20K,UltracoolSheet v2.1.0
+ROXs 42Bb,ref_spt_ir,Curr14b,2014ApJ...787..104C,UltracoolSheet v2.1.0
+ROXs 42Bb,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+ROXs 42Bb,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J163126.15+294836.9,ref_discovery,West08,2008AJ....135..785W,UltracoolSheet v2.1.0
+SDSS J163126.15+294836.9,ref_discovery,Zhan10,2010MNRAS.404.1817Z,UltracoolSheet v2.1.0
+SDSS J163126.15+294836.9,ref_spt_opt,West08,2008AJ....135..785W,UltracoolSheet v2.1.0
+SDSS J163126.15+294836.9,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J163126.15+294836.9,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J163256.13+350507.2,ref_discovery,Schm15,2015AJ....149..158S,UltracoolSheet v2.1.0
+SDSS J163256.13+350507.2,ref_spt_opt,Schm15,2015AJ....149..158S,UltracoolSheet v2.1.0
+SDSS J163256.13+350507.2,ref_spt_ir,Bard14,2014ApJ...794..143B,UltracoolSheet v2.1.0
+SDSS J163256.13+350507.2,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J163256.13+350507.2,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+WISE J163348.95-680851.6,ref_discovery,Luhm14c,2014ApJ...787..126L,UltracoolSheet v2.1.0
+WISE J163348.95-680851.6,ref_spt_ir,Luhm14c,2014ApJ...787..126L,UltracoolSheet v2.1.0
+WISE J163348.95-680851.6,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+WISE J163348.95-680851.6,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J16334976-6808488,ref_discovery,Luhm14c,2014ApJ...787..126L,UltracoolSheet v2.1.0
+2MASS J16334976-6808488,ref_spt_ir,Luhm14c,2014ApJ...787..126L,UltracoolSheet v2.1.0
+2MASS J16334976-6808488,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J16334976-6808488,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 81208 B,ref_discovery,Visw23,2023A&A...675A..54V,UltracoolSheet v2.1.0
+HIP 81208 B,ref_spt_ir,Visw23,2023A&A...675A..54V,UltracoolSheet v2.1.0
+HIP 81208 B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 81208 B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 81208 Cb,ref_discovery,Chom23,2023A&A...676L..10C,UltracoolSheet v2.1.0
+HIP 81208 Cb,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 81208 Cb,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J163817.31+321144.0,ref_discovery,West08,2008AJ....135..785W,UltracoolSheet v2.1.0
+SDSS J163817.31+321144.0,ref_spt_opt,West08,2008AJ....135..785W,UltracoolSheet v2.1.0
+SDSS J163817.31+321144.0,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J163817.31+321144.0,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 81910B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 81910B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 81910B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 81910B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+mu.02 Sco b,ref_discovery,Squi22,2022A&A...664A...9S,UltracoolSheet v2.1.0
+mu.02 Sco b,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+mu.02 Sco b,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+vB 8,ref_discovery,VanB61,1961AJ.....66..528V,UltracoolSheet v2.1.0
+vB 8,ref_spt_opt,Henr90,1990ApJ...354L..29H,UltracoolSheet v2.1.0
+vB 8,ref_spt_ir,Bard14,2014ApJ...794..143B,UltracoolSheet v2.1.0
+vB 8,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+vB 8,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J17114559+4028578,ref_discovery,Radi08,2008ApJ...689..471R,UltracoolSheet v2.1.0
+2MASS J17114559+4028578,ref_spt_ir,Bard14,2014ApJ...794..143B,UltracoolSheet v2.1.0
+2MASS J17114559+4028578,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J17114559+4028578,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+NLTT 44368B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+NLTT 44368B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+NLTT 44368B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+NLTT 44368B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+GJ 660.1B,ref_discovery,Schn11,2011ApJ...743..109S,UltracoolSheet v2.1.0
+GJ 660.1B,ref_spt_ir,Agan16,2016AJ....151...46A,UltracoolSheet v2.1.0
+GJ 660.1B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+GJ 660.1B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+LSPM J1717+5925B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+LSPM J1717+5925B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+LSPM J1717+5925B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+LSPM J1717+5925B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 85365B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 85365B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 85365B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 85365B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+LSPM J1735+2634,ref_discovery,Schm07,2007AJ....133.2258S,UltracoolSheet v2.1.0
+LSPM J1735+2634,ref_spt_opt,Schm07,2007AJ....133.2258S,UltracoolSheet v2.1.0
+LSPM J1735+2634,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+LSPM J1735+2634,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+G 259-20B,ref_discovery,Luhm12d,2012ApJ...760..152L,UltracoolSheet v2.1.0
+G 259-20B,ref_spt_ir,Luhm12d,2012ApJ...760..152L,UltracoolSheet v2.1.0
+G 259-20B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+G 259-20B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J175805.46+463311.9,ref_discovery,Knap04,2004AJ....127.3553K,UltracoolSheet v2.1.0
+SDSS J175805.46+463311.9,ref_spt_ir,Burg06b,2006ApJ...637.1067B,UltracoolSheet v2.1.0
+SDSS J175805.46+463311.9,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J175805.46+463311.9,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 164507B,ref_discovery,Maro20b,2020MNRAS.494.4891M,UltracoolSheet v2.1.0
+HD 164507B,ref_spt_ir,Maro20b,2020MNRAS.494.4891M,UltracoolSheet v2.1.0
+HD 164507B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 164507B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+LTT 7251B,ref_discovery,Smit18,2018MNRAS.474.1826S,UltracoolSheet v2.1.0
+LTT 7251B,ref_spt_ir,Smit18,2018MNRAS.474.1826S,UltracoolSheet v2.1.0
+LTT 7251B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+LTT 7251B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J18392735+4424484,ref_discovery,Maro20b,2020MNRAS.494.4891M,UltracoolSheet v2.1.0
+2MASS J18392735+4424484,ref_spt_ir,Maro20b,2020MNRAS.494.4891M,UltracoolSheet v2.1.0
+2MASS J18392735+4424484,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J18392735+4424484,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J18392917+4424386,ref_discovery,Reid08b,2008AJ....136.1290R,UltracoolSheet v2.1.0
+2MASS J18392917+4424386,ref_spt_opt,Reid08b,2008AJ....136.1290R,UltracoolSheet v2.1.0
+2MASS J18392917+4424386,ref_spt_ir,Bard14,2014ApJ...794..143B,UltracoolSheet v2.1.0
+2MASS J18392917+4424386,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J18392917+4424386,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+LHS 3421B,ref_discovery,Luhm12d,2012ApJ...760..152L,UltracoolSheet v2.1.0
+LHS 3421B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+LHS 3421B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+PZ Tel B,ref_discovery,Bill10,2010ApJ...720L..82B,UltracoolSheet v2.1.0
+PZ Tel B,ref_spt_ir,Mair16,2016A&A...587A..56M,UltracoolSheet v2.1.0
+PZ Tel B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+PZ Tel B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 176535 B,ref_discovery,Li__23,2023MNRAS.522.5622L,UltracoolSheet v2.1.0
+HD 176535 B,ref_spt_ir,Li__23,2023MNRAS.522.5622L,UltracoolSheet v2.1.0
+HD 176535 B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 176535 B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+V478 Lyr C,ref_discovery,Maro20b,2020MNRAS.494.4891M,UltracoolSheet v2.1.0
+V478 Lyr C,ref_spt_ir,Maro20b,2020MNRAS.494.4891M,UltracoolSheet v2.1.0
+V478 Lyr C,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+V478 Lyr C,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+vB 10,ref_discovery,VanB61,1961AJ.....66..528V,UltracoolSheet v2.1.0
+vB 10,ref_spt_opt,Henr90,1990ApJ...354L..29H,UltracoolSheet v2.1.0
+vB 10,ref_spt_ir,Bard14,2014ApJ...794..143B,UltracoolSheet v2.1.0
+vB 10,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+vB 10,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HR 7329B,ref_discovery,Lowr00,2000ApJ...541..390L,UltracoolSheet v2.1.0
+HR 7329B,ref_spt_opt,Lowr00,2000ApJ...541..390L,UltracoolSheet v2.1.0
+HR 7329B,ref_spt_ir,Guen01,2001A&A...365..514G,UltracoolSheet v2.1.0
+HR 7329B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HR 7329B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+GJ 758B,ref_discovery,Thal09,2009ApJ...707L.123T,UltracoolSheet v2.1.0
+GJ 758B,ref_spt_ir,Nils17,2017ApJ...838...64N,UltracoolSheet v2.1.0
+GJ 758B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+GJ 758B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+KOI-205b,ref_discovery,Diaz13,2013A&A...551L...9D,UltracoolSheet v2.1.0
+KOI-205b,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+KOI-205b,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+GJ 1245B,ref_discovery,Gicl67a,1967LowOB...7....1G,UltracoolSheet v2.1.0
+GJ 1245B,ref_discovery,Rodo80,1980AJ.....85..298R,UltracoolSheet v2.1.0
+GJ 1245B,ref_spt_opt,Kirk91,1991ApJS...77..417K,UltracoolSheet v2.1.0
+GJ 1245B,ref_spt_ir,Geba02,2002ApJ...564..466G,UltracoolSheet v2.1.0
+GJ 1245B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+GJ 1245B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HR 7672B,ref_discovery,Liu_02b,2002ApJ...571..519L,UltracoolSheet v2.1.0
+HR 7672B,ref_spt_ir,Liu_02b,2002ApJ...571..519L,UltracoolSheet v2.1.0
+HR 7672B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HR 7672B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+WISE J200520.38+542433.9,ref_discovery,Mace13b,2013ApJ...777...36M,UltracoolSheet v2.1.0
+WISE J200520.38+542433.9,ref_spt_ir,Mace13b,2013ApJ...777...36M,UltracoolSheet v2.1.0
+WISE J200520.38+542433.9,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+WISE J200520.38+542433.9,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+LSPM J2010+0632B,ref_discovery,Luhm12d,2012ApJ...760..152L,UltracoolSheet v2.1.0
+LSPM J2010+0632B,ref_spt_ir,Luhm12d,2012ApJ...760..152L,UltracoolSheet v2.1.0
+LSPM J2010+0632B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+LSPM J2010+0632B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 99770 b,ref_discovery,Curr23,2023Sci...380..198C,UltracoolSheet v2.1.0
+HIP 99770 b,ref_spt_ir,Curr23,2023Sci...380..198C,UltracoolSheet v2.1.0
+HIP 99770 b,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 99770 b,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+zeta Del B,ref_discovery,DeRo14b,2014MNRAS.445.3694D,UltracoolSheet v2.1.0
+zeta Del B,ref_spt_ir,DeRo14b,2014MNRAS.445.3694D,UltracoolSheet v2.1.0
+zeta Del B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+zeta Del B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+Gl 802B,ref_discovery,Prav05,2005ApJ...630..528P,UltracoolSheet v2.1.0
+Gl 802B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+Gl 802B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SIPS J2045-6332,ref_discovery,Deac07,2007A&A...468..163D,UltracoolSheet v2.1.0
+SIPS J2045-6332,ref_spt_ir,Maro13,2013AJ....146..161M,UltracoolSheet v2.1.0
+SIPS J2045-6332,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SIPS J2045-6332,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+LSPM J2049+3216W,ref_discovery,Luyt79b,1979nlcs.book.....L,UltracoolSheet v2.1.0
+LSPM J2049+3216W,ref_spt_opt,Birk20,2020ApJ...892...31B,UltracoolSheet v2.1.0
+LSPM J2049+3216W,ref_spt_ir,Mann14,2014AJ....147..160M,UltracoolSheet v2.1.0
+LSPM J2049+3216W,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+LSPM J2049+3216W,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+chi Cap E,ref_discovery,Viga12,2012A&A...544A...9V,UltracoolSheet v2.1.0
+chi Cap E,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+chi Cap E,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+chi Cap F,ref_discovery,Viga12,2012A&A...544A...9V,UltracoolSheet v2.1.0
+chi Cap F,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+chi Cap F,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 203030B,ref_discovery,Metc06,2006ApJ...651.1166M,UltracoolSheet v2.1.0
+HD 203030B,ref_spt_ir,Metc06,2006ApJ...651.1166M,UltracoolSheet v2.1.0
+HD 203030B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 203030B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J21265040-8140293,ref_discovery,Reid08b,2008AJ....136.1290R,UltracoolSheet v2.1.0
+2MASS J21265040-8140293,ref_spt_opt,Cruz09,2009AJ....137.3345C,UltracoolSheet v2.1.0
+2MASS J21265040-8140293,ref_spt_ir,Fahe16,2016ApJS..225...10F,UltracoolSheet v2.1.0
+2MASS J21265040-8140293,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J21265040-8140293,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J213154.43-011939.3,ref_discovery,Chiu06,2006AJ....131.2722C,UltracoolSheet v2.1.0
+SDSS J213154.43-011939.3,ref_spt_opt,Gauz19,2019MNRAS.487.1149G,UltracoolSheet v2.1.0
+SDSS J213154.43-011939.3,ref_spt_ir,Chiu06,2006AJ....131.2722C,UltracoolSheet v2.1.0
+SDSS J213154.43-011939.3,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSS J213154.43-011939.3,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HN Peg B,ref_discovery,Luhm07a,2007ApJ...654..570L,UltracoolSheet v2.1.0
+HN Peg B,ref_spt_ir,Luhm07a,2007ApJ...654..570L,UltracoolSheet v2.1.0
+HN Peg B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HN Peg B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 206893B,ref_discovery,Mill17,2017A&A...597L...2M,UltracoolSheet v2.1.0
+HD 206893B,ref_spt_ir,Ward21,2021AJ....161....5W,UltracoolSheet v2.1.0
+HD 206893B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 206893B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 206893c,ref_discovery,Hink23,2023A&A...671L...5H,UltracoolSheet v2.1.0
+HD 206893c,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 206893c,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+Wolf 940B,ref_discovery,Burn09,2009MNRAS.395.1237B,UltracoolSheet v2.1.0
+Wolf 940B,ref_spt_ir,Burn09,2009MNRAS.395.1237B,UltracoolSheet v2.1.0
+Wolf 940B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+Wolf 940B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+NLTT 52268B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+NLTT 52268B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+NLTT 52268B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+NLTT 52268B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+LSPM J2153+1157B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+LSPM J2153+1157B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+LSPM J2153+1157B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+LSPM J2153+1157B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+DENIS J220002.0-303832A,ref_discovery,Kend04,2004A&A...416L..17K,UltracoolSheet v2.1.0
+DENIS J220002.0-303832A,ref_spt_opt,Reid08b,2008AJ....136.1290R,UltracoolSheet v2.1.0
+DENIS J220002.0-303832A,ref_spt_ir,Liu_16,2016ApJ...833...96L,UltracoolSheet v2.1.0
+DENIS J220002.0-303832A,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+DENIS J220002.0-303832A,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+DENIS J220002.0-303832B,ref_discovery,Burg06a,2006AJ....131.1007B,UltracoolSheet v2.1.0
+DENIS J220002.0-303832B,ref_spt_opt,Reid08b,2008AJ....136.1290R,UltracoolSheet v2.1.0
+DENIS J220002.0-303832B,ref_spt_ir,Liu_16,2016ApJ...833...96L,UltracoolSheet v2.1.0
+DENIS J220002.0-303832B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+DENIS J220002.0-303832B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+eps Indi B,ref_discovery,Scho03,2003A&A...398L..29S,UltracoolSheet v2.1.0
+eps Indi B,ref_spt_opt,King10,2010A&A...510A..99K,UltracoolSheet v2.1.0
+eps Indi B,ref_spt_ir,Burg06b,2006ApJ...637.1067B,UltracoolSheet v2.1.0
+eps Indi B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+eps Indi B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+PM I22118-1005B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+PM I22118-1005B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+PM I22118-1005B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+PM I22118-1005B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+PHL 5038B,ref_discovery,Stee09,2009A&A...500.1207S,UltracoolSheet v2.1.0
+PHL 5038B,ref_spt_ir,Stee09,2009A&A...500.1207S,UltracoolSheet v2.1.0
+PHL 5038B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+PHL 5038B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J22264440-7503425,ref_discovery,Phan01,2001A&A...380..590P,UltracoolSheet v2.1.0
+2MASS J22264440-7503425,ref_spt_opt,Reid08b,2008AJ....136.1290R,UltracoolSheet v2.1.0
+2MASS J22264440-7503425,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J22264440-7503425,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J22362452+4751425 b,ref_discovery,Bowl17a,2017AJ....153...18B,UltracoolSheet v2.1.0
+2MASS J22362452+4751425 b,ref_spt_ir,Bowl17a,2017AJ....153...18B,UltracoolSheet v2.1.0
+2MASS J22362452+4751425 b,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J22362452+4751425 b,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+G 216-7B,ref_discovery,Kirk01b,2001PASP..113..814K,UltracoolSheet v2.1.0
+G 216-7B,ref_spt_opt,Kirk01b,2001PASP..113..814K,UltracoolSheet v2.1.0
+G 216-7B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+G 216-7B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 112422B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 112422B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 112422B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 112422B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSSp J224953.45+004404.2,ref_discovery,Geba02,2002ApJ...564..466G,UltracoolSheet v2.1.0
+SDSSp J224953.45+004404.2,ref_spt_opt,Fahe13,2013AJ....145....2F,UltracoolSheet v2.1.0
+SDSSp J224953.45+004404.2,ref_spt_ir,Alle13a,2013ApJ...772...79A,UltracoolSheet v2.1.0
+SDSSp J224953.45+004404.2,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+SDSSp J224953.45+004404.2,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+NLTT 55219B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+NLTT 55219B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+NLTT 55219B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+NLTT 55219B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HR 8799b,ref_discovery,Maro08b,2008Sci...322.1348M,UltracoolSheet v2.1.0
+HR 8799b,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HR 8799b,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HR 8799c,ref_discovery,Maro08b,2008Sci...322.1348M,UltracoolSheet v2.1.0
+HR 8799c,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HR 8799c,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HR 8799d,ref_discovery,Maro08b,2008Sci...322.1348M,UltracoolSheet v2.1.0
+HR 8799d,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HR 8799d,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HR 8799e,ref_discovery,Maro10b,2010Natur.468.1080M,UltracoolSheet v2.1.0
+HR 8799e,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HR 8799e,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J23225299-6151275,ref_discovery,Reid08b,2008AJ....136.1290R,UltracoolSheet v2.1.0
+2MASS J23225299-6151275,ref_spt_opt,Cruz09,2009AJ....137.3345C,UltracoolSheet v2.1.0
+2MASS J23225299-6151275,ref_spt_ir,Gagn15c,2015ApJS..219...33G,UltracoolSheet v2.1.0
+2MASS J23225299-6151275,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J23225299-6151275,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J23253519+4608098,ref_discovery,Maro20b,2020MNRAS.494.4891M,UltracoolSheet v2.1.0
+2MASS J23253519+4608098,ref_spt_ir,Maro20b,2020MNRAS.494.4891M,UltracoolSheet v2.1.0
+2MASS J23253519+4608098,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J23253519+4608098,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 115819B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 115819B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+HIP 115819B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HIP 115819B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASSI J2331016-040619,ref_discovery,Gizi00c,2000AJ....120.1085G,UltracoolSheet v2.1.0
+2MASSI J2331016-040619,ref_spt_opt,Gizi00c,2000AJ....120.1085G,UltracoolSheet v2.1.0
+2MASSI J2331016-040619,ref_spt_ir,Gagn15c,2015ApJS..219...33G,UltracoolSheet v2.1.0
+2MASSI J2331016-040619,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASSI J2331016-040619,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 221356D,ref_discovery,Gauz12,2012MNRAS.427.2457G,UltracoolSheet v2.1.0
+HD 221356D,ref_spt_ir,Gauz12,2012MNRAS.427.2457G,UltracoolSheet v2.1.0
+HD 221356D,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+HD 221356D,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+kappa And B,ref_discovery,Cars13,2013ApJ...763L..32C,UltracoolSheet v2.1.0
+kappa And B,ref_spt_ir,Curr18,2018AJ....156..291C,UltracoolSheet v2.1.0
+kappa And B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+kappa And B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+PM I23492+3458B,ref_discovery,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+PM I23492+3458B,ref_spt_ir,Deac14b,2014ApJ...792..119D,UltracoolSheet v2.1.0
+PM I23492+3458B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+PM I23492+3458B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+2MASS J23512200+3010540,ref_discovery,Kirk10,2010ApJS..190..100K,UltracoolSheet v2.1.0
+2MASS J23512200+3010540,ref_spt_opt,Kirk10,2010ApJS..190..100K,UltracoolSheet v2.1.0
+2MASS J23512200+3010540,ref_spt_ir,Liu_16,2016ApJ...833...96L,UltracoolSheet v2.1.0
+2MASS J23512200+3010540,ref_pm_formula,Liu_16,2016ApJ...833...96L,UltracoolSheet v2.1.0
+2MASS J23512200+3010540,ref_plx_formula,Liu_16,2016ApJ...833...96L,UltracoolSheet v2.1.0
+1RXS J235133.3+312720 B,ref_discovery,Bowl12,2012ApJ...753..142B,UltracoolSheet v2.1.0
+1RXS J235133.3+312720 B,ref_spt_ir,Bowl12,2012ApJ...753..142B,UltracoolSheet v2.1.0
+1RXS J235133.3+312720 B,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+1RXS J235133.3+312720 B,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+LHS 4039C,ref_discovery,Scho04b,2004A&A...425..519S,UltracoolSheet v2.1.0
+LHS 4039C,ref_spt_opt,Scho04b,2004A&A...425..519S,UltracoolSheet v2.1.0
+LHS 4039C,ref_spt_ir,Burg08c,2008ApJ...681..579B,UltracoolSheet v2.1.0
+LHS 4039C,ref_pm_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
+LHS 4039C,ref_plx_formula,Gaia23,2023A&A...674A...1G,UltracoolSheet v2.1.0
