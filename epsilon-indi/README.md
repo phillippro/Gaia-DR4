@@ -1,17 +1,59 @@
 # ε Indi Ba 与 Bb 的质量比
 
-[总目录](../README.md) · [研究报告](report.pdf) · [Python](analysis.py) · [离线自检](test_demo.py)
+[总目录](../README.md) · [实测报告](RESULTS.md) · [联合拟合](run_indi.py) · [模拟报告](report.pdf) · [模拟自检](test_demo.py)
+
+## 三源天测和成像联合检验（2026-12-25）
+
+[最新结果与图表](../brown-dwarfs/epsilon-indi-checks/README.md) · [重建天测结果](../brown-dwarfs/companion-data/README.md) · [独立检验与模拟步骤](../brown-dwarfs/epsilon-indi-checks/REPRODUCE.md) · [其他褐矮星系统](../brown-dwarfs/moons/README.md)
+
+联合使用 A、Ba、Bb 的 83、57、45 次 Gaia 过境，43 组二维相对位置和 15 组 FORS2 一维投影。没有发现可信的新卫星。**若周期固定为 100 天，假设单个暗伴星沿圆轨道运行，Ba、Bb 的 99% 质量上限分别为 1.46、1.63 个木星质量。** 成像资料只保留已发表的 32 个 NACO 历元时，结果为 1.48 和 1.68 个木星质量。成像误差加倍时为 2.07 和 2.87。NACO 误差的标定仍需复核。
+
+下方保留最初的双星轨道和卫星搜寻。新版增加了主星 A 及成像历元，盲搜检验采用 10–180 天的周期范围。固定周期质量上限与盲搜回收率回答不同问题，比较两次搜寻时还需区分噪声假设和阈值。
+
+## Ba 与 Bb 的卫星搜寻（2026-12-23）
+
+**在 1–300 天内，没有发现达到全局 1% 误报阈值的圆轨道信号。** Gaia DR4 和 NACO 联合搜寻中，Ba 与 Bb 的最高峰分别位于 1.363 和 1.200 天。按两颗星及全部试探频率校正后，分组自举误报概率分别为 13.4% 和 98.4%。
+
+采用实测残差重采样，100 天周期、1 木星质量的暗伴星在 Ba 和 Bb 上的正确回收率分别为 47% 和 43%。使用形式误差生成高斯噪声时降为 4% 和 6%。低质量卫星仍难以排除。文中回收率是给定模型的模拟结果，不能作为质量后验上限。
+
+[搜寻报告](SATELLITES.md) · [周期图与回收率](satellite_results/satellites.png) · [分质量与周期的结果](satellite_results/recovery.csv) · [三体积分](satellite_results/dynamics.csv)
+
+先按下节命令准备完整观测缓存，再运行以下命令。搜寻过程中只读本地数据，结果存入 satellite_results。
+
+~~~bash
+python3 run_satellite.py
+python3 -m unittest -v test_satellite test_indi
+~~~
+
+## Gaia DR4 与 VLT/NACO 联合轨道（2026-12-23）
+
+使用 57 次 Ba 和 45 次 Bb 的 Gaia 沿扫描天测，以及 [Chen 等（2022）表 3](https://arxiv.org/pdf/2205.08077#page=8) 的 32 个相对天测历元，得到 **q = M(Bb)/M(Ba) = 0.7908**。逐点重拟合其余参数后，Δχ² = 1 的区间为 **0.7840–0.7976**。仅用 Gaia 得到 0.7902。主模型假设每次共同过境有 0.5 mas 的公共误差，仍须独立核实系统误差。
+
+首轮 82 对中，有 8 对把同一图像峰归给了两颗星，另有 29 对带多峰标志。主拟合使用 45 对独立窗口和 12 次仅有 Ba 的过境。逐年删除观测后，q 在 0.7886–0.7931 之间。任意二次加速度会吸收内轨道信号，故另用宽距主星可产生的引力加速度尺度检查结果。
+
+[轨道与残差图](results/orbit.png) · [原始配对审计](results/pair_audit.csv) · [敏感性检验](results/sensitivity.csv) · [参数和数据来源](results/summary.json)
+
+在本目录执行以下命令。首次运行需联网，原始缓存保存在 observed 下，派生结果写到 results 下。已有完整缓存时，两个下载与拟合命令都可加 `--offline`。联合拟合无需手工提供固定轴位置。
+
+~~~bash
+python3 -m pip install -r requirements.txt
+python3 download.py --out observed
+python3 run_indi.py --plot
+python3 -m unittest -v test_indi
+~~~
+
+## 原始固定轴教学实验
 
 哪一个质量比能让双星质心沿平滑轨迹运动？
 
 设 q 为 Bb 与 Ba 质量比。对 (Ba+q Bb)/(1+q) 拟合二次曲线。方差由两独立误差按权重平方相加，再加一次公共误差方差。评分含对数方差项。
 
 
-## 真实观测数据
+### 首轮观测诊断与固定轴输入
 
 [下载脚本](download.py) · [共用程序及缓存说明](../DATA.md) · [实测接口复验](../VALIDATION.md)
 
-**自动输出诊断表，完整模型需补充数据。** Gaia DR4 的 6412596012147286784 和 6412596012148550528，分别取源表和 AF 序列。
+**首轮脚本自动输出诊断表，联合轨道另用上方的实测流程。** Gaia DR4 的 6412596012147286784 和 6412596012148550528，分别取源表和 AF 序列。
 
 保留本目录的上一级 archive.py，先在本课题目录安装 requirements.txt。命令中的 observed 是本地数据目录。
 
@@ -22,7 +64,7 @@ python download.py --out observed
 
 paired.csv 给出 82 组同向配对。scan_profile.csv 对每个质量比重拟合沿扫描投影的位置、自行、共同视差和两轴加速度。score 越小越好。
 
-本次最小值落在 q=0.1 下边界，不能用作质量比测量。先检查两源不同切点、近邻串扰、门控、非线性轨道与共同误差。固定轴分析须用独立归算的位置。
+原始扫描最小值落在 q=0.1 下边界，不能用作质量比测量。[实测报告](RESULTS.md) 逐项检查了图像混叠、切点、加速度和共同误差。以下固定轴分析仍须用独立归算的位置。
 
 **补充输入**　fixed_axis_template.csv 需要 year、Ba、Bb、errA、errB、common。使用同一固定天球方向的分辨双星位置与误差，不能逐行复制不同方向的 AL。 将填好的表另存为 calibration.csv。模板在 observed 下，脚本每次运行可能重写空模板，请勿直接编辑原模板。补充表只用于本地拼接。
 

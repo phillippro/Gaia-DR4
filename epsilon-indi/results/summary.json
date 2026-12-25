@@ -1,0 +1,200 @@
+{
+  "ids": {
+    "Ba": "6412596012147286784",
+    "Bb": "6412596012148550528"
+  },
+  "sources": {
+    "chen2022.pdf": {
+      "url": "https://arxiv.org/pdf/2205.08077",
+      "sha256": "61a92c47691a1f2d90be6e9a667224984a5566eb6ffa3d228ee4d597575a9be2"
+    },
+    "resolved.csv": {
+      "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+%2A+FROM+gaiadr4.resolved_pair_orbit+WHERE+source_id+IN+%286412596012147286784%2C6412596012148550528%29",
+      "sha256": "0e5ca904fc8c482926459f153ff6cf127c2412b20dcba4c477d58b0df37371f2"
+    },
+    "epoch_6412596012147286784-43631b3619b56a69": {
+      "url": "https://gea.esac.esa.int/data-server/data?ID=6412596012147286784&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+      "utc": "2026-12-23T13:27:16.353009+00:00",
+      "sha256": "03efbec7f20d5d7f75335adb84b9cc74ff52bbd7a67bc450e3899c57d9897c91"
+    },
+    "epoch_6412596012148550528-6a41129604ca21ae": {
+      "url": "https://gea.esac.esa.int/data-server/data?ID=6412596012148550528&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA",
+      "utc": "2026-12-23T13:26:57.070834+00:00",
+      "sha256": "4d0b71ffe6e486811c64043e5f560b7c6fd5a0a16e67f3215a56c563b2829236"
+    },
+    "gaia-8291ed77d53f8217": {
+      "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+source_id%2Cra%2Cdec%2Cref_epoch%2Cparallax%2Cparallax_error%2Cpmra%2Cpmdec%2Cphot_g_mean_mag%2Cruwe%2Cradial_velocity+FROM+gaiadr4.gaia_source+WHERE+source_id+IN+%286412596012147286784%2C6412596012148550528%29",
+      "utc": "2026-12-23T13:25:53.974631+00:00",
+      "sha256": "63624fa6ff6c2e85ea3c345ce26cebd76e859103fd1e1e619e4f87941925e9e4"
+    },
+    "paired.csv": {
+      "sha256": "b3cf21b40cfb08e7f5edba2234ea5d3dc8c4aab7947cd4f13089a2209447bef8"
+    },
+    "scan_profile.csv": {
+      "sha256": "6dee185e3bcf974d15bb1c719f66e66000f2eb3140662b8b65255fe84a01cde0"
+    },
+    "epoch_6412596012147286784.csv": {
+      "sha256": "03efbec7f20d5d7f75335adb84b9cc74ff52bbd7a67bc450e3899c57d9897c91"
+    },
+    "epoch_6412596012148550528.csv": {
+      "sha256": "4d0b71ffe6e486811c64043e5f560b7c6fd5a0a16e67f3215a56c563b2829236"
+    },
+    "ccd_6412596012147286784.csv": {
+      "sha256": "0fb8a5b1e149ad6d2dbf6d60c192f48d343cf1186244885e0134b33341723c00"
+    },
+    "ccd_6412596012148550528.csv": {
+      "sha256": "d02b7309586b5ea513c79d93147a257fef58932c9ccb8f96d7bc462f70387edf"
+    }
+  },
+  "runtime": {
+    "python": "3.9.0",
+    "numpy": "1.24.4",
+    "scipy": "1.8.0",
+    "pandas": "2.3.3",
+    "pymupdf": "1.26.4"
+  },
+  "selection": {
+    "raw_pairs": 82,
+    "blended_pairs": 8,
+    "multipeak_pairs": 29,
+    "same_id_pairs": 37,
+    "agis_pairs": 74,
+    "single_pairs": 45,
+    "visits": {
+      "Ba": 57,
+      "Bb": 45
+    },
+    "year_range": [
+      2014.931658904802,
+      2019.7061381836606
+    ],
+    "AF_gates": [
+      0
+    ],
+    "selected_CCDs": {
+      "Ba": 497,
+      "Bb": 389
+    }
+  },
+  "model": {
+    "common_mas": 0.5,
+    "radial_rate_per_yr": -1.1259677433579818e-05,
+    "wide_max_mas_yr2": 0.005100137052568371
+  },
+  "joint": {
+    "q": 0.7907767792469559,
+    "fraction": 0.4415831098611226,
+    "parallax": 274.8345781010833,
+    "period": 11.020727236628655,
+    "e": 0.5406601550194088,
+    "tp": 2010.1583397040624,
+    "a": 661.5849775885653,
+    "mass_Ba": 67.16958488534299,
+    "mass_Bb": 53.11614799898653,
+    "pm_e": 3988.802300024166,
+    "pm_n": -2502.9380229227972,
+    "chi2": 92.4748234671706,
+    "dof": 153,
+    "chi2_red": 0.6044106108965398
+  },
+  "joint_vector": [
+    11.020727236628655,
+    0.5406601550194088,
+    2010.1583397040624,
+    0.7907767792469559,
+    194.46364586168255,
+    -294.83792204397355,
+    3988.802300024166,
+    -2502.9380229227972,
+    274.8345781010833,
+    -364.1691010300649,
+    -78.52690527264349,
+    435.29745057047114,
+    362.2946232396608
+  ],
+  "q_delta_chi2_1": [
+    0.7839796597904074,
+    0.7976327609658
+  ],
+  "wild_bootstrap": {
+    "replicates": 1000,
+    "seed": 1223,
+    "gaia_blocks": 31,
+    "naco_blocks": 29,
+    "quantiles": {
+      "q": {
+        "p16": 0.7858179945408457,
+        "p50": 0.7909962128428283,
+        "p84": 0.7964610608964771
+      },
+      "fraction": {
+        "p16": 0.4400325211966617,
+        "p50": 0.44165152725350415,
+        "p84": 0.44335002756231284
+      },
+      "parallax": {
+        "p16": 274.6218656738379,
+        "p50": 274.834811883267,
+        "p84": 275.02762363461
+      },
+      "period": {
+        "p16": 11.018968143875187,
+        "p50": 11.020767911789005,
+        "p84": 11.0224611164818
+      },
+      "e": {
+        "p16": 0.5403908743282339,
+        "p50": 0.5406930796816042,
+        "p84": 0.5409509985965646
+      },
+      "tp": {
+        "p16": 2010.1552003196966,
+        "p50": 2010.1583818177824,
+        "p84": 2010.1613014710097
+      },
+      "a": {
+        "p16": 661.1795278875644,
+        "p50": 661.5829145605787,
+        "p84": 661.9710751758454
+      },
+      "mass_Ba": {
+        "p16": 66.86364834088951,
+        "p50": 67.15798881099074,
+        "p84": 67.47152850915572
+      },
+      "mass_Bb": {
+        "p16": 52.89127110369841,
+        "p50": 53.12846246473744,
+        "p84": 53.350465460439445
+      },
+      "pm_e": {
+        "p16": 3988.597956313651,
+        "p50": 3988.816753030149,
+        "p84": 3989.004611254704
+      },
+      "pm_n": {
+        "p16": -2503.0876958704703,
+        "p50": -2502.932287604862,
+        "p84": -2502.7750113573907
+      }
+    }
+  },
+  "catalog_comparison": {
+    "mass_ratio": 0.790222683963375,
+    "mass_ratio_error": 0.010047808,
+    "period": 4167.93575138147,
+    "parallax": 274.956383411908,
+    "rv_used_in_astrometry": -40.035,
+    "gof": 38.357338
+  },
+  "gaia_extrapolation_rms_mas": {
+    "Bb_minus_Ba": 4.257418368481819,
+    "reversed": 1489.1827242025083
+  },
+  "rms_mas": {
+    "Ba_single": 1.0268738974236598,
+    "Ba_excluded_multi": 0.978834820698065,
+    "Bb_single": 2.400577282426202,
+    "Bb_excluded_multi": 5.806370513890785
+  }
+}

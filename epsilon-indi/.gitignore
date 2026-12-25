@@ -10,3 +10,18 @@ real_fit/
 conditional_fit/
 local_gold/
 calibration.csv
+
+# Only these derived diagnostics are intended for the repository.
+!results/original_diagnostic.csv
+!results/pair_audit.csv
+!results/profile.csv
+!results/residuals.csv
+!results/sensitivity.csv
+!satellite_results/*periodogram.csv
+!satellite_results/*maxima.csv
+!satellite_results/*peaks.csv
+!satellite_results/crosscheck.csv
+!satellite_results/dynamics.csv
+!satellite_results/limits.csv
+!satellite_results/recovery.csv
+!satellite_results/sensitivity.csv

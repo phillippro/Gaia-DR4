@@ -4,3 +4,8 @@ scipy>=1.10
 requests>=2.31
 astropy>=6
 pypdf>=5
+
+PyMuPDF>=1.23
+matplotlib>=3.5
+numba>=0.60
+rebound>=4.6,<5
