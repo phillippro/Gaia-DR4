@@ -1,0 +1,11 @@
+target,source_id,literature_name,reference_period_days,fit_period_days,delta_percent,status,source,url
+HIP48411,3847128380281953664,HD 85488 b,402.59,402.7730873128021,0.04547736227977772,Published RV signal. Joint mass review in this report.,"Binnenfeld 2026, Tables 2 and 3",https://arxiv.org/pdf/2612.26186#page=4
+HD61995,926636174751861120,HD 61995 b,469.3,470.0846646741607,0.16719895038583843,Published RV signal,"Binnenfeld 2026, Table 3",https://arxiv.org/pdf/2612.26186#page=4
+HD165109,2116673824658311168,HD 165109 b,939.1,939.8185727762128,0.07651717348662324,Published RV signal,"Binnenfeld 2026, Table 3",https://arxiv.org/pdf/2612.26186#page=4
+HD223869,2852670278177474560,HD 223869 b,576.7,577.6037732042709,0.15671461839272816,Published RV signal,"Binnenfeld 2026, Table 3",https://arxiv.org/pdf/2612.26186#page=4
+HD77065,685029558383335168,HD 77065,119.1135,119.11129361070516,-0.001852341921648737,Previously reported substellar companion,A&A 588 A144 (2016),https://www.aanda.org/articles/aa/pdf/2016/04/aa27581-15.pdf#page=10
+HD202432,2270923795523915136,HD 202432,418.8,418.965067562843,0.039414413286298355,Published giant-star RV candidate,AJ 156 (2018),https://doi.org/10.3847/1538-3881/aacbc1
+HD65759,667368721582875520,3 Cnc,853.64,846.3789056995951,-0.8506038025871465,Published giant-star RV candidate. Recheck the mass of the host.,"Tala Pinto et al. 2020, Table 2",https://www.aanda.org/articles/aa/pdf/2020/12/aa38285-20.pdf#page=3
+HD94247,849917888362404224,44 UMa,785.74,787.3285502173421,0.20217250201619574,Published giant-star RV candidate. Recheck the mass of the host.,"Tala Pinto et al. 2020, Table 2",https://www.aanda.org/articles/aa/pdf/2020/12/aa38285-20.pdf#page=3
+HD104304,3575733210781078016,HD 104304,,11256.519714534745,,Known stellar companion. No identification of the fitted period.,Imaging discovery (2010),https://arxiv.org/abs/1005.0620
+HD176535,4101624159180751104,HD 176535 A,,5340.131737800082,,Known imaged brown dwarf. A partial single orbit gives an unreliable mass.,HGCA imaging study (2023),https://arxiv.org/abs/2301.10420

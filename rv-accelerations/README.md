@@ -1,5 +1,13 @@
 # 天测加速度与视向速度 · Astrometric accelerations and RV
 
+## 从地面 RV 档案筛选伴星 · RV archive review
+
+[复核说明与代码](rv-archive/) · [15 页英文报告](rv-archive/RV_Gaia_supervised_20261224.pdf) · [89 个周期信号](rv-archive/results/observed/periodic.csv) · [111 个趋势信号](rv-archive/results/observed/trends.csv) · [逐源跟进清单](rv-archive/results/observed/follow_up.csv)
+
+本研究从地面 RV 档案出发，用 Gaia DR4 逐历元天测检验周期信号与长期趋势。1,278 个入选源中，1,274 个保留供复核。两个列表没有重叠，目前没有确认新行星。严格周期筛选只找回了 3,951 个有效注入中的 125 个周期，需保留更宽的候选样本。下方 HipDR4 采用不同的起始样本。
+
+Run `python3 rv-accelerations/rv-archive/verify.py` at the repository root to check the derived tables and simulated recovery rates offline.
+
 ## HipDR4 联合轨道拟合
 
 [项目与复算说明](HipDR4/) · [中文报告](HipDR4/Gaia_DR4_Acceleration_CN.pdf) · [10,307 颗星的逐源表](HipDR4/results/Hipparcos_DR4_10307.csv) · [303 个轨道候选](HipDR4/results/union.csv) · [5 个优先观测目标](HipDR4/results/priority_rv.csv)

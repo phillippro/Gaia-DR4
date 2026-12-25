@@ -1,0 +1,17 @@
+!RV_Gaia_supervised_20261224.pdf
+!results/observed/catalogue_periods.csv
+!results/observed/follow_up.csv
+!results/observed/hip48411.csv
+!results/observed/holds.csv
+!results/observed/literature.csv
+!results/observed/long_periods.csv
+!results/observed/offsets.csv
+!results/observed/periodic.csv
+!results/observed/pilot.csv
+!results/observed/rv_followup.csv
+!results/observed/screen.csv
+!results/observed/trends.csv
+!results/observed/unlabelled.csv
+!results/simulation/period_recovery.csv
+!results/simulation/trend_recovery.csv
+!results/simulation/trials.csv.gz

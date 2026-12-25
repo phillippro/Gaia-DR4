@@ -1,0 +1,5 @@
+target,reason,fit_returned,n_Gaia,separation_arcsec,original_score_pass,trigger,review_note
+GJ1125,IDENTITY_HOLD,True,,37.642,False,GAIA_PERIOD,The host position disagrees with the staged source. Check the shared HIP46655 data and the component.
+GJ113,IDENTITY_HOLD,True,,20.345,True,ACCELERATION,The host record is offset and the velocity file is shared with HD17382. Verify the component and host mass.
+HD168525,VISIT_COUNT_HOLD,False,11,,,RV,11 of 64 Gaia visits usable. Below 15-visit minimum. No fit.
+WASP-107,IDENTITY_HOLD,True,,144.46,False,RV | TREND,The local host and the staged source have different IDs. Rebuild the source match before combining velocities with Gaia.
