@@ -1,0 +1,47 @@
+{
+  "sha256": {
+    "KPF_posterior.csv": "f25dd74b997dedb30858cfbdc8c60218ef1966fe1bf1a195a162017f928c4428",
+    "dwarf": "1de2edeec17bb3346e0e4e70b999de5ee29947df38474e64cddb7cfacc164b7f",
+    "keck.csv": "b0b7fe29013e829854dea45190eeec6cce077ad14ad54b6e63ac94d9d498a326",
+    "cal.csv": "0d7ca57f15a9765e89f7e700e3fec559b536405e7567c2c4a07ede23eab94e99",
+    "cp.npz": "62c66bfcbf336912804dd2665a2eee189bed3738f2db20f3e6087a58102c066a",
+    "2012-07-27H.npy": "a46117e582906ea17b4de0d91e86a7050bf1710bf9ed928d434da7440c8d9d52",
+    "2012-07-27J.npy": "dd385233378c412a2b863fad2eb8a0a1f7e5668c6d288cb015e80ccc209305cf",
+    "2012-07-27Kp.npy": "cdfae30020995d8fca9e3c78d1dd425c216f4b311ee9ee0ec9c7ad83fd3f8628",
+    "2013-05-31H.npy": "0ee579e64d6daf67ed348c20c301e11f0c16e0adf9902a9d1d4e633b8e02f427",
+    "2013-05-31Ks.npy": "75f9bc58408f87e4b8ad4ba6a0a34b7520476a8dc872a0c9bb59bd3538c69015",
+    "2013-06-22H.npy": "532c699de9c354cdf02fc20bb468ffe26cb172b11bb751e977a403c0fbfa4f83",
+    "2013-06-22Ks.npy": "63d96b37a4c637d1b467b672ac838ab70dd7526859e792d48f47858648d1e188",
+    "2014-07-12Ks.npy": "4fa68b810134d6e1706e374d27349972755c1c9ffa9d384b41cc4881eb3ce821",
+    "sky.csv": "90653db8dabf9420612eafc88f4cee2fff4ff2f8e1d4c10f834293d5ae3aa464",
+    "ao.csv": "4d8f095c9c039c549eadfae2da53c2baa14f9638582d9da63474c498ae8e0a13",
+    "grid.csv": "e920801a8cfd853bbb3e7a902341516acb2cdd85221687c7b46b20cae22046c7"
+  },
+  "checks": {
+    "sky.csv": {
+      "rows": 12,
+      "max_abs_difference": 1.1368683772161603e-13
+    },
+    "ao.csv": {
+      "rows": 8,
+      "max_abs_difference": 0.0
+    },
+    "grid.csv": {
+      "rows": 1066,
+      "max_abs_difference": 1.0408340855860843e-16
+    }
+  },
+  "python": "3.9.0",
+  "numpy": "1.24.4",
+  "pandas": "2.3.3",
+  "scipy": "1.8.0",
+  "astropy": "6.0.1",
+  "target_frames": 8,
+  "reference_frames": 111,
+  "retained_reference_frames": 47,
+  "reference_fields": 14,
+  "retained_fields": 6,
+  "rotation_deg": 5.139412500000003,
+  "rank": 28,
+  "ao_frames": 102
+}

@@ -1,9 +1,12 @@
-from fft import *
+import numpy as np
+import pandas as pd
 from itertools import combinations
 import os
 p=np.array([[0,0],[-91,21],[-87,-30],[-77,-56],[-73,26],[-64,-69],[-46,21],[-23,-40],[-5,-19]])
 tri=np.array([[p[i]-p[j],p[j]-p[k],p[k]-p[i]] for i,j,k in combinations(range(9),3)])
 def measure(f):
+ # The archived phase-table analysis does not need to scan raw FITS files.
+ from fft import fft
  a=fft(f);y,x=(tri+256).transpose(2,0,1)
  return np.angle(a[y,x].prod(axis=1))
 if __name__=='__main__':

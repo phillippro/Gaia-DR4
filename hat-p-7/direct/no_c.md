@@ -1,0 +1,7 @@
+# Can B alone excite b?
+
+This is a diagnostic proposed after the first results. It is independent of the point-mass calculation that removes the internal orbit of b. It targets the same 13 initial orbital draws in which the osculating pericentre of c starts outside 10 au. Use all four phases for each of these draws, with and without B, over the primary 2 Myr horizon. The selection depends solely on the initial conditions. It does not depend on subsequent pericentre crossings, excitation or loss.
+
+Here remove c entirely. Retain the initial A–b relative state. When B is present, retain B's original Jacobi position, direction of motion and osculating orbital elements relative to the new inner barycentre. Scale its relative velocity by the square root of the ratio of new to old total mass, then recenter. Use the primary direct IAS15 precision, central GR and both spin tides. Check the initial elements and monitor b at every accepted step. Compare peak eccentricity, the first crossing of eccentricity 0.4 and 0.9, pericentre, spin–orbit angle and any hot-Jupiter formation. Treat a loss or model boundary explicitly.
+
+Removing c changes the mass distribution and precession and changes B's orbital frequency. This checks the sufficiency of the direct force from the chosen wide orbit over the stated time. It cannot measure a fraction mediated by c, establish a unique causal chain or rule out slow forcing over longer times.

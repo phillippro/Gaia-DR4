@@ -1,0 +1,15 @@
+{
+  "file": "KPF_posterior.csv",
+  "rows": 30000,
+  "sha256": "f25dd74b997dedb30858cfbdc8c60218ef1966fe1bf1a195a162017f928c4428",
+  "screen_sha256": "7e88d99a5ce485fb1ddcc00ebb05d7bee67381638dd193b669acef982bd46f3e",
+  "rebound": "4.6.0",
+  "pandas": "2.3.3",
+  "numpy": "1.24.4",
+  "sample": "KPF sensitivity, independent Monte Carlo draws, one phase each",
+  "orbit_seed": 2026122301,
+  "phase_seed": 2026122302,
+  "ic_sha256": "094983b4c3bf2343ba6efef9f955c76172952dd72229e0ecd1084a7c87d531a6",
+  "states_sha256": "f7a152f58dce52efbbaf4d30b975f95b3778d565512e3e667d4071c78c9c31a2",
+  "max_initial_relative_coordinate_difference": 1.4210854715202004e-14
+}

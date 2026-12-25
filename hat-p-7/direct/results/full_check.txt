@@ -1,0 +1,20 @@
+rebound-4.6.0.tar.gz: OK
+reboundx-4.6.2.tar.gz: OK
+In file included from work/vendor/reboundx-4.6.2/src/reboundx.h:35,
+                 from model.h:10,
+                 from full_check.c:1:
+work/vendor/reboundx-4.6.2/src/rebxtools.h:49:1: warning: type qualifiers ignored on function return type [-Wignored-qualifiers]
+   49 | const double rebx_calculate_planet_trap(const double r, const double dedge, const double hedge);
+      | ^~~~~
+gr_full mass_ratio=0.001168665616 theory=0.001081675814 observed=0.001081703676 rel_error=2.57579717e-05 rel_dE=2.165994e-14
+gr_full mass_ratio=0.4373263157 theory=0.001552906284 observed=0.001552945631 rel_error=2.53372933e-05 rel_dE=4.1568372e-14
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+j=056 t=40000 active age HJ=-1 cpu=12.0 wall=12.1
+56	57	0	0	29800	12.4130408176177	1e-08	10000	1	active	age	-1	40000	288430	3.00020581242495	0.180119572387283	2.45981002441713	32.4142778004241	0.61700770651108	12.4144185965714	17.7180525174	10.1503868684	3.33115032241	327.847633352	5507.8376762	0.0136455835331	3.38377094008e-08	3.38377094008e-05	-1	-1	-1	-1	-1	-1	-1	-1	-1	-1	-1	-1	-1	2.37609558129	12.4126755036	0.207618282816	2.38269587497	9.44771940126	-1	38131.636319402613	174.612970503	20.1848569252	-1	-1	-1	-1	0	0	0	0	-1	0.263364290528892	-3.21268656123e-09	3.21268656123e-09	1.69135433823e-10	3.97284758201e-09	1.6037946372e-06	0	12.06387	11.98380
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+j=057 t=40000 active age HJ=-1 cpu=17.6 wall=17.7
+57	57	0	1	29800	12.4130408176177	1e-08	10000	1	active	age	-1	40000	288467	3.00003361940534	0.190529016857715	2.42844016335995	32.4146541489576	0.597752971935728	13.0386982971494	16.8797664245	10.6892981518	7.78215692721	327.847633352	5507.83770663	0.0136455835331	3.38377094008e-08	3.38377094008e-05	-1	-1	-1	-1	-1	-1	-1	-1	-1	-1	-1	-1	-1	2.38832148158	12.3879357641	0.203267576899	2.39642840539	9.45320308973	213.689823717	22969.014072904232	175.6193423	21.6852524267	-1	-1	-1	-1	0	0	0	0	-1	0.256094228590717	-3.17351339651e-09	3.17351339651e-09	7.8450481387e-11	1.11957864268e-09	1.47683746608e-06	0	17.69127	17.62656

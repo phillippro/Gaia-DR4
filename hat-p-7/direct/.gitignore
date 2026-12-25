@@ -1,0 +1,10 @@
+work/
+tmp/
+output/*.zip
+output/*.zip.sha256
+__pycache__/
+*.py[cod]
+.DS_Store
+!output/
+!output/pdf/
+!output/pdf/HAT-P-7-direct.pdf

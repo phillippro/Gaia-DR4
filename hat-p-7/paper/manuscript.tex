@@ -1,0 +1,40 @@
+% Internal working draft. The author team must verify and revise all material.
+% Build from this directory with sh build.sh. See README.md for dependencies.
+\documentclass[twocolumn,amsmath]{aastex702}
+\usepackage{booktabs}
+% Keep local build paths out of included PDF objects and avoid a path-based ID.
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\relax\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\hypersetup{pdftitle={Early Planet Loss and Hot Jupiter Survival in HAT-P-7-like Systems},
+ pdfauthor={Working draft for scientific review},
+ pdfsubject={Matched numerical experiments on stellar companions and giant planets}}
+\providecommand{\dodoi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\shorttitle{Early planet loss in HAT-P-7-like systems}
+\shortauthors{Working draft}
+\newcommand{\ac}{a_{\rm crit}}
+\newcommand{\Myr}{\,{\rm Myr}}
+\newcommand{\auunit}{\,{\rm au}}
+\newcommand{\del}{\widehat{\Delta}}
+\newcommand{\pp}{\,{\rm pp}}
+\newcommand{\qb}{q_{c,0}}
+\input{generated/numbers}
+\begin{document}
+\title{Early Planet Loss and Hot Jupiter Survival in HAT-P-7-like Systems}
+% AASTeX requires an e-mail for every author. This reserved domain is inert.
+% Replace all three entries only after authorship and the corresponding author are agreed.
+\author{Working draft for scientific review}
+\affiliation{25 December 2026. Authorship and affiliations pending.}
+\email{pending@example.invalid}
+
+\begin{abstract}
+A distant star can excite a giant planet indirectly by driving a closer stellar companion toward the planetary orbit. Does this leave more hot Jupiters? We compare integrations of HAT-P-7-like systems with and without the distant star B, holding the inner three bodies fixed within each pair. We use 24 exploratory orbital draws with four phase realizations each and a separate set of 96 new draws with one realization each. The planet starts on a circular 3 au orbit. For our primary endpoint, hot Jupiter occupancy at 2 Myr, the direct integrations constrain the baseline change to $-2.08$ to $+2.08$ percentage points, allowing for every unresolved case. The corresponding increase in loss by disruption or escape is at least 23 of 96 pairs (23.96 points). With separately tested post-capture integrations, losses rise from 32 to 58 of 96 in the baseline set and from 39 to 69 of 96 in the new set. Among 50 new pairs that pass an initial binary stability screen, adding B produces 28 losses, including 12 escapes, and leaves no hot Jupiters. Across five ensembles, 18 trajectories enter a short-period, nearly circular state. All 12 occupants at 2 Myr have true obliquities below $68^\circ$. Thus B promotes early planet loss in these ensembles. The small number of survivors leaves its effect on hot Jupiter occupancy uncertain. The assumed initial geometry, tidal model, and short integration window limit any inference about the history of HAT-P-7~b.
+\end{abstract}
+
+\input{sections/introduction}
+\input{sections/methods}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/availability}
+\bibliography{references}
+\bibliographystyle{aasjournalv7.1}
+\end{document}

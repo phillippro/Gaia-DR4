@@ -1,0 +1,6 @@
+# Optional rendering, CPython 3.9 on Intel macOS. The table checks use stdlib.
+numpy==1.24.4
+matplotlib==3.5.1
+reportlab==5.0.1
+# Optional PDF inspection
+PyMuPDF==1.26.4

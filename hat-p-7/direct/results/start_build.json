@@ -1,0 +1,30 @@
+{
+  "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+  "flags": [
+    "-std=c99",
+    "-O3",
+    "-fno-math-errno",
+    "-ffp-contract=off",
+    "-D_GNU_SOURCE",
+    "-DLIBREBOUND",
+    "-DLIBREBOUNDX",
+    "-Wno-unknown-pragmas",
+    "-I.",
+    "-Iwork/vendor/rebound-4.6.0/src",
+    "-Iwork/vendor/reboundx-4.6.2/src",
+    "-Wall",
+    "-Wextra"
+  ],
+  "hashes": {
+    "q7/direct": "6eb426c3bc61f660fc4762ea261afe3cb454d9a5fb0e1e9ac6d044dfb5ca9533",
+    "q7/direct.c": "9fa8754a9f880bdb65240c0d0485fe673a53ce7d295af5d432e0cbc50f69a222",
+    "q7/endpoints": "35ecf986a630da6493783bc1d09375d902cf4b08bf0b57cbb484207f36a85e5a",
+    "q7/endpoints.c": "b71b933f473933f119f5abce5d70318a516411084dc0ca747654f0d6499375f0",
+    "q7/model.h": "2fb191a7cd8aa7b6eef51d45d0037d902102f0e6beb796219d4e8607bd367cbe",
+    "q8/direct": "e18731083e40dadd1ef9ac6648dc9cbf4d48d4b7492d9623329d436837bccc53",
+    "q8/direct.c": "dd14ba84e510cf6bc3f3c71eb4e260e9a3b359682cc5a62503a3ad462a151178",
+    "q8/endpoints": "1a08b74cad2a2ad789a609c287d14125c17b09d26fbfe81d9aab25b20ce62c41",
+    "q8/endpoints.c": "b71b933f473933f119f5abce5d70318a516411084dc0ca747654f0d6499375f0",
+    "q8/model.h": "aa3844d12ee63ceb2884e17a7adf6764b2c463286221974333ba60d57c2664a6"
+  }
+}

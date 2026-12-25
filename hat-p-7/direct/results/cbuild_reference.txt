@@ -1,0 +1,116 @@
+rebound-4.6.0.tar.gz: OK
+reboundx-4.6.2.tar.gz: OK
+In file included from work/vendor/reboundx-4.6.2/src/reboundx.h:35,
+                 from model.h:10,
+                 from compact.h:3,
+                 from validation.c:1:
+work/vendor/reboundx-4.6.2/src/rebxtools.h:49:1: warning: type qualifiers ignored on function return type [-Wignored-qualifiers]
+   49 | const double rebx_calculate_planet_trap(const double r, const double dedge, const double hedge);
+      | ^~~~~
+In file included from work/vendor/reboundx-4.6.2/src/reboundx.h:35,
+                 from model.h:10,
+                 from compact.h:3,
+                 from compact.c:2:
+work/vendor/reboundx-4.6.2/src/rebxtools.h:49:1: warning: type qualifiers ignored on function return type [-Wignored-qualifiers]
+   49 | const double rebx_calculate_planet_trap(const double r, const double dedge, const double hedge);
+      | ^~~~~
+In function 'advance',
+    inlined from 'main' at compact.c:149:17:
+compact.c:67:11: warning: 'g' may be used uninitialized [-Wmaybe-uninitialized]
+   67 |         V r=g.pos[1],v=vel(y->jac+1),L=cross(r,v);
+      |           ^
+compact.c: In function 'main':
+compact.c:65:18: note: 'g' declared here
+   65 |         Geometry g;
+      |                  ^
+In function 'advance',
+    inlined from 'main' at compact.c:149:17:
+compact.c:67:11: warning: 'g' may be used uninitialized [-Wmaybe-uninitialized]
+   67 |         V r=g.pos[1],v=vel(y->jac+1),L=cross(r,v);
+      |           ^
+compact.c: In function 'main':
+compact.c:65:18: note: 'g' declared here
+   65 |         Geometry g;
+      |                  ^
+In function 'advance',
+    inlined from 'main' at compact.c:149:17:
+compact.c:67:11: warning: 'g' may be used uninitialized [-Wmaybe-uninitialized]
+   67 |         V r=g.pos[1],v=vel(y->jac+1),L=cross(r,v);
+      |           ^
+compact.c: In function 'main':
+compact.c:65:18: note: 'g' declared here
+   65 |         Geometry g;
+      |                  ^
+In function 'advance',
+    inlined from 'main' at compact.c:149:17:
+compact.c:67:11: warning: 'g' may be used uninitialized [-Wmaybe-uninitialized]
+   67 |         V r=g.pos[1],v=vel(y->jac+1),L=cross(r,v);
+      |           ^
+compact.c: In function 'main':
+compact.c:65:18: note: 'g' declared here
+   65 |         Geometry g;
+      |                  ^
+In function 'advance',
+    inlined from 'main' at compact.c:149:17:
+compact.c:67:11: warning: 'g' may be used uninitialized [-Wmaybe-uninitialized]
+   67 |         V r=g.pos[1],v=vel(y->jac+1),L=cross(r,v);
+      |           ^
+compact.c: In function 'main':
+compact.c:65:18: note: 'g' declared here
+   65 |         Geometry g;
+      |                  ^
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+source=initial N=3 accel_rel=4.52456e-16 spin_deriv_rel=2.51769e-16 inner_kick_rel=1.76522e-12 reversal=2.96059e-16
+source=compact N=3 accel_rel=2.8708e-13 spin_deriv_rel=2.17032e-16 inner_kick_rel=2.54352e-11 reversal=2.25078e-16
+source=initial N=4 accel_rel=6.48402e-14 spin_deriv_rel=2.08521e-16 inner_kick_rel=4.99342e-12 reversal=2.79617e-16
+source=compact N=4 accel_rel=4.39781e-10 spin_deriv_rel=2.39308e-16 inner_kick_rel=2.7424e-11 reversal=2.31553e-16
+source=export/anchors/main_097_check.txt N=4 accel_rel=3.60023e-10 spin_deriv_rel=2.04616e-16 inner_kick_rel=2.00454e-11 reversal=2.01915e-16
+source=export/anchors/main_158_check.txt N=3 accel_rel=4.19512e-14 spin_deriv_rel=1.99846e-16 inner_kick_rel=6.31965e-11 reversal=2.17563e-16
+source=export/anchors/tight_000_check.txt N=3 accel_rel=2.2491e-14 spin_deriv_rel=2.62025e-16 inner_kick_rel=3.28395e-11 reversal=2.03083e-16
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+end j=097 t=560600 n=16 steps=1676150 wall=4.97 cpu=4.95 e_max=2.89688e-05 max_deltaL_Lb=2.2929e-06
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+budget j=097 t=560200 n=16 steps=15610 wall=0.04 cpu=0.04 e_max=2.82579e-05 max_deltaL_Lb=2.9891e-07
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+end j=097 t=560600 n=16 steps=1676150 wall=4.66 cpu=4.69 e_max=2.89688e-05 max_deltaL_Lb=2.2929e-06
+560600	end	97	16	1676150	3.997	0.0281705746923	1.58520083321e-05	0.0281701281321	67.9826082661	0.00306955147373	327.855943072	1630.283909	55.9282738033	0.868381859777	7.36117538386	31.6245889857	0.0281701055399	7.33761942856	778.932486327	2.89688451652e-05	0.0281720980449	-9.38815100258e-05	1.19751628208e-06	2.29291254066e-06	-1	4.951996
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+end j=097 t=560600 n=32 steps=3352285 wall=9.25 cpu=9.22 e_max=2.89838e-05 max_deltaL_Lb=2.2926e-06
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+budget j=097 t=560200 n=32 steps=31220 wall=0.09 cpu=0.09 e_max=2.83806e-05 max_deltaL_Lb=2.9894e-07
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+end j=097 t=560600 n=32 steps=3352285 wall=9.16 cpu=9.22 e_max=2.89838e-05 max_deltaL_Lb=2.2926e-06
+560600	end	97	32	3352285	3.9637	0.0281705733514	1.57235206475e-05	0.0281701304108	67.9826067294	0.0030695507713	327.855943074	1630.28437888	55.9282738033	0.868381859777	7.36117538386	31.6245906124	0.0281701015498	7.33720603837	778.932462223	2.89838256951e-05	0.0281720968213	-9.3954418058e-05	1.1969966634e-06	2.29264143399e-06	-1	9.223116
+Validation complete

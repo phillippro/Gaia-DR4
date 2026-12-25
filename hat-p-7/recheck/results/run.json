@@ -1,0 +1,19 @@
+{
+  "sample": "KPF sensitivity only",
+  "file": "KPF_posterior.csv",
+  "rows": 30000,
+  "sha256": "f25dd74b997dedb30858cfbdc8c60218ef1966fe1bf1a195a162017f928c4428",
+  "ic_sha256": "1c735d92da469d386f8ce67d9a4331afd377a58e76269a489dcbb7c56dc68870",
+  "orbit_seed": 914276,
+  "phase_seed": 1921219,
+  "steps_year": {
+    "main": 0.125,
+    "half": 0.0625
+  },
+  "python": "3.9.0",
+  "machine": "x86_64",
+  "numpy": "1.24.4",
+  "pandas": "2.3.3",
+  "rebound": "4.6.0",
+  "screen_sha256": "7e88d99a5ce485fb1ddcc00ebb05d7bee67381638dd193b669acef982bd46f3e"
+}

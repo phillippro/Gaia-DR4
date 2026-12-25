@@ -1,0 +1,3 @@
+# Parallel accuracy checks
+
+Use every pair for a separate convergence test at IAS15 epsilon 1e-10, with unchanged spin, dissipation and GR. Compare at 1 and 2 Myr or through earlier physical loss, as well as the event ordering and subsamples initially above 10 au. Record changes in first attainment per trajectory and compare system-level phase means. No pooling or vote across solvers. Outcomes of individual chaotic runs need not match. A single candidate appearing only at one resolution is insufficient to establish the mechanism. A low-quality-factor result should also be tested with weaker planetary dissipation, Qp = 1e6 at the original 3 au orbit, if the resource budget permits.

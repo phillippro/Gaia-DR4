@@ -1,0 +1,19 @@
+no_c.md: OK
+rebound-4.6.0.tar.gz: OK
+reboundx-4.6.2.tar.gz: OK
+In file included from work/vendor/reboundx-4.6.2/src/reboundx.h:35,
+                 from model.h:10,
+                 from no_c.c:2:
+work/vendor/reboundx-4.6.2/src/rebxtools.h:49:1: warning: type qualifiers ignored on function return type [-Wignored-qualifiers]
+   49 | const double rebx_calculate_planet_trap(const double r, const double dedge, const double hedge);
+      | ^~~~~
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+j	id	phase	B	qc0	age	yr	state	eps	Qp	gr	B_a0	B_e0	v_scale	outer_error	dx0	dv0	a	e	psi	emax	qmin	dmin	amin	amax	psi_max	t_e40	t_e90	t_HJ	dE_E	dL_L	steps	warnings	cpu_s
+124	65	2	0	15.7621783238964	15000	15000	active	1e-8	10000	0	-1	-1	-1	-1	0	6.28036983474e-16	3.00000000004985	2.13685649488e-08	0	2.39531855564e-08	2.99999992814077	3	3	3.00000000004985	0	-1	-1	-1	2.00555460727e-09	5.23511832414e-16	90579	0	1.74536
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+j	id	phase	B	qc0	age	yr	state	eps	Qp	gr	B_a0	B_e0	v_scale	outer_error	dx0	dv0	a	e	psi	emax	qmin	dmin	amin	amax	psi_max	t_e40	t_e90	t_HJ	dE_E	dL_L	steps	warnings	cpu_s
+125	65	2	1	15.7621783238964	15000	15000	active	1e-8	10000	0	730.000000000001	0.7	0.922721288535096	4.67206182418e-16	0	0	2.99999999446364	2.18514786448e-06	0.00807095738922	2.52873314384e-06	2.99999207155319	2.99999292351634	2.99999937461263	3.00000046119623	0.00807128259265	-1	-1	-1	2.02828768961e-09	3.95993654641e-11	90611	0	2.57355

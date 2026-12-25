@@ -1,0 +1,97 @@
+\section{A matched dynamical experiment}\label{sec:methods}
+
+\subsection{Orbit library and initial geometry}
+
+We use an exploratory orbit library for c to vary the architecture of the inner system. The inputs to the pilot fit included RVs, transit times, along-scan astrometry, and experimental relative shifts from the Keck Planet Finder (KPF). Thirteen additional HIRES velocities were read from the RV figure of \citet{yang25}. Some KPF exposures were engineering frames, the nightly errors were assumed, and the fit treated c as dark in the astrometric band. The pilot also omitted covariance between astrometric samples in a visit. These limitations affect the weights of the orbits in our experiment. We use the library as a distribution of starting configurations and make no new measurement of c.
+
+We excluded imaging weights. In a replay of the 2014 Keck masking analysis, a search over 50--100 mas and detector angles $230^\circ$--$270^\circ$ gave a peak fitted flux ratio of 1.04\% at 84 mas. Five of six held-out comparison fields had higher peaks in the same search. This result provides little basis for selecting a particular orbit. A separate, earlier experiment used imaging weights and a different orbit library. Its original starting vectors were unavailable. We keep its outcomes out of all estimates below.
+
+We drew rows uniformly with replacement from a 30,000-row equal-weight resample. For the baseline we inherited a block of 24 draws from a preliminary short-step experiment, retaining all four sets of orbital phases per draw regardless of the earlier outcomes. Specifically, the orbit generator selected 96 indices and we used indices 50--73 in that sequence, counting from zero. The seeds for the orbit and phase generators were 914276 and 1921219. After inspecting some initial outcomes, we defined a second experiment with 96 fresh draws and one phase realization per draw (seeds 2026122301 and 2026122302). The two samples contain 120 distinct source rows. They test sensitivity to Monte Carlo sampling within one library. Table~\ref{tab:orbits} summarizes the realized draws.
+
+\begin{table}[t]
+\centering
+\caption{Initial parameters by orbital draw\label{tab:orbits}}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Quantity & Baseline (24) & New (96)\\
+\midrule
+\input{generated/architecture}
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{.98\columnwidth}\footnotesize
+Medians and [16th, 84th] percentiles give each initial draw equal weight. The characteristic time $t_B$ in Equation~(\ref{eq:time}) refers to the system with B present.
+\end{minipage}
+\end{table}
+
+Each realization starts with b on a circular orbit at $3\auunit$ and c inclined by $10^\circ$ to b. We draw the mass of A and the mass, semimajor axis, eccentricity, and argument of pericenter of c jointly. We add $\pi$ to the argument for the reflex orbit of A, randomize the node of c, and draw mean anomalies uniformly. We add B with $M_B=0.15\,M_\odot$, $a_B=730\auunit$, and $e_B=0.7$. Its inclination relative to the initial planet plane is uniform in angle from $40^\circ$ to $140^\circ$, with uniform node and argument of pericenter. This prescription differs from sampling an isotropic orientation or specifying the inclination relative to c. We do not condition the simulated initial sky geometry on the present projected separation.
+
+For each realization we generate two sets of Jacobi coordinates. In both, b orbits A and c orbits the center of mass of A and b. Only the second includes B about the inner center of mass. The shift to the system barycenter preserves all inner relative coordinates and velocities. The elapsed time begins at this initialization. For scale, the quadrupole timescale for B to perturb c, using the conventional test-particle normalization as a reference \citep{antognini15}, is
+\begin{equation}
+ \frac{t_B}{{\rm yr}} \simeq
+ \frac{8}{15\pi}
+ \frac{(a_B/{\rm au})^3(1-e_B^2)^{3/2}}
+ {(M_B/M_\odot)(P_c/{\rm yr})}.
+ \label{eq:time}
+\end{equation}
+Here $P_c$ is the period of c. A $2\Myr$ horizon samples roughly one such timescale for a typical draw, and a smaller fraction for some systems. This estimate sets a scale for interpreting the integrations. It does not predict a first passage time.
+
+\subsection{Forces and integration}
+
+We integrate all pairs from time zero with the adaptive IAS15 integrator in \texttt{REBOUND} 4.6.0 \citep{rein12,rein15}. We use \texttt{REBOUNDx} 4.6.2 for the first post-Newtonian (1PN) correction and for spin-dependent tides \citep{tamayo20,lu23}. In the baseline the accuracy parameter is $\epsilon=10^{-8}$ and the relativistic force uses A as the dominant mass. No trigger selects which pairs receive tidal or relativistic forces.
+
+The radii of A and b are fixed at $1.99\,R_\odot$ and $16.9\,R_\oplus$, and $m_b=1.84\,M_{\rm J}$. Their initially aligned spins have periods of 7 days and 10 hr. We evolve both spin vectors, with Love numbers $(0.03,0.5)$ and dimensionless moments of inertia $I/(MR^2)=(0.08,0.25)$ for A and b, respectively. Following the approximate tidal parameters of \citet{yang25}, we set the constant time lags to
+\begin{equation}
+ \tau_i=(2n_0 Q_{i,0})^{-1},\qquad
+ (Q_{A,0},Q_{b,0})=(10^7,10^4),
+ \label{eq:lag}
+\end{equation}
+where $n_0$ is the angular mean motion of b at $3\auunit$. The $Q_{i,0}$ label the initial normalization. Holding $\tau_i$ fixed as the orbit shrinks changes the effective quality factor. The model omits structural evolution, mass loss before disruption, and magnetic braking.
+
+Three additional integrations of the baseline pairs change one setting at a time. We decrease $\epsilon$ to $10^{-10}$, weaken the planetary tide by raising $Q_{b,0}$ to $10^6$, or include all masses in the 1PN force. The new draws use the baseline settings. Together these five sets give 480 matched pairs, or 960 trajectories. Four sets reuse initial conditions. We report each set separately.
+
+\subsection{Occupancy and competing outcomes}\label{sec:def}
+
+Our primary endpoint is occupancy at $T=2\Myr$. We call b a hot Jupiter if it remains bound to A with osculating $0<a_b<0.1\auunit$ and $e_b<0.1$. We track the first time both criteria hold and measure the true obliquity $\psi$ between the orbital angular momentum of b and the spin of A. A planet can enter this region and subsequently leave it. The criterion also admits a range of periods much wider than the observational error on the period of HAT-P-7~b.
+
+On each accepted IAS15 step we record first crossings of the eccentricity thresholds for bound b and the osculating pericenter $q_c=a_c(1-e_c)$ of c about A and b. We stop the trajectory when the separation of b from any star $i$ drops below
+\begin{equation}
+ r_{{\rm dis},i}=\eta R_b(M_i/m_b)^{1/3},\qquad\eta=2.
+ \label{eq:dis}
+\end{equation}
+This absorbing boundary approximates the effect of a very close passage. We distinguish stellar surface contact with A in the event log. Close stellar encounters that violate the model assumptions would leave the outcome unresolved.
+
+We classify an escape when b is moving outward from the stellar barycenter at a distance exceeding both $10^4\auunit$ and three times the greatest stellar distance from that barycenter, with
+\begin{equation}
+ \tfrac12 v_{\rm rel}^2 >
+ \left(1+\frac{m_b}{\sum_i M_i}\right)
+ \sum_i \frac{G M_i}{d_{bi}}.
+\end{equation}
+The sums include only the stars, $v_{\rm rel}$ is measured relative to their barycenter, and $d_{bi}$ is the instantaneous distance to star $i$. Passing $100\auunit$ alone leaves the integration running. We count disruptions and escapes as losses, an explicitly secondary endpoint of the experiment.
+
+\subsection{Follow-up after first entry}\label{sec:follow}
+
+A planet captured into a day-scale orbit can require hundreds of millions of revolutions before the comparison age. The direct integrations target $10^4$ yr of coverage after entry. When a direct record ends before $T$ without a terminal event, we retain the unresolved flag. To bound each difference we assign all such cases on one side the endpoint and all on the other side its complement, then reverse the assignments. These bounds describe incomplete records for the realized sample.
+
+We added a separate continuation after seeing the early entries. Starting from saved Cartesian states and spin vectors, we split each step into two exact Jacobi Kepler drifts around an implicit midpoint update to the velocities and spins. This update includes the residual Newtonian, relativistic, and tidal terms. We retain the initial lags and the choice of 1PN force. The method follows the orbital phases without averaging. The target step is at most
+\begin{equation}
+ h_N=\frac{P_b}{N}\frac{(1-e_b)^{3/2}}{\sqrt{1+e_b}},
+ \quad N\in\{16,32\}.
+\end{equation}
+A block spans at most 20 yr. Changes in the inner orbit or a close approach that violates a guard reject the block. In particular, the hierarchy test uses eight current inner semimajor axes. We return the last accepted state to IAS15 to resolve the encounter.
+
+We compare each continuation with the overlapping direct calculation $10^4$ yr after first entry. We require the same hot Jupiter status, relative error in $a_b$ below $10^{-3}$, absolute error in $e_b$ below $10^{-3}$, and $|\Delta\psi|<0.1^\circ$. We accept a later classification only when both validated resolutions agree, retaining the direct result wherever available. The original direct bounds remain a separate result.
+
+\subsection{Paired estimates and uncertainty}\label{sec:stats}
+
+Let $Y_{ij}(B)$ be an indicator for draw $i$, phase $j$, and choice $B=0,1$. With $D$ draws and $K$ phases per draw, we report the change in percentage points (pp),
+\begin{equation}
+ \del=\frac{100}{DK}\sum_{i=1}^{D}\sum_{j=1}^{K}
+ [Y_{ij}(1)-Y_{ij}(0)].
+ \label{eq:pair}
+\end{equation}
+The baseline has $(D,K)=(24,4)$ and the new set $(96,1)$. We resample whole draws, keeping the matched branches and all phases together. For the empirical 95\% bootstrap intervals we convolve the distribution of the integer draw sums $D$ times and use the inverse cumulative distribution at 0.025 and 0.975. This evaluates the discrete bootstrap percentiles exactly. It cannot correct poor coverage when events are rare. For each sign-flip test we reverse whole draws under an exchangeability assumption and count both tails of the paired sum. These probabilities are descriptive, with no correction for multiple exploratory comparisons.
+
+If no event occurs in one direction, the empirical bootstrap cannot generate one. For the 96 independent new pairs we therefore also bracket the probabilities of a success only with B and only without B. We use two 97.5\% equal-tailed binomial intervals \citep{cp34} and subtract opposing endpoints. The union bound gives at least 95\% coverage for the difference for each specified endpoint under independent sampling from the fixed generator. This conservative check allows unobserved directions of discordance. Neither interval accounts for uncertainty in the observational fit, the physics, or the birth distribution.

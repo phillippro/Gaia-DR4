@@ -48,7 +48,7 @@
 | 课题目录 | 研究内容 | 材料 |
 |---|---|---|
 | [AI4Gaia / GJCC 0.6 · 多峰开普勒伴星搜寻](gjcc-multipeak/) | 12 个独立天区、100 万次暗伴星注入及等量对照。按同一假阳性率比较 0.6、0.5 和原版 OpenOrbit，另对 34 个边界源进行独立拟合，2 个源显示稳健的 RV 漂移。 | [双源质量与零点检验](gjcc-multipeak/ai4gaia/refit34/physical/) · [34 源轨道复核](gjcc-multipeak/ai4gaia/AI4Gaia_34_Refits_CN.pdf) · [逐源结论](gjcc-multipeak/ai4gaia/refit34/targets.csv) · [英文科学报告](gjcc-multipeak/ai4gaia/AI4Gaia_Research_Report_EN.pdf) · [复验与数据](gjcc-multipeak/ai4gaia/) · [中文报告](gjcc-multipeak/GJCC_ML_Pilot_CN.pdf) · [离线复验](gjcc-multipeak/v06/compact.py) · [结果表](gjcc-multipeak/v06/results/summary.csv) |
-| [hat-p-7](hat-p-7/) | HAT-P-7 的伴星轨道与热木星迁移实验 | [报告](hat-p-7/hat-p-7-cascade/postdoc/HAT-P-7_Postdoc_EN.pdf) |
+| [hat-p-7](hat-p-7/) | 逐轨配对检验远距伴星 B 对行星损失与热木星存留的影响。两组模拟均显示早期损失增加，存留率变化尚不确定。 | [论文初稿](hat-p-7/paper/output/pdf/HAT-P-7-draft.pdf) · [博士后指南](hat-p-7/POSTDOC.md) · [早期报告](hat-p-7/hat-p-7-cascade/postdoc/HAT-P-7_Postdoc_EN.pdf) |
 | [hd20794](hd20794/) | HD 20794 的冷行星质量、倾角及外伴星约束 | [中文研究简报](hd20794/study.pdf) · [复验说明](hd20794/) |
 | [hd41004](hd41004/) | HD 41004 的双星混光、图像拟合和行星信号恢复 | [报告](hd41004/HD41004-Gaia-DR4/HD41004_Gaia_DR4_Student.pdf) |
 | [hd4113](hd4113/) | HD 4113 的 Gaia 倾角检验、Hipparcos 校准与双伴星轨道拟合 | [中文研究简报](hd4113/study.pdf) · [公开数据联合拟合](hd4113/calibration/inference/) |

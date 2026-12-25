@@ -1,0 +1,94 @@
+{
+  "binary": "0021e582811970fe2e82a7d02d2db5a8879f4dd693d4f020210185d113328175",
+  "comparisons": [
+    {
+      "final_yr": 686883.7266068868,
+      "initial_yr": 686430.0373327205,
+      "records_match": true,
+      "reference_cpu_s": 5.846442,
+      "resolution": 16,
+      "start": "anchor",
+      "state_sha256": "51cbd1db985d7ec9135d24763a70677ae0b1fd1ca8c005aa4d42d41b431b4f26",
+      "steps": 1932144,
+      "tuned_cpu_s": 4.792824
+    },
+    {
+      "final_yr": 848780.0,
+      "initial_yr": 848380.0,
+      "records_match": true,
+      "reference_cpu_s": 5.1896929999998065,
+      "resolution": 16,
+      "start": "checkpoint",
+      "state_sha256": "4bfcda8eeba838ad2c43601c3141954c0c2263848f9b3bcf3b9b75df8c4820be",
+      "steps": 1711093,
+      "tuned_cpu_s": 4.205787999999757
+    },
+    {
+      "final_yr": 686883.7266068868,
+      "initial_yr": 686430.0373327205,
+      "records_match": true,
+      "reference_cpu_s": 11.529575,
+      "resolution": 32,
+      "start": "anchor",
+      "state_sha256": "38d2b2f8c83364c9bed62263b5ad949d4c8c02e2f94c2fab6aec70746d5cd6af",
+      "steps": 3864269,
+      "tuned_cpu_s": 9.183818
+    },
+    {
+      "final_yr": 801720.0,
+      "initial_yr": 801320.0,
+      "records_match": true,
+      "reference_cpu_s": 10.181219000000056,
+      "resolution": 32,
+      "start": "checkpoint",
+      "state_sha256": "061cd7d176cd3c5a77ce0303c61c8c383612fc9c23ccd045332ef4474534443d",
+      "steps": 3417578,
+      "tuned_cpu_s": 8.305201000000125
+    },
+    {
+      "final_yr": 844900.0,
+      "initial_yr": 844500.0,
+      "records_match": true,
+      "reference_cpu_s": 10.17060100000026,
+      "resolution": 32,
+      "start": "handoff",
+      "state_sha256": "807ade8891fafcea73b79f9de28b3286e268800c549095bd6e99836ffe835880",
+      "steps": 3421797,
+      "tuned_cpu_s": 8.01627499999995
+    }
+  ],
+  "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+  "flags": [
+    "-std=c99",
+    "-O3",
+    "-fno-math-errno",
+    "-ffp-contract=off",
+    "-D_GNU_SOURCE",
+    "-DLIBREBOUND",
+    "-DLIBREBOUNDX",
+    "-Wno-unknown-pragmas",
+    "-I.",
+    "-Iwork/vendor/rebound-4.6.0/src",
+    "-Iwork/vendor/reboundx-4.6.2/src",
+    "-Wall",
+    "-Wextra",
+    "-march=skylake",
+    "-mprefer-vector-width=256",
+    "-mllvm",
+    "-unroll-threshold=1000"
+  ],
+  "inputs": {
+    "allmass.h": "2a90e09f949281696cb108fa3e4925412f29076f614f1880975009caf55c8fd0",
+    "compact": "f0518aa615b61eb201bd0cd6cd008e406dd0337940dd6c6de391e363e8f25a1d",
+    "compact.c": "53ff21a96ef1a92fcfad6714abd759ab7636c403828594d5dfc34fae7a02ce97",
+    "compact.h": "44ac89e0437bac70513c420f484f82fd20fdb08c0848b61d43b3d1b044a589a0",
+    "model.h": "aa3844d12ee63ceb2884e17a7adf6764b2c463286221974333ba60d57c2664a6"
+  },
+  "layout": [
+    784,
+    48,
+    8,
+    776,
+    8
+  ]
+}

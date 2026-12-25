@@ -1,0 +1,6 @@
+rate/n=0.2 tilt=0 slope_over_scale=-0.8 expected=-0.8 absolute_scaled_error=0
+rate/n=0.2 tilt=60 slope_over_scale=-0.9 expected=-0.9 absolute_scaled_error=1.042e-16
+rate/n=0.2 tilt=180 slope_over_scale=-1.2 expected=-1.2 absolute_scaled_error=2.084e-16
+rate/n=1 tilt=0 slope_over_scale=0 expected=-0 absolute_scaled_error=0
+rate/n=1.6 tilt=0 slope_over_scale=0.6 expected=0.6 absolute_scaled_error=0
+rate/n=1.6 tilt=120 slope_over_scale=-1.8 expected=-1.8 absolute_scaled_error=2.084e-16

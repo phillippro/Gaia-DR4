@@ -1,0 +1,8 @@
+# Recorded versions for this replay on CPython 3.9, macOS x86_64
+numpy==1.24.4
+pandas==2.3.3
+rebound==4.6.0
+scipy==1.8.0
+astropy==6.0.1
+reportlab==5.0.1
+PyMuPDF==1.26.4

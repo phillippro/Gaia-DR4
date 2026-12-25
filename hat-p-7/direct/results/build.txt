@@ -1,0 +1,72 @@
+
+Currently Loaded Modules:
+  1) gmp/6.2.1-gcc-8.5.0   2) gcc/12.3.0
+
+
+
+Wed Dec 23 21:14:33 CST 2026
+protocol.md: OK
+12bd711fa25a840a754c91d20e11b26009b2f7a73dc290ed0a972a4373fc1696  inputs/states.txt
+rebound-4.6.0.tar.gz: OK
+reboundx-4.6.2.tar.gz: OK
+In file included from work/vendor/reboundx-4.6.2/src/reboundx.h:35,
+                 from model.h:10,
+                 from bench.c:1:
+work/vendor/reboundx-4.6.2/src/rebxtools.h:49:1: warning: type qualifiers ignored on function return type [-Wignored-qualifiers]
+   49 | const double rebx_calculate_planet_trap(const double r, const double dedge, const double hedge);
+      | ^~~~~
+In file included from work/vendor/reboundx-4.6.2/src/reboundx.h:35,
+                 from model.h:10,
+                 from checks.c:1:
+work/vendor/reboundx-4.6.2/src/rebxtools.h:49:1: warning: type qualifiers ignored on function return type [-Wignored-qualifiers]
+   49 | const double rebx_calculate_planet_trap(const double r, const double dedge, const double hedge);
+      | ^~~~~
+In file included from work/vendor/reboundx-4.6.2/src/reboundx.h:35,
+                 from model.h:10,
+                 from direct.c:2:
+work/vendor/reboundx-4.6.2/src/rebxtools.h:49:1: warning: type qualifiers ignored on function return type [-Wignored-qualifiers]
+   49 | const double rebx_calculate_planet_trap(const double r, const double dedge, const double hedge);
+      | ^~~~~
+gcc -std=c99 -O3 -fno-math-errno -ffp-contract=off -D_GNU_SOURCE -DLIBREBOUND -DLIBREBOUNDX -Wno-unknown-pragmas -Iwork/vendor/rebound-4.6.0/src -Iwork/vendor/reboundx-4.6.2/src
+gcc (Spack GCC) 12.3.0
+Copyright (C) 2022 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+GR advance in rad  expected=0.00156587977722 observed=0.00156591815243 relative_error=2.450712852e-05
+Conservative  dL/L=4.30320826e-16 dE/abs(E)=-8.32152492e-15 spin_start=5507.84024 spin_end=5507.84024 e_start=0.3 e_end=0.29998815
+Dissipative  dL/L=1.73875543e-08 dE/abs(E)=-0.0132188594 spin_start=5507.84024 spin_end=1492.23976 e_start=0.3 e_end=0.29091801
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+j=057 t=4000 active age HJ=-1 cpu=1.1 wall=1.1
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+j=057 t=1144.15064367 active budget HJ=-1 cpu=0.3 wall=0.3
+
+[1mWarning![0m You have to reset function pointers after creating a reb_simulation struct with a binary file.
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+j=057 t=4000 active age HJ=-1 cpu=1.1 wall=1.1
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+j=56 t=12000 a=3.00033387 e=0.123151745 status=0 steps=86722 sec=2.71 sec/Myr=226.18 dL/L=1.38e-10 dE=-9.7542996e-10 Omega_b=5507.84
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+j=57 t=12000.1 a=3.00029778 e=0.126987666 status=0 steps=86772 sec=3.44 sec/Myr=286.91 dL/L=4.64e-11 dE=-9.7452363e-10 Omega_b=5507.84
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+j=0 t=30 a=0.0400301851 e=0.00983931879 status=0 steps=119832 sec=2.21 sec/Myr=73830 dL/L=1.08e-09 dE=-0.0023377409 Omega_b=972.042
+Wed Dec 23 21:15:08 CST 2026
+Compiled and validated

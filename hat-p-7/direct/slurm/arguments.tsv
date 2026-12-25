@@ -1,0 +1,137 @@
+job	concurrency	payload
+run001	1	slurm/build.sh
+run002	48	slurm/run.sh main 2000000 2180 10000 1e-8 10000 0
+run003	32	slurm/run.sh tight 2000000 2050 10000 1e-10 10000 0
+run004	16	slurm/run.sh weak 2000000 1280 10000 1e-8 1000000 0
+run005	12	slurm/run.sh weak 2000000 1280 10000 1e-8 1000000 0
+run006	12	slurm/run.sh weak 2000000 1280 10000 1e-8 1000000 0
+run007	12	slurm/run.sh weak 2000000 1280 10000 1e-8 1000000 0
+run008	12	slurm/run.sh weak 2000000 1280 10000 1e-8 1000000 0
+run009	1	slurm/collect.sh main
+run010	1	slurm/anchor.sh check main 97 tight 0
+run011	1	slurm/anchor.sh check main 158
+run012	1	slurm/build_compact.sh
+run013	1	slurm/collect.sh main
+run014	1	slurm/anchor.sh check main 107
+run015	1	slurm/build_compact.sh
+run016	8	slurm/compact.sh main check 16 2000000 15970
+run017	8	slurm/compact.sh main check 32 2000000 24970
+run018	1	slurm/anchor.sh check tight 73 tight 96 tight 109
+run019	8	slurm/compact.sh tight check 16 2000000 15970
+run020	8	slurm/compact.sh tight check 32 2000000 24970
+run021	1	slurm/collect.sh main
+run022	36	slurm/run.sh main 5000000 1220 10000 1e-8 10000 0
+run023	1	slurm/build_rep.sh
+run024	24	slurm/rep.sh 2000000 870 10000
+run025	14	slurm/rep.sh 2000000 870 10000
+run026	12	slurm/rep.sh 2000000 870 10000
+run027	1	slurm/build_bridge.sh
+run028	1	slurm/full_check.sh
+run029	16	slurm/run.sh full 2000000 1110 10000 1e-8 10000 1
+run030	1	slurm/products.sh --split --live --out export/live
+run031	1	slurm/run.sh tight 2000000 2310 10000 1e-10 10000 0
+run032	1	slurm/run.sh main 2000000 12390 10000 1e-8 10000 0
+run033	16	slurm/run.sh full 2000000 1110 10000 1e-8 10000 1
+run034	12	slurm/run.sh full 2000000 1110 10000 1e-8 10000 1
+run035	1	slurm/anchor.sh check rep 55 rep 159
+run036	14	slurm/run.sh full 2000000 1110 10000 1e-8 10000 1
+run037	8	slurm/compact.sh rep check 16 2000000 15970
+run038	1	slurm/collect.sh weak
+run039	8	slurm/compact.sh rep check 32 2000000 24970
+run040	2	slurm/run.sh main 2000000 1290 10000 1e-8 10000 0
+run041	1	slurm/anchor.sh check tight 147
+run042	8	slurm/compact.sh tight check 16 2000000 10570
+run043	8	slurm/compact.sh tight check 32 2000000 17770
+run044	1	slurm/bridge.sh main 16 2000000 7890
+run045	1	slurm/run.sh tight 2000000 1950 10000 1e-10 10000 0
+run046	1	slurm/anchor.sh check rep 139
+run047	8	slurm/compact.sh rep check 16 2000000 7870
+run048	8	slurm/compact.sh rep check 32 2000000 13870
+run049	2	slurm/rep.sh 2000000 2670 10000
+run050	2	slurm/run.sh tight 2000000 2910 10000 1e-10 10000 0
+run051	1	slurm/run.sh full 2000000 4290 10000 1e-8 10000 1
+run052	1	slurm/rep.sh 2000000 2730 10000
+run053	1	slurm/collect.sh main tight rep --out export/live
+run054	1	slurm/products.sh --split --live --out export/live
+run055	1	slurm/collect.sh tight rep --out export/live
+run056	1	slurm/anchor.sh check tight 175
+run057	2	slurm/run.sh full 2000000 4710 10000 1e-8 10000 1
+run058	8	slurm/compact.sh tight check 16 2000000 2470
+run059	8	slurm/compact.sh tight check 32 2000000 4270
+run060	8	slurm/run.sh retro10 2000000 2070 10000 1e-10 10000 1
+run061	2	slurm/run.sh retro9 2000000 1230 10000 1e-9 10000 1
+run062	2	slurm/run.sh retro11 2000000 2790 10000 1e-11 10000 1
+run063	2	slurm/run.sh retro12 2000000 3690 10000 1e-12 10000 1
+run064	1	slurm/run.sh full 2000000 4290 10000 1e-8 10000 1
+run065	1	slurm/run.sh full 2000000 750 10000 1e-8 10000 1
+run066	1	slurm/full_anchor.sh full 125 13 110 111 147
+run067	1	slurm/run.sh full 2000000 510 10000 1e-8 10000 1
+run068	1	slurm/bridge.sh main 32 2000000 7890
+run069	1	slurm/run.sh tight 2000000 3390 10000 1e-10 10000 0
+run070	1	slurm/build_allmass.sh
+run071	1	slurm/collect.sh tight rep main --out export/live
+run072	4	slurm/allmass.sh full check 16 2000000 15070
+run073	4	slurm/allmass.sh full check 32 2000000 27370
+run074	1	slurm/run.sh full 2000000 3750 10000 1e-8 10000 1
+run075	1	slurm/collect.sh main --out export/live
+run076	16	slurm/run.sh main 10000000 1890 10000 1e-8 10000 0
+run077	1	slurm/run.sh tight 2000000 4830 10000 1e-10 10000 0
+run078	1	slurm/segment.sh bridge rep 16 1 2000000 6970
+run079	16	slurm/run.sh main 10000000 1890 10000 1e-8 10000 0
+run080	1	slurm/build_control.sh
+run081	15	slurm/no_c.sh
+run082	1	slurm/run.sh retro9 2000000 4350 10000 1e-9 10000 1
+run083	1	slurm/collect.sh main tight rep full bridgemain16 bridgemain32 bridgerep16 --out export/live
+run084	1	slurm/products.sh main tight weak rep full --split --live --out export/live
+run085	15	slurm/no_c.sh
+run086	1	slurm/collect.sh retro9 retro10 retro11 retro12 --out export/live
+run087	15	slurm/no_c.sh
+run088	15	slurm/no_c.sh
+run089	1	slurm/segment.sh bridge rep 32 1 2000000 6970
+run090	16	slurm/run.sh main 10000000 1890 10000 1e-8 10000 0
+run091	1	slurm/gather_control.sh
+run092	16	slurm/run.sh main 10000000 1890 10000 1e-8 10000 0
+run093	8	slurm/compact.sh main check 16 5000000 10570
+run094	8	slurm/compact.sh main check 16 5000000 9070
+run095	8	slurm/compact.sh main check 32 5000000 19570
+run096	1	slurm/collect.sh main tight weak rep full retro9 retro10 retro11 retro12 bridgemain16 bridgemain32 bridgerep16 bridgerep32 --out export/live
+run097	1	slurm/products.sh main tight weak rep full --split --live --out export/live
+run098	1	slurm/segment.sh bridge rep 16 1 2000000 6970
+run099	1	slurm/segment.sh back main 16 1 2000000 10270
+run100	1	slurm/segment.sh back main 32 1 2000000 16870
+run101	1	slurm/segment.sh bridge rep 16 1 2000000 7270
+run102	8	slurm/compact.sh main check 32 5000000 15970
+run103	1	slurm/segment.sh bridge rep 32 1 2000000 6370
+run104	1	slurm/segment.sh bridge full 16 1 2000000 7270
+run105	1	slurm/segment.sh bridge rep 32 1 2000000 4270
+run106	4	slurm/allmass.sh full check 32 1000000 19570
+run107	1	slurm/run.sh main 2000000 8790 10000 1e-8 10000 0
+run108	1	slurm/segment.sh bridge main 16 1 5000000 5170
+run109	8	slurm/compact.sh main check 16 10000000 9070
+run110	1	slurm/endpoints.sh tight weak rep full retro9 retro10 retro11 retro12
+run111	1	slurm/segment.sh bridge main 16 2 2000000 5470
+run112	1	slurm/anchor.sh check main 20
+run113	8	slurm/compact.sh main check 16 2000000 4870
+run114	8	slurm/compact.sh main check 32 2000000 7270
+run115	1	slurm/collect.sh main tight weak rep full retro9 retro10 retro11 retro12
+run116	1	slurm/products.sh main tight weak rep full
+run117	8	slurm/compact.sh main check 16 10000000 9070
+run118	1	slurm/segment.sh back rep 32 1 2000000 5470
+run119	1	slurm/segment.sh bridge full 32 1 2000000 6370
+run120	8	slurm/compact.sh main check 32 10000000 18370
+run121	1	slurm/segment.sh bridge rep 32 2 2000000 5170
+run122	1	slurm/segment.sh bridge main 32 2 2000000 5470
+run123	8	slurm/compact.sh main check 32 10000000 20770
+run124	4	slurm/allmass.sh full check 32 2000000 16570
+run125	8	slurm/compact.sh main check 16 10000000 3070
+run126	1	slurm/segment.sh bridge main 32 1 5000000 5170
+run127	1	slurm/collect.sh bridgefull16 bridgefull32 bridgemain16 bridgemain16x2 bridgemain32 bridgemain32x2 bridgerep16 bridgerep32 bridgerep32x2 --out export/age2
+run128	1	slurm/products.sh --live --split --out export/age2
+run129	1	slurm/segment.sh bridge main 16 1 10000000 5170
+run130	1	slurm/paired_host.sh 32 2000000 27070
+run131	1	slurm/segment.sh bridge main 32 1 10000000 5170
+run132	1	slurm/segment.sh bridge full 32 1 2000000 6370
+run133	1	slurm/collect.sh bridgefull16 bridgefull32 bridgemain16 bridgemain16x2 bridgemain32 bridgemain32x2 bridgerep16 bridgerep32 bridgerep32x2
+run134	1	slurm/products.sh --split
+run135	1	slurm/endpoints.sh main tight weak rep full retro9 retro10 retro11 retro12 bridgefull16 bridgefull32 bridgemain16 bridgemain16x2 bridgemain32 bridgemain32x2 bridgerep16 bridgerep32 bridgerep32x2
+run136	1	slurm/paired_host.sh 16 2000000 14170

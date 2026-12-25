@@ -1,0 +1,45 @@
+replication.md: OK
+rep.c: OK
+rep_input.h: OK
+rep_anchor.c: OK
+inputs/rep_states.txt: OK
+rebound-4.6.0.tar.gz: OK
+reboundx-4.6.2.tar.gz: OK
+In file included from work/vendor/reboundx-4.6.2/src/reboundx.h:35,
+                 from model.h:10,
+                 from rep_input.h:3,
+                 from rep.c:1:
+work/vendor/reboundx-4.6.2/src/rebxtools.h:49:1: warning: type qualifiers ignored on function return type [-Wignored-qualifiers]
+   49 | const double rebx_calculate_planet_trap(const double r, const double dedge, const double hedge);
+      | ^~~~~
+In file included from work/vendor/reboundx-4.6.2/src/reboundx.h:35,
+                 from model.h:10,
+                 from rep_input.h:3,
+                 from rep_anchor.c:1:
+work/vendor/reboundx-4.6.2/src/rebxtools.h:49:1: warning: type qualifiers ignored on function return type [-Wignored-qualifiers]
+   49 | const double rebx_calculate_planet_trap(const double r, const double dedge, const double hedge);
+      | ^~~~~
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+j=000 t=1000 active age HJ=-1 cpu=0.2 wall=0.2
+
+[1mWarning![0m You have to reset function pointers after creating a reb_simulation struct with a binary file.
+work/rep_test_run023/anchor0.txt t=1000 elapsed=1001.000000 inside=0 a=3.0181967 e=0.10014649
+0 3 1000 39.476926421373001 1.4949282965396411 1e-08 10000 -1 0 0
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+j=001 t=1000 active age HJ=-1 cpu=0.3 wall=0.3
+
+[1mWarning![0m You have to reset function pointers after creating a reb_simulation struct with a binary file.
+work/rep_test_run023/anchor1.txt t=1000 elapsed=1001.000000 inside=0 a=3.0185268 e=0.10032127
+1 4 1000 39.476926421373001 1.4949282965396427 1e-08 10000 -1 0 0
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+j=191 t=1000 active age HJ=-1 cpu=0.4 wall=0.4
+
+[1mWarning![0m You have to reset function pointers after creating a reb_simulation struct with a binary file.
+work/rep_test_run023/anchor191.txt t=1000 elapsed=1001.000000 inside=0 a=3.3121422 e=0.375139
+191 4 1000 39.476926421373001 1.4900847469255456 1e-08 10000 -1 0 0

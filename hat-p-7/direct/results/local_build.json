@@ -1,0 +1,12 @@
+{
+  "inputs/states.txt": "12bd711fa25a840a754c91d20e11b26009b2f7a73dc290ed0a972a4373fc1696",
+  "results/anchors/full_013_check.txt": "b25497c3ea134b938cf50e8c0fd08616b04d968e786930db053c120f59d0ae5a",
+  "results/anchors/full_110_check.txt": "4b76bf9bc7bde7f653058ea2e65639bba07ece555cbbce901bf5d6e24da73711",
+  "results/anchors/full_111_check.txt": "e1a35d281688c031ec4c38e810070a5414237f48e1e2fecb8384b25f29012960",
+  "results/anchors/full_147_check.txt": "fe7cc158a5852870daa28d9d6615512e1f06bda7bc9a7d724a289ea24a0c6788",
+  "work/allmass/bridge": "275add75339b7c2830211b9edd00487670679b1f0b8b26da4ed21ee1a70b5ef4",
+  "work/allmass/handoff": "bd74bc386892209d5887e8b6fcd30e2ae166eb6a1da58018a35c91149b7c6e96",
+  "work/direct": "06ca3e7edb49421d3d46436fb7de6beb7ee8b977f9174d2501babe5ab13e41ac",
+  "work/fixed3/compact": "5d7ef01374b2337fd78e291bd5bd9b799d4ecab9c309db38e4ed5c1871fe3e01",
+  "work/fixed4/compact": "eb635784f743678ff7cb695eeea8389aa1c802910f2d032c1bd0b56d07c5f225"
+}

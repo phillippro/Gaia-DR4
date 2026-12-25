@@ -1,0 +1,10 @@
+# Preserve hashes in the reproducibility archives across operating systems.
+direct/** -text
+recheck/** -text
+paper/** -text
+# A trailing tab represents an empty field in these tables.
+*.tsv whitespace=-blank-at-eol
+*.pdf binary
+*.png binary
+*.gz binary
+*.npz binary

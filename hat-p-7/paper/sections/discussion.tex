@@ -1,0 +1,60 @@
+\section{Discussion}\label{sec:discussion}
+
+\subsection{Robust excitation and sensitive capture}
+
+The response of c is more reproducible than the fate of b. The same 28 initially exterior branches with B cross the 10 au threshold in all four settings using the original draws. Consider the 23 branches in which both the baseline and the tighter calculation record that crossing and a subsequent $e_b>0.9$. The median absolute difference in the time of crossing by c is \PrecisionOuter\ yr. For the eccentricity threshold of b it is \PrecisionInner\ yr. Among the 20 branches showing both events in all four settings, the corresponding median ranges are \AllOuter\ and \AllInner\ yr. These comparisons are conditional on the events occurring. They do not assign an error bar to a chaotic trajectory.
+
+None of the four baseline first entrants enters in the tighter calculation. Six other branches do. Reducing the planetary lag by a factor of 100 eliminates all first entries, while a substantial positive loss contrast persists (Table~\ref{tab:all}). Numerical checks of spin and force derivatives, restart continuity, two-body precession, and conservative and dissipative fixtures are supplied with the code. No IAS15 iteration-limit warning occurred in the recorded integrations. These tests can identify an implementation problem, but the differences between runs prevent a claim of convergence for rare captures. Even the total loss fraction varies between force prescriptions.
+
+\subsection{The disruption boundary selects the apparent survivors}
+
+The 18 entrants pass close to the adopted loss surface. The smallest recorded A--b separation on each of these paths, in the units of Equation~(\ref{eq:dis}), ranges from \EtaMin\ to \EtaMax. Moving the host cutoff from $\eta=2$ to 2.2 removes all baseline and new-sample entries. At 2.7 every recorded entry in all five settings would have been intercepted. This is a one-sided reclassification. A smaller disruption radius would require following the interrupted trajectories. A model in which mass transfer or heating changes the orbit before the cutoff would require new integrations.
+
+This distinction is physical. Repeated close encounters can strip a giant planet \citep{guillochon11}. The angular momentum carried away or returned by the stripped material affects whether a remnant survives \citep{weldon26}. A sharp loss boundary omits that evolution. For this reason we place particular weight on escapes well outside the disruption radius and report disruptions separately wherever we interpret the total loss rate.
+
+\subsection{One retrograde orbit provides two different tests}\label{sec:retro}
+
+In the all-mass 1PN calculation, branch 125 with B enters at $0.686\Myr$ with $P_b=1.393$ days and $\psi=108.0^\circ$. Its closest sampled approach clears our cutoff by only \Margin\%. Four tighter integrations from the same 3 au initial state, from $\epsilon=10^{-9}$ to $10^{-12}$, give one prograde entry, two disruptions, and one escape. No tighter run recovers the retrograde entry. This case cannot by itself establish a reproducible formation channel.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.99\columnwidth]{figures/restart.pdf}
+\caption{The same compact retrograde state evolved with two stellar lags. Lines connect saved states at the finer resolution, starting 546 yr after first entry. The cross marks disruption after the original trajectory returns to IAS15. The dashed trajectory stops at the 2 Myr horizon. Both begin below the observed period of 2.205 days.\label{fig:restart}}
+\end{figure}
+
+A different question can be asked with much greater precision. Given this particular compact orbit, how does changing the host's dissipation affect its survival? We restart both calculations at 686430 yr with identical positions, velocities, and spins (Figure~\ref{fig:restart}). The stellar lag for this draw is 1.0742 s. With that lag both resolutions give disruption at $\RetroLoss\Myr$, with loss times differing by 2.2 yr. Reducing only $\tau_A$ by ten leaves a retrograde hot Jupiter at 2 Myr with a period of \PostPeriod\ days and $\psi=\PostTilt^\circ$. The two periods agree to \PostPeriodGap\ s. Even this longer-lived planet falls about 40\% short of the observed period.
+
+We also applied the weaker stellar tide from the original 3 au orbit in the same pair. With B, the planet was disrupted at $\epsilon=10^{-8}$ and escaped at $10^{-10}$. Neither B-free trajectory entered the hot Jupiter region. Thus survival from a fixed state and access to that state depend on different parts of the dynamics. Each calculation in this subsection revisits a selected pair and adds no new draw to the experiment.
+
+\subsection{A conditional timing test}\label{sec:timing}
+
+After circularization, dissipation in A continues to change the orbit even if b is synchronized. For a circular orbit and a synchronously spinning planet with its spin parallel to the orbit normal, the stellar term in the adopted constant-lag convention gives \citep[see][]{lu23}
+\begin{align}
+ \frac{\dot P_b}{P_b}={}&-18 k_{2,A}\tau_A n^2
+ \frac{m_b}{M_A}\left(\frac{R_A}{a_b}\right)^5 \nonumber\\
+ &\times\left(1-\frac{\Omega_A\cos\psi}{n}\right).
+ \label{eq:decay}
+\end{align}
+Here $n=2\pi/P_b$ and $\Omega_A$ is the stellar spin frequency. This follows by projecting the dissipative force along the relative velocity and differentiating the Keplerian orbital energy. The corresponding derivative of $a_b^8$ is constant for a fixed spin-projection factor. Over 34 complete post-entry comparison intervals at the two resolutions with sampled $e_b\leq0.001$, the measured drop in $a_b^8$ agrees with the integral of the stellar term to within 0.1\%. This internal check tests the normalization of the prescribed force.
+
+For illustration, adopt $M_A=1.51\,M_\odot$, the radii and masses of Section~\ref{sec:methods}, a 7 day stellar spin, $\psi=90^\circ$, and $P_b=P_{\rm obs}$. The nominal lag of \NominalLag\ s gives $\dot P_b=\NominalDrift$ ms yr$^{-1}$. Reducing the lag by ten gives $\ReducedDrift$ ms yr$^{-1}$. For a fixed polar geometry and constant structure the formal time to the adopted disruption boundary is
+\begin{equation}
+ t_{\rm pol}=\frac{3P_b}{16|\dot P_b|}
+ \left[1-\left(\frac{r_{{\rm dis},A}}{a_b}\right)^8\right].
+ \label{eq:polar}
+\end{equation}
+This gives \NominalTime\ and \ReducedTime\ Myr, respectively. These short times follow from the initial lag convention and the steep dependence on separation. A changing spin, stellar radius, tidal response, or eccentricity can change them substantially. They are illustrative model times, with no measured decay or arrival time assumed.
+
+A line-of-sight acceleration $a_\parallel$ adds $a_\parallel/c_{\rm light}$ to the observed fractional period derivative, taking positive velocities to be receding. The two model rates are locally equivalent to accelerations of \NominalAccel\ and \ReducedAccel\ m s$^{-1}$ yr$^{-1}$. The apparent period increase discussed by \citet{yang25} illustrates why the orbit of c matters. Over a short arc, a fitted quadratic in transit time alone cannot distinguish intrinsic decay from light travel time. A useful test would fit the RVs and timings together, including a common displacement of A, instrumental offsets, and a free linear transit ephemeris. Injection tests at the actual observing epochs would then show whether the difference between these two rates is measurable.
+
+\subsection{Relation to the eccentricity cascade}
+
+The ordered sequences and the controls support an early step of the eccentricity cascade. The short residence times and disruption sensitivity qualify what one can infer from observing that step. The present comparison illustrates why adding B can have little additional effect in a population where most initial systems are already unstable. Which systems are admitted to the calculation matters as much as whether a rare, highly inclined trajectory can be found.
+
+The four-body experiment of \citet{yang25} used a fiducial companion with $M_c=0.21\,M_\odot$, $a_c=28\auunit$, and $e_c=0.5$ and followed the population to $400\Myr$. Our orbit library spans a range of initial pericenters, uses a different distribution of stellar masses, and emphasizes the first few Myr. A companion that visits the instability boundary only intermittently can excite a planet much later \citep{yang26}. Likewise, an initially close c orbit inferred from present-day data need not represent an orbit that could coexist with a planet through disk dispersal. A direct comparison of formation efficiencies requires matching the initial architecture, tidal convention, termination rules, and integration window. Our early results cannot exclude later production of misaligned hot Jupiters.
+
+\section{Conclusions}
+
+Adding the wide companion to otherwise matched inner systems increased planet loss by about 27 percentage points in the baseline and 31 points in the new sample at 2 Myr. Both changes remain positive under the most unfavorable assignment of unresolved direct trajectories. The largest differences occur among systems that pass the initial binary stability diagnostic. In that subset, the new sample contains 12 clear escapes with B and none without it.
+
+Hot Jupiter occupancy behaves differently. The baseline has two survivors without B and one with B, and the new sample has zero and one. Capture identities change with numerical precision, the closest passages lie near the assumed disruption radius, and no 2 Myr occupant in any of the five settings has the observed combination of period and obliquity. The next discriminating test is a matched, longer experiment in a separately specified population with physically varied disruption and tidal prescriptions. Independent timing and velocity data could constrain the stellar tide that governs survival after entry.

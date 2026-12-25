@@ -1,0 +1,8 @@
+# Tested on CPython 3.9, x86_64. Native integrations use the C sources in sources.sha256.
+numpy==1.24.4
+pandas==2.3.3
+# Optional rendering and page inspection
+reportlab==5.0.1
+PyMuPDF==1.26.4
+# Only needed to recreate the Cartesian states
+rebound==4.6.0

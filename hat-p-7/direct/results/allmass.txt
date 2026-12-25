@@ -1,0 +1,162 @@
+retro.md: OK
+In file included from work/vendor/reboundx-4.6.2/src/reboundx.h:35,
+                 from ./model.h:10,
+                 from ./direct.c:2,
+                 from work/allmass/src/anchor.c:4:
+work/vendor/reboundx-4.6.2/src/rebxtools.h:49:1: warning: type qualifiers ignored on function return type [-Wignored-qualifiers]
+   49 | const double rebx_calculate_planet_trap(const double r, const double dedge, const double hedge);
+      | ^~~~~
+In file included from work/vendor/reboundx-4.6.2/src/reboundx.h:35,
+                 from ./model.h:10,
+                 from ./direct.c:2,
+                 from work/allmass/src/bridge.c:4:
+work/vendor/reboundx-4.6.2/src/rebxtools.h:49:1: warning: type qualifiers ignored on function return type [-Wignored-qualifiers]
+   49 | const double rebx_calculate_planet_trap(const double r, const double dedge, const double hedge);
+      | ^~~~~
+In file included from work/allmass/src/bridge.c:6:
+work/allmass/src/compact.h:100:13: warning: 'synchronize' defined but not used [-Wunused-function]
+  100 | static void synchronize(const Params *p,const Phase *y,Physics *f){
+      |             ^~~~~~~~~~~
+work/allmass/src/compact.h:64:13: warning: 'setup' defined but not used [-Wunused-function]
+   64 | static void setup(Sim *s,Physics *f,Params *p,Phase *y){
+      |             ^~~~~
+In file included from work/vendor/reboundx-4.6.2/src/reboundx.h:35,
+                 from ./model.h:10,
+                 from work/allmass/src/compact.h:3,
+                 from work/allmass/src/compact.c:2,
+                 from work/allmass/src/handoff.c:3:
+work/vendor/reboundx-4.6.2/src/rebxtools.h:49:1: warning: type qualifiers ignored on function return type [-Wignored-qualifiers]
+   49 | const double rebx_calculate_planet_trap(const double r, const double dedge, const double hedge);
+      | ^~~~~
+In file included from work/vendor/reboundx-4.6.2/src/reboundx.h:35,
+                 from ./model.h:10,
+                 from work/allmass/src/compact.h:3,
+                 from work/allmass/src/compact.c:2:
+work/vendor/reboundx-4.6.2/src/rebxtools.h:49:1: warning: type qualifiers ignored on function return type [-Wignored-qualifiers]
+   49 | const double rebx_calculate_planet_trap(const double r, const double dedge, const double hedge);
+      | ^~~~~
+In file included from work/vendor/reboundx-4.6.2/src/reboundx.h:35,
+                 from ./model.h:10,
+                 from work/allmass/src/compact.h:3,
+                 from work/allmass/src/validation.c:1:
+work/vendor/reboundx-4.6.2/src/rebxtools.h:49:1: warning: type qualifiers ignored on function return type [-Wignored-qualifiers]
+   49 | const double rebx_calculate_planet_trap(const double r, const double dedge, const double hedge);
+      | ^~~~~
+In file included from work/vendor/reboundx-4.6.2/src/reboundx.h:35,
+                 from ./model.h:10,
+                 from work/allmass/src/compact.h:3,
+                 from allmass_test.c:2:
+work/vendor/reboundx-4.6.2/src/rebxtools.h:49:1: warning: type qualifiers ignored on function return type [-Wignored-qualifiers]
+   49 | const double rebx_calculate_planet_trap(const double r, const double dedge, const double hedge);
+      | ^~~~~
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+source=initial N=3 accel_rel=4.9231e-16 spin_deriv_rel=1.39509e-12 inner_kick_rel=4.09842e-12 reversal=2.21057e-16
+source=compact N=3 accel_rel=3.1776e-13 spin_deriv_rel=9.95393e-15 inner_kick_rel=2.62098e-11 reversal=3.07858e-16
+source=initial N=4 accel_rel=7.85116e-14 spin_deriv_rel=1.39509e-12 inner_kick_rel=3.58124e-12 reversal=2.79617e-16
+source=compact N=4 accel_rel=4.12536e-10 spin_deriv_rel=5.25067e-15 inner_kick_rel=2.89187e-11 reversal=1.65114e-16
+source=export/anchors/full_013_check.txt N=4 accel_rel=3.55518e-10 spin_deriv_rel=1.14755e-12 inner_kick_rel=2.92562e-11 reversal=2.23305e-16
+source=export/anchors/full_110_check.txt N=3 accel_rel=6.38088e-14 spin_deriv_rel=1.57693e-12 inner_kick_rel=2.4368e-11 reversal=2.40633e-16
+source=export/anchors/full_111_check.txt N=4 accel_rel=1.41049e-10 spin_deriv_rel=8.12302e-12 inner_kick_rel=2.13913e-11 reversal=2.476e-16
+source=export/anchors/full_125_check.txt N=4 accel_rel=3.73066e-11 spin_deriv_rel=2.45e-12 inner_kick_rel=1.70069e-11 reversal=2.07872e-16
+source=export/anchors/full_147_check.txt N=4 accel_rel=1.34155e-10 spin_deriv_rel=3.78959e-12 inner_kick_rel=3.01715e-11 reversal=3.22897e-16
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+1PN export/anchors/full_013_check.txt jacobi=1 frac_GR=4.3922871e-13 frac_Kepler=6.6876096e-19
+1PN export/anchors/full_013_check.txt jacobi=2 frac_GR=1.9703505e-11 frac_Kepler=1.1217192e-16
+1PN export/anchors/full_013_check.txt jacobi=3 frac_GR=1.9696682e-11 frac_Kepler=7.706635e-14
+1PN export/anchors/full_110_check.txt jacobi=1 frac_GR=1.2618763e-14 frac_Kepler=1.6540216e-20
+1PN export/anchors/full_110_check.txt jacobi=2 frac_GR=9.501999e-13 frac_Kepler=7.781641e-19
+1PN export/anchors/full_111_check.txt jacobi=1 frac_GR=4.3673052e-13 frac_Kepler=6.9287129e-19
+1PN export/anchors/full_111_check.txt jacobi=2 frac_GR=1.9738789e-11 frac_Kepler=6.041292e-17
+1PN export/anchors/full_111_check.txt jacobi=3 frac_GR=1.9719025e-11 frac_Kepler=2.0073163e-14
+1PN export/anchors/full_125_check.txt jacobi=1 frac_GR=1.8836595e-13 frac_Kepler=2.9977123e-19
+1PN export/anchors/full_125_check.txt jacobi=2 frac_GR=3.8230796e-12 frac_Kepler=7.9605415e-18
+1PN export/anchors/full_125_check.txt jacobi=3 frac_GR=3.8246773e-12 frac_Kepler=2.5443977e-15
+1PN export/anchors/full_147_check.txt jacobi=1 frac_GR=4.5441413e-13 frac_Kepler=6.6072579e-19
+1PN export/anchors/full_147_check.txt jacobi=2 frac_GR=1.5975665e-11 frac_Kepler=3.5697083e-17
+1PN export/anchors/full_147_check.txt jacobi=3 frac_GR=1.5936672e-11 frac_Kepler=2.646535e-14
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+end j=125 t=686600 n=16 steps=723969 wall=1.76 cpu=1.75 e_max=0.000356598 max_deltaL_Lb=1.1527e-05
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+budget j=125 t=686450.037333 n=16 steps=85216 wall=0.21 cpu=0.21 e_max=0.000356598 max_deltaL_Lb=6.3773e-06
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+end j=125 t=686600 n=16 steps=723969 wall=1.52 cpu=1.73 e_max=0.000356598 max_deltaL_Lb=1.1527e-05
+686600	end	125	16	723969	4.0393	0.0275160496688	7.16465775576e-05	0.027514078238	107.988422101	0.00262501298007	327.838644981	1672.23511478	35.009096458	0.770415909404	8.03753157287	36.2572614856	0.0275071091021	8.01047206699	232.934442042	0.000356597709006	0.0275170078369	-6.356456782e-05	6.29498397069e-06	1.15265375304e-05	-1	1.750396
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+end j=125 t=686600 n=32 steps=1447936 wall=3.37 cpu=3.36 e_max=0.000356594 max_deltaL_Lb=1.1485e-05
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+budget j=125 t=686450.037333 n=32 steps=170431 wall=0.40 cpu=0.40 e_max=0.000356594 max_deltaL_Lb=6.3556e-06
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+end j=125 t=686600 n=32 steps=1447936 wall=2.94 cpu=3.33 e_max=0.000356594 max_deltaL_Lb=1.1485e-05
+686600	end	125	32	1447936	3.9738	0.0275160506209	7.15124424217e-05	0.0275140828809	107.98842248	0.00262501199716	327.838644979	1672.23570526	35.0090964574	0.7704159094	8.0375315729	36.2572580376	0.0275071018783	8.01015964841	232.934442042	0.000356593945997	0.0275170059407	-6.35839255383e-05	6.17709935823e-06	1.14852817021e-05	-1	3.361868
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+handoff j=125 n=32 t=686600 a=0.02751605062 e=7.151244242e-05 psi=107.9884225
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+
+[1mWarning![0m You have to reset function pointers after creating a reb_simulation struct with a binary file.
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+j=125 t=686630 active age HJ=685883.7266 cpu=10.7 wall=10.7
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+end j=125 t=686630 n=32 steps=1703462 wall=0.60 cpu=3.96 e_max=0.000356594 max_deltaL_Lb=1.1485e-05
+686630	end	125	32	1703462	3.9732	0.0275158585999	5.35178792557e-05	0.0275143860095	107.988305928	0.00262598960669	327.838403543	1672.24954204	35.0074642875	0.770790925806	8.02402847922	35.0723597797	0.0275071018783	8.01015964841	229.176688125	0.000356593945997	0.0275170059407	-7.47923561608e-05	1.13063208423e-05	1.14852817021e-05	-1	3.960151
+125	65	2	1	734	15.7621783238964	1e-08	10000	1	active	age	-1	686630	206239	0.0275158588277937	5.35318453576523e-05	0.0275143858530941	35.0074642876204	0.770790925805371	8.02402847926698	107.988288795	35.0723602055	0.00262036026706	327.838403543	1672.24984934	0.0135914149192	3.40399608636e-08	3.40399608636e-05	686600	-1	-1	-1	-1	-1	686600	686600	686600	686600	685883.72660688683	-1	-1	0.0275140130685	8.02402847927	7.24648959572e-05	0.0275140132458	20.8235069647	229.176663388	686600.0071289168	2.02436710301	107.988444871	-1	-1	-1	-1	1	30	30	30	-1	-1.55770092401108	-1.11919354675e-05	1.11919354675e-05	1.10381029745e-09	1.10381029745e-09	1.01312622167e-05	0	10.68813	10.65703
+Validation complete

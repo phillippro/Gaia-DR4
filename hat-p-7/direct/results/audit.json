@@ -1,0 +1,86 @@
+{
+  "complete_tests": 1021,
+  "partial_tests": 255,
+  "validated_p_ranges": 255,
+  "branch_horizons": 4224,
+  "matched_pairs_at_2myr": 480,
+  "earlier_figure_labels": 192,
+  "traced_branches": 960,
+  "trace_samples": 931171,
+  "first_event_steps": 3677,
+  "event_times": 4044,
+  "max_trace_dL_Lb": 0.0004933333115,
+  "ias_warnings": 0,
+  "accepted_steps": 16973193861,
+  "continuations": {
+    "overlap_checks": 36,
+    "overlap_passes": 36,
+    "max_relative_a": 3.95518725051035e-05,
+    "max_absolute_e": 4.48509820440146e-06,
+    "max_absolute_psi_deg": 0.00750843369999998,
+    "supplemental_states": 94,
+    "resolved_disagreements": 0,
+    "near_circular_intervals": 34,
+    "min_decay_ratio": 1.00038280590349,
+    "max_decay_ratio": 1.00090098713522,
+    "agreed_occupancy_updates": 47,
+    "split_steps_expanded": 327559806493
+  },
+  "candidates": {
+    "entries": 18,
+    "ages_after_entry": 47,
+    "period_checks": 117,
+    "saved_grids": 54,
+    "grids_inside_angle_band": 3
+  },
+  "cascade_rows": 20,
+  "incidence_limits": 60,
+  "loss_history_times": 623,
+  "census_rows": 88,
+  "guard_checks": {
+    "guards": 19,
+    "returns": 19,
+    "unfollowed": 0,
+    "direct_steps": 1972605832,
+    "physical_losses": 16
+  },
+  "stability_followup_rows": 264,
+  "conditional_host": {
+    "reference_steps": 64995953,
+    "split_steps": 17114840421,
+    "cross_build_checks": 407,
+    "cross_build_passes": 407,
+    "cross_build_equal_states": 407,
+    "cross_build_different_sampled_peaks": 123,
+    "comparisons": 8,
+    "age_records": 8,
+    "local_classifications": 0
+  },
+  "host_from_start": {
+    "local_runs": 8,
+    "local_ias_steps": 120423572,
+    "cluster_references": 4,
+    "nonruntime_comparisons": 4,
+    "all_fields_equal": 4
+  },
+  "cartesian_checks": {
+    "active": 501,
+    "disruption_A": 240,
+    "disruption_c": 17,
+    "escape": 235
+  },
+  "wide_exits": {
+    "active": 1,
+    "disruption_A": 1,
+    "escape": 232
+  },
+  "jobs": 136,
+  "tasks": 1396,
+  "completed_tasks": 1396,
+  "allocation_upper_core_seconds": 1071982,
+  "allocation_upper_core_hours": 297.772778,
+  "cap_core_hours": 300,
+  "final_accounting": true,
+  "elapsed_core_seconds": 1071982,
+  "elapsed_core_hours": 297.772778
+}

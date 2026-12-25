@@ -1,0 +1,16 @@
+/work/
+/tmp/
+/output/*.zip
+/output/*.zip.sha256
+/output/SHA256SUMS
+/work-private/
+__pycache__/
+*.py[cod]
+!figures/*.pdf
+!output/pdf/*.pdf
+*.log
+*.aux
+*.blg
+*.out
+*.synctex.gz
+.DS_Store

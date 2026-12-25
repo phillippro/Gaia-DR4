@@ -1,0 +1,62 @@
+rebound-4.6.0.tar.gz: OK
+reboundx-4.6.2.tar.gz: OK
+In file included from work/vendor/reboundx-4.6.2/src/reboundx.h:35,
+                 from model.h:10,
+                 from compact.h:3,
+                 from compact.c:2,
+                 from handoff.c:3:
+work/vendor/reboundx-4.6.2/src/rebxtools.h:49:1: warning: type qualifiers ignored on function return type [-Wignored-qualifiers]
+   49 | const double rebx_calculate_planet_trap(const double r, const double dedge, const double hedge);
+      | ^~~~~
+In file included from work/vendor/reboundx-4.6.2/src/reboundx.h:35,
+                 from model.h:10,
+                 from direct.c:2,
+                 from bridge.c:4:
+work/vendor/reboundx-4.6.2/src/rebxtools.h:49:1: warning: type qualifiers ignored on function return type [-Wignored-qualifiers]
+   49 | const double rebx_calculate_planet_trap(const double r, const double dedge, const double hedge);
+      | ^~~~~
+In file included from bridge.c:6:
+compact.h:98:13: warning: 'synchronize' defined but not used [-Wunused-function]
+   98 | static void synchronize(const Params *p,const Phase *y,Physics *f){
+      |             ^~~~~~~~~~~
+compact.h:62:13: warning: 'setup' defined but not used [-Wunused-function]
+   62 | static void setup(Sim *s,Physics *f,Params *p,Phase *y){
+      |             ^~~~~
+In file included from work/vendor/reboundx-4.6.2/src/reboundx.h:35,
+                 from model.h:10,
+                 from rep_input.h:3,
+                 from rep_bridge.c:1:
+work/vendor/reboundx-4.6.2/src/rebxtools.h:49:1: warning: type qualifiers ignored on function return type [-Wignored-qualifiers]
+   49 | const double rebx_calculate_planet_trap(const double r, const double dedge, const double hedge);
+      | ^~~~~
+In file included from bridge.c:6,
+                 from rep_bridge.c:2:
+compact.h:98:13: warning: 'synchronize' defined but not used [-Wunused-function]
+   98 | static void synchronize(const Params *p,const Phase *y,Physics *f){
+      |             ^~~~~~~~~~~
+compact.h:62:13: warning: 'setup' defined but not used [-Wunused-function]
+   62 | static void setup(Sim *s,Physics *f,Params *p,Phase *y){
+      |             ^~~~~
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+end j=097 t=560220 n=16 steps=98634 wall=0.16 cpu=0.16 e_max=2.89911e-05 max_deltaL_Lb=3.297e-06
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+handoff j=097 n=16 t=560220 a=0.02817197998 e=8.280421149e-06 psi=67.98367986
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+
+[1mWarning![0m You have to reset function pointers after creating a reb_simulation struct with a binary file.
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+j=097 t=560250 active age HJ=559205.187 cpu=7.0 wall=7.0
+
+[1mWarning![0m tides_spin was updated in version 4.5.0 to halve the acceleration from the conservative piece of the tidal potential, reflecting a typo discovered in Eggleton et. al (1998). This warning will be removed in a future version.
+
+end j=097 t=560250 n=16 steps=223170 wall=0.20 cpu=0.36 e_max=2.89911e-05 max_deltaL_Lb=1.8528e-05
+560250	end	97	16	223170	3.9958	0.0281718496203	7.7699400762e-06	0.0281716307267	67.9838911367	0.00307095555869	327.854495927	1630.16959278	55.9262230209	0.868250689748	7.368241308	30.6760718864	0.0281711683359	7.34127137842	883.760612141	2.89910906241e-05	0.0281720980449	-1.24817298786e-05	1.85282849015e-05	1.85282849015e-05	-1	0.359801
+97	62	0	1	24052	9.03555013589697	1e-08	10000	0	active	age	-1	560250	201101	0.0281718498596641	7.6490719203467e-06	0.0281716343711584	55.9262230209238	0.868250689748042	7.36824130800391	67.9838963071	30.6760718413	0.00307432001677	327.854495928	1630.17011423	0.0136811178096	3.3706117956e-08	3.3706117956e-05	-1	-1	-1	-1	-1	-1	560220	560220	-1	560220	559205.18702189857	-1	-1	0.0281711663842	7.3682365381	2.8336105965e-05	0.0281711663871	7.341245306	895.531904863	560249.99389952468	2.0591275347	67.9845814093	-1	-1	-1	-1	1	30	30	30	-1	-1.65430054240876	-6.98135028077e-06	6.98135028077e-06	1.21443033734e-09	1.21443033734e-09	1.53164318783e-05	0	7.00367	6.97919

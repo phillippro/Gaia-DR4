@@ -1,0 +1,11 @@
+All-mass agreement 13 4 16 24 yr 92703 steps
+All-mass agreement 13 4 32 24 yr 185405 steps
+All-mass agreement 110 3 16 24 yr 75266 steps
+All-mass agreement 110 3 32 24 yr 150532 steps
+All-mass agreement 111 4 16 24 yr 100216 steps
+All-mass agreement 111 4 32 24 yr 200431 steps
+All-mass agreement 147 4 16 24 yr 84739 steps
+All-mass agreement 147 4 32 24 yr 169476 steps
+db90d06b264a55f80ad7e795f783c33864835198a13e179057cf491d36d07af7 work/allmass/compact
+5d7ef01374b2337fd78e291bd5bd9b799d4ecab9c309db38e4ed5c1871fe3e01 work/fixed3/compact
+eb635784f743678ff7cb695eeea8389aa1c802910f2d032c1bd0b56d07c5f225 work/fixed4/compact

@@ -1,0 +1,157 @@
+\section{Results}\label{sec:results}
+
+\subsection{What the direct integrations alone establish}
+
+The baseline direct runs leave precisely the four first entrants short of the 2 Myr horizon. Two entered on each side. Assigning survival to both entrants on one side and neither on the other gives a change in occupancy between $-2.08$ and $+2.08\pp$ (Table~\ref{tab:bounds}). This bound concerns these 96 pairs. It is compatible with sample-to-sample variation outside this range.
+
+\begin{table}[t]
+\centering
+\caption{Direct integration bounds at 2 Myr\label{tab:bounds}}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Setting & Open & Occupancy (pp) & Loss (pp)\\
+\midrule
+\input{generated/bounds}
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{.98\columnwidth}\footnotesize
+Each setting contains 96 pairs. Open counts give the unresolved branches without/with B. Intervals span all possible assignments to those branches. Positive differences favor higher incidence with B. The intervals omit sampling error.
+\end{minipage}
+\end{table}
+
+The direct loss contrast is less ambiguous. Without B, the planet crossed a disruption boundary in 16 runs and escaped in 16 others. With B the corresponding counts were 34 and 23. Even if both unresolved planets without B were lost and both with B survived, there would be 23 more losses with B. The minimum increase is $23/96$ or 23.96 pp. The lower bound remains positive in each alternative setting and in the new sample.
+
+\subsection{Occupancy after additional follow-up}
+
+All 36 overlapping integrations, two for each of 18 entries, passed the checks of Section~\ref{sec:follow}. The largest differences were $3.96\times10^{-5}$ in relative semimajor axis, $4.49\times10^{-6}$ in eccentricity, and $0.00751^\circ$ in obliquity. Nineteen guard triggers returned to IAS15. The two resolutions agreed on every remaining classification at 2 Myr. Their estimates of loss times for entrants lost by that age differed by at most \MaxTimeGap\ yr. This agreement tests the continuation \emph{given} the compact orbit. It says little about the sensitivity of forming that orbit.
+
+\begin{table*}[t]
+\centering
+\caption{Outcomes of the matched integrations through 2 Myr, including validated follow-up\label{tab:all}}
+\small
+\setlength{\tabcolsep}{6.4pt}
+\begin{tabular}{@{}lrrrrrrcc@{}}
+\toprule
+Setting & Draws & $e_b>0.9$ & Entry & Occupancy & Loss & Escape & $\del_{\rm loss}$ (pp) & 95\% interval (pp)\\
+\midrule
+\input{generated/ensembles}
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{.97\textwidth}\footnotesize
+Every count separated by a slash gives the number of branches without/with B, each out of 96. Entry and high eccentricity are cumulative first passages. Occupancy counts hot Jupiters at the comparison age. Escape contributes to loss. The four settings with 24 draws share their initial conditions. Intervals resample draws within a setting. The final row uses one phase for each new draw.
+\end{minipage}
+\end{table*}
+
+In the baseline, two hot Jupiters remain without B and one with B (Table~\ref{tab:all}). These are three different pairs. In each, the opposite branch ended in disruption by A. The paired change is $\BaseHot\pp$ with a draw bootstrap interval of $[\BaseHotLo,\BaseHotHi]\pp$. In the new set, the change has the opposite sign ($\FreshHot\pp$). The lone discordant pair favors the branch with B. The bootstrap interval $[\FreshHotLo,\FreshHotHi]\pp$ cannot extend below zero for these data. The conservative binomial construction gives $[\SafeHotLo,\SafeHotHi]\pp$, illustrating how little the single event establishes. No retrograde hot Jupiter is present at 2 Myr in either set. For zero such outcomes in the 96 independent new runs with B, the one-sided 95\% upper limit under this generator is $1-0.05^{1/96}=3.07\%$.
+
+The baseline loss comparison includes 30 pairs with losses on both sides, 28 with loss only with B, two with loss only without B, and 36 with neither. The increase of $\BaseLoss\pp$ is distributed over nine draws with more losses and one with fewer. The other 14 have no net change. The two-sided draw sign-flip probability is 0.0098. Among the new pairs, 33 lose b only with B and three only without it, giving $\FreshLoss\pp$. The conservative binomial interval for this second estimate is $[\SafeLossLo,\SafeLossHi]\pp$. The lower limit remains positive even under this conservative procedure.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.99\textwidth]{figures/matched.pdf}
+\caption{Matched outcomes at 2 Myr with validated follow-up. Rows descend in the critical circumprimary radius $\ac$ (au) defined in Equation~(\ref{eq:hw}). (a) Each row contains the four phases of one draw, in the same order in each half. (b) Each row in a block is one new pair. Read the four blocks down and then across. Add 1000 to the two-digit IDs in (b). Dashed lines mark the transition across the 3 au screen. The slightly negative extrapolated value at the end of (b) has no physical radius interpretation. The grouping of outcomes across phases motivates using the orbital draw as the resampling unit.\label{fig:matrix}}
+\end{figure*}
+
+\subsection{Where do the additional losses occur?}\label{sec:screen}
+
+Several initial companions have small pericenters. To examine the possibility that the excess loss comes from systems vulnerable to c alone, we evaluated the empirical circumprimary stability radius for A and c \citep[their Equation~1]{hw99}. With $\mu=M_c/(M_A+M_c)$, we used
+\begin{align}
+ \frac{\ac}{a_c}={}&0.464-0.380\mu-0.631e_c \nonumber\\
+ &+0.586\mu e_c+(0.150-0.198\mu)e_c^2 .
+ \label{eq:hw}
+\end{align}
+We label a draw as passing when $\ac\geq3\auunit$. This diagnostic was added after inspecting outcomes. Its calibration used massless planets in initially coplanar binaries. Our inclined, massive planet and time-dependent stellar orbits preclude interpreting the boundary as a guarantee of stability. We retain all draws, including extrapolations, and repeat the comparison within $0.1\leq\mu\leq0.9$ and $0\leq e_c\leq0.8$.
+
+\begin{table*}[t]
+\centering
+\caption{Outcomes by initial stability diagnostic at 2 Myr\label{tab:screen}}
+\small
+\setlength{\tabcolsep}{5.9pt}
+\begin{tabular}{@{}llrrrrrrcc@{}}
+\toprule
+Set & Screen & Pairs & Draws & Entry & Occupancy & Escape & Loss & $\del_{\rm loss}$ (pp) & 95\% interval (pp)\\
+\midrule
+\input{generated/screen}
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{.97\textwidth}\footnotesize
+Counts again give outcomes without/with B. Each row uses the stated number of pairs per side and includes validated follow-up. We resample whole draws within a row. The exact discrete lower percentile for the first row is 21.43 pp. A previous 50,000-resample estimate gave 14.29 pp because the cumulative probability at that jump is 0.02481, just below 0.025.
+\end{minipage}
+\end{table*}
+
+Figure~\ref{fig:matrix} shows why the paired comparison depends so strongly on the initial orbit of c. Of the 40 baseline pairs that fail the screen, 32 already lose b without B. Among the 56 that pass, none do. Adding B produces 24 losses in this latter group, all four phases of six draws (Table~\ref{tab:screen}). In the new sample the corresponding change is from zero to 28 losses out of 50. The two first entries in these 50 pairs are both lost by 2 Myr. Restricting the passing samples to the calibration range leaves increases from zero to 24 out of 44 and from zero to 26 out of 45.
+
+The passing group thus has a larger change in absolute loss risk. Subtracting the change in the failing group gives $\BaseDiff\pp$ in the baseline and $\FreshDiff\pp$ in the new sample. Resampling the two strata separately gives 95\% intervals of $[\BaseDiffLo,\BaseDiffHi]$ and $[\FreshDiffLo,\FreshDiffHi]\pp$, respectively. There is a ceiling on the possible increase when most planets would already have been lost. These exploratory differences do not establish a physical transition at exactly $3\auunit$.
+
+Escapes provide a way to test sensitivity to the adopted disruption boundary. Among passing baseline draws, seven planets escape with B and none without B, but only three of 14 draws account for all seven escapes (sign-flip probability 0.25). In the new passing sample there are 12 escapes with B and none without it, distributed over 12 distinct draws (probability $2/2^{12}$). Ten of these occur within the calibration range. For the 12 escapes the smallest recorded separation from \emph{any} star, in units of $R_b(M_i/m_b)^{1/3}$, is \MinClearance. Raising the disruption multiple to 2.7 would therefore leave these recorded escapes intact. This check uses the sampled separations and assumes no change in the force law before the cutoff.
+
+\subsection{Sequence of excitation and loss}
+
+To test the proposed order of events, we consider the 52 pairs in each sample that begin at $\qb>10\auunit$. This is a different selection from Equation~(\ref{eq:hw}). We require c to cross inside 10 au before the first bound orbit with $e_b>0.4$, followed by $e_b>0.9$. The eccentricity thresholds can be crossed in the same accepted step. We added the lower threshold after finding cases where b was already excited when c crossed inward.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.97\textwidth]{figures/chronology.pdf}
+\caption{The subset of initially exterior systems with B that exhibit the ordered sequence $t_{c,10}<t_{b,0.4}\leq t_{b,0.9}$ by 2 Myr. Each line gives one phase realization up to loss or first entry. The panels use the same time scale. Closely spaced symbols can coincide. In the new set three planets enter the hot Jupiter region and two of the three are subsequently disrupted. All 24 baseline paths come from six draws. The panels describe selected histories and cannot be used as unconditional probabilities.\label{fig:path}}
+\end{figure*}
+
+In the baseline, c crosses inward in 28 of 52 branches with B and none without it. Of these 28, 24 satisfy the full sequence (Figure~\ref{fig:path}). For those 24 the first crossing by c leads the $e_b>0.4$ event by at least \MinLead\ yr. The median interval from $e_b>0.9$ to loss is only \MedianLossLag\ yr. Sixteen planets are disrupted by A, one by c, and seven escape. All four baseline hot Jupiter entries come instead from orbits with $\qb<10\auunit$.
+
+In the new sample, c crosses in 33 of 52 branches with B and two without it. Both crossings without B occur after b has exceeded $e_b=0.4$. With B, 30 crossings precede $e_b>0.9$, but four of those follow the lower eccentricity crossing. Among the 26 ordered cases, 25 planets are lost and one remains a prograde hot Jupiter. Selecting on these later events would change the population being compared, so we use all pairs for the main estimates.
+
+Two controls help interpret the ordering. Removing c from the initially exterior baseline configurations leaves b below $e_b=2.75\times10^{-4}$ in all 52 runs with B over 2 Myr. Replacing A and b with a single mass, thereby removing feedback from the planetary orbit, produces 40 inward crossings of c with B and none without it. These include every baseline crossing. Together the controls support an indirect perturbation through c while indicating that the inner orbit can modify when c approaches.
+
+\subsection{First entries and residence times}
+
+\begin{table}[t]
+\centering
+\caption{Baseline outcomes as a function of time\label{tab:time}}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Time (Myr) & Entry & Occupancy & Loss & Escape\\
+\midrule
+\input{generated/ages}
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{.98\columnwidth}\footnotesize
+Counts without/with B, each out of 96. Occupancy is instantaneous. Other columns are cumulative. All rows include validated follow-up as needed.
+\end{minipage}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Individual baseline hot Jupiter histories\label{tab:life}}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rlrrrr@{}}
+\toprule
+Branch & B & $t_{\rm in}$ & $P_{\rm in}$ & $\psi_{\rm in}$ & $t_{\rm loss}$\\
+\midrule
+\input{generated/lifetimes}
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{.98\columnwidth}\footnotesize
+Times are in Myr from initialization. Period (days) and true obliquity (degrees) refer to first entry. Loss times use the finer continuation and subsequent IAS15 return. Branch 20 remains a hot Jupiter at the last comparison age.
+\end{minipage}
+\end{table}
+
+A census alone can conceal turnover (Tables~\ref{tab:time} and \ref{tab:life}). With B there is one baseline occupant at both 1 and 2 Myr. Branch 97, the first occupant, is disrupted at 1.489 Myr. Branch 107 arrives at 1.024 Myr and is disrupted at 3.035 Myr. At 10 Myr the only remaining baseline hot Jupiter is branch 20 without B. It entered with a period of 5.309 days, the longest in any set. The new sample has only 2 Myr of coverage.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.97\textwidth]{figures/period-tilt.pdf}
+\caption{Period and true obliquity at first entry and at 2 Myr in the five settings of Table~\ref{tab:all}. Open triangles identify planets subsequently lost. Symbols may overlap and settings reuse initial conditions. The right panel shows the finer resolution wherever a continuation was needed. The dashed line marks the reference period of HAT-P-7~b. The shaded band is one 68\% interval for its true obliquity \citep{lund14}. The reference values are separate observational guides. The axes use a logarithmic period scale.\label{fig:plane}}
+\end{figure*}
+
+The observed planet poses a more restrictive test than occupancy alone. We adopt $P_{\rm obs}=2.204735417$ days from the \href{https://exoplanetarchive.ipac.caltech.edu/overview/HAT-P-7}{NASA Exoplanet Archive} and use $83^\circ$--$111^\circ$ as a representative 68\% interval for the true obliquity from \citet[][Section~5]{lund14}. This interval depends on the projected-angle measurement. We compare both coordinates at the same epoch, without interpreting the band as a joint likelihood.
+
+Across the five settings, 17 of 18 first entries have periods shorter than $P_{\rm obs}$ (Figure~\ref{fig:plane}). Six entrants are lost by 2 Myr. The largest true obliquity among the remaining 12 is $\MaxSurvivorTilt^\circ$. The survivor closest in period has $P_b=\ClosestPeriod$ days, still \NearMiss\% short, and $\psi=\ClosestTilt^\circ$. Even a trajectory passing through the observed obliquity need not approach the observed period. These counts describe individual calculations, including repeats of the same starting orbits.
