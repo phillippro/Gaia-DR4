@@ -4,7 +4,19 @@
 
 Make a copy of this file. Add your date, code version, input hashes, hypothesis, choices made before inspecting the outcome, and a short log of changes. The draft states a testable result. Either direction of the sky motion is a legitimate scientific outcome.
 
-## 1. First meeting
+## 1. Test the Kozai–Lidov interpretation
+
+**Question.** Which measured aspects of the two orbits favor repeated libration, and how much information do they contain about b's past eccentricity?
+
+1. Read [the dynamics notes](../DYNAMICS.md) and the first [notebook](Investigate.ipynb) exercise. Sketch the stellar reflex and the relative planetary orbit. Derive the node of b on the moving plane of C. Check why shifting the stellar periapse by 180° changes the sign of the libration center.
+2. Reconstruct Table 2 and the lower half of Figure 3. Compare H with L and with the artificial rotations of b's node. Report the denominator for each rate. Explain why the usual 39.2° test for a nearly circular test particle cannot classify this system.
+3. Before changing the model, select the eccentricity threshold, pericenter cutoff, time window and a criterion for a meaningful change. Use the same draws for each comparison. Include the trajectories that stop early and state what remains unknown about them.
+4. Compare H and L with the direct calculations. Next, choose a random stratified set of librating, circulating, stopped and borderline cases **before** viewing their direct outcomes. Measure agreement and the time at which the models diverge. Reweight a stratified sample to the class proportions before reporting an overall rate.
+5. Propagate the Gaia noise experiments below into the dynamics. As a separate extension, test tides and the wide companion B. For a formation study specify initial orbital distributions, the system age and how a simulated system would be selected for observation. Compare forward predictions with the data.
+
+**Deliverable.** Bring an annotated eccentricity–periapse plot, a sensitivity table and two sentences for the abstract. State separately what C can do now and what would establish the origin of the planet’s eccentricity.
+
+## 2. Check the imaging evidence
 
 - Use the [matched-filter offsets](../data/h2.json) and the [classical ADI offsets](../data/classical.json) to reproduce 37.911° and 38.163° for 2016. Document which steps still depend on the original reduction. Explain how a positive east offset maps onto a page with east left. Write the rotation matrix you actually apply.
 - Look up the W prediction at JD 2457589.872998847 in the [prediction table](../results/predictions.tsv). After sampling, reproduce it with `analysis/projection.py`. Quote the 16th, 50th and 84th percentiles of PA and separation. Repeat with the inner reflex omitted in your copy of the projection. State which convention is physically correct and how large the difference is.
@@ -12,7 +24,7 @@ Make a copy of this file. Add your date, code version, input hashes, hypothesis,
 - Compare H and L, then H and S. In S the 2016 position is artificial. In W both GRAVITY data points remain. Write down which comparison tests the angle alone and which tests the predictive power of other data.
 - Bring a one-page memo with one conclusion you trust, the most serious remaining confounder, and a test that could reverse your conclusion.
 
-## 2. Primary research project — an independent camera check
+## 3. Independent camera check
 
 **Question.** Does the simultaneous IFS YJ observation also place C near 38° when reduced without the IRDIS orientation?
 
@@ -25,7 +37,7 @@ Make a copy of this file. Add your date, code version, input hashes, hypothesis,
 
 **Deliverable.** Provide a calibration diagram, two-dimensional covariance by epoch, a table of injection recovery by group, a residual plot and a proposed replacement for the paragraph about the origin of the discrepancy. Preserve a negative result.
 
-## 3. Independent orbit project — the inner pole
+## 4. Independent orbit project — the inner pole
 
 **Question.** Does the posterior mass above 90° persist when the Gaia error model changes? Set the model list and summaries in advance. For each fit report the median and 68% and 95% intervals for both inclinations, the node difference, the mutual inclination and both masses. Track P(i_C < 90°) separately from P(I_bC > 90°).
 
@@ -44,7 +56,7 @@ For a new project, use `calibration/work/epoch.xml` and the row mapping in [epoc
 
 **Deliverable.** Make a plot of the inner and outer inclinations under each defensible noise model. If the mutual tilt weakens while the sky direction survives, separate those findings in the abstract. A credible interval that crosses 90° does not establish a retrograde configuration.
 
-## 4. New astrometry
+## 5. New astrometry
 
 After fitting H, L and W, work from `hd4113/student`. Before inspecting a new point, record its JD TDB, E and N in mas, measurement covariance, absolute north calibration, and any correlation with earlier GRAVITY epochs. Save H and L predictions for that date. The forecast tool assumes a measurement independent of existing data, including its calibration.
 
@@ -54,7 +66,7 @@ python3 analysis/forecast.py --jd 2461632.8271896173
 
 To evaluate an actual measurement append `--measurement E N sigma_E sigma_N correlation`, replacing each name with a number. North is positive upward and PA increases east of north. Inspect the absolute predictive discrepancy for each fit. If both predictions fit poorly, examine shared calibration and model assumptions. A small number of influential draws makes tail likelihood ratios unreliable. Refit using the raw measurement and a joint covariance when calibration errors are shared. Never count alternative reductions of the same frame as independent data.
 
-## 5. Sign-off record
+## 6. Sign-off record
 
 | Item to record | Student notes |
 | --- | --- |
@@ -63,5 +75,7 @@ To evaluate an actual measurement append `--measurement E N sigma_E sigma_N corr
 | Largest effect of a defensible calibration change | |
 | Independent evidence for sky motion and its limits | |
 | What the data say about mutual inclination | |
+| Fraction librating, fraction reaching low eccentricity and overlap | |
+| Effect of stopping distance, time window and node rotation | |
 | Proposed change to abstract and one figure | |
 | Remaining data rights, contributions, funding and AI checks | |

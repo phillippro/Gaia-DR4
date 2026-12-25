@@ -1,0 +1,625 @@
+{
+  "seed": 4113,
+  "per_chain": 50,
+  "n": 1200,
+  "inputs": {
+    "H": "fab47152516ec5f40cc592c4a7e170068cad1f7459f8a126f297a6dc19e8842c",
+    "L": "00e35160dcef409f20dd2d90f3f646277e1db445ea400d4c80dddf583089dd38"
+  },
+  "fits": {
+    "H": {
+      "reference": {
+        "low": {
+          "n": 21,
+          "fraction": 0.0175,
+          "chain_mcse": 0.004049065020005468,
+          "rate_range": [
+            0.0,
+            0.06
+          ]
+        },
+        "low_complete": {
+          "n": 19,
+          "fraction": 0.015833333333333335,
+          "chain_mcse": 0.0038029673133585344,
+          "rate_range": [
+            0.0,
+            0.06
+          ]
+        },
+        "stopped": {
+          "n": 159,
+          "fraction": 0.1325,
+          "chain_mcse": 0.007103020382254626,
+          "rate_range": [
+            0.06,
+            0.18
+          ]
+        },
+        "low_half": {
+          "n": 418,
+          "fraction": 0.34833333333333333,
+          "chain_mcse": 0.01637055799544187,
+          "rate_range": [
+            0.2,
+            0.52
+          ]
+        },
+        "libration": {
+          "n": 845,
+          "fraction": 0.7041666666666667,
+          "chain_mcse": 0.015509658826299583,
+          "rate_range": [
+            0.5,
+            0.82
+          ]
+        },
+        "circulation": {
+          "n": 195,
+          "fraction": 0.1625,
+          "chain_mcse": 0.012814874735741806,
+          "rate_range": [
+            0.08,
+            0.34
+          ]
+        },
+        "other": {
+          "n": 1,
+          "fraction": 0.0008333333333333334,
+          "chain_mcse": 0.0008333333333333335,
+          "rate_range": [
+            0.0,
+            0.02
+          ]
+        }
+      },
+      "fine": {
+        "low": {
+          "n": 21,
+          "fraction": 0.0175,
+          "chain_mcse": 0.004049065020005468,
+          "rate_range": [
+            0.0,
+            0.06
+          ]
+        },
+        "low_complete": {
+          "n": 19,
+          "fraction": 0.015833333333333335,
+          "chain_mcse": 0.0038029673133585344,
+          "rate_range": [
+            0.0,
+            0.06
+          ]
+        },
+        "stopped": {
+          "n": 159,
+          "fraction": 0.1325,
+          "chain_mcse": 0.007103020382254626,
+          "rate_range": [
+            0.06,
+            0.18
+          ]
+        },
+        "low_half": {
+          "n": 418,
+          "fraction": 0.34833333333333333,
+          "chain_mcse": 0.01637055799544187,
+          "rate_range": [
+            0.2,
+            0.52
+          ]
+        },
+        "libration": {
+          "n": 845,
+          "fraction": 0.7041666666666667,
+          "chain_mcse": 0.015509658826299583,
+          "rate_range": [
+            0.5,
+            0.82
+          ]
+        },
+        "circulation": {
+          "n": 195,
+          "fraction": 0.1625,
+          "chain_mcse": 0.012814874735741806,
+          "rate_range": [
+            0.08,
+            0.34
+          ]
+        },
+        "other": {
+          "n": 1,
+          "fraction": 0.0008333333333333334,
+          "chain_mcse": 0.0008333333333333335,
+          "rate_range": [
+            0.0,
+            0.02
+          ]
+        },
+        "changed_label": 0,
+        "changed_libration": 0,
+        "max_abs_min_e": 1.4127451763989995e-08
+      },
+      "q02": {
+        "low": {
+          "n": 21,
+          "fraction": 0.0175,
+          "chain_mcse": 0.004049065020005468,
+          "rate_range": [
+            0.0,
+            0.06
+          ]
+        },
+        "low_complete": {
+          "n": 19,
+          "fraction": 0.015833333333333335,
+          "chain_mcse": 0.0038029673133585344,
+          "rate_range": [
+            0.0,
+            0.06
+          ]
+        },
+        "stopped": {
+          "n": 115,
+          "fraction": 0.09583333333333334,
+          "chain_mcse": 0.00722106085050966,
+          "rate_range": [
+            0.02,
+            0.14
+          ]
+        },
+        "low_half": {
+          "n": 418,
+          "fraction": 0.34833333333333333,
+          "chain_mcse": 0.01637055799544187,
+          "rate_range": [
+            0.2,
+            0.52
+          ]
+        },
+        "libration": {
+          "n": 879,
+          "fraction": 0.7325,
+          "chain_mcse": 0.014930394055974098,
+          "rate_range": [
+            0.54,
+            0.84
+          ]
+        },
+        "circulation": {
+          "n": 205,
+          "fraction": 0.17083333333333334,
+          "chain_mcse": 0.012509658104589422,
+          "rate_range": [
+            0.1,
+            0.34
+          ]
+        },
+        "other": {
+          "n": 1,
+          "fraction": 0.0008333333333333334,
+          "chain_mcse": 0.0008333333333333335,
+          "rate_range": [
+            0.0,
+            0.02
+          ]
+        },
+        "changed_label": 44,
+        "changed_libration": 34
+      },
+      "q05": {
+        "low": {
+          "n": 21,
+          "fraction": 0.0175,
+          "chain_mcse": 0.004049065020005468,
+          "rate_range": [
+            0.0,
+            0.06
+          ]
+        },
+        "low_complete": {
+          "n": 18,
+          "fraction": 0.015,
+          "chain_mcse": 0.003457820374040624,
+          "rate_range": [
+            0.0,
+            0.04
+          ]
+        },
+        "stopped": {
+          "n": 243,
+          "fraction": 0.2025,
+          "chain_mcse": 0.009803319461476718,
+          "rate_range": [
+            0.06,
+            0.26
+          ]
+        },
+        "low_half": {
+          "n": 418,
+          "fraction": 0.34833333333333333,
+          "chain_mcse": 0.01637055799544187,
+          "rate_range": [
+            0.2,
+            0.52
+          ]
+        },
+        "libration": {
+          "n": 778,
+          "fraction": 0.6483333333333333,
+          "chain_mcse": 0.015830472663009767,
+          "rate_range": [
+            0.44,
+            0.78
+          ]
+        },
+        "circulation": {
+          "n": 178,
+          "fraction": 0.14833333333333334,
+          "chain_mcse": 0.01102807134035334,
+          "rate_range": [
+            0.08,
+            0.3
+          ]
+        },
+        "other": {
+          "n": 1,
+          "fraction": 0.0008333333333333334,
+          "chain_mcse": 0.0008333333333333335,
+          "rate_range": [
+            0.0,
+            0.02
+          ]
+        },
+        "changed_label": 84,
+        "changed_libration": 67
+      },
+      "long": {
+        "low": {
+          "n": 38,
+          "fraction": 0.03166666666666667,
+          "chain_mcse": 0.004802877559363923,
+          "rate_range": [
+            0.0,
+            0.08
+          ]
+        },
+        "low_complete": {
+          "n": 24,
+          "fraction": 0.02,
+          "chain_mcse": 0.003405026123034995,
+          "rate_range": [
+            0.0,
+            0.04
+          ]
+        },
+        "stopped": {
+          "n": 229,
+          "fraction": 0.19083333333333333,
+          "chain_mcse": 0.011162772412026744,
+          "rate_range": [
+            0.1,
+            0.32
+          ]
+        },
+        "low_half": {
+          "n": 418,
+          "fraction": 0.34833333333333333,
+          "chain_mcse": 0.01637055799544187,
+          "rate_range": [
+            0.2,
+            0.52
+          ]
+        }
+      }
+    },
+    "L": {
+      "reference": {
+        "low": {
+          "n": 52,
+          "fraction": 0.043333333333333335,
+          "chain_mcse": 0.005856578942370074,
+          "rate_range": [
+            0.0,
+            0.1
+          ]
+        },
+        "low_complete": {
+          "n": 43,
+          "fraction": 0.035833333333333335,
+          "chain_mcse": 0.005244619971679835,
+          "rate_range": [
+            0.0,
+            0.1
+          ]
+        },
+        "stopped": {
+          "n": 212,
+          "fraction": 0.17666666666666667,
+          "chain_mcse": 0.01081241011802579,
+          "rate_range": [
+            0.08,
+            0.32
+          ]
+        },
+        "low_half": {
+          "n": 627,
+          "fraction": 0.5225,
+          "chain_mcse": 0.009654352476428986,
+          "rate_range": [
+            0.44,
+            0.66
+          ]
+        },
+        "libration": {
+          "n": 575,
+          "fraction": 0.4791666666666667,
+          "chain_mcse": 0.013908560947590883,
+          "rate_range": [
+            0.34,
+            0.58
+          ]
+        },
+        "circulation": {
+          "n": 411,
+          "fraction": 0.3425,
+          "chain_mcse": 0.015478479684172259,
+          "rate_range": [
+            0.22,
+            0.52
+          ]
+        },
+        "other": {
+          "n": 2,
+          "fraction": 0.0016666666666666668,
+          "chain_mcse": 0.0011526067913468746,
+          "rate_range": [
+            0.0,
+            0.02
+          ]
+        }
+      },
+      "fine": {
+        "low": {
+          "n": 52,
+          "fraction": 0.043333333333333335,
+          "chain_mcse": 0.005856578942370074,
+          "rate_range": [
+            0.0,
+            0.1
+          ]
+        },
+        "low_complete": {
+          "n": 43,
+          "fraction": 0.035833333333333335,
+          "chain_mcse": 0.005244619971679835,
+          "rate_range": [
+            0.0,
+            0.1
+          ]
+        },
+        "stopped": {
+          "n": 212,
+          "fraction": 0.17666666666666667,
+          "chain_mcse": 0.01081241011802579,
+          "rate_range": [
+            0.08,
+            0.32
+          ]
+        },
+        "low_half": {
+          "n": 627,
+          "fraction": 0.5225,
+          "chain_mcse": 0.009654352476428986,
+          "rate_range": [
+            0.44,
+            0.66
+          ]
+        },
+        "libration": {
+          "n": 575,
+          "fraction": 0.4791666666666667,
+          "chain_mcse": 0.013908560947590883,
+          "rate_range": [
+            0.34,
+            0.58
+          ]
+        },
+        "circulation": {
+          "n": 411,
+          "fraction": 0.3425,
+          "chain_mcse": 0.015478479684172259,
+          "rate_range": [
+            0.22,
+            0.52
+          ]
+        },
+        "other": {
+          "n": 2,
+          "fraction": 0.0016666666666666668,
+          "chain_mcse": 0.0011526067913468746,
+          "rate_range": [
+            0.0,
+            0.02
+          ]
+        },
+        "changed_label": 0,
+        "changed_libration": 0,
+        "max_abs_min_e": 1.3395326514675787e-08
+      },
+      "q02": {
+        "low": {
+          "n": 52,
+          "fraction": 0.043333333333333335,
+          "chain_mcse": 0.005856578942370074,
+          "rate_range": [
+            0.0,
+            0.1
+          ]
+        },
+        "low_complete": {
+          "n": 45,
+          "fraction": 0.0375,
+          "chain_mcse": 0.005290475445059982,
+          "rate_range": [
+            0.0,
+            0.1
+          ]
+        },
+        "stopped": {
+          "n": 178,
+          "fraction": 0.14833333333333334,
+          "chain_mcse": 0.009993959528292084,
+          "rate_range": [
+            0.08,
+            0.26
+          ]
+        },
+        "low_half": {
+          "n": 627,
+          "fraction": 0.5225,
+          "chain_mcse": 0.009654352476428986,
+          "rate_range": [
+            0.44,
+            0.66
+          ]
+        },
+        "libration": {
+          "n": 592,
+          "fraction": 0.49333333333333335,
+          "chain_mcse": 0.01544821488053455,
+          "rate_range": [
+            0.34,
+            0.62
+          ]
+        },
+        "circulation": {
+          "n": 428,
+          "fraction": 0.3566666666666667,
+          "chain_mcse": 0.01613649507885624,
+          "rate_range": [
+            0.22,
+            0.54
+          ]
+        },
+        "other": {
+          "n": 2,
+          "fraction": 0.0016666666666666668,
+          "chain_mcse": 0.0011526067913468746,
+          "rate_range": [
+            0.0,
+            0.02
+          ]
+        },
+        "changed_label": 34,
+        "changed_libration": 17
+      },
+      "q05": {
+        "low": {
+          "n": 51,
+          "fraction": 0.0425,
+          "chain_mcse": 0.005935950408011915,
+          "rate_range": [
+            0.0,
+            0.1
+          ]
+        },
+        "low_complete": {
+          "n": 41,
+          "fraction": 0.034166666666666665,
+          "chain_mcse": 0.005313254777300108,
+          "rate_range": [
+            0.0,
+            0.1
+          ]
+        },
+        "stopped": {
+          "n": 294,
+          "fraction": 0.245,
+          "chain_mcse": 0.011373118573502894,
+          "rate_range": [
+            0.16,
+            0.36
+          ]
+        },
+        "low_half": {
+          "n": 627,
+          "fraction": 0.5225,
+          "chain_mcse": 0.009654352476428986,
+          "rate_range": [
+            0.44,
+            0.66
+          ]
+        },
+        "libration": {
+          "n": 535,
+          "fraction": 0.44583333333333336,
+          "chain_mcse": 0.014319297138176895,
+          "rate_range": [
+            0.34,
+            0.56
+          ]
+        },
+        "circulation": {
+          "n": 369,
+          "fraction": 0.3075,
+          "chain_mcse": 0.01473497761170309,
+          "rate_range": [
+            0.2,
+            0.5
+          ]
+        },
+        "other": {
+          "n": 2,
+          "fraction": 0.0016666666666666668,
+          "chain_mcse": 0.0011526067913468746,
+          "rate_range": [
+            0.0,
+            0.02
+          ]
+        },
+        "changed_label": 82,
+        "changed_libration": 40
+      },
+      "long": {
+        "low": {
+          "n": 84,
+          "fraction": 0.07,
+          "chain_mcse": 0.008164965809277261,
+          "rate_range": [
+            0.0,
+            0.14
+          ]
+        },
+        "low_complete": {
+          "n": 56,
+          "fraction": 0.04666666666666667,
+          "chain_mcse": 0.006332189065203908,
+          "rate_range": [
+            0.0,
+            0.1
+          ]
+        },
+        "stopped": {
+          "n": 305,
+          "fraction": 0.25416666666666665,
+          "chain_mcse": 0.011885880471777093,
+          "rate_range": [
+            0.1,
+            0.38
+          ]
+        },
+        "low_half": {
+          "n": 629,
+          "fraction": 0.5241666666666667,
+          "chain_mcse": 0.009778649225548924,
+          "rate_range": [
+            0.44,
+            0.66
+          ]
+        }
+      }
+    }
+  }
+}

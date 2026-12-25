@@ -2,7 +2,7 @@
 
 \subsection{Data common to every fit}
 
-We retain 442 of 446 CORALIE Legacy DR1 velocities with a global quality flag of unity \citep{udry,segransan,barbato}. The instrument changes in 2007 and 2014 divide these into groups of 119, 93 and 230 measurements. We add 17 public HIRES velocities \citep{butler17} from DACE, four before and 13 after the 2004 upgrade. Each of the five groups has its own velocity offset and excess scatter.
+We retain 442 of 446 CORALIE Legacy DR1 radial velocities (RVs) with a global quality flag of unity \citep{udry,segransan,barbato}. The instrument changes in 2007 and 2014 divide these into groups of 119, 93 and 230 measurements. We add 17 public HIRES velocities \citep{butler17} from DACE, four before and 13 after the 2004 upgrade. Each of the five groups has its own velocity offset and excess scatter.
 
 For \gaia\ DR4 source \texttt{5000774703569900800}, we use the 679 astrometric-field CCD observations flagged \texttt{used\_by\_agis\_al} in 77 transits \citep{gaia16,gaia4,solution}. We apply the barycentric time correction and convert TCB to TDB for propagation. We use the supplied scan directions, parallax factors and color coefficients. The acceleration catalog lists 552 good observations. The identity of this subset is uncertain. We use the flag selection throughout and include no catalog acceleration constraint. For transit $k$ we adopt
 \begin{equation}
@@ -35,3 +35,5 @@ We adopt isotropic poles, uniform phases and periastron arguments, and uniform e
 We analytically integrate over 16 linear coefficients for position, proper motion, parallax, color, five residual frame terms and five RV offsets. We restore conditional Gaussian draws of these parameters. We sample 23 nonlinear parameters with Metropolis--Hastings using fixed proposals trained on separate pilots. Each fit retains 16,000 steps per chain in 24 chains after 3000 burn-in steps. We use all retained states for parameter summaries and every twentieth for predictions. We check rank-normalized split $\widehat R$ and effective sample sizes \citep{diagnostics}.
 
 Fit H includes all four remeasured H2 positions. Fit L replaces them with the 2015 IFS YH and 2016 IRDIS H2 values from \citet{cheetham}. Fit W withholds all SPHERE measurements. A fourth fit, S, rotates only the 2016 H2 measurement in H to $41.3\degx$, fixing its separation, epoch and the full east--north covariance. This artificial data set isolates sensitivity to that one angle. We keep the two GRAVITY positions in every fit.
+
+\input{kl_method}

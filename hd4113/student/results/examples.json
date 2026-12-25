@@ -1,0 +1,36 @@
+{
+  "years": 200000,
+  "step_yr": 200,
+  "rebound": "4.6.0",
+  "epsilon": 1e-10,
+  "fits": {
+    "H": {
+      "draw": 375,
+      "candidates": 68,
+      "initial_sha256": "46acd2c40b52c93f7f8aa16d6ba1ee2298b89ba39d79a81c77afec047a46019b",
+      "end_yr": 200000,
+      "min_e_sec": 0.09811969333355158,
+      "min_e_direct": 0.09835946770534217,
+      "max_e_sec": 0.9033072905173353,
+      "max_e_direct": 0.9035426093656285,
+      "max_abs_de": 0.0036392974352880136,
+      "max_abs_dI_deg": 0.33142887674509325,
+      "max_abs_domega_deg": 1.0423901454676923,
+      "max_abs_da_au": 8.642904235989235e-05
+    },
+    "L": {
+      "draw": 167,
+      "candidates": 135,
+      "initial_sha256": "caa43958070c71f014faf900c439c1df1a35e1d257cdd76476d9bf27e778950a",
+      "end_yr": 200000,
+      "min_e_sec": 0.03890067515315935,
+      "min_e_direct": 0.036160965977783,
+      "max_e_sec": 0.8936491805179444,
+      "max_e_direct": 0.893649180517943,
+      "max_abs_de": 0.07426563037908929,
+      "max_abs_dI_deg": 0.8313052900790581,
+      "max_abs_domega_deg": 4.606783586356755,
+      "max_abs_da_au": 7.66360570307878e-05
+    }
+  }
+}

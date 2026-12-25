@@ -6,7 +6,7 @@ mpl.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 from matplotlib.patches import Circle, Rectangle, Ellipse
-from matplotlib.ticker import MultipleLocator, FormatStrFormatter
+from matplotlib.ticker import MultipleLocator, FormatStrFormatter, MaxNLocator
 from scipy.ndimage import gaussian_filter, gaussian_filter1d
 from projection import DATA, WORK, ROOT, CASES, FORECAST, read, inputs, polar, load_draws, relative
 
@@ -131,8 +131,11 @@ def tracks():
 
 
 def poles():
-    fig,axs=plt.subplots(1,3,figsize=(7.05,2.96),gridspec_kw={"width_ratios":[1.,1.,1.04]})
-    fig.subplots_adjust(left=.053,right=.977,bottom=.282,top=.87,wspace=.36)
+    fig=plt.figure(figsize=(7.05,5.06))
+    upper=fig.add_gridspec(1,3,left=.067,right=.978,bottom=.619,top=.925,
+                           wspace=.39,width_ratios=[1.,1.,1.04])
+    lower=fig.add_gridspec(1,3,left=.075,right=.975,bottom=.159,top=.418,wspace=.36)
+    axs=[fig.add_subplot(upper[j]) for j in range(3)]
     for ax,field,edge,step,label,title in [
         (axs[0],"i_C",(81,98),.10,r"$i_{\rm C}$ (deg)","a   Outer pole"),
         (axs[1],"mutual",(0,180),1.0,r"$I_{\rm bC}$ (deg)","b   Mutual tilt")]:
@@ -168,7 +171,34 @@ def poles():
     ax.set_aspect("equal")
     ax.grid(color="#d7e1e7",lw=.48)
     ax.set_title("c   15 August 2027",loc="left")
-    fig.legend(handles=lines(),ncol=3,loc="lower center",bbox_to_anchor=(.51,-.008),columnspacing=1.5,handlelength=2.6)
+    fig.legend(handles=lines(),ncol=3,loc="center",bbox_to_anchor=(.51,.494),
+               columnspacing=1.5,handlelength=2.6)
+    # One H example chosen from the averaged paths before inspecting the direct integration.
+    sec=np.loadtxt(ROOT/"results/libration_H.tsv",skiprows=1)
+    full=np.loadtxt(ROOT/"results/example_H.tsv",skiprows=1)
+    titles=[r"d   Eccentricity $e_{\rm b}$",r"e   Tilt $I_{\rm bC}$ (deg)",r"f   Periapse $g_{\rm b}$ (deg)"]
+    ref=[.10,None,90. if np.median(sec[:,3])>0 else -90.]
+    dots="#882255"
+    for j in range(3):
+        axis=fig.add_subplot(lower[j])
+        axis.set_title(titles[j],loc="left",fontsize=9.1)
+        axis.set(xlim=(1,0),xticks=[1,.75,.5,.25,0],xlabel="Lookback time (Myr)")
+        axis.xaxis.set_major_formatter(FormatStrFormatter("%g"))
+        if ref[j] is not None:
+            axis.axhline(ref[j],color="#747983",ls=(0,(3,2)),lw=.85)
+        axis.plot(sec[:,0]/1e6,sec[:,j+1],color=COL["H"],lw=1.12)
+        axis.plot(full[::20,0]/1e6,full[::20,j+4],"o",ms=2.25,mew=0,mfc=dots)
+        if j==0:
+            axis.set(ylim=(0,1),yticks=[0,.25,.5,.75,1])
+        elif j==1:
+            axis.yaxis.set_major_locator(MaxNLocator(nbins=5,integer=True))
+        else:
+            axis.set(ylim=(ref[2]-60,ref[2]+60),yticks=ref[2]+np.arange(-60,61,30))
+        axis.margins(y=.08)
+    handles=[Line2D([],[],lw=1.25,color=COL["H"],label="One H trajectory, averaged"),
+             Line2D([],[],linestyle="",marker="o",ms=4,mew=0,mfc=dots,label="Direct integration, same initial orbit")]
+    fig.legend(handles=handles,ncol=2,loc="center",bbox_to_anchor=(.51,.034),
+               columnspacing=1.7,handlelength=2.4)
     finish(fig,"poles")
 
 

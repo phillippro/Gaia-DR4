@@ -1,0 +1,11 @@
+\subsection{Testing for Kozai--Lidov cycles}\label{sec:klmethod}
+
+We start from every twentieth posterior draw at JD~2460627.661 TDB, giving \klN\ states per fit. We integrate A, b and C backward for 1~Myr with a double-averaged Jacobi Hamiltonian through fourth order in $a_{\rm b}/a_{\rm C}$. Both orbits respond to the torque. We include first post-Newtonian precession of the inner orbit \citep{liu15}. The characteristic quadrupole torque time is
+\begin{equation}
+ t_{\rm KL} = \frac{P_{\rm b}}{2\pi}\frac{M+m_{\rm b}}{m_{\rm C}}
+ \left(\frac{a_{\rm C}\sqrt{1-e_{\rm C}^2}}{a_{\rm b}}\right)^3 .
+ \label{eq:kl}
+\end{equation}
+We stop at $a_{\rm b}(1-e_{\rm b})=0.03$~au because we omit tides and rotational distortion. We also omit B to isolate the influence of C.
+
+We measure the argument of periapse $g_{\rm b}$ from the ascending node of b on C's instantaneous orbital plane. We add $180\degx$ to the stellar argument before rotating into this frame. Libration about $+90\degx$ or $-90\degx$ is a signature of KL dynamics \citep{naoz}. We require $g_{\rm b}$ to remain in one half-circle centered on either angle for the full interval and cross its center at least six times. At 200~yr sampling, we leave a trajectory unclassified if $e_{\rm b}\leq0.003$, $\sin\tilt\leq0.01$, or an angular step reaches $30\degx$. Otherwise we count an unwrapped span of at least $360\degx$ as circulation. Shorter spans that fail our libration test remain unclassified. All fractions use every initial draw, including early stops. Separately, we ask whether $e_{\rm b}$ ever falls below 0.1 during the computed history.

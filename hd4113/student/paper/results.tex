@@ -21,7 +21,7 @@ For the two coordinates in 2016, $D^2=\hDist$ for the new reduction and $\lDist$
 
 \begin{table*}[t]
 \centering
-\caption{Orbital constraints for the four SPHERE treatments\label{tab:posterior}}
+\caption{Orbits and simulated histories for the four SPHERE treatments\label{tab:posterior}}
 \setlength{\tabcolsep}{7pt}
 \renewcommand{\arraystretch}{1.25}
 \begin{tabular}{lcccc}
@@ -29,9 +29,11 @@ For the two coordinates in 2016, $D^2=\hDist$ for the new reduction and $\lDist$
 Quantity & H, remeasured & L, published & W, withheld & S, angle substituted\\
 \midrule
 \input{orbital_rows}
+\midrule
+\input{kl_rows}
 \bottomrule
 \end{tabular}
-\tablecomments{Medians and central 68\% intervals, except for the posterior fraction above $90\degx$. H uses four H2 nights. L uses two published epochs. W uses GRAVITY alone for relative astrometry. S is a controlled perturbation of H with the 2016 PA set to $41.3\degx$. All four fits share the same RVs, absolute astrometry and GRAVITY observations.}
+\tablecomments{The upper block gives posterior medians and central 68\% intervals or a probability. The lower block gives the torque time and percentages of \klN\ simulated histories per fit over 1~Myr. Remaining histories are unclassified. A trajectory can reach $e_{\rm b}<0.1$ in any class, including before an early stop. S substitutes the published 2016 angle in H.}
 \end{table*}
 
 \subsection{The outer orbit}

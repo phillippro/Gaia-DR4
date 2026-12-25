@@ -2,6 +2,8 @@
 
 [Student overview](README.md) · [Full observing inventory](../calibration/inference/README.md) · [Model and priors](paper/model.tex) · [Bibliography](paper/references.bib)
 
+[Dynamics and direct checks](DYNAMICS.md) describe the 1 Myr experiments and the separate 200 kyr examples. The integration time is a lookback from the common fitted epoch.
+
 ## Observations and reductions
 
 The [public runner](../calibration/coralie/published.py) uses the same absolute astrometry and velocity series in all four fits. It downloads missing archive inputs with `--fetch`. The source tables and local posterior samples stay under `hd4113/calibration/work/`.
