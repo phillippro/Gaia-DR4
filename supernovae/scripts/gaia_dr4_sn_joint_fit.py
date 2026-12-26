@@ -1,22 +1,8 @@
 #!/usr/bin/env python3
-"""
-Joint Ground-Survey + Gaia DR4 Light-Curve Fitting & Paper 1 Figure Generator
-=============================================================================
-Reproducible joint fitting framework comparing ground-only vs. ground + Gaia DR4
-for the Paper 1 core trio:
-  - ASASSN-15lh (pre-discovery early-rise constraint at MJD 57144.89)
-  - SN2017hcc   (late-time fast decay + dust reddening)
-  - SN2015da    (late-time slow decay + blueward CSM interaction)
-plus AT2017kjm as a secondary spectroscopic cooling validation case.
+"""Run the Paper 1 Gaia + published photometry fit.
 
-Data Honesty:
-- Gaia DR4 photometry comes directly from cached live archive extractions
-  (`gaia_dr4_sn_v3_transits.csv`) with official DR4 Vega zero-points.
-- CDS VizieR mirrors returned HTTP 404 / IP rate-limiting in the sandbox VM,
-  so ground-survey constraints below use ONLY verified published literature
-  anchors (Dong+2016; Prieto+2017 / Smith & Andrews 2020; Tartaglia+2020).
-- Pass `--ground-csv-dir /path/to/csvs` containing `<target>.csv` with columns
-  `mjd,mag,mag_err,band` to run full joint fits with complete ground light curves.
+Use --legacy-gaia-only for the original four-point calculation without ground data.
+That calculation is retained only for reproducing the archived figure.
 """
 
 from __future__ import annotations
@@ -26,9 +12,6 @@ import pickle
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from scipy.optimize import curve_fit
@@ -182,11 +165,14 @@ def fit_late_decay(dt: np.ndarray, mag: np.ndarray, mag_err: np.ndarray, flux: n
     }
 
 
-def main():
+def legacy_main():
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
     parser = argparse.ArgumentParser(description="Joint ground + Gaia DR4 fitting & Paper 1 figure.")
-    parser.add_argument("--transits-csv", type=str, default=str(OUTPUT_DIR / "gaia_dr4_sn_v3_transits.csv"))
+    parser.add_argument("--transits-csv", type=str, default=str(BASE_DIR / "data/gaia_dr4_sn_v3_transits.csv"))
     parser.add_argument("--xp-cal-pkl", type=str, default=str(INTERMEDIATE_DIR / "xp_cal_spectra.pkl"))
-    parser.add_argument("--ground-csv-dir", type=str, default=None, help="Optional folder with full ground light curves (<target>.csv).")
+    OUTPUT_DIR.mkdir(exist_ok=True)
     parser.add_argument("--out-csv", type=str, default=str(OUTPUT_DIR / "gaia_dr4_sn_paper1_constraints.csv"))
     parser.add_argument("--out-fig", type=str, default=str(OUTPUT_DIR / "gaia_dr4_sn_paper1_fig.png"))
     args = parser.parse_args()
@@ -421,4 +407,10 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    if "--legacy-gaia-only" in sys.argv:
+        sys.argv.remove("--legacy-gaia-only")
+        legacy_main()
+    else:
+        from paper1_photometry import main
+        main()

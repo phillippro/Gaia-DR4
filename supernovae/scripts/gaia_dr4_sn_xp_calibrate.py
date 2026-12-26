@@ -141,17 +141,19 @@ def safe_array(val) -> np.ndarray:
 
 
 def safe_mask(val, length: int) -> np.ndarray:
-    """Convert masked_samples column cell to boolean mask (True = masked/bad)."""
+    """DR4 supplies indices of rejected samples, not a vector of 0/1 flags."""
+    mask = np.zeros(length, dtype=bool)
     if val is None or length == 0:
-        return np.zeros(length, dtype=bool)
-    try:
-        arr = np.ma.filled(val, False)
-        b = np.asarray(arr, dtype=bool).ravel()
-        if b.size == length:
-            return b
-    except Exception:
-        pass
-    return np.zeros(length, dtype=bool)
+        return mask
+    a = np.ma.asarray(val).compressed()
+    if a.size == 0:
+        return mask
+    if a.dtype.kind == "b" and a.size == length:
+        return a
+    if not np.isfinite(a).all() or (a != a.astype(int)).any() or (a < 0).any() or (a >= length).any():
+        raise ValueError("Invalid XP masked sample indices")
+    mask[a.astype(int)] = True
+    return mask
 
 
 def extract_xp_dataframe(pkl_path: Path) -> pd.DataFrame:
@@ -305,22 +307,27 @@ def fit_blackbody_color_temp(bp_wl: np.ndarray, bp_dflx: np.ndarray, bp_resp: np
 def main():
     parser = argparse.ArgumentParser(description="Gaia DR4 EPOCH_SPECTRUM_XP wavelength calibration wrapper.")
     parser.add_argument("--photpipe-lib", type=str, default=None,
-                        help="Optional path to ESA DR4 ~2GB PhotPipe calibration HDF5/GBIN library.")
+                        help="Optional path to ESA DR4 ~2GB PhotPipe calibration HDF5 library. Full mode uses intermediate/xp/*.xml and --output-dir.")
+    parser.add_argument("--output-dir", type=Path, default=BASE_DIR / "output")
     parser.add_argument("--cache-dir", type=str, default=str(SPECTRA_CACHE_DIR))
     parser.add_argument("--out-csv", type=str, default=str(INTERMEDIATE_DIR / "xp_cal_results.csv"))
     parser.add_argument("--out-pkl", type=str, default=str(INTERMEDIATE_DIR / "xp_cal_spectra.pkl"))
     args = parser.parse_args()
 
     mode = "DR4_DISPERSION_MAPPED_RELATIVE"
-    if args.photpipe_lib and os.path.exists(args.photpipe_lib):
-        mode = "PHOTPIPE_FULL_FORWARD_MODEL"
-        print(f"[INFO] PhotPipe library detected at {args.photpipe_lib} (GaiaXPy {GAIAXPY_VERSION})")
-        # Placeholder hook for full external forward-modeling via gaiaxpy.xp_epoch_spectra
-        print("[INFO] Full forward modeling hook ready; running baseline dispersion check alongside.")
-    else:
-        print(f"[INFO] GaiaXPy {GAIAXPY_VERSION} installed.")
-        print(f"[INFO] No --photpipe-lib (2 GB ESA DR4 file) provided -> running in {mode} mode.")
-        print("[INFO] Using official bundled DR4 dispersion: TabulatedDispersionFunction-DR4-v461zv198u.csv")
+    if args.photpipe_lib:
+        from paper1_xp import run
+        from paper1_bands import build, run as bin_fit, BINS
+        from paper1_checks import run as validation
+        run(Path(args.photpipe_lib), args.output_dir)
+        if not BINS.exists():
+            build()
+        bin_fit(args.output_dir)
+        validation(args.output_dir)
+        from paper1_sensitivity import run as sensitivity
+        sensitivity(args.output_dir)
+        return
+    print("Legacy relative spectra only. For Paper 1 pass --photpipe-lib.")
 
     disp = load_dr4_dispersion_and_response()
     cache_dir = Path(args.cache_dir)
@@ -364,6 +371,9 @@ def main():
             if rp_match and abs(rp_match["dt"] - target_dt) > 2.5:
                 rp_match = None
 
+            if bp_match and rp_match and bp_match['transit_id'] != rp_match['transit_id']:
+                print(f"[WARN] No same-transit pair near {target_dt} d")
+                continue
             bp_dflx = np.full_like(bp_grid["base_pwl"], np.nan)
             rp_dflx = np.full_like(rp_grid["base_pwl"], np.nan)
 
@@ -431,6 +441,8 @@ def main():
                 f"T_bb_diag={t_bb_k}"
             )
 
+    if not summary_rows:
+        raise FileNotFoundError("No usable relative XP caches. See Paper 1 instructions.")
     Path(args.out_csv).parent.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(summary_rows).to_csv(args.out_csv, index=False)
     with open(args.out_pkl, "wb") as f:

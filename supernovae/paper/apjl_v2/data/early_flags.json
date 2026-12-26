@@ -1,0 +1,30 @@
+{
+  "photometry": {
+    "transit_acq_flags": 8368,
+    "transit_proc_flags": 564,
+    "phot_ccd_proc_flags": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3584,
+      3584
+    ],
+    "xp_ccd_info_flags": [
+      0,
+      0
+    ]
+  },
+  "spectrum": {
+    "bp_ccd_info_flags": 0,
+    "rp_ccd_info_flags": 0,
+    "bp_ccd_proc_flags": 7168,
+    "rp_ccd_proc_flags": 7168
+  }
+}

@@ -1,3 +1,5 @@
+> **Superseded on 26 December 2026.** This historical outline predates the ground photometry and PhotPipe fits. Use [the discussion draft](PAPER1_DISCUSSION.md) for current estimates and limitations.
+
 # Paper 1 Foundation: ApJL / A&A Letters Outline & Draft Skeleton
 
 **Working Title:** *Archival Supernova Forensics with Gaia DR4 Epoch Photometry and BP/RP Spectra: A Pre-Discovery Flare in ASASSN-15lh and Divergent Late-Time Evolution in Type IIn SNe 2017hcc and 2015da*

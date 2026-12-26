@@ -1,0 +1,58 @@
+[
+  {
+    "target": "ASASSN-15lh",
+    "source_id": 6408878249799922304,
+    "has_rvs": "0",
+    "has_epoch_rvs": "0",
+    "has_epoch_rv": "false",
+    "has_epoch_xp": "true",
+    "epochs": 0
+  },
+  {
+    "target": "SN2017hcc",
+    "source_id": 2421760195100133632,
+    "has_rvs": "1",
+    "has_epoch_rvs": "2",
+    "has_epoch_rv": "true",
+    "has_epoch_xp": "true",
+    "epochs": 7,
+    "contaminated": 1,
+    "samples": 961,
+    "finite_flux_counts": [
+      957,
+      957,
+      952,
+      961,
+      961,
+      961,
+      958
+    ]
+  },
+  {
+    "target": "SN2015da",
+    "source_id": 1496996424227576192,
+    "has_rvs": "1",
+    "has_epoch_rvs": "1",
+    "has_epoch_rv": "true",
+    "has_epoch_xp": "true",
+    "epochs": 14,
+    "contaminated": 2,
+    "samples": 961,
+    "finite_flux_counts": [
+      959,
+      961,
+      961,
+      961,
+      961,
+      960,
+      954,
+      960,
+      958,
+      959,
+      944,
+      958,
+      958,
+      958
+    ]
+  }
+]

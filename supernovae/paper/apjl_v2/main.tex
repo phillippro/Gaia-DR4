@@ -1,0 +1,190 @@
+\documentclass[twocolumn]{aastex702}
+\usepackage{amsmath}
+\usepackage{microtype}
+\graphicspath{{figures/}}
+\newcommand{\Gaia}{\textit{Gaia}}
+\newcommand{\rate}{\mathrm{e}^{-}\,\mathrm{s}^{-1}}
+\newcommand{\fu}{10^{-18}\,\mathrm{W\,m^{-2}\,nm^{-1}}}
+\newcommand{\Te}{T_{\mathrm{col}}}
+\newcommand{\tid}{30470500153837139}
+\newcommand{\sid}{6408878249799922304}
+\newcommand{\artdoi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\preprintid}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\shorttitle{The early rise of ASASSN-15lh}
+\shortauthors{Manuscript for author review}
+
+\begin{document}
+\title{An Early \Gaia\ Spectrum Constrains the Rise of ASASSN-15lh}
+% Replace the temporary byline with approved authors, affiliations, ORCIDs and emails.
+\author{Draft for author review}
+\affiliation{Authors and affiliations pending}
+\email{}
+
+\begin{abstract}
+How rapidly did ASASSN-15lh brighten before optical maximum? A spectrum in \Gaia\ Data Release 4 places the transient 27.3 rest-frame days before maximum at $G=19.03\pm0.07$ after host subtraction. We forward model 117 blue and red photometer samples from 2015 May 2 and derive a synthetic $V=18.91\pm0.15$. The first detected ASAS-SN stack, taken May 4--11, is brighter by a factor of $4.1\pm1.0$. A quadratic rise sustained to maximum fits poorly. Allowing the rise to flatten toward maximum reduces the deviance by 15.5 at fixed initial index $\alpha=2$, with no additional parameters. A free power law gives a slightly better fit but places first light only 0.41 observer-frame days before the spectrum. If the early blackbody luminosity was below $2.4\times10^{45}~\mathrm{erg\,s^{-1}}$, the spectrum requires an emitting radius of at least $8.2\times10^{14}$~cm within our adopted spectral tolerance. A photosphere expanding from negligible radius at up to $36{,}000~\mathrm{km\,s^{-1}}$ would require at least 3.27 observer-frame days. Under those assumptions we favor a rise that flattens toward maximum. The \Gaia\ observation alone cannot distinguish the power source. The independent nuclear localization and old stellar population favor a tidal disruption over a massive-star explosion.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+ASASSN-15lh reached an estimated bolometric luminosity of $2.2\times10^{45}~\mathrm{erg\,s^{-1}}$ at $z=0.2326$. Discovered after optical maximum, it was classified as a candidate hydrogen-poor superluminous supernova \citep{dong}. The subsequent ultraviolet rebrightening \citep{brown,godoy} and a location consistent with the nucleus of a massive galaxy motivated an alternative interpretation involving the tidal disruption of a star by a rapidly spinning black hole \citep{leloudas}.
+
+Before multiband follow-up, the available measurements from the All-Sky Automated Survey for Supernovae (ASAS-SN) were in $V$ alone. For these epochs \citet{dong} explored two temperature histories in their Tables S2 and S3. At the first detection the corresponding median temperatures differ by a factor of 1.38, with the same measured optical flux. The choice propagates into the rising bolometric light curve used to test supernova models \citep{chatz}. The relativistic disk model of \citet{mummery} also requires a separate component to explain the early emission.
+
+A single transit of the \Gaia\ mission \citep{mission} in Data Release 4 \citep[DR4]{dr4} provides an early flux and a simultaneous continuum slope. We use the low-resolution blue and red photometer spectra (BP and RP, collectively XP) to put this transit on the $V$ scale of the discovery survey. We test whether the initial rise can persist to peak and whether the inferred onset allows time to build the observed emitting area.
+
+\section{The May 2 transit}\label{sec:obs}
+
+We searched within $2\farcs5$ of the transient position $(330.564375^\circ,-61.659611^\circ)$ in a targeted crossmatch of 35 known transients. The DR4 source \sid\ lies $0\farcs375$ from that position. The catalog position includes host light and cannot locate the transient relative to the nucleus. We matched all 123 transit identifiers across the field-of-view photometry, CCD photometry, and XP epoch spectra from the \Gaia\ Archive.
+
+Transit \tid\ occurred on 2015 May 2 at $t_{\rm G}={\rm MJD}~57144.88768$ in $G$, with BP and RP spectra within 38~s. We add 55197 to the archive barycentric times in days (TCB) and use published ground-based MJDs. Time-standard differences are negligible compared with the ground-based stacking intervals.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.975\textwidth]{spectrum.pdf}
+\caption{The May 2 excess. (a,b) Detector rates after subtraction of the projected host, with marginal errors including host and background uncertainty. Black curves predict the samples for a reddened Planck spectrum. Masked samples are omitted. Each arm has its own sample indices. (c) The same Planck fit in wavelength space and the six fitted flux densities. Horizontal bars span the input intervals and vertical bars give marginal $1\sigma$ uncertainties.}
+\label{fig:xp}
+\end{figure*}
+
+The 12 transits before MJD 57067 give a median of $57.0~\rate$ and a scaled median absolute deviation of $11.8~\rate$. This cut reserves the last pre-event visit, at MJD 57108.915, as a control. Its rate of $55.3\pm2.6~\rate$ is consistent with the baseline. On May 2 the transit average was $493.0\pm8.7~\rate$. The eight available astrometric CCDs recorded $440$--$526~\rate$ over 34~s. Their inverse-variance weighted mean reproduces the archive value, with $\chi^2=7.3$ for seven degrees of freedom about a constant rate. These CCDs share a scan geometry and count as one visit.
+
+Subtracting the median yields $436.0~\rate$. We add the baseline dispersion and a 5\% fractional term in quadrature with the statistical error to allow for visit-to-visit variations, giving $26.2~\rate$. We treat the uncertainty in the common baseline separately, using $1.253(11.8)/\sqrt{12}\simeq4.3~\rate$. With the epoch Vega zero point of 25.623715 the excess has $G=19.03\pm0.07$. The source-level Spearman correlation between $G$ magnitude and corrected flux excess (\texttt{phot\_g\_corr\_exf}$=0.86$) warrants caution about changes in the fraction of galaxy light entering the window.
+
+The last ASAS-SN upper limit was $V>18.30$ at MJD 57136.889. The first detection in Table S4 of \citet{dong}, $V=17.39\pm0.23$ at MJD 57150.03689, combines six subtracted images taken May 4--11. The \Gaia\ visit precedes the first exposure in the stack. The 5.15-day lead (4.18 rest-frame days) refers to the tabulated epoch. Relative to the approximate maximum at JD 2457179, the \Gaia\ spectrum samples a phase of $-27.3$ rest-frame days.
+
+\section{Measuring the early spectrum}\label{sec:spectrum}
+\subsection{A separate response for each transit}
+
+Each XP transit has its own dispersion, sampling, and instrumental response \citep{deangeli}. We use the DR4 PhotPipe library and GaiaXPy 3.0.0 \citep{gaiaxpy} to form a linear operator $M_{ib}$ for transit $i$ and arm $b$. It is the product of the calibration matrix and the design matrix returned by GaiaXPy. Applied to a vector of mean-instrument coefficients, $M_{ib}$ predicts the observed sample rates. We use the external calibration of \citet{montegriffo} through the simulator and remove its additive catalog correction before scaling or summing templates. Including the estimated change in that correction between the host and total source alters the fitted continuum normalization by 0.2\%.
+
+We keep finite samples with positive errors and clear outlier masks. We require at least 50 usable samples per arm for each host transit and reject arm totals more than five scaled median absolute deviations from the corresponding median. One of the 12 visits fails because of its RP flux. We fit a common host coefficient vector $\boldsymbol{h}_b$ to the other 11 visits by inverse-variance weighted least squares, discarding singular values below 6\% of the largest in each arm. For the May 2 data $\boldsymbol{y}_b$ we form
+\begin{equation}
+ \boldsymbol{r}_b=\boldsymbol{y}_b-M_{{\rm G}b}\boldsymbol{h}_b ,
+ \label{eq:residual}
+\end{equation}
+where the subscript G identifies the May 2 transit. We retain 59 BP and 58 RP samples (Figure~\ref{fig:xp}). The processing flags in both spectra record charge-release, stray-light, and local background corrections. Neither arm has an input warning flag.
+
+Our covariance in each arm is the sum of the diagonal sample variances, the jackknife covariance of the projected host obtained by dropping one host transit at a time, and $s_b^2\boldsymbol{1}\boldsymbol{1}^{\mathsf T}$. Here $s_b$ is the scaled median absolute deviation of the mean residual per host transit. The last term allows a coherent offset across an arm. We take the two arms to be independent. Changes in the spatial distribution of host light with scan direction could violate both the common-host assumption and this covariance model.
+
+\subsection{Broadband flux and the rise in \texorpdfstring{$V$}{V}}
+
+We fit six piecewise constant components in observed $F_\lambda$. The amplitudes can have either sign. We obtain $\chi^2=86.1$ for 111 degrees of freedom (Table~\ref{tab:flux}). The difference between 420--500 and 700--850~nm is $(1.94\pm0.29)\times\fu$, including the covariance. These intervals sample approximately 341--406 and 568--690~nm in the rest frame.
+
+\begin{table}[t]
+\centering
+\caption{May 2 excess spectrum\label{tab:flux}}
+\begin{tabular}{lcc}
+\hline\hline
+Interval (nm) & $F_\lambda$ & $\sigma(F_\lambda)$\\
+\hline
+300--420  & 2.80 & 0.87\\
+420--500  & 2.15 & 0.28\\
+500--600  & 1.01 & 0.17\\
+600--700  & 0.56 & 0.13\\
+700--850  & 0.22 & 0.07\\
+850--1200 & 0.10 & 0.11\\
+\hline
+\end{tabular}
+\tablecomments{Fluxes in $\fu$ before extinction correction. The outer intervals extend beyond the sensitive range of XP.}
+\end{table}
+
+We project the amplitudes $\boldsymbol{f}$ onto the GaiaXPy DR4 $G$ and unstandardized Johnson--Kron--Cousins $V$ responses \citep{bellazzini}. For a vector $\boldsymbol{w}$ of synthetic fluxes from the unit spectra, the predicted flux is $\boldsymbol{w}^{\mathsf T}\boldsymbol{f}$ with variance $\boldsymbol{w}^{\mathsf T} C_f\boldsymbol{w}$, where $C_f$ is the full amplitude covariance. The resulting $G=18.88\pm0.10$ differs from the direct transient measurement by 0.14~mag. This provides a check on the flux scale, although the two measurements share the same host and observing geometry.
+
+The synthetic $V=18.91\pm0.15$ is fainter than the last ASAS-SN limit. Thus emission at this level could already have been present eight days earlier. The first detected stack is $1.52\pm0.28$ mag brighter, a flux ratio of $4.1\pm1.0$ from first-order error propagation. A continuous Planck spectrum fitted directly to the samples yields $V=18.87$. Dropping each of the 11 host visits in turn gives $V=18.90$--$18.93$. Doubling the coherent offset uncertainty gives $V=18.96$. The formal errors omit differences between the synthetic and ASAS-SN passbands, as well as any common calibration bias.
+
+\subsection{Temperature and empirical checks}\label{sec:temp}
+
+We fit a Planck spectrum at the host redshift, with Galactic $E(B-V)=0.03$, $R_V=3.1$ \citep{ccm}, and zero host extinction as in \citet{dong}. We profile over a nonnegative amplitude at each rest-frame color temperature $\Te$ between 4000 and $10^6$~K. The inferred foreground-corrected $F_\lambda$ at observed 550~nm is $(1.11\pm0.10)\times\fu$ for $\Delta\chi^2=1$. The best fit gives $\chi^2=84.7$ for 115 degrees of freedom, an improvement of 152 over the host alone. Repeating the test on each held-out host visit yields a maximum improvement of 12.5. Raising the host singular-value cutoff to 15\% increases this maximum to 70.2. This higher cutoff also shifts the six-bin synthetic magnitude to $V=18.68$, whereas a 2\% cutoff gives $V=18.90$. These controls favor retaining more host structure. They are too few to establish a false-alarm probability.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{temperature.pdf}
+\caption{XP temperature profiles relative to each minimum. Dotted lines mark $\Delta\chi^2=1$ and 3.84. The shaded band shows the reported 90\% interval around the post-peak median (vertical line) from Table S3 of \citet{dong}. The discrepancy at that epoch limits the physical interpretation of the early fit.}
+\label{fig:temp}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.975\textwidth]{rise.pdf}
+\caption{Which rise shapes fit the data? (a) Fluxes divided by the fitted power-law peak in each band. Curves show each model normalized to its own peak. Arrows give $V$ limits. Gray shading spans the first detected stack. (b) Deviances profiled over the remaining parameters, all relative to the same minimum. Circles mark the optimum of each model. The shaded ages would be too short to reach the required radius for the illustrative compact launch in Section~\ref{sec:radius}. The vertical boundary depends on the adopted luminosity and speed ceilings.}
+\label{fig:rise}
+\end{figure*}
+
+The May 2 minimum is near $1.2\times10^5$~K, where the optical slope approaches the Rayleigh--Jeans limit (Figure~\ref{fig:temp}). The $\Delta\chi^2\leq3.84$ set extends from 22,900~K to the upper grid boundary. Its lower edge moves to 19,400~K when we double $s_b$ and to 14,500~K with independent BP and RP amplitudes. Of 1000 Gaussian simulations at 60,000~K with a normalization of $1.2\times\fu$ and the May 2 covariance, 57\% include the grid ceiling at $\Delta\chi^2\leq1$.
+
+The two early temperature prescriptions of \citet{dong} give a concrete comparison. Extending the change from 20,000~K at JD 2457191 to 11,000~K 50 days later linearly backward gives 28,210~K on May 2. Relative to a flat 20,000~K, this reduces $\chi^2$ by 3.37 with one fitted amplitude, but by only 0.95 with separate arm amplitudes. This weak color preference compares two fixed temperatures at one epoch. It cannot validate an entire temperature history.
+
+Two observations point to additional uncertainty. The MJD 57108.915 control has little preference for an added continuum ($\Delta\chi^2=2.4$), yet the fit is poor ($165.2/117$) with a negative RP residual. At MJD 57203.631, after maximum, XP gives $\Te=43{,}400$~K with a formal $\Delta\chi^2\leq1$ range of 38,600--49,500~K. At MJD 57203.6, \citet{dong} report $\log_{10}(T/{\rm K})=4.28$ (19,100~K) from two photometric measurements with a temperature prior. Freeing the arm normalizations still gives a lower edge of 34,000~K at $\Delta\chi^2=3.84$. The two estimates use different spectral information and priors. We cannot infer cooling from this comparison.
+
+\section{Which rise shapes fit?}\label{sec:rise}
+
+A freely expanding spherical photosphere with negligible initial radius and constant temperature has $F_\lambda\propto(t-t_0)^2$ at a fixed wavelength. We test this simple prediction and distinguish it from a rise that is quadratic only near first light.
+
+We fit the six limits and 11 detections in Table S4 of \citet{dong} and the five \Gaia\ transits between MJD 57100 and 57210. We combine the three transits near MJD 57203.75 by inverse-variance weighting, leaving three $G$ visits. We use the signed $G$ fluxes, including the control, and allow a Gaussian baseline offset common to all visits. The $V$ errors include the same 5\% fractional term as $G$. For a reported flux limit $L$ and predicted flux $\mu$, we adopt the likelihood $\Phi[3(1-\mu/L)]$, where $\Phi$ is the standard normal cumulative distribution. Replacing 3 with 5 changes the best-fit index by less than 0.01.
+
+We fix $t_{\rm p}={\rm MJD}~57178.5$ and fit independent peak amplitudes in $G$ and $V$ with a shared temporal shape. Set $x=(t-t_0)/(t_{\rm p}-t_0)$. The model is zero before $t_0$. From onset to maximum we compare
+\begin{align}
+ f_{\rm power}(x)&=x^\alpha, \nonumber\\
+ f_{\rm round}(x)&=x^\alpha\exp[\alpha(1-x)].
+\end{align}
+The second form has zero slope as it approaches maximum. Both decline as $10^{-0.4d(t-t_{\rm p})/100}$ thereafter, with $d$ in magnitudes per 100 days. We minimize $D=-2\ln\mathcal{L}$ up to common constants, including Gaussian residuals, the limit terms, and the baseline penalty. We search $0.05\leq\alpha\leq8$ and allow onset from MJD 57060 up to the first detection used. Profile intervals vary the other free parameters at each trial value.
+
+\begin{table}[!htb]
+\centering
+\caption{Rise fits to the same $G$ and $V$ data\label{tab:timing}}
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{lrrrr}
+\hline\hline
+Rise & $\alpha$ & Age (days) & $D$ & $D_{\rm exp}$\\
+\hline
+Power law & 0.51 & 0.41 & 8.57 & 13.54\\
+Rounded & 2.03 & 5.72 & 10.55 & 10.55\\
+Pure quadratic & 2 (fixed) & 14.72 & 26.06 & 26.06\\
+Rounded & 2 (fixed) & 5.60 & 10.55 & 10.55\\
+\hline
+\end{tabular}
+\tablecomments{The index, observer-frame age $t_{\rm G}-t_0$, and $D$ are for unrestricted onsets. $D_{\rm exp}$ refits all free parameters with age $\geq3.27$ days (Section~\ref{sec:radius}). Lower deviance indicates a better fit.}
+\end{table}
+
+The most discriminating comparison holds $\alpha=2$ fixed. Rounding the approach to maximum improves $D$ by 15.52 with the same parameter count (Table~\ref{tab:timing}). Releasing $\alpha$ in the rounded model improves $D$ by less than 0.001. The data disfavor a quadratic rise sustained to peak while leaving an initially quadratic flux rise viable.
+
+For the two free-index shapes, the power law has the lower $D$ by 1.98, a maximized likelihood ratio of only 2.7. Its fitted onset is MJD 57144.48, with $\Delta D\leq1$ from 57143.77 to 57144.79. Dropping May 2 widens that interval to MJD 57108.5--57144.7. The rounded rise shifts the optimum to MJD 57139.17 (Figure~\ref{fig:rise}). A single post-peak visit sets the $G$ amplitude relative to the rise. Replacing all $G$ visits by the synthetic May 2 $V$ point, with the same 5\% error floor, increases the separation between onsets to 12.6 days. Averaging model flux uniformly over the first stack, whose exposure weights are unknown, gives 13.7 days.
+
+\section{The expansion time}\label{sec:radius}
+
+A physical test follows from the size of the source. Assume isotropic Planck emission at the luminosity distance $D_L=1171$~Mpc adopted by \citet{dong}. At $\lambda_{\rm o}=550$~nm the foreground-corrected flux density per unit observed wavelength satisfies
+\begin{equation}
+ F_{\lambda_{\rm o}} = \frac{\pi R_{\rm bb}^2}{D_L^2(1+z)}
+ B_{\lambda_{\rm o}/(1+z)}(\Te).
+\end{equation}
+Here $B_\lambda$ is the Planck specific intensity per unit rest wavelength. At fixed optical flux in the Rayleigh--Jeans limit, $R_{\rm bb}\propto\Te^{-1/2}$. Hence the optical data alone provide no temperature-independent radius floor as $\Te$ increases.
+
+We test a specific hypothesis in which the May 2 bolometric luminosity $4\pi R_{\rm bb}^2\sigma_{\rm SB}\Te^4$ did not exceed $2.4\times10^{45}~\mathrm{erg\,s^{-1}}$, the upper end of the quoted peak estimate \citep{dong}. This assumption excludes a brighter, unseen early ultraviolet phase. We minimize $R_{\rm bb}$ over temperature and normalization within $\Delta\chi^2_{\rm XP}\leq5.99$ of the unrestricted minimum, subject to that ceiling. The two-parameter tolerance is a working criterion, with no allowance for unknown calibration biases. The minimum is $8.24\times10^{14}$~cm at 47,200~K. Doubling the luminosity ceiling lowers the minimum to $6.89\times10^{14}$~cm. Doubling $s_b$ alone gives $7.89\times10^{14}$~cm.
+
+If expansion starts at $t_0$ from negligible radius, a nonrelativistic speed ceiling $v_{\max}$ requires
+\begin{equation}
+ t_{\rm G}-t_0 \ \geq\ (1+z)R_{\rm bb,min}/v_{\max}.
+\end{equation}
+We use $36{,}000~\mathrm{km\,s^{-1}}$ as a benchmark from the CSM0 ejecta model of \citet{chatz}. Equating a characteristic ejecta speed to an upper bound on photospheric growth is an explicit assumption. The minimum observer-frame age is then 3.27 days. An expansion starting at the best-fit power-law onset would fall short in radius by a factor of eight. We impose only this necessary condition on the temporal fits. We do not multiply the spectral and photometric likelihoods, which share host and scan uncertainties.
+
+With this bound the free rounded rise fits better by $\Delta D=2.99$. At $60{,}000~\mathrm{km\,s^{-1}}$ the age floor drops to 1.96 days and the difference shrinks to 0.56. At the benchmark speed, allowing $t_{\rm p}$ to vary by $\pm5$ days and a pre-peak $G$ offset with a Gaussian width of 0.35 mag gives a difference of 0.68. Under these same variations the rounded rise with fixed $\alpha=2$ still improves $D$ by 4.74 over a pure quadratic. Thus a compact launch favors the rounded rise under the baseline assumptions, with little separation once color and peak time can vary. Earlier expansion or a pre-existing reprocessing layer removes the direct identification of optical onset with launch.
+
+\section{Which power source?}\label{sec:end}
+
+Including evidence from the host, we favor tidal disruption as a working interpretation. \citet{kruhler} placed ASASSN-15lh within a positional uncertainty of 170~pc of the inferred black hole location and found an old stellar population with no evidence for recent star formation there. This makes a massive-star explosion less natural. The lack of a nebular phase also weighs in favor of disruption \citep{leloudas}. The inferred black hole mass of $\sim5\times10^8\,M_\odot$ makes a solar-type disruption challenging and motivates a rapidly spinning black hole \citep{kruhler}.
+
+\citet{godoy} found that the radius evolution and event rate resembled those of hydrogen-poor superluminous supernovae. The extended shells in the interaction models of \citet{chatz} can evade our compact-launch bound. Conversely, the disk fit of \citet{mummery} includes an empirical early component whose decay does not predict the premaximum rise. Neither mechanism maps uniquely onto either rise function. The \Gaia\ result disfavors a sustained quadratic rise and constrains the time available for expansion. Our preference for tidal disruption is qualitative. A likelihood ratio between engines would require both models to predict spectra and light curves on the same time axis.
+
+\section*{Data availability}
+DR4 photometry, CCD data, and XP spectra for \sid\ are available from the \href{https://gea.esac.esa.int/archive/}{ESA \Gaia\ Archive} (\Gaia\ data model, all transits). ASAS-SN photometry comes from \href{https://arxiv.org/pdf/1507.03010}{Dong et al.\ (2016), Table S4}. The accompanying files contain projected responses, covariances, derived data, and analysis scripts.
+
+\begin{acknowledgments}
+This work uses data from the European Space Agency mission \Gaia, processed by the \Gaia\ Data Processing and Analysis Consortium (DPAC). National institutions, in particular those participating in the \Gaia\ Multilateral Agreement, fund DPAC. The \Gaia\ DR4 PhotPipe calibration file is credited to ESA/\Gaia/DPAC/CU5. We acknowledge the ASAS-SN team for making the image-subtracted photometry available.
+
+OpenAI Codex assisted with analysis code, numerical checks, literature searches, figure scripts, and manuscript drafting. The measurements come from the cited observations. The simulated spectra and recovery tests are identified separately.
+\end{acknowledgments}
+
+\facilities{Gaia}
+\software{GaiaXPy \artdoi{10.5281/zenodo.24749625}{3.0.0} \citep{gaiaxpy}, Astropy, NumPy, SciPy, pandas, Matplotlib}
+
+\input{references}
+\end{document}

@@ -8,6 +8,7 @@ Uses the exact Gaia DR4 DataLink retrieval types:
   - retrieval_type='EPOCH_SPECTRUM_RVS' (data_structure='DATAMODEL_STANDARD')
 """
 
+from pathlib import Path
 import os
 import sys
 import time
@@ -19,10 +20,7 @@ from astroquery.gaia import Gaia
 warnings.filterwarnings("ignore")
 
 GAIA_TIME_OFFSET_MJD = 55197.0
-USER_AGENT = (
-    "Mozilla/5.0 (compatible; Google-Agent; "
-    "+https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"
-)
+USER_AGENT = "Gaia-DR4-supernovae/1.0 (research data retrieval)"
 
 XP_TARGETS = [
     ("SN2017hcc",   "2421760195100133632", 58028.0, -120.0, 750.0),
@@ -104,8 +102,9 @@ def fetch_one_product(sid, retrieval_type, cache_dir):
 
 
 def main():
-    cache_dir = "artifacts/file_generation/ttl=63d/intermediate/spectra_cache"
-    out_dir = "artifacts/file_generation/ttl=63d/output"
+    root = Path(__file__).resolve().parents[1]
+    cache_dir = root / "intermediate/spectra_cache"
+    out_dir = root / "output"
     os.makedirs(cache_dir, exist_ok=True)
     os.makedirs(out_dir, exist_ok=True)
     configure_gaia()

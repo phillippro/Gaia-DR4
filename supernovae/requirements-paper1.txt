@@ -1,0 +1,11 @@
+# Tested with CPython 3.12.16. Rebuilding the published tables also needs pdftotext.
+numpy==2.3.5
+pandas==2.2.3
+scipy==1.15.2
+matplotlib==3.10.1
+astropy==8.0.3
+astroquery==0.4.12
+GaiaXPy==3.0.0
+h5py==3.16.0
+pyarrow==20.0.0
+joblib==1.6.0

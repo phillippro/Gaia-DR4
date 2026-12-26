@@ -1,0 +1,16 @@
+intermediate/
+__pycache__/
+!data/*.csv
+!data/archive/*.csv
+!data/ground/*.csv
+!output/*.csv
+!output/paper1_*.pdf
+!output/xp_bin_covariance.npz
+tmp/
+*.aux
+*.log
+*.out
+!data/rvs/*
+!paper/apjl_v2/data/*
+!paper/apjl_v2/figures/*.pdf
+!output/pdf/ASASSN-15lh_ApJL_v2.pdf

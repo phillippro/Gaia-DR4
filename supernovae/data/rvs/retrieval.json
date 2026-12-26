@@ -1,0 +1,9 @@
+{
+  "asassn_epoch.xml": "https://gea.esac.esa.int/data-server/data?ID=Gaia+DR4+6408878249799922304&RETRIEVAL_TYPE=EPOCH_SPECTRUM_RVS&DATA_STRUCTURE=DATAMODEL_GAIA&FORMAT=votable&VALID_DATA=false&RELEASE=Gaia+DR4",
+  "asassn_mean.xml": "https://gea.esac.esa.int/data-server/data?ID=Gaia+DR4+6408878249799922304&RETRIEVAL_TYPE=MEAN_SPECTRUM_RVS&DATA_STRUCTURE=DATAMODEL_GAIA&FORMAT=votable&VALID_DATA=false&RELEASE=Gaia+DR4",
+  "neighbours.csv": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT%20a.source_id%2Ca.ra%2Ca.dec%2Cf.has_rvs%2Cf.has_epoch_rvs%2Cf.has_epoch_rv%2Cf.has_epoch_xp%20FROM%20gaiadr4.all_source_astrometry%20AS%20a%20JOIN%20gaiadr4.all_source_flags%20AS%20f%20ON%20a.source_id%3Df.source_id%20WHERE%201%3DCONTAINS(POINT(%27ICRS%27%2Ca.ra%2Ca.dec)%2CCIRCLE(%27ICRS%27%2C330.564375%2C-61.659611%2C0.00069444444))",
+  "source_flags.csv": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT%20*%20FROM%20gaiadr4.all_source_flags%20WHERE%20source_id%20IN%20(6408878249799922304%2C2421760195100133632%2C1496996424227576192)",
+  "da_epoch.xml": "https://gea.esac.esa.int/data-server/data?ID=Gaia+DR4+1496996424227576192&RETRIEVAL_TYPE=EPOCH_SPECTRUM_RVS&DATA_STRUCTURE=DATAMODEL_GAIA&FORMAT=votable&VALID_DATA=false&RELEASE=Gaia+DR4",
+  "hcc_epoch.xml": "https://gea.esac.esa.int/data-server/data?ID=Gaia+DR4+2421760195100133632&RETRIEVAL_TYPE=EPOCH_SPECTRUM_RVS&DATA_STRUCTURE=DATAMODEL_GAIA&FORMAT=votable&VALID_DATA=false&RELEASE=Gaia+DR4",
+  "asassn_rvs_transits.csv": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT%20TOP%20150%20*%20FROM%20gaiadr4.rvs_transit_description%20WHERE%20source_id%3D6408878249799922304"
+}

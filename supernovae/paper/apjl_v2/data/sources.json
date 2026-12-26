@@ -1,0 +1,22 @@
+{
+  "raw/dong.pdf": {
+    "url": "https://arxiv.org/pdf/1507.03010",
+    "sha256": "0ecc1424a2fe8c86fda01ae54226995ecc4cfdd72cfb08e21bd57490d3c55ed0"
+  },
+  "xp/6408878249799922304.xml": {
+    "url": "https://gea.esac.esa.int/data-server/data?ID=Gaia+DR4+6408878249799922304&RETRIEVAL_TYPE=EPOCH_SPECTRUM_XP&DATA_STRUCTURE=DATAMODEL_GAIA&FORMAT=votable&VALID_DATA=false&RELEASE=Gaia+DR4",
+    "sha256": "15c368fe63a5a6335da0fc633a11dfc257441979de5356e30366452a2086109f"
+  },
+  "xp/6408878249799922304_phot.xml": {
+    "url": "https://gea.esac.esa.int/data-server/data?ID=Gaia+DR4+6408878249799922304&RETRIEVAL_TYPE=EPOCH_PHOTOMETRY&DATA_STRUCTURE=DATAMODEL_GAIA&FORMAT=votable&VALID_DATA=false&RELEASE=Gaia+DR4",
+    "sha256": "625247d0233d062c27b850df7a2e6de50b43bdeacb9537bf4b8f958c82121fa5"
+  },
+  "calibrations.h5": {
+    "url": "https://anonftp.cosmos.esa.int/pub/GAIA_PUBLIC_DATA/Gaia_DR4/gaia-dr4-gaiaxpy.zip",
+    "sha256": "7b88933b282d72bba8dbb8b90aa59cf9ec43a36e3e3e92285cf0cf88840b0523"
+  },
+  "xp/6408878249799922304_ccd.xml": {
+    "url": "https://gea.esac.esa.int/data-server/data?ID=Gaia+DR4+6408878249799922304&RETRIEVAL_TYPE=EPOCH_PHOTOMETRY_CCD&DATA_STRUCTURE=DATAMODEL_GAIA&FORMAT=votable&VALID_DATA=false&RELEASE=Gaia+DR4",
+    "sha256": "56ff7a6cbf2f125af5fb4b64471b03c4e004007b2a10e5cec7652ea881050efd"
+  }
+}
