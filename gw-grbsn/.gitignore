@@ -1,0 +1,5 @@
+!data/*.csv
+!results/*.csv
+runs/
+intermediate/
+__pycache__/

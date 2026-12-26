@@ -1,0 +1,2 @@
+target_id,dt_obs_d,dt_rest_d,delta_g,delta_g_err,mag_per_rest_day,mag_per_rest_day_err,delta_bp_rp,delta_bp_rp_err
+GRB171205A_SN2017iuk,20.378305,19.655001,0.9829618,0.0165263,0.0500108,0.0008408,0.0092044,0.2041046

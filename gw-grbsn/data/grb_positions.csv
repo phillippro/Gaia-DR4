@@ -1,0 +1,5 @@
+target_id,instrument,ra_hms,dec_dms,reference
+GRB161219B_SN2016jca,VLA,06:06:51.428,-26:47:29.52,https://gcn.nasa.gov/circulars/20313
+GRB171205A_SN2017iuk,VLBA,11:09:39.5179609,-12:35:18.459250,https://gcn.nasa.gov/circulars/22302
+GRB180728A_SN2018fip,GROND,16:54:15.48,-54:02:40.3,https://www.eso.org/rm/api/v1/public/releaseDescriptions/248
+GRB180728A_SN2018fip,MASTER,16:54:15.750,-54:02:39.27,https://www.wis-tns.org/object/2018fip

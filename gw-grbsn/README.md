@@ -1,55 +1,46 @@
-# Gaia DR4 GW/AGN-Flare & GRB-SN Cross-Match (`gw-grbsn`)
+# Gaia DR4 transient photometry · 引力波与伽马暴光学对应体
 
-Live ESA Gaia Archive (`gaiadr4`) cross-match and baseline variability diagnostics for **(1) O1–O3 Gravitational-Wave (GW) electromagnetic / AGN flare candidates (2015–2020)** and **(2) 2014–2020 GRB-associated supernovae (GRB-SNe) / bright GRBs**.
+**What did Gaia sample near each transient?** This study groups 963 archived Gaia transits into 515 visits at 15 matched positions. It covers 12 active galactic nuclei (AGNs), eight gamma-ray bursts (GRBs) and the position of the kilonova AT2017gfo. The supplied search found no source within 2.5″ at six positions, including AT2017gfo. An empty cone gives no flux limit.
 
-实时 ESA Gaia Archive DR4（`gaiadr4`）交叉证认与光变基线诊断：覆盖 **21 个文献核实目标**（`GW170817/AT2017gfo`、12 个 Graham et al. 2023 O3 BBH-AGN 耀发候选体 及 8 个 2014–2020 年 GRB-SN / TeV 伽马暴）。
+**主要结果**　12 个活动星系核中，8 个在文献峰值前后 45 天内有观测。J1409 有 3 次访视超过光变筛选阈值，J1636 有 1 次。两者都只有二维天区关联，光变本身不能确认引力波对应体。SN 2017iuk 匹配位置的总光在观测者系 20.38 天内变暗 0.983 ± 0.017 等。该误差只包含测光统计误差，未扣除宿主星系和余辉。
 
-## Headline Results / 核心结果
+[Analysis and limitations](ANALYSIS.md) · [Target table](results/targets.csv) · [Visit photometry](results/visits.csv) · [GW pairings](results/gw_pairs.csv) · [Position checks](results/position_checks.csv)
 
-- **Sample & Coverage**: `21` verified targets queried (`r <= 2.5"` on `gaiadr4.all_source_astrometry`), **`15` unique DR4 matches** (`12/12` AGN flares, `3/8` GRB-SNe; pulled DR4 epoch window **MJD 56870.60–58863.52**, 2014-08-01 to 2020-01-15).
-- **`GW170817` / `AT2017gfo`**: **`0` matches** within `2.5"` in `gaiadr4.all_source_astrometry`.
-- **O3 BBH-AGN Flares (shifted off-event null controls outside `[-120, +450] d`)**:
-  - **`J140941.88+552928.1`** (`GW190425`, **2D only** in Veronesi+2025): **`63.15σ` vs `1.56σ`** baseline max null (`p_emp = 0.0526`, alerted **`Gaia19bpt`**, `has_epoch_xp = True`).
-  - **`J163641.61+092459.2`** (`GW190620`, **2D only** in Veronesi+2025): **`15.29σ` vs `3.19σ`** baseline max null (`p_emp = 0.0417`, unalerted, `has_epoch_xp = True`).
-  - **`GW190521` / `ZTF19abanrhr` (`J124942.30+344928.9`, 3D match)**: **`3.66σ` vs `2.17σ`** baseline max null (`flare_pm45_peak_snr = 2.98σ`, `p_emp = 0.0400`, unalerted, moderate brightening `G = 19.07 -> 18.89`).
-  - `J183412.42+365655.2` (`GW190706`, 3D): marginal (`3.25σ` vs `2.60σ`, `p_emp = 0.0385`).
-  - Remaining covered AGNs (`J224333`, `J233746`, `J181719`, `J053408`, `J120437`, `J152433`) are consistent with normal 2014–2020 AGN flicker. `J154342` (post-DR4) and `J143536` have `0` transits inside `[0, +220] d`.
-- **Recovered 2014–2020 GRB-SNe (all `in_gaia_source = False` pure transients)**:
-  - **`GRB 161219B` / `SN 2016jca`** (`2910350761252706304`, sep `0.028"`): **UNALERTED**, **`4` transits** (`+20.56` to `+20.88 d`), peak `G = 20.41 mag` (**`44.69σ`**), raw `BP-RP = 0.62 mag`, `has_epoch_xp = True`.
-  - **`GRB 171205A` / `SN 2017iuk`** (`3565784211097202688`, sep `0.627"`): alerted **`Gaia18aap`**, **`4` transits** (`+27.09/+27.16 d` and `+47.42/+47.59 d`), peak `G = 18.63 mag` (**`88.63σ`**), raw `BP-RP = 1.18 mag`, `has_epoch_xp = True`.
-  - **`GRB 180728A` / `SN 2018fip`** (`5929817086562488320`, sep `1.234"`): **UNALERTED**, **single transit (`N = 1`, cautious)** at `+7.71 d`, `G = 20.66 mag` (`20.67σ`), no BP/RP, `has_epoch_xp = False`.
+![Gaia visits around optical peaks, GRB-SN photometry, AGN brightening and simulated recovery at the observed cadence](results/visit_diagnostics.png)
 
-## Gaia DR4 Schema Notes / 数据架构说明
+### What the data support
 
-- **Two-stage ADQL query**: cone search (`r <= 2.5"`) on `gaiadr4.all_source_astrometry`, followed by `WHERE source_id IN (...)` joins on `gaiadr4.science_alerts` and `gaiadr4.vari_summary` (with retry/backoff for HTTP 503 load shedding).
-- **DataLink**: `RETRIEVAL_TYPE=EPOCH_PHOTOMETRY`, `DATA_RELEASE=Gaia DR4`, `DATA_STRUCTURE=DATAMODEL_STANDARD`, `FORMAT=csv`. Time conversion: `MJD = g_obs_time + 55197.0`.
-- **Live Vega Zero-Points**: `G = 25.623715`, `BP = 25.331338`, `RP = 24.774657` mag.
-- **Baseline Exclusion & Null Controls**: baseline excludes `[-120, +450] d` around trigger MJD; sliding off-event null windows (`90 d` width for AGNs, `120 d` for GRBs, `60 d` step) quantify empirical exceedance (`p_emp_vs_baseline`).
+- **SN 2017iuk / GRB 171205A** has two visits. Their total G magnitudes are 18.632 ± 0.010 and 19.615 ± 0.013. The other two GRB-SN candidates have just one visit each. All three lack an off-event Gaia baseline.
+- **J1409 and J1636** show the largest optical excursions among eight AGNs with peak coverage. Both occur only in the sky-projected pair list of [Veronesi et al.](https://arxiv.org/pdf/2405.05318). The photometry cannot identify a GW cause.
+- **J1249 / ZTF19abanrhr** has just one visit in the ±45 day window. Its largest post-GW190521 score occurs 134 days after the published optical peak. The [pair table](results/gw_pairs.csv) distinguishes the broad search from peak coverage.
+- **Simulated cadence test**. Of 210 pre-event windows with a one-magnitude synthetic flare added, 98 cross the score threshold on at least one visit and 38 on two or more. These fractions apply to this sample and injection model.
 
-## Directory Structure / 目录结构
+### Reproduce the results offline · 离线复验
 
-```
-gw-grbsn/
-├── README.md
-├── requirements.txt
-├── SHA256SUMS
-├── scripts/
-│   └── gaia_dr4_gw_grbsn_search.py
-├── data/
-│   ├── gw_grbsn_2014_2020.csv
-│   ├── gaia_dr4_gw_grbsn_summary.csv
-│   ├── gaia_dr4_gw_grbsn_null_controls.csv
-│   └── gaia_dr4_gw_grbsn_transits.csv
-└── figures/
-    └── gaia_dr4_gw_grbsn_diagnostics.png
-```
-
-## Reproduction / 复现命令
+Run from `gw-grbsn/` with Python 3.9 or later. The table replay uses only the standard library. The tests for the live adapter run when its dependencies are present.
 
 ```bash
-pip install -r requirements.txt
-python3 scripts/gaia_dr4_gw_grbsn_search.py
-sha256sum -c SHA256SUMS
+python3 scripts/replay.py --check
+python3 -m unittest discover -s tests -v
+shasum -a 256 -c SHA256SUMS
 ```
 
-*(Raw per-source DataLink caches are excluded from this archive to keep it compact.)*
+To rebuild all eight tables and the figure in a separate directory, install the optional packages in an isolated environment.
+
+```bash
+python3 -m pip install -r requirements.txt
+python3 scripts/replay.py --out runs/rebuilt --plot
+```
+
+Omit `--out` to regenerate `results/`. The PNG can differ across Matplotlib versions. The checksum manifest covers the distributed files. The read-only `--check` compares all eight CSVs byte for byte. Open Gaia source and transit identifiers as text to preserve every digit.
+
+### Optional archive refresh · 可选在线更新
+
+```bash
+python3 scripts/gaia_dr4_gw_grbsn_search.py --out runs/fresh
+python3 scripts/replay.py --data runs/fresh --plot
+```
+
+The first command requires an available [ESA Gaia Archive](https://gea.esac.esa.int/archive/) serving the supplied DR4 schema and DataLink products. Choose a **new directory** for each refresh. The command retains cone candidates, query tables and per-source photometry under `intermediate/` in that run. It creates its own `results/` and preserves the distributed snapshot. Failed photometry requests stop the run. A blank XP flag means unknown or untested.
+
+The online adapter was exercised with local responses reconstructed from the supplied data. The analysis here uses the original archived photometry. For legacy transit-level values, see the [original release](https://github.com/phillippro/Gaia-DR4/tree/9fda28b17432f8cd194fb0898c8d93c7a418a3fd/gw-grbsn).
