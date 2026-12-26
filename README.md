@@ -1,6 +1,6 @@
 # Gaia DR4 研究项目 · Research projects
 
-共 **51 个课题**，每个目录均提供代码和说明。点击目录名查看各课题的使用说明。代码包含先导分析、模拟和后随观测工具。各项目的观测数据、运行环境及验证程度不同，解读结果前请核对相应说明。
+共 **52 个课题**，每个目录均提供代码和说明。点击目录名查看各课题的使用说明。代码包含先导分析、模拟和后随观测工具。各项目的观测数据、运行环境及验证程度不同，解读结果前请核对相应说明。
 
 ## 学生如何开始
 
@@ -8,7 +8,7 @@
 
 从 17 条练习信号开始，在 Gaia DR4 测光中寻找重复凌星。打开 [TOI-1895.01](https://phillippro.github.io/Gaia-DR4/transit-lab/?signal=TIC384159646-01&n=10) 和 [KIC 7204722](https://phillippro.github.io/Gaia-DR4/transit-lab/?signal=KIC7204722-01&n=1)，比较测光点数和独立轨道周次。在线版无需安装。
 
-50 个课题的报告或指南见下表。新增的 21 份中文研究简报按原分析记录整理，说明数据、对照实验和验收标准。历史数值没有在本次更新中重新测定。另有 9 项在原报告旁补充复验任务。完整观测和受限输入需按项目说明准备。
+下表列出各课题的报告、指南和分析材料。新增的 21 份中文研究简报按原分析记录整理，说明数据、对照实验和验收标准。历史数值没有在本次更新中重新测定。另有 9 项在原报告旁补充复验任务。完整观测和受限输入需按项目说明准备。
 
 推荐从 [τ Ceti 复验说明](tau-ceti/) 和 [近周年信号研究简报](tau-ceti/study.pdf) 开始。先运行离线自检，再比较 CCD 权重、视差简并和逐组删除的影响。涉及真实档案的 12 个实践课题另见[数据指南](DATA.md)。
 
@@ -42,6 +42,7 @@
 | [CD−35 2722 B](cd-35-2722/) | 检验 Gaia 能否独立确认褐矮星周围的 171 天视向速度信号。联合分析 23 次视向速度观测与 16 次 Gaia 过境，估计伴星质量及轨道倾角的条件限制。 | [研究报告](cd-35-2722/results/CD35_2722_DR4_Epoch_Report.pdf) · [限制图](cd-35-2722/results/limits.pdf) |
 | [行星系统互倾角 · Mutual inclinations](mutual-inclinations/) | 统一比较三篇 DR4 论文的 [44 颗宿主星](mutual-inclinations/overlap.csv)。用 8 组实测时序模拟 5–100 pc 的太阳系，木土 1.25° 互倾角与完全共面难以区分。另保留 [49 系统质量依赖分析](mutual-inclinations/Mass_Study.pdf)。 | [英文报告](mutual-inclinations/Gaia_DR4_Mutual_Inclinations.pdf) |
 | [超新星 · Supernovae](supernovae/) | 利用 Gaia DR4 逐历元测光和 BP/RP 光谱，搜寻发现前的增亮信号，比较两颗 IIn 型超新星的晚期光变和颜色演化。 | [论文提纲](supernovae/paper/PAPER1_DRAFT_OUTLINE.md) · [分析图](supernovae/figures/gaia_dr4_sn_paper1_fig.png) |
+| [引力波与伽马暴光学对应体 · GW & GRB-SNe](gw-grbsn/) | 将 21 个候选目标与 Gaia DR4 交叉匹配，比较事件期间和非事件时段的亮度变化，评估活动星系核耀发及伽马暴伴随超新星的光学信号。 | [测光汇总](gw-grbsn/data/gaia_dr4_gw_grbsn_summary.csv) · [诊断图](gw-grbsn/figures/gaia_dr4_gw_grbsn_diagnostics.png) |
 
 
 ## 行星与多星系统
