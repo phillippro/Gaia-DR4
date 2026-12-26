@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaia DR4 三层级互倾角审计与太阳系独特性检验</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght,ROND,wdth@1..1000,0..100,25..151&family=Google+Sans+Code:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+<style>
+:root {
+ color-scheme: light dark;
+ --ff-sans: "Google Sans Flex", "Google Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", Roboto, sans-serif;
+ --ff-mono: "Google Sans Code", "Google Sans Mono", ui-monospace, SFMono-Regular, monospace;
+ --sp-xs: 4px; --sp-s: 8px; --sp-m: 12px; --sp-l: 16px; --sp-xl: 20px; --sp-2xl: 24px;
+ --r-sm: 12px; --r-sub: 16px; --r-well: 20px; --r-l: 24px; --r-card: 40px; --r-pill: 9999px;
+ --ease: cubic-bezier(0.2, 0, 0, 1);
+ --surface: #faf9f9;
+ --surface-bright: #ffffff;
+ --surface-dim: #f2f0f0;
+ --surface-high: #e6e6e6;
+ --on-surface: #000000;
+ --on-surface-variant: rgba(0, 0, 0, 0.58);
+ --on-surface-low: rgba(0, 0, 0, 0.08);
+ --stroke: rgba(0, 0, 0, 0.12);
+ --accent: #3186ff;     --accent-bg: #f0f5fa;
+ --positive: #008052;   --positive-bg: #eef6f0;
+ --warning: #7a5200;    --warning-bg: #f8f5ec;
+ --error: #c52824;      --error-bg: #faf1f1;
+ --data-1: #000000; --data-2: #6a64fd; --data-3: #3186ff; --data-4: #00bba4; --data-5: #9ce337;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+ color-scheme: dark; --surface: #0f0f0f; --surface-bright: #1f1f1f; --surface-dim: #171717; --surface-high: #2a2a2a;
+ --on-surface: #e6e6e6; --on-surface-variant: rgba(255,255,255,0.60); --on-surface-low: rgba(255,255,255,0.12); --stroke: rgba(255,255,255,0.14);
+ --accent: #9dd2ff; --accent-bg: #18202c; --positive: #0ebc5f; --positive-bg: #15241c; --warning: #d9b566; --warning-bg: #221f18; --error: #ff6b66; --error-bg: #29191a;
+ --data-1: #e0e0e0; --data-2: #8b87ff; --data-3: #5ea1ff; --data-4: #2dd4bf; --data-5: #b2f058;
+} }
+[data-theme="dark"] {
+ color-scheme: dark; --surface: #0f0f0f; --surface-bright: #1f1f1f; --surface-dim: #171717; --surface-high: #2a2a2a;
+ --on-surface: #e6e6e6; --on-surface-variant: rgba(255,255,255,0.60); --on-surface-low: rgba(255,255,255,0.12); --stroke: rgba(255,255,255,0.14);
+ --accent: #9dd2ff; --accent-bg: #18202c; --positive: #0ebc5f; --positive-bg: #15241c; --warning: #d9b566; --warning-bg: #221f18; --error: #ff6b66; --error-bg: #29191a;
+ --data-1: #e0e0e0; --data-2: #8b87ff; --data-3: #5ea1ff; --data-4: #2dd4bf; --data-5: #b2f058;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { max-width: 100%; overflow-x: clip; }
+figure { margin: 0; }
+body {
+ margin: 0; background: var(--surface); color: var(--on-surface);
+ font: 400 17px/25px var(--ff-sans); -webkit-font-smoothing: antialiased;
+}
+main.lumi-root {
+ --page-px: 16px;
+ width: 100%; max-width: 680px; margin-inline: auto; padding: 64px var(--page-px) 48px;
+ display: flex; flex-direction: column; align-items: stretch; gap: var(--sp-2xl);
+ container-type: inline-size; container-name: lumi;
+}
+@media (min-width: 560px) {
+ main.lumi-root { --page-px: 24px; padding: 72px var(--page-px) 56px; }
+}
+main.lumi-root > section { width: 100%; }
+main.lumi-root > :not(.pan-container), .lumi-card > *, .item > * { min-width: 0; max-width: 100%; }
+h1 { font-size: 28px; line-height: 36px; font-weight: 350; font-variation-settings: "wght" 350, "ROND" 20; margin: 0 0 8px; text-wrap: balance; }
+.intro { font-size: 16px; line-height: 24px; color: var(--on-surface-variant); margin: 0; }
+h2 { font-size: 22px; line-height: 29px; font-weight: 380; font-variation-settings: "wght" 380, "ROND" 20; margin: 0 0 12px; text-wrap: balance; }
+h3 { font-size: 17px; line-height: 24px; font-weight: 470; margin: 0 0 4px; }
+p, ul, ol { margin: 0 0 12px; }
+p:last-child, ul:last-child, ol:last-child { margin-bottom: 0; }
+li { margin: 0 0 6px; }
+strong, b { font-weight: 540; font-variation-settings: "wght" 540; }
+.tnum { font-variant-numeric: tabular-nums; }
+code { font-family: var(--ff-mono); font-size: 0.86em; background: var(--surface-dim); padding: 1px 5px; border-radius: 6px; }
+a {
+ color: inherit;
+ text-decoration-line: underline;
+ text-decoration-style: dotted;
+ text-decoration-color: currentColor;
+ text-decoration-thickness: 0.08em;
+ text-decoration-skip-ink: none;
+ text-underline-offset: 0.23em;
+}
+summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lumi-card {
+ width: 100%; margin: 0;
+ background: var(--surface-bright); border-radius: var(--r-card); padding: var(--sp-2xl);
+ display: flex; flex-direction: column; gap: var(--sp-xl);
+}
+@container lumi (max-width: 420px) {
+ .lumi-card { border-radius: 28px; padding: 20px 16px; gap: 16px; }
+}
+.item-stack { width: 100%; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.item {
+ width: 100%; margin: 0;
+ background: var(--surface-bright); border-radius: var(--r-l); padding: 18px 20px;
+ display: flex; flex-direction: column; gap: 6px;
+}
+.item > .tag:first-child { margin-inline-start: -10px; margin-bottom: 4px; }
+.item h3 { font-size: 19px; line-height: 26px; font-weight: 420; margin: 0; }
+.facts { width: 100%; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+@container lumi (max-width: 520px) {
+ .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.fact { background: var(--surface-bright); border-radius: var(--r-l); padding: 14px 16px; min-width: 0; overflow-wrap: anywhere; }
+.fact b { display: block; font-size: 22px; line-height: 28px; font-weight: 340; font-variation-settings: "wght" 340, "ROND" 100; font-variant-numeric: tabular-nums; }
+.fact span { font-size: 13px; line-height: 17px; color: var(--on-surface-variant); }
+.callout {
+ width: 100%; margin: 0;
+ background: var(--warning-bg); border-radius: var(--r-well); padding: 14px 16px;
+ font-size: 14px; line-height: 21px; display: flex; flex-direction: column; gap: 4px;
+}
+.callout--info { background: var(--accent-bg); }
+.callout--info .callout-title { color: var(--on-surface); }
+.callout-title { font-size: 14px; line-height: 20px; font-weight: 540; color: var(--warning); }
+.dual { width: 100%; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@container lumi (max-width: 420px) { .dual { grid-template-columns: 1fr; } }
+.dual > div { background: var(--surface-bright); border-radius: var(--r-l); padding: 16px 18px; min-width: 0; overflow-wrap: anywhere; }
+.dual > div > .tag:first-child { margin-inline-start: -10px; margin-bottom: 8px; }
+.tag {
+ display: inline-flex; align-items: center; gap: 4px; width: fit-content;
+ font-size: 13px; line-height: 17px; font-weight: 540;
+ padding: 2px 10px; border-radius: var(--r-pill); background: var(--surface-dim); color: var(--on-surface);
+}
+.tag--pos { background: var(--positive-bg); color: var(--positive); }
+.tag--warn { background: var(--warning-bg); color: var(--warning); }
+.pan-container {
+ overflow-x: auto; -webkit-overflow-scrolling: touch;
+ margin-inline-start: 0; margin-inline-end: calc(-1 * var(--page-px));
+ width: calc(100% + var(--page-px)); max-width: calc(100% + var(--page-px));
+}
+table { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 20px; }
+th, td { text-align: left; padding: 10px 12px; vertical-align: top; }
+th:first-child, td:first-child { padding-inline-start: 0; }
+th:last-child, td:last-child { padding-inline-end: var(--page-px); }
+th { font-size: 13px; font-weight: 540; color: var(--on-surface-variant); border-bottom: 1px solid var(--stroke); }
+td { border-top: 1px solid var(--on-surface-low); }
+tbody tr:first-child td { border-top: 0; }
+td:first-child { font-weight: 540; }
+td.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+@container lumi (max-width: 460px) {
+ th:first-child, td:first-child { position: sticky; inset-inline-start: 0; background: var(--surface); }
+}
+.steps { list-style: none; padding: 0; counter-reset: step; display: flex; flex-direction: column; gap: 12px; }
+.steps li { display: flex; gap: 12px; align-items: flex-start; margin: 0; counter-increment: step; }
+.steps li::before {
+ content: counter(step); flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%;
+ background: var(--surface-dim); font-size: 13px; font-weight: 540;
+ display: inline-flex; align-items: center; justify-content: center;
+}
+details.lumi-fold { border-top: 1px solid var(--on-surface-low); }
+details.lumi-fold:first-child { border-top: 0; }
+details.lumi-fold > summary {
+ list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+ gap: 8px; min-height: 44px; padding: 8px 0; font-size: 15px; font-weight: 540;
+}
+details.lumi-fold > summary::-webkit-details-marker { display: none; }
+details.lumi-fold .chev { color: var(--on-surface-variant); transition: transform 150ms var(--ease); flex-shrink: 0; }
+details.lumi-fold[open] > summary .chev { transform: rotate(180deg); }
+.bars { display: flex; flex-direction: column; gap: 12px; }
+.bar-item { display: flex; flex-direction: column; gap: 5px; }
+.bar-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; line-height: 18px; }
+.bar-fill { height: 8px; border-radius: var(--r-pill); background: var(--data-1); }
+.bar-fill--accent { background: var(--data-3); }
+figcaption { font-size: 13px; line-height: 18px; color: var(--on-surface-variant); margin-top: 0; }
+.sources { padding-left: 20px; font-size: 13px; line-height: 20px; color: var(--on-surface-variant); }
+.sources li { margin-bottom: 4px; }
+.dense-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 0; font-size: 14px; line-height: 20px; }
+.dense-row + .dense-row { border-top: 1px solid var(--on-surface-low); }
+</style>
+</head>
+<body>
+<main class="lumi-root">
+<header>
+  <h1>Gaia DR4 三层级互倾角审计与太阳系独特性检验</h1>
+  <p class="intro">整合 <code>phillippro/Gaia-DR4</code>（main 分支）只读复核、2025–2026 年 12 月最新 arXiv 文献综合，以及从木土共面扩展至三层级太阳系架构（L1–L3）的联合检验方案。</p>
+</header>
+
+<section aria-label="核心基准数值">
+  <div class="facts">
+    <div class="fact"><b>1.25°</b><span>L1 木土互倾角</span></div>
+    <div class="fact"><b>1.85°–3.40°</b><span>L2 金地火两两倾角</span></div>
+    <div class="fact"><b>1.58°–2.20°</b><span>L3 金地火距不变面</span></div>
+    <div class="fact"><b>~6.3°</b><span>水星距木星/不变面</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>仓库审计与 2025–2026 年 12 月最新文献扩展</h2>
+  <p>仓库 14 项单元测试全过（0.48 s）；同一 44 颗宿主星上，Δi ≤ 1.25° 占比在 Half-Normal、Fisher、Dual-Rayleigh（flat / log 先验）间分别为 <strong>5.92% / 0.75% / 1.99% / 10.76%</strong>，5 pc 注入检验检出数为 <strong>90 vs 91</strong>（2,048 次，受限于 DR4 5.5 年基线）。下表汇总了除 H26/L26/K26/Z26 之外的新检索文献：</p>
+  <div class="pan-container">
+    <table>
+      <thead>
+        <tr>
+          <th>arXiv / 论文</th>
+          <th>样本与层级</th>
+          <th>关键定量结论</th>
+          <th>对太阳系检验的意义</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Masuda 2026<br><span style="font-weight:400;color:var(--on-surface-variant);">arXiv:2612.07913</span></td>
+          <td>L3 · Kepler/K2/TESS 内超级地球 + DR4 外冷木星</td>
+          <td class="num">多凌星 ⟨Δi⟩=3.9°<br>单凌星 ⟨Δi⟩=18.0°</td>
+          <td>高重数内系统倾向与外巨行星共面（σ≈5° vs 23°）</td>
+        </tr>
+        <tr>
+          <td>Dai, Wang &amp; Li 2026<br><span style="font-weight:400;color:var(--on-surface-variant);">arXiv:2612.10883</span></td>
+          <td>L3 · 3,664 凌星宿主与 DR4 外伴星</td>
+          <td class="num">Φ_min &gt; 15° 仅见于<br>单凌星热行星</td>
+          <td>大互倾角与高偏心迁移共享边界，低偏心木土体更罕见</td>
+        </tr>
+        <tr>
+          <td>Liu, Hu &amp; Zhu 2026<br><span style="font-weight:400;color:var(--on-surface-variant);">arXiv:2612.39291</span></td>
+          <td>L3 · DR4 冷木星 + TESS 热超级地球（6 星 7 颗）</td>
+          <td class="num">σ_i = 16.7° (+5.2/−3.7)<br>P(HSE|CJ) = 69%</td>
+          <td>大部分冷木星伴生近共面热超级地球（增强因子 6.6×）</td>
+        </tr>
+        <tr>
+          <td>Xiao et al. 2026<br><span style="font-weight:400;color:var(--on-surface-variant);">ApJL 1009, L6</span></td>
+          <td>L3 · RV + HGCA + DR4 凌星系统</td>
+          <td class="num">中等共面（19 星）</td>
+          <td>被本仓库 <code>Mass_Study.pdf</code> 纳入基线比较</td>
+        </tr>
+        <tr>
+          <td>GEODES II 2026<br><span style="font-weight:400;color:var(--on-surface-variant);">arXiv:2612.20585</span></td>
+          <td>L1 · DR4 Gold 样本超木星偏心率</td>
+          <td class="num">S/N=10 时 e&lt;0.2<br>回收率仅 60%</td>
+          <td>直接讨论“木星有多异常”及 DR4 偏心率选择偏差</td>
+        </tr>
+        <tr>
+          <td>Dubey et al. 2026<br><span style="font-weight:400;color:var(--on-surface-variant);">arXiv:2612.28484</span></td>
+          <td>外伴星 · 48 行星 + 54 褐矮 + 2,372 恒星三星</td>
+          <td class="num">⟨Φ⟩ = 51° (+14/−12)<br>褐矮 79° / 恒星 81°</td>
+          <td>行星与宽双星优先同向公转（2612.34337 独立验证）</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div style="margin-top: 12px;" class="lumi-card">
+    <details class="lumi-fold">
+      <summary>展开：其他重要约束与简并预警（2025–2026.12）<span class="chev">▾</span></summary>
+      <div style="padding-bottom: 6px; font-size: 14px; line-height: 21px;">
+        <div class="dense-row"><span><strong>arXiv:2611.05963</strong> · SE–CJ 轨道架构</span><span class="tnum">Kepler 典型 1°–2.2°</span></div>
+        <div class="dense-row"><span><strong>arXiv:2612.06423</strong> · 热木星与冷伴星</span><span class="tnum">最小互倾角 ΔI 定义</span></div>
+        <div class="dense-row"><span><strong>arXiv:2612.22891</strong> · DR4 恒星倾角（obliquity）</span><span class="tnum">从巨行星到伴星</span></div>
+        <div class="dense-row"><span><strong>arXiv:2612.37650</strong> · Gold 样本偏心率双峰</span><span class="tnum">巨行星 vs 超巨行星</span></div>
+        <div class="dense-row"><span><strong>arXiv:2512.02007</strong> · 天体测量共振偏心简并</span><span class="tnum">单偏心星可伪装 2:1 对</span></div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <h2>太阳系三层级架构基准（L1–L3）</h2>
+  <div class="item-stack">
+    <div class="item">
+      <span class="tag">Level 1 · 外巨行星内部</span>
+      <h3>木星–土星互倾角：1.252°（仓库实算）</h3>
+      <p style="font-size:14px;line-height:21px;margin:0;">H26 / L26 / K26 / Z26 主要卡在这一层：15° 内占比一致高达 70%–78%，但在 1.25° 处因函数尾部（Half-Normal vs Fisher/Rayleigh）与宽度先验相差逾 20 倍；剔除 <code>GJ 876</code> 等共振系统后双 Rayleigh 中位占比跌至 0.84%（<code>KHL_nores</code>）。</p>
+    </div>
+    <div class="item">
+      <span class="tag">Level 2 · 内类地行星内部</span>
+      <h3>金地火 1.85°–3.40°；水星距黄道 7.01°</h3>
+      <p style="font-size:14px;line-height:21px;margin:0;">与 Kepler 紧凑多行星（σ ≈ 1°–2.2°，Fabrycky et al. 2014；2611.05963）相比，太阳系内行星并不异常平坦；将水星纳入时离散度反而偏大，因此内系统本身不足以定义“独特性”。</p>
+    </div>
+    <div class="item">
+      <span class="tag tag--pos">Level 3 · 关键桥梁</span>
+      <h3>外巨行星不变面 – 内类地平面：1.58°–2.20°</h3>
+      <p style="font-size:14px;line-height:21px;margin:0;">用 <code>solar_elements.csv</code> 计算总角动量不变面：木星 0.33°、土星 0.93°、地球 1.58°、火星 1.68°、金星 2.20°（水星 6.34°，太阳自转倾角 ~6°）。<strong>这才是太阳系最关键的结构检验</strong>：同时兼备平展外巨行星与与之对齐的平展内岩石行星。</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>如何克服视线简并并计算联合概率</h2>
+  <div class="callout callout--info">
+    <span class="callout-title">视线简并（ΔΩ_in 缺失）的数学处理</span>
+    <span>凌星系统已知内行星倾角 <code>i_in ≈ 90°</code>，但升交点经度 <code>Ω_in</code> 未知，因此单星观测只能给出互倾角下界 <code>Δi_min = min(|i_out − i_in|, |i_out + i_in − π|)</code>（如 2612.06423）。要恢复真实三维互倾角 <code>θ</code>，必须在分层贝叶斯似然中对 <code>ΔΩ ∈ [0, 2π)</code> 边际化：利用球面余弦定理 <code>cos i_out = cos i_in cos θ + sin i_in sin θ cos ΔΩ</code>，再对 <code>i_out</code> 的 DR4 联合后验积分，得到每颗星对群体宽度 <code>σ_in–out</code> 的真实似然（如 Masuda 2026 的 von Mises–Fisher 与 Liu et al. 2026 的 <code>P(HSE|CJ)</code> 模型）。</span>
+  </div>
+  <ol class="steps" style="margin-top: 16px;">
+    <li><div><strong>定义联合事件概率</strong>：将太阳系独特性拆解为条件概率乘积，<code>P_SS = P(L1 共面 | 多巨行星) × P(L2 平展 | 内多行星) × P(L3 对齐 | L1, L2)</code>，避免将“发生率”与“互倾角对齐度”混为一谈。</div></li>
+    <li><div><strong>立即用公开数据可做的事</strong>：利用 Z26（46/70 颗外巨行星对）、H26/L26/K26 公开表格检验 L1，结合 Masuda 2026（2612.07913）、Dai et al. 2026（2612.10883）与 Liu et al. 2026（2612.39291）的 DR4+凌星交叉样本建立 L3 群体似然，并检验 <code>L1</code> 与 <code>L3</code> 是否存在统计相关性（如内多凌星宿主的外巨行星对是否比单凌星更平）。</div></li>
+    <li><div><strong>仍需新拟合与后续观测的部分</strong>：用统一 <code>Octofitter</code> 对 DR4 epoch + Hipparcos + 存档 RV 重拟完整 <code>(i₁, Ω₁, i₂, Ω₂)</code> 联合后验并做 <code>Δi + e + Q</code> 注入-回收完备性修正（规避 2512.02007 共振偏心简并）；通过 RM 效应 / 恒星倾角（2612.22891）补充内平面自转轴锚点，作为 L3 的独立检验。</div></li>
+  </ol>
+</section>
+
+<section>
+  <h2>Sources</h2>
+  <ol class="sources">
+    <li><a href="https://github.com/phillippro/Gaia-DR4/tree/main/mutual-inclinations" target="_blank" rel="noopener noreferrer">phillippro/Gaia-DR4 — mutual-inclinations/</a></li>
+    <li><a href="https://arxiv.org/abs/2612.06266" target="_blank" rel="noopener noreferrer">Handley et al. (2026), CLS-Gaia. II</a> (arXiv:2612.06266)</li>
+    <li><a href="https://arxiv.org/abs/2612.06296" target="_blank" rel="noopener noreferrer">Lammers et al. (2026), Coplanarity of Giant-Planet Pairs</a> (arXiv:2612.06296)</li>
+    <li><a href="https://arxiv.org/abs/2612.15394" target="_blank" rel="noopener noreferrer">Kalinowski &amp; Albrecht (2026), Nearly Coplanar Giant Planets</a> (arXiv:2612.15394)</li>
+    <li><a href="https://arxiv.org/abs/2612.36627" target="_blank" rel="noopener noreferrer">Zhang et al. (2026), Orbital Alignment of Cold Jupiters</a> (arXiv:2612.36627)</li>
+    <li><a href="https://arxiv.org/abs/2612.07913" target="_blank" rel="noopener noreferrer">Masuda (2026), Cold Jupiters &amp; Inner Super-Earths</a> (arXiv:2612.07913)</li>
+    <li><a href="https://arxiv.org/abs/2612.10883" target="_blank" rel="noopener noreferrer">Dai, Wang &amp; Li (2026), Inner–Outer Orbital Alignment</a> (arXiv:2612.10883)</li>
+    <li><a href="https://arxiv.org/abs/2612.39291" target="_blank" rel="noopener noreferrer">Liu, Hu &amp; Zhu (2026), Most Cold Jupiters Have Near-Coplanar HSEs</a> (arXiv:2612.39291)</li>
+    <li><a href="https://arxiv.org/abs/2612.20585" target="_blank" rel="noopener noreferrer">GEODES II (2026), Eccentricities of Super-Jupiters</a> (arXiv:2612.20585)</li>
+    <li><a href="https://arxiv.org/abs/2612.28484" target="_blank" rel="noopener noreferrer">Dubey et al. (2026), Sense Correlation in Wide Companions</a> (arXiv:2612.28484)</li>
+    <li><a href="https://arxiv.org/abs/2612.34337" target="_blank" rel="noopener noreferrer">Long-Period Giant Planets &amp; Wide Companions</a> (arXiv:2612.34337)</li>
+    <li><a href="https://arxiv.org/abs/2612.06423" target="_blank" rel="noopener noreferrer">Orbital Alignment Between Hot Jupiters &amp; Cold Friends</a> (arXiv:2612.06423)</li>
+    <li><a href="https://arxiv.org/abs/2612.22891" target="_blank" rel="noopener noreferrer">Stellar Obliquities in the Gaia DR4 Gold Sample</a> (arXiv:2612.22891)</li>
+    <li><a href="https://arxiv.org/abs/2612.37650" target="_blank" rel="noopener noreferrer">Eccentricities of the Gaia DR4 Gold Sample</a> (arXiv:2612.37650)</li>
+    <li><a href="https://arxiv.org/abs/2611.05963" target="_blank" rel="noopener noreferrer">Orbital Architecture of SE–CJ Systems</a> (arXiv:2611.05963)</li>
+    <li><a href="https://arxiv.org/abs/2512.02007" target="_blank" rel="noopener noreferrer">The Astrometric Resoeccentric Degeneracy</a> (arXiv:2512.02007)</li>
+    <li><a href="https://doi.org/10.3847/2041-8213/aea15e" target="_blank" rel="noopener noreferrer">Xiao et al. (2026), ApJL 1009, L6</a></li>
+  </ol>
+</section>
+</main>
+</body>
+</html>

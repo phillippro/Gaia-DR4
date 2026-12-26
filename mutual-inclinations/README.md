@@ -10,6 +10,8 @@ Even on the same 44 hosts, the half-normal yields 5.92% and the Fisher family yi
 
 At 5 pc, 90 of 2,048 tilted injections and 91 of 2,048 coplanar controls reject the common pole. The tests use the actual schedules of eight targets and simulated Gaussian noise. They cannot establish that a solar twin at an arbitrary sky position is measurable. The joint orbit recovery is conditional on known periods, eccentricities, phases and distance.
 
+The [Solar System coplanarity audit](solar-system-coplanarity/) compares model assumptions and outlines a joint test of the Jupiter–Saturn alignment, inner-planet inclinations and orbital tilts relative to the invariable plane.
+
 ## Reproduce the Solar System analysis
 
 Run from this directory in a fresh Python 3.10+ environment. The supplied designs suffice for all commands below. The seed is fixed by template and phase. Numerical details can vary across BLAS implementations.

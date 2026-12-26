@@ -1,0 +1,30 @@
+# Solar System Coplanarity Audit & Three-Level Research Plan
+
+基于 `phillippro/Gaia-DR4`（`main` 分支）中 `mutual-inclinations/` 目录的技术审计、2025–2026 年 12 月最新 Gaia DR4 文献综合，以及从木星–土星共面性（L1）扩展至完整太阳系三层级架构（L1–L3）的联合检验方案。
+
+A ready-to-commit companion package for `phillippro/Gaia-DR4` summarizing the verified read-only audit of `mutual-inclinations/`, a literature matrix of verified 2020–December 2026 mutual-inclination studies, and a three-level (L1/L2/L3) Solar System uniqueness test roadmap.
+
+## Directory Structure
+
+- `GAIA_DR4_THREE_LEVEL_COPLANARITY_REPORT.md` — Full updated Chinese technical audit and L1/L2/L3 uniqueness test report (`P(L1) × P(L2) × P(L3 | L1, L2)` with ΔΩ marginalization).
+- `MUTUAL_INCLINATIONS_JUPITER_SATURN_ROADMAP.md` — Focused giant–giant (`mutual-inclinations/`) audit, source disagreement diagnosis, and ApJL vs. ApJ/AJ publication strategy.
+- `gaia-dr4-mutual-inclinations-audit.html` — Zero-JS static mobile-first HTML companion report.
+- `model_sensitivity_summary.csv` — Verified subset of `mutual-inclinations/common_models.csv` across `H`, `L`, `K`, `KHL`, `HLK`, `LKH`, `KHL_audit`, `KHL_no876`, `KHL_nores`, and the 12 common hosts.
+- `solar_system_levels.csv` — Reference L1/L2/L3 angles computed directly from `mutual-inclinations/solar_elements.csv` (J2000).
+- `literature_matrix.csv` — Curated matrix of 21 verified papers (2014–Dec 2026) with exact arXiv/DOI identifiers, samples, priors, key results, and selection-function notes.
+- `SHA256SUMS` — SHA-256 checksums for all files above (`sha256sum -c SHA256SUMS`).
+
+## Key Verified Findings
+
+- **Unit tests & reproduction**: All `14/14` unit tests in `mutual-inclinations/` passed in `0.480s` (`test_analysis.py`, `test_project.py`, `test_solar.py`).
+- **44-host prior sensitivity (`KHL`, `normal`, `Δi ≤ 1.25°`)**: Half-Normal `5.92%` (`σ = 16.84°`), Fisher `0.75%` (`σ = 10.21°`), Single Rayleigh `0.74%`, Dual-Rayleigh `1.99%` (`95% CI: 0.62%–27.44%`, flat prior) vs. `10.76%` (`log` prior).
+- **Published CDFs at `1.25°` vs. `15°`**: `H = 16.87% / 77.93%`, `L = 6.64% / 68.27%`, `K = 0.84% / 70.29%`.
+- **Quantile audit & leverage**: 3 host fits exceed `0.03` max CDF error (`HD 37605` in L: `0.1098`; `HD 204313` in K: `0.1043`; `HD 66428` in K: `0.0693`). Dropping `GJ 876` moves Dual-Rayleigh median from `1.99%` to `1.22%` (`95% CI` upper bound `27.44% → 8.87%`).
+- **5 pc injection test (`base`, `n = 2,048`)**: `90/2,048` tilted detections (`4.39%`) vs. `91/2,048` flat controls (`4.44%`), SNR-limited by the ~5.5 yr DR4 baseline; positive controls (`÷100` / `÷1000` errors) recover `47.3%` and `97.9%` (`1.2545°` median vs. true `1.2519°`).
+- **Solar System three-level benchmark (`solar_elements.csv`)**: L1 Jupiter–Saturn = `1.252°`; L2 Venus–EMB = `3.395°`, Mars–EMB = `1.850°`, Venus–Mars = `1.941°`, Mercury–EMB = `7.005°`; L3 offset from invariable plane = `0.326°` (Jupiter), `0.932°` (Saturn), `1.578°` (EMB), `1.679°` (Mars), `2.195°` (Venus), `6.344°` (Mercury).
+
+## Next Implementation Steps
+
+1. Replace quantile reconstructions with joint `(i₁, Ω₁, i₂, Ω₂)` MCMC / nested-sampling posteriors (e.g., uniform `Octofitter` refits with `Student-t` outlier handling).
+2. Add end-to-end injection-recovery completeness `p(det | Δi, P₁, P₂, e₁, e₂, M₁, M₂, d)` across the full Z26 70-host parent sample and transiting + DR4 cross-matches.
+3. Implement the joint L1–L3 hierarchical Bayesian likelihood with explicit `ΔΩ ∈ [0, 2π)` marginalization for transiting inner planets (`i_in ≈ 90°`) and test correlation between L1 and L3 alignment.

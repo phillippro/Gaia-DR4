@@ -1,0 +1,15 @@
+level,pair_or_body,angle_deg,notes
+L1,Jupiter-Saturn,1.251865,Outer giant pair mutual inclination
+L2,Venus-EMB,3.394680,Inner terrestrial pair mutual inclination
+L2,Mars-EMB,1.849701,Inner terrestrial pair mutual inclination
+L2,Venus-Mars,1.940851,Inner terrestrial pair mutual inclination
+L2,Mercury-EMB,7.004989,Inner terrestrial pair incl. Mercury
+L3,Jupiter-InvariablePlane,0.326488,Offset from total planetary angular-momentum plane
+L3,Saturn-InvariablePlane,0.931757,Offset from total planetary angular-momentum plane
+L3,Uranus-InvariablePlane,1.027387,Offset from total planetary angular-momentum plane
+L3,Neptune-InvariablePlane,0.726607,Offset from total planetary angular-momentum plane
+L3,EMB-InvariablePlane,1.578264,Inner terrestrial reference vs invariable plane
+L3,Mars-InvariablePlane,1.679027,Inner terrestrial planet vs invariable plane
+L3,Venus-InvariablePlane,2.195253,Inner terrestrial planet vs invariable plane
+L3,Mercury-InvariablePlane,6.343865,Innermost planet vs invariable plane
+L3,Mercury-Jupiter,6.288956,Innermost planet vs dominant giant

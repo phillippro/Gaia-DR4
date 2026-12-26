@@ -1,0 +1,22 @@
+study,identifier,level,sample,method_prior,key_result,selection_note
+Handley et al. (2026) [H26],arXiv:2612.06266,L1,14 stars / 16 pairs (CLS+DR4),isotropic sin(Δi); Dual-Rayleigh,"f=0.71, σ1=1.7°, σ2=20.3°; derived CDF(1.25°)=16.87%",No full survey completeness inversion
+Lammers et al. (2026) [L26],arXiv:2612.06296,L1,34 pairs (DR4+RV),"uniform U(0,180°); truncated Gaussian",σ=15° (+4/-3°); derived CDF(1.25°)=6.64%,Notes RV tightens σ_imut by median 5x; no completeness inversion
+Kalinowski & Albrecht (2026) [K26],arXiv:2612.15394,L1,39 stars (DR4+RV+Hip),isotropic; Fisher (alt Gaussian),Fisher σ=9.6° (Gaussian 15.2°); derived CDF(1.25°)=0.84%,Student-t error model for bright stars; no full selection model
+Zhang et al. (2026) [Z26],arXiv:2612.36627,L1,46/70 pairs within 100 pc (RV+Hip+DR4),Octofitter joint 3D fit; hierarchical Gaussian,"38/46 within 10°; μ=4°, σ=9°",Compares 46 constrained vs 24 unconstrained hosts (37 vs 60 pc)
+Scattering Study (2026),arXiv:2612.27485,L1,N-body scattering vs DR4 pairs,Forward-modeled scattering ensembles (Q bins),Scattering reproduces Δi ≲ 15° with high e once selected,Selection effects explicitly modeled
+Masuda (2026),arXiv:2612.07913,L3,Kepler/K2/TESS inner SEs + DR4 outer CJs,von Mises-Fisher marginalized over ΔΩ,Mean Δi: 3.9° (multis) vs 18.0° (singles),Transit multiplicity dependence
+"Dai, Wang & Li (2026)",arXiv:2612.10883,L3,"3,664 transiting hosts + DR4 epoch",Octofitter joint fit; Φ_min lower bound,Φ_min > 15° only in hot singles,Discusses high-e migration boundary and selection
+"Liu, Hu & Zhu (2026)",arXiv:2612.39291,L3,DR4 CJs + TESS hot SEs (6 hosts / 7 HSEs),Hierarchical transit probability + completeness,σ_i=16.7° (+5.2/-3.7°); P(HSE|CJ)=69% (+21/-18%),Includes TESS detection completeness
+Xiao et al. (2026),doi:10.3847/2041-8213/aea15e,L3,19 hosts (RV+HGCA+DR4),"ApJL 1009, L6",Moderately coplanar transiting+outer giant systems,Baseline comparison in repo Mass_Study.pdf
+GEODES II (2026),arXiv:2612.20585,L1,DR4 Gold sample super-Jupiters,Eccentricity population with injection-recovery,"At S/N=10, e<0.2 recovery is 60% (vs 20% for e>0.8)",Explicitly tests 'How Unusual is Jupiter?' & S/N bias
+Gold Sample Eccentricities (2026),arXiv:2612.37650,L1,Gaia DR4 Gold sample,Eccentricity demographics,Distinct giant and super-giant populations,Population context for low-e Jupiter analogs
+Dubey et al. (2026),arXiv:2612.28484,Outer-wide,"48 PLANET + 54 BD + 2,372 STAR triples",Sense correlation statistic C,Mean ⟨Φ⟩=51° (+14/-12°) vs 79° (BD) / 81° (STAR),Preferential prograde alignment with wide binaries
+Independent Wide-Binary Study (2026),arXiv:2612.34337,Outer-wide,Long-period giants + wide stellar companions,Independent DR4 test,Confirms preferential orbit alignment,Corroborates arXiv:2612.28484
+Hot Jupiter + Cold Friend (2026),arXiv:2612.06423,L3,Transiting HJs + outer companions,"DR4 epoch; ΔI = min(|i_out-i_HJ|, |i_out+i_HJ-π|)",Demonstrates transit degeneracy handling,Useful formalism for L3 lower bounds
+DR4 Stellar Obliquities (2026),arXiv:2612.22891,L3-spin,Gaia DR4 Gold sample + TESS,Stellar obliquity vs companion mass,Links giant planets to stellar companions,Independent spin-orbit anchor for L3
+SE-CJ Orbital Architecture (2026),arXiv:2611.05963,L2/L3,Kepler SE-CJ systems,Forward model δ ≥ 0.2°,Kepler compact multis 1°-2.2°; ~20-40% outer CJ rate,Links L2 flatness to outer CJ presence
+Resoeccentric Degeneracy (2025),arXiv:2512.02007,L1-method,Simulated DR4/DR5 astrometry,Single eccentric vs circular 2:1 pair,Mildly eccentric single mimics 2:1 circular pair,Mutual inclination breaks degeneracy
+"Masuda, Winn & Kawahara (2020)",arXiv:1912.00387,L3,Kepler SEs + RV CJs,von Mises-Fisher hierarchical model,σ=3.9° (+4.8/-2.1°) multis vs >23° singles,Pre-DR4 benchmark
+Xuan & Wyatt (2020),arXiv:2007.01871,L3,π Men (transiting SE + outer CJ),RV + HGCA,High mutual inclination benchmark,Updated in DR4 (~28° offset)
+Dawson & Chiang (2014),MNRAS/ApJ benchmark,L1-warm,Warm + balmy Jupiters,Periapsis orthogonality inference,Δi ≈ 40° evidence for non-coplanar excitation,Pre-DR4 indirect evidence
+Fabrycky et al. (2014),Kepler multi-transiting II,L2,Kepler compact multi-planet systems,Transit duration ratio / multiplicity,Typical mutual inclination ~1°-2°,Canonical L2 benchmark
