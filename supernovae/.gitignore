@@ -14,3 +14,9 @@ tmp/
 !paper/apjl_v2/data/*
 !paper/apjl_v2/figures/*.pdf
 !output/pdf/ASASSN-15lh_ApJL_v2.pdf
+!paper/iin/inputs/*.xml
+!paper/iin/inputs/*.csv
+!paper/iin/inputs/*.npz
+!paper/iin/results/*.csv
+!paper/iin/figures/*.pdf
+!output/pdf/Type_IIn_Gaia_DR4_ApJL.pdf

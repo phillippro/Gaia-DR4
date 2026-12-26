@@ -1,0 +1,4 @@
+{
+  "hcc_epoch.xml": "https://gea.esac.esa.int/data-server/data?ID=Gaia+DR4+2421760195100133632&RETRIEVAL_TYPE=EPOCH_SPECTRUM_RVS&DATA_STRUCTURE=DATAMODEL_GAIA&FORMAT=votable&VALID_DATA=false&RELEASE=Gaia+DR4",
+  "da_epoch.xml": "https://gea.esac.esa.int/data-server/data?ID=Gaia+DR4+1496996424227576192&RETRIEVAL_TYPE=EPOCH_SPECTRUM_RVS&DATA_STRUCTURE=DATAMODEL_GAIA&FORMAT=votable&VALID_DATA=false&RELEASE=Gaia+DR4"
+}

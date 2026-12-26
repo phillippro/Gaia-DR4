@@ -1,0 +1,149 @@
+\documentclass[twocolumn]{aastex702}
+\usepackage{amsmath}
+\usepackage{microtype}
+\graphicspath{{figures/}}
+\newcommand{\Gaia}{\textit{Gaia}}
+\newcommand{\Ha}{H$\alpha$}
+\newcommand{\rate}{\mathrm{e}^{-}\,\mathrm{s}^{-1}}
+\newcommand{\artdoi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\preprintid}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\shorttitle{The optical declines of SN 2017hcc and SN 2015da}
+\shortauthors{Manuscript for author review}
+\begin{document}
+\title{Testing Steady-Wind Interaction in SN 2017hcc and SN 2015da with \Gaia\ DR4}
+% Temporary byline pending author approval.
+\author{Draft for author review}
+\affiliation{Authors and affiliations pending}
+\email{}
+
+\begin{abstract}
+Two luminous Type IIn supernovae with long-lived circumstellar interaction faded on different schedules. We compare SN 2017hcc and SN 2015da in the same \Gaia\ passband using a ratio of flux differences that cancels constant host light. Of the $G$-band flux lost between rest-frame days 245 and 610, only $8.6\pm0.8\%$ was lost after day 430 in SN 2017hcc, compared with $33.0\pm0.2\%$ in SN 2015da (measurement errors). Independent $gri$ photometry gives the same ordering. The timing in SN 2015da resembles that expected for a shock in a steady wind, but the amount of fading rules out a constant optical fraction in that model for both objects. Even for shock power declining as $t^{-3/2}$, the effective conversion of shock power to observed $G$ flux must fall by factors of at least 7.0 and 1.5, respectively, at the central measured fluxes. In \Gaia\ red photometer spectra near day 760, the \Ha-region excess per unit $G$ flux remains strong in SN 2015da and is marginal in SN 2017hcc. Host dilution could account for the latter change. A bolometric comparison could distinguish a drop in shock power from a shift of the emission into the infrared.
+\end{abstract}
+
+\section{When did the light fade?}
+Hydrogen-rich supernova ejecta can radiate for years as they sweep through dense circumstellar material. SN 2017hcc and SN 2015da both sustained narrow-line emission and developed infrared excesses. Their late spectra show evidence for dust in the shocked gas \citep{sa,tartaglia,moran,smith}. These similarities raise a specific question. Can the two optical light curves be reproduced by the same function of time since explosion if the luminosity scale and the amount of unresolved host light differ?
+
+\citet{moran} already compared the multicolor evolution of the two events. Different filters, seasonal gaps, and uncertain extinction complicate a quantitative comparison. A fitted slope also depends on the phase interval and the assumed host level. Here we use one instrument to isolate the timing of the decline and then test its amplitude separately. These tests have different implications for a steady wind. We also track the strength of the \Ha\ blend relative to the broadband flux.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.97\textwidth]{declines}
+\caption{The same observations constrain both the amount and timing of the decline. (a) Visit means and measurement errors in $G$ with no host subtraction, normalized by interpolation at day 245. Vertical lines mark the three comparison phases. The shaded region shows steady-wind interaction with outer ejecta indices $7\leq n\leq11$. The dashed curve is the momentum-conserving limit adopted here. Adding positive constant light raises either normalized prediction. (b) The fraction $D$ in each passband. Thick and thin segments give the central 68\% ranges from measurement errors alone and with a further 0.10 mag per visit. The vertical band and dashed line show reference timings for the wind and fully trapped cobalt decay at fixed optical fraction.}\label{fig:lc}
+\end{figure*}
+
+\section{Comparing the same phases}
+\subsection{Data and definition}
+We use the epoch photometry of \Gaia\ Data Release 4 \citep{mission,dr4}. The matched sources are 2421760195100133632 (SN 2017hcc, 33 $G$ transits) and 1496996424227576192 (SN 2015da, 108 transits). Their separations from the adopted SN positions are $0.13$ and $0.72$ arcsec. Neither has a pre-explosion baseline. Both show appreciable correlations of $G$ photometry with the corrected flux excess factor (0.69 and 0.82 in the DR4 \href{https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_main_source_catalogue/ssec_dm_spurious_signal.html}{spurious signal table}). We therefore check both observables against ground photometry. 
+
+We take $t=({\rm MJD}-t_0)/(1+z)$ with $(t_0,z)=(58027.4,0.0168)$ and $(57030.445,0.0067)$, respectively \citep{moran,tartaglia,smith}. The latter redshift follows the local interstellar absorption at the SN site. We neglect subday time-standard differences.
+
+We group consecutive observations separated by at most one rest-frame day into visits. For each visit we average times and fluxes and use the larger of the propagated error of the mean and the empirical standard error. At $t_1=245$, $t_2=430$, and $t_3=610$ days we linearly interpolate each flux between the adjacent visits. We selected these phases after examining the sampling. Both objects have nearby $G$ observations and the published $gri$ data span all three phases. For $F_j=F(t_j)$ define
+\begin{equation}
+ D=\frac{F_2-F_3}{F_1-F_3}, \qquad R=\frac{F_3}{F_1}.
+ \label{eq:d}
+\end{equation}
+For a declining source, $D$ measures the fraction of the total loss occurring after day 430. It is invariant under $F\mapsto aF+H$ for constant $a>0$ and constant $H$. This eliminates the distance scale and a static host. A time-dependent aperture contribution or a changing extinction law can still affect the comparison. For a nonnegative host, $R$ is an upper bound on the fraction of the transient flux remaining.
+
+\begin{table}[t]
+\centering
+\caption{Observed decline in matched intervals\label{tab:anchors}}
+\begin{tabular}{lrr}
+\hline\hline
+Quantity & SN 2017hcc & SN 2015da\\
+\hline
+$F_G(245)$ & $7105\pm44$ & $3493\pm7$\\
+$F_G(430)$ & $849\pm12$ & $1540\pm5$\\
+$F_G(610)$ & $257\pm62$ & $579\pm4$\\
+$R_G$ & 0.036 & 0.166\\
+$D_G$ & 0.086 & 0.330\\
+$D_g$ & 0.107 & 0.427\\
+$D_r$ & 0.092 & 0.297\\
+$D_i$ & 0.076 & 0.275\\
+\hline
+\end{tabular}
+\tablecomments{Fluxes in $\rate$ include any host. Quoted errors propagate the visit uncertainties at fixed interpolation weights. Figure~\ref{fig:lc} shows the uncertainties on $D$.}
+\end{table}
+
+\subsection{How much does sampling matter?}
+Table~\ref{tab:anchors} gives the interpolated fluxes. In SN 2017hcc the $G$ visits immediately bracketing day 430 are at 426.6 and 458.8 days. In SN 2015da they are at 400.1 and 445.3 days. A single imprecise observation at day 613.6 dominates the uncertainty in the last SN 2017hcc anchor. For each band we draw 40,000 independent Gaussian realizations of the visit fluxes and repeat the interpolation. The central 68\% ranges for $D_G$ are $0.078$--$0.095$ and $0.328$--$0.332$. Adding a deliberately large independent 0.10 mag error per visit in quadrature, converted to a fractional flux error of 0.092, gives $0.071$--$0.103$ and $0.283$--$0.382$. These are conditional error ranges. They omit uncertainty about flux changes between visits.
+
+Three checks address that limitation. First, interpolating in magnitude changes either $D_G$ by less than 0.003. Eliminating one contributing visit at a time gives $0.060$--$0.156$ and $0.322$--$0.331$. Second, allowing each anchor to take either bracketing flux gives $0.053$--$0.116$ and $0.229$--$0.537$. These extrema bound all locally monotone interpolants at fixed measured fluxes. Third, we vary the three dates independently on 5 day grids covering 245--280, 430--470, and 580--650 days. In all 1080 combinations $D_G$ is larger in SN 2015da, by 0.152--0.284. The grid tests sensitivity to the phase choice. Its entries share data.
+
+For an independent check we convert detected AB magnitudes with positive errors to relative fluxes in $g$, $r$, and $i$ from \citet{moran} and \citet{tartaglia}. We apply the same estimator in each band (Figure~\ref{fig:lc}). Some ground-based intervals are sparse, particularly around day 245 for SN 2015da. All three bands reproduce the ordering. The ground-based ratios $R$ are also well separated, 0.029--0.050 for SN 2017hcc and 0.138--0.210 for SN 2015da. This agreement argues against a purely instrumental origin for the difference.
+
+\section{Which models survive?}\label{sec:models}
+\subsection{A timing match can hide a flux deficit}
+We sample each model at the observed $G$ visit times before interpolating. At constant bolometric correction, complete trapping of $^{56}$Co decay energy gives $F-H\propto\exp[-t/(111.3\,{\rm d})]$ \citep{nad}. Its predicted $D_G$ of 0.158 and 0.159 falls between the measurements. A single such tail fails as a common explanation. In SN 2017hcc the most extreme visit omission brings the timing close to cobalt decay. The timing alone would therefore be a poor diagnostic of a radioactive contribution in this object.
+
+Consider a radiative shock in a spherical wind of density $\rho\propto r^{-2}$, with outer ejecta density proportional to $v^{-n}$ at fixed time. In the self-similar regime, $v_{\rm sh}\propto t^{-1/(n-2)}$. Shock power scales as $r^2\rho v_{\rm sh}^3$, giving $P\propto t^{-3/(n-2)}$ \citep{moriya}. Taking $7\le n\le11$ as an illustrative range gives $D_G=0.320$--0.348 at fixed conversion to $G$. This agrees with SN 2015da.
+
+We can test this interpretation with the total flux loss. Write $F=H+A P$ with constant $A>0$. For $H\ge0$,
+\begin{equation}
+ R \ge \frac{P_3}{P_1}.
+ \label{eq:bound}
+\end{equation}
+Even the steepest of these wind curves retains about 58\% of its day 245 power at day 610. SN 2015da retains only 16.6\% of its observed $G$ flux. Forcing the $n=7$ curve through both points requires $H=-3.4\times10^3~\rate$. Thus the timing match relies on an unphysical background. SN 2017hcc fails both tests.
+
+\subsection{How much evolution is required?}
+A more rapidly fading benchmark is the asymptotic momentum-conserving shell in a wind, $P\propto t^{-3/2}$ \citep{snow}. We assume that this law holds over the interval with time measured from explosion. It predicts ratios of 0.255 and 0.252 after sampling. Even with the additional 0.10 mag errors, the 16th--84th percentiles of the observed $R_G$ are 0.027--0.046 and 0.147--0.187.
+
+If the shock supplies the optical emission, define $A_j=(F_j-H)/P_j$ at each anchor. At the central fluxes,
+\begin{equation}
+ \frac{A_3}{A_1}\leq \frac{R}{P_3/P_1}
+   =\begin{cases}
+     0.142 & \text{SN 2017hcc},\\
+     0.657 & \text{SN 2015da}.
+   \end{cases}
+ \label{eq:eff}
+\end{equation}
+A positive background strengthens the bound. In the $n=7$ regime the corresponding limits are 0.063 and 0.287. These factors refer to observed $G$ flux per unit shock power. They combine radiative efficiency, spectral redistribution, and attenuation. A shell edge or a change in wind density can also invalidate the adopted power law. The bounds apply only to the specified histories of shock power.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.97\textwidth]{feature}
+\caption{The \Ha\ region in the red photometer. (a,b) Points are median observed samples after subtracting the fitted continuum and offset. Each transit is aligned on the peak of the projected line template and divided by its unit-flux peak response and by the simultaneous $G$ rate in units of $10^3~\rate$. Curves show the corresponding median line models. Sample offsets are detector coordinates. (c) Median $Q$ for each interval. Thin bars span the central 68\% of measurement perturbations. Adjacent thick bars show the range from deleting one visit. The median phases differ within each window.}\label{fig:rp}
+\end{figure*}
+
+\section{What the spectra can distinguish}
+\subsection{The red photometer}
+Strong Balmer emission is a signature of interaction in both objects \citep{sa,smith}. To follow the blend around \Ha, we use the red photometer (RP) of the \Gaia\ BP/RP instrument. We match spectra to $G$ by transit identifier. With the DR4 PhotPipe library and GaiaXPy 3.0.0 we compute each transit's calibration and design matrices \citep{deangeli,montegriffo,gaiaxpy}. We project simulated spectral bases into detector samples, undoing the simulator's additive catalog correction before linear combination. We exclude flagged sample outliers and require at least 20 finite samples with positive errors. This leaves 25 and 87 RP spectra with usable responses. Our comparison uses only the three windows in Figure~\ref{fig:rp}, containing 21 and 18 spectra, respectively.
+
+We fit each transit independently by weighted least squares. The model includes a constant detector offset and a piecewise linear continuum with free values at 640, 700, 755, 820, 880, 960, and 1040 nm, tapering to zero at 550 and 1200 nm. A unit-area Gaussian at $656.46(1+z)$ nm with observed dispersion 4 nm represents the \Ha\ blend. Its signed coefficient $L$ estimates the integrated feature flux in units of $10^{-17}$ W m$^{-2}$. We define
+\begin{equation}
+ Q=L\,\left[F_G/(10^3~\rate)\right]^{-1}.
+\end{equation}
+The index $Q$ compares a blended feature with the entire observed passband, which itself includes \Ha. Neither the line width nor the local equivalent width is measured by this index.
+
+For each transit we use the diagonal sample errors and multiply the coefficient covariance by the larger of unity and the reduced $\chi^2$. We propagate $L$ and $G$ errors independently to first order and use 40,000 Gaussian perturbations of the resulting $Q$ values to assess the medians. These ranges omit shared calibration errors and correlations between samples. Only two or three distinct visits contribute to each median.
+
+The median values of $Q$ are 10.8 and 11.3 near day 450, 8.2 and 18.1 at days 550--630, and 2.6 and 16.3 at days 740--800. Measurement perturbations give late ranges of $-0.04$ to 3.48 and 15.04 to 17.79. Thus only SN 2015da shows an unambiguous late excess in this test. Varying the continuum knots, fixing the offset to zero, changing the Gaussian dispersion to 2 or 8 nm, or shifting its center by $\pm3$ nm one at a time gives a late difference of 11.5--17.1. Moving the template by $-15$ or $+15$ nm instead gives differences of $-2.4$ and $+1.6$. The contrast is localized near \Ha, although RP cannot isolate neighboring lines. As a check on the broad spectral shape, the median simultaneous ground-based $(g+i)/2-r$ at days 680--800 is 0.40 and 0.84 mag (12 and 2 epochs). This color is also sensitive to continuum curvature and extinction.
+
+Could host dilution mimic the change? Consider a smooth constant background with no line and a transient of fixed feature strength per unit transient $G$ flux. Using the separate median $L$ and $F_G$ in the first and last windows, the relation $L=k(F_G-H)$ requires $H=112~\rate$ for SN 2017hcc. It predicts an intermediate $L=2.44$, close to the observed 2.28. For SN 2015da the central values require $H=-266~\rate$, although the early visit scatter is large. This exercise demonstrates the degeneracy in SN 2017hcc. Inferring line destruction from its declining $Q$ would require an independent host measurement.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{rvs}
+\caption{RVS spectra averaged over retained epochs (counts in parentheses) and binned to 0.5 nm for display. Dashed lines indicate the two in-band Ca~II centers. The panels have different vertical scales. The search uses the original grid.}\label{fig:rvs}
+\end{figure}
+
+\subsection{The radial velocity spectrometer}
+The DR4 radial velocity spectrometer (RVS) provides seven and 14 transit spectra, all before day 384 \citep{blomme}. The spectra cannot trace the late RP divergence. We discard one contaminated transit of SN 2017hcc and two of SN 2015da, plus one SN 2015da transit with a negative median (normalization method 4). The 6 and 11 retained spectra have median normalization (method 3) on a barycentric grid from 846 to 870 nm in 0.025 nm steps. The median pixel errors range from 0.45 to 9.42 for SN 2017hcc and exceed 6 for every retained SN 2015da transit.
+
+The Ca~II triplet has vacuum wavelengths 850.036, 854.444, and 866.452 nm \citep{recio}. Only the first two centers fall in the RVS window at either redshift. We fit two equal-peak Gaussians at the redshifted centers, sharing one amplitude across transits and allowing a separate linear continuum for each. We use a constant weight per valid pixel within a transit, the inverse square of its median error. To assess correlated noise we project out each continuum, sum the weighted template times the residual within contiguous blocks, and add the squared block sums across blocks and transits. Dividing their square root by the weighted squared norm of the projected template gives a block error estimate. We take the largest error from blocks of 0.25, 0.5, and 1 nm and ordinary pixel-error propagation.
+
+At a full width at half maximum of $1000~{\rm km\,s^{-1}}$, the fitted peaks are $-0.12\pm0.07$ and $1.17\pm0.62$ in normalized flux units (Figure~\ref{fig:rvs}). For SN 2015da the pixel-only error would be 0.30. No positive peak reaches twice the adopted error at 300, 1000, or $2000~{\rm km\,s^{-1}}$. A changing profile could evade this test. We infer no ejecta velocity from these spectra.
+
+\section{Implications}
+A luminosity rescaling and a static host cannot reconcile the two optical declines at fixed phase. SN 2017hcc lost most of its light early in the comparison interval. SN 2015da maintained a larger fraction of its flux and a conspicuous \Ha-region excess. The data favor continuing interaction with an evolving optical output over a common fully trapped radioactive tail or a steady wind with constant conversion to optical light. For SN 2017hcc the observed optical output per unit shock power must fall at least sevenfold even in the steep shell model at our central fluxes.
+
+Dust reprocessing is plausible given the reported line asymmetries and infrared excesses \citep{sa,moran,smith}. The present data cannot establish that dust caused the optical decline. A decisive comparison would integrate contemporaneous optical and infrared luminosities after host subtraction and account for delay in the infrared echo. If the missing optical power reappears in the infrared, the bolometric loss can be much smaller than the $G$ decline. A similarly steep bolometric decline would instead challenge the assumed shock power or radiative efficiency.
+
+\section*{Data availability}
+The \href{https://gea.esac.esa.int/archive/}{ESA \Gaia\ Archive} supplies the epoch products for both source identifiers in Section 2. Ground photometry comes from Table A.1 of \citet{moran} and the \artdoi{10.26093/cds/vizier.36350039}{VizieR tables} of \citet{tartaglia}. The accompanying analysis package includes the archive queries, visit weights, response matrices, fitting code, and numerical results.
+
+\begin{acknowledgments}
+This work uses data from the European Space Agency mission \Gaia, processed by the \Gaia\ Data Processing and Analysis Consortium (DPAC). National institutions, in particular those participating in the \Gaia\ Multilateral Agreement, fund DPAC. We credit ESA/\Gaia/DPAC/CU5 for the DR4 PhotPipe calibration file.
+
+OpenAI Codex assisted with literature searches, analysis code, numerical checks, figures, and manuscript drafting. The spectral templates are simulations. The measurements use the cited observations.
+\end{acknowledgments}
+\facilities{Gaia}
+\software{GaiaXPy 3.0.0 \citep{gaiaxpy}, Astropy, NumPy, SciPy, pandas, Matplotlib}
+\input{references}
+\end{document}

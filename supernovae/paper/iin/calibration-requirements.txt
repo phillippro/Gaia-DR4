@@ -1,0 +1,5 @@
+astroquery==0.4.12
+GaiaXPy==3.0.0
+h5py==3.16.0
+pyarrow==20.0.0
+joblib==1.6.0
