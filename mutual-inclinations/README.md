@@ -12,6 +12,10 @@ At 5 pc, 90 of 2,048 tilted injections and 91 of 2,048 coplanar controls reject 
 
 The [Solar System coplanarity audit](solar-system-coplanarity/) compares model assumptions and outlines a joint test of the Jupiter–Saturn alignment, inner-planet inclinations and orbital tilts relative to the invariable plane.
 
+[Does a separate cold population improve prediction?](solar-system-coplanarity/analysis/) · [中文报告](solar-system-coplanarity/analysis/REPORT_CN.md) · [Comparison figure](solar-system-coplanarity/analysis/results/comparison.png)
+
+Across 14 constant-selection checks, neither two-Rayleigh model improved on a half-normal in leave-one-host-out prediction. The study also tests five hypothetical selection curves and examines transit multiplicity in a separate 28-host sample.
+
 ## Reproduce the Solar System analysis
 
 Run from this directory in a fresh Python 3.10+ environment. The supplied designs suffice for all commands below. The seed is fixed by template and phase. Numerical details can vary across BLAS implementations.
