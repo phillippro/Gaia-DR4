@@ -1,0 +1,12 @@
+target_name,source_id,product,status,n_transits_or_epochs,n_active_win,n_base_bp,n_base_rp,note
+SN2017hcc,2421760195100133632,EPOCH_SPECTRUM_XP,fetched,33,4.0,8.0,8.0,peak dt~+58d & late tail ~+466..+666d; clean base=8 BP / 8 RP
+SN2015da,1496996424227576192,EPOCH_SPECTRUM_XP,fetched,108,17.0,64.0,62.0,peak dt~+77d & late tail ~+450..+832d; clean base=64 BP / 62 RP
+ASASSN-15lh,6408878249799922304,EPOCH_SPECTRUM_XP,fetched,123,24.0,69.0,68.0,early dt=-42.1d med dBP=7.1 vs dRP=0.0 e-/s
+AT2017kjm,1664434796548366848,EPOCH_SPECTRUM_XP,fetched,68,10.0,48.0,48.0,peak dt~+11d; clean base=48 BP / 48 RP
+AT2018hyz,3835316910980317312,EPOCH_SPECTRUM_XP,fetched,45,5.0,35.0,35.0,"early doublet dt~-17d, peak ~+1.5d; base=35 BP / 35 RP"
+SN2016aps,1126558896560952192,EPOCH_SPECTRUM_XP,fetched,19,12.0,0.0,0.0,"0 strict baseline spectra (all 19 epochs inside [-87, +291] d)"
+SN2017hcc,2421760195100133632,EPOCH_SPECTRUM_RVS,fetched,7,,,,"7 epoch(s), 961 lam (846-870 nm), best_std=0.40"
+SN2015da,1496996424227576192,EPOCH_SPECTRUM_RVS,fetched,14,,,,"14 epoch(s), 961 lam (846-870 nm), best_std=6.77"
+SN2017eaw,2194594701896756736,EPOCH_SPECTRUM_RVS,fetched,5,,,,"5 epoch(s), 961 lam (846-870 nm), best_std=0.56"
+SN2017cbv,6099473689182903424,EPOCH_SPECTRUM_RVS,fetched,1,,,,"1 epoch(s), 961 lam (846-870 nm), best_std=0.60"
+SN2014J,1070553244576496384,EPOCH_SPECTRUM_RVS,fetched,4,,,,"4 epoch(s), 961 lam (846-870 nm), best_std=3.65"

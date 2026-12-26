@@ -1,6 +1,6 @@
 # Gaia DR4 研究项目 · Research projects
 
-共 **50 个课题**，每个目录均提供代码和说明。点击目录名查看各课题的使用说明。代码包含先导分析、模拟和后随观测工具。各项目的观测数据、运行环境及验证程度不同，解读结果前请核对相应说明。
+共 **51 个课题**，每个目录均提供代码和说明。点击目录名查看各课题的使用说明。代码包含先导分析、模拟和后随观测工具。各项目的观测数据、运行环境及验证程度不同，解读结果前请核对相应说明。
 
 ## 学生如何开始
 
@@ -41,6 +41,7 @@
 | [巴纳德星 · Barnard’s Star](barnards-star/) | 结合 Gaia 天测、Hipparcos 和历史视向速度，研究恒星运动拟合对冷行星信号的影响。比较相关噪声模型，并用圆轨道注入恢复评估灵敏度。 | [中文研究指南](barnards-star/Barnard_Star_Gaia_DR4_CN.pdf) |
 | [CD−35 2722 B](cd-35-2722/) | 检验 Gaia 能否独立确认褐矮星周围的 171 天视向速度信号。联合分析 23 次视向速度观测与 16 次 Gaia 过境，估计伴星质量及轨道倾角的条件限制。 | [研究报告](cd-35-2722/results/CD35_2722_DR4_Epoch_Report.pdf) · [限制图](cd-35-2722/results/limits.pdf) |
 | [行星系统互倾角 · Mutual inclinations](mutual-inclinations/) | 统一比较三篇 DR4 论文的 [44 颗宿主星](mutual-inclinations/overlap.csv)。用 8 组实测时序模拟 5–100 pc 的太阳系，木土 1.25° 互倾角与完全共面难以区分。另保留 [49 系统质量依赖分析](mutual-inclinations/Mass_Study.pdf)。 | [英文报告](mutual-inclinations/Gaia_DR4_Mutual_Inclinations.pdf) |
+| [超新星 · Supernovae](supernovae/) | 利用 Gaia DR4 逐历元测光和 BP/RP 光谱，搜寻发现前的增亮信号，比较两颗 IIn 型超新星的晚期光变和颜色演化。 | [论文提纲](supernovae/paper/PAPER1_DRAFT_OUTLINE.md) · [分析图](supernovae/figures/gaia_dr4_sn_paper1_fig.png) |
 
 
 ## 行星与多星系统

@@ -1,0 +1,5 @@
+target_name,regime,dataset,n_pts,n_base_g,t0_mjd_alpha2,t0_err_d,decay_mag_100d,decay_err_mag_100d,powerlaw_beta,beta_err,bp_rp_early,bp_rp_late,notes
+ASASSN-15lh,early_rise,DR4_post_MJD57150_only,3,69,57137.96,45.22,,,,,,,Excludes pre-discovery DR4 point MJD 57144.89; anchored to Dong+2016 MJD 57150.0
+ASASSN-15lh,early_rise,DR4_with_MJD57144.89,4,69,57107.21,0.47,,,,,-1.83,,"Includes DR4 pre-discovery MJD 57144.89 (iso G=19.20, SNR=8.2, -5.1 d vs Dong+2016)"
+SN2017hcc,late_tail_100_680d,Gaia_DR4_clean_base_120_750d,22,8,,,1.148,0.018,3.57,0.22,0.29,1.92,Lit ref: Prieto et al. (2017); Smith & Andrews (2020)
+SN2015da,late_tail_140_840d,Gaia_DR4_clean_base_120_750d,43,65,,,0.599,0.011,2.48,0.1,1.3,0.76,Lit ref: Tartaglia et al. (2020)
