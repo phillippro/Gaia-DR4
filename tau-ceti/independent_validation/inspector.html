@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bright stars · Gaia DR4 and τ Ceti</title>
+<style>
+:root{--ink:#183249;--teal:#05695f;--muted:#466379;--rust:#a24024;--rule:#ccdadf;--blue:#345da7;--mint:#e6f4f0}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f6;color:var(--ink);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#153349;color:white;border-top:4px solid #46bca8}
+header>div,main{width:min(1480px,100%);margin:auto;padding:22px 34px}
+header>div,.actions,.line,.names,.pair{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(23px,2.5vw,32px);letter-spacing:-.65px}
+h2{font-size:22px;line-height:1.21}h3{font-size:15px}
+.kicker{color:#8ee0d4;font-size:12px;letter-spacing:1.8px;text-transform:uppercase;font-weight:700;margin-bottom:3px}
+.actions{justify-content:flex-start;gap:8px}
+button,input,select{font:inherit;font-size:14px;color:var(--ink);border:1px solid #a6bac4;background:white;border-radius:5px;padding:8px 10px;min-height:39px;max-width:100%}
+button,select,summary{cursor:pointer}
+button{font-weight:600}button:hover{background:#e0f3ef}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ef9f57;outline-offset:2px}
+header button{background:transparent;border-color:#87aaba;color:white}
+header button:hover{color:var(--ink)}
+label{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:12px;font-weight:650}
+label>*{font-weight:400}
+.controls{display:grid;grid-template-columns:1.22fr 1.05fr 1fr 1fr;gap:14px;margin:0 0 17px}
+.card,.results,.panel{background:white;border:1px solid var(--rule);border-radius:9px;min-width:0}
+.card{padding:17px 18px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.stat{background:#fff;border:1px solid var(--rule);padding:12px 18px;border-radius:7px}
+.stat span{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.stat b{display:block;font-size:clamp(21px,2.2vw,28px);letter-spacing:-.6px}
+.stat small,.sub,.explain,footer{color:var(--muted);font-size:13px}
+.explain{margin-bottom:16px;max-width:100ch}
+.layout{display:grid;grid-template-columns:minmax(342px,.86fr) minmax(0,1.6fr);gap:18px;align-items:start}
+.panel{padding:20px}.results{overflow:hidden}
+.line{padding:13px 14px 11px;gap:6px;border-bottom:1px solid var(--rule)}.line select{font-size:13px;padding:6px;min-height:32px}
+.tablebox{overflow:auto;max-height:805px}
+table{border-collapse:collapse;text-align:right;width:100%;font-size:13px;white-space:nowrap}
+td,th{padding:10px 9px;border-bottom:1px solid #e0e8eb}
+th{position:sticky;top:0;z-index:2;background:#edf3f5;font-size:12px;color:var(--muted);font-weight:640}
+td:first-child,th:first-child{text-align:left;padding-left:14px}
+tbody tr:hover{background:#f1f8fa}
+tbody tr[data-id]{cursor:pointer}
+tr.active{background:var(--mint);box-shadow:inset 3px 0 var(--teal)}
+.name{border:0;background:none;font-size:13px;text-align:left;padding:0;white-space:normal;min-height:0}
+.name small{display:block;font-size:11px;color:var(--muted);font-weight:440}
+.plus{color:var(--teal)}.minus{color:var(--rust)}
+.names .sub{font-size:12.5px;margin-top:3px;overflow-wrap:anywhere}
+.tag{font-size:12px;color:#075c53;background:#def1ed;border-radius:4px;padding:4px 8px;font-weight:650}
+.note{margin:11px 0 12px;border-left:3px solid #70aeb0;padding:8px 11px;background:#f0f6f7;font-size:13px}
+.note.warn{background:#fff6ee;border-color:#d89663}
+.pair{gap:9px;margin:8px 0 16px;display:grid;grid-template-columns:repeat(3,1fr)}
+.pair div{font-size:12px;color:var(--muted)}
+.pair b{font-size:20px;color:var(--ink);display:block;font-weight:650}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.chart{margin:10px 0 2px;min-width:0}
+.figcap{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 10px;margin-top:11px;border-top:1px solid #dce7ea;padding-top:13px}
+.legend{font-size:12px;display:flex;gap:12px;flex-wrap:wrap;color:var(--muted)}
+.legend span:before{display:inline-block;content:"";height:3px;width:15px;vertical-align:middle;margin-right:5px;background:var(--swatch)}
+.chart text{font:13px system-ui,sans-serif;fill:#415b72}.chart .year{fill:#925131;font-size:12px}
+summary{font-weight:620;font-size:14px}
+details{margin-top:15px;padding:13px 0 0;border-top:1px solid var(--rule)}
+details .tablebox{max-height:310px;margin-top:10px}
+footer{padding:16px 0;line-height:1.7}
+#empty{padding:28px 10px;color:var(--muted);text-align:center}
+#methodNote{margin-top:11px}
+[hidden]{display:none!important}
+@media(min-width:1061px){.controls label:nth-child(6){grid-column:span 2}}
+@media(min-width:1300px){.layout{grid-template-columns:minmax(450px,.9fr) minmax(0,1.6fr)}}
+@media(max-width:1060px){.controls{grid-template-columns:repeat(3,1fr)}.controls label:last-child{grid-column:span 2}.layout{grid-template-columns:minmax(320px,39%) minmax(0,1fr)}.panel{padding:14px}.stat{padding:10px}.chart text{font-size:15px}header>div,main{padding:18px}.wide{display:none}}
+@media(max-width:820px){.layout{display:flex;flex-direction:column;align-items:stretch}.results .tablebox{max-height:242px}.stats,.controls{grid-template-columns:1fr 1fr;gap:9px}.chart text{font-size:15px}header>div,main{padding:14px}.pair b{font-size:18px}.wide{display:table-cell}}
+@media(max-width:490px){main{padding:10px}.wide{display:none}.pair b{font-size:16px}.chart text{font-size:18px}.panel{padding:12px}.controls{gap:7px}.controls label:first-child{grid-column:1/-1}td,th{padding:8px 7px}.line{align-items:start}select{padding:7px 5px}.stat small{font-size:11px}}
+</style></head>
+<body>
+<header><div><div><div class="kicker">Gaia DR4 &nbsp; / &nbsp; Epoch astrometry</div><h1>Bright stars and τ Ceti</h1></div>
+<div class="actions"><button id="tau">View τ Ceti</button><button id="pic">View β Pic</button><button id="reset">Reset filters</button></div></div></header>
+<main>
+<div class="controls">
+<label>Sample<select id="batch"><option value="adjacent">First colour test</option><option value="outer">Second colour test</option><option value="brightness">Magnitude limits</option><option value="captest">Brightness cap test</option><option value="original">Earlier test set</option><option value="train">Training omissions</option><option value="target">τ Ceti</option><option value="positive">β Pictoris</option><option value="all">All samples</option></select></label>
+<label>Companion evidence<select id="tier"><option value="all">All evidence</option><option value="screened">Screened</option><option value="screened_RV">RV stability subset</option><option value="caution">Other warning</option><option value="orbit">Orbit listed</option></select></label>
+<label>CCD combination<select id="method"><option value="median">Median</option><option value="weighted">Weighted</option></select></label>
+<label>Compare against<select id="base"><option value="old">Affine model</option><option value="raw">No correction</option><option value="visits">Visit model</option></select></label>
+<label>Evaluate<select id="model"><option value="visits">Visit model</option><option value="capped">Bounded G</option></select></label>
+<label>Search this sample<input id="find" placeholder="HIP, HD, Gaia ID or name" autocomplete="off" type="search"></label>
+<label>Subset<select id="side"><option value="all">All colours and magnitudes</option><option value="blue">Blue side</option><option value="red">Red side</option><option value="bright">Brighter</option><option value="faint">Fainter</option></select></label>
+</div>
+<div id="stats" class="stats" aria-live="polite"></div>
+<div id="scope" class="explain"></div>
+<div class="layout">
+<section class="results" aria-label="Selected stars"><div class="line"><h3 id="count">Comparison stars</h3>
+<select id="sort" aria-label="Sort stars"><option value="hip">HIP number</option><option value="gain">Highest gain</option><option value="loss">Lowest gain</option><option value="G">Brightness</option><option value="color">Colour</option></select></div>
+<div class="tablebox" id="scroller"><table><thead><tr><th>Star</th><th class="wide">G</th><th>BP−RP</th><th>RMS</th><th>Gain</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="empty" hidden>No matching stars. Try another sample or reset the filters.</p></div>
+<div style="padding:12px"><button id="download">Export selected stars</button><p class="sub" style="padding-top:8px">RMS and gain are in μas. A positive gain means a lower prediction error. Select any star to inspect its scans.</p></div></section>
+<section class="panel" id="panel"><div id="identity"></div><div id="comparison"></div>
+<div class="figcap"><h3>Omitted-group errors</h3><div class="legend" id="rlegend"></div></div>
+<div class="chart" id="resid"></div><p class="sub">Errors are measured on withheld time groups. Lines connect the two reductions at each visit.</p>
+<div class="figcap"><h3>Circular period search</h3><div class="legend" id="plegend"></div></div>
+<div class="chart" id="spectrum"></div><p class="sub" id="period"></p>
+<details id="detail"><summary id="vtitle">Individual visits</summary><p class="sub" id="methodNote"></p><div class="tablebox"><table><thead id="vhead"></thead><tbody id="scans"></tbody></table></div></details>
+<div class="actions" style="margin-top:15px"><button id="export">Export visits</button><button id="curve">Export period search</button></div>
+</section></div>
+<footer>Local research viewer · 25 December 2026 · Select the CCD combination to repeat every displayed comparison. Results are descriptive within a filter. Formal decisions and uncertainties are given in the accompanying paper. The viewer uses rounded display values. Import IDs as text in a spreadsheet. Full-precision tables accompany the code.</footer>
+</main>
+<script>
+'use strict';
+const data=/*DATA*/null;
+
+
+const el=k=>document.getElementById(k), get=k=>el(k).value;
+const modes={raw:'Uncorrected',old:'Affine',visits:'Visit model',capped:'Bounded G'};
+const batches={train:'Training omissions',original:'Earlier test',adjacent:'First colour test',outer:'Second colour test',brightness:'Magnitude limits',captest:'Brightness cap test',target:'Target',positive:'Known planet'};
+const tiers={orbit:'Orbit listed',caution:'Other warning',screened:'Screened',screened_RV:'RV stability',unknown:'Incomplete',target:'Target',positive:'Known planet'};
+const cols={raw:'#526a7e',old:'#b04927',visits:'#006f67',capped:'#3359a4'};
+const fmt=(x,n=1)=>Number.isFinite(x)?x.toFixed(n):'—', signed=x=>(x>0?'+':'')+fmt(x);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const median=x=>{let t=[...x].sort((a,b)=>a-b),j=Math.floor(t.length/2);return t.length?(t.length%2?t[j]:(t[j]+t[j-1])/2):NaN};
+const m=s=>s[get('method')],state={active:'',shown:[]},metric=(s,model)=>m(s)['cv_'+model],gain=s=>metric(s,get('base'))-metric(s,get('model'));
+const styles=x=>x>0?'plus':x<0?'minus':'';
+const cvinfo={
+adjacent:'Primary external test. The 33 stars are outside the training colour range. The first test of annual suppression uses brightness alone. The comparison shown here is a held-out prediction test.',
+outer:'Further out in colour, the fixed field term helps the blue group more than the red group. Check both sides before interpreting a pooled result.',
+brightness:'Brightness extrapolation. Bounded G limits the stellar brightness term to 2.81–3.81. The detector terms are unchanged. Fewer than 15 stars survived on the bright side.',
+captest:'For 3.81 < G ≤ 4.31, the limit improved 43 of 51 median-CCD predictions. The weighted result and near-year count failed the adoption rule.',
+train:'Each correction uses the other 57 training stars. These stars were also used in model selection.',
+original:'Earlier held-out sample, whose results were known when the two colour studies were designed.',
+target:'τ Ceti never enters a calibration fit. The orbital power is the extra fraction of residual sum of squares fitted by four projected circular columns.',
+positive:'β Pic is a separate positive control. This generic 100–1,000 day search excludes the period of planet c. See the fixed ephemeris analysis in the manuscript.',
+all:'This mixes design, training, validation and target rows for inspection only. The pooled display is not an inferential result.'};
+function init(){
+  const d={batch:'adjacent',method:'median',side:'all',tier:'all',sort:'hip',base:'old',model:'visits',find:''};
+  for(const [k,v] of Object.entries(d))el(k).value=v;
+  state.active='';render();
+}
+function choose(batch){
+  el('batch').value=batch;
+  el('tier').value='all';el('side').value='all';el('find').value='';
+  if(batch==='captest'||batch==='brightness'){el('model').value='capped';el('base').value='raw'}
+  else {el('base').value='old';el('model').value='visits'}
+  state.active='';render()
+}
+function matches(s){
+  const b=get('batch'),k=get('tier'),q=get('side'),v=get('find').toLowerCase().trim().replace(/\s+/g,'');
+  const name=[s.label,'hip'+s.hip_id,'hd'+s.HD,s.source_id,s.SpType,s.evidence].join('|').toLowerCase().replace(/\s+/g,'');
+  return (b==='all'||b===s.batch)&&(q==='all'||s.side===q)&&(k==='all'||s.tier===k||(k==='screened'&&s.tier==='screened_RV'))&&name.includes(v)
+}
+function render(){
+  const b=get('batch'),sort=get('sort'),base=get('base'),model=get('model');
+  const scores={hip:s=>s.hip_id,gain:s=>-gain(s),loss:gain,G:s=>s.G,color:s=>s.color};
+  let list=data.stars.filter(matches).sort((s,t)=>scores[sort](s)-scores[sort](t));
+  state.shown=list;
+  let current=list.find(s=>s.source_id===state.active)||list[0];
+  state.active=current?current.source_id:'';
+  const metrics=[[list.length?list.filter(s=>gain(s)>0).length+' / '+list.length:'—','Stars improved','Lower held-out error'],
+    [signed(median(list.map(gain))),'Paired median gain','μas · '+modes[base]+' minus '+modes[model]],
+    [fmt(median(list.map(s=>metric(s,model)))),'Median prediction RMS','μas · '+modes[model]],
+    [list.length?list.filter(s=>Math.abs(m(s)['peak_'+model]-365.25)<=30).length+' / '+list.length:'—','Near-year maxima','Within 30 d of 365.25 d']];
+  el('stats').innerHTML=metrics.map(x=>'<div class="stat"><span>'+x[1]+'</span><b>'+x[0]+'</b><small>'+x[2]+'</small></div>').join('');
+  let notice=cvinfo[b];
+  if(base===model||(['adjacent','outer','original','train','target'].includes(b)&&base==='visits'&&model==='capped')) notice+=' The two selected calculations are identical here.';
+  if(model==='capped')notice+=' Only the brightness term is clipped to 2.81–3.81. This setting is experimental. The β Pic control uses the original visit model.';
+  el('scope').textContent=notice;
+  el('count').textContent=list.length+' '+(list.length===1?'star':'stars');
+  el('rows').innerHTML=list.map(s=>'<tr data-id="'+s.source_id+'" class="'+(s===current?'active':'')+'"><td><button class="name" type="button">'+esc(s.label)+'<small>'+esc(tiers[s.tier])+'</small></button></td><td class="wide">'+fmt(s.G,2)+'</td><td>'+fmt(s.color,2)+'</td><td>'+fmt(metric(s,model))+'</td><td class="'+styles(gain(s))+'">'+signed(gain(s))+'</td></tr>').join('');
+  el('empty').hidden=!!current;el('panel').hidden=!current;
+  el('download').disabled=!current;
+  if(current)detail(current);
+}
+function chart(x0,x1,y0,y1,ticks,ylab,xlab,logX=false){
+  const left=66,right=686,bottom=201,top=13;
+  const fx=logX?Math.log10:(v=>v),x=v=>left+(right-left)*(fx(v)-fx(x0))/(fx(x1)-fx(x0)),y=v=>bottom-(v-y0)*(bottom-top)/(y1-y0);
+  const path=(x1,y1,x2,y2,c,w=1,d='')=>'<path d="M'+fmt(x1,2)+' '+fmt(y1,2)+'L'+fmt(x2,2)+' '+fmt(y2,2)+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" '+d+'/>';
+  let grid='',axes='';
+  for(let i=0;i<=4;i++){
+    const v=y0+i*(y1-y0)/4,yy=y(v);
+    grid+=path(left,yy,right,yy,Math.abs(v)<1e-7?'#a6bcc5':'#dce6ea');
+    axes+='<text text-anchor="end" x="58" y="'+(yy+4)+'">'+fmt(v,logX?2:0)+'</text>';
+  }
+  for(let v of ticks)axes+='<text x="'+x(v)+'" y="220" text-anchor="middle">'+v+'</text>';
+  axes+='<text x="375" y="244" text-anchor="middle">'+xlab+'</text><text transform="translate(15 106) rotate(-90)" text-anchor="middle">'+ylab+'</text>';
+  return {x,y,path,draw:(body,title)=>'<svg viewBox="0 0 710 252" role="img" aria-label="'+esc(title)+'"><title>'+esc(title)+'</title>'+grid+body+axes+'</svg>'};
+}
+function spectra(v){
+  const raw=atob(v.spectra),n=data.days.length;
+  return Object.fromEntries(['raw','old','visits','capped'].map((name,j)=>[name,data.days.map((d,i)=>{
+    const k=2*(i+j*n);return (raw.charCodeAt(k)+256*raw.charCodeAt(k+1))/10000;
+  })]))
+}
+function legend(keys){return keys.map(k=>'<span style="--swatch:'+cols[k]+'">'+modes[k]+'</span>').join('')}
+function detail(s){
+ const v=m(s),keys=Array.from(new Set([get('base'),get('model')])),[a,b]=[get('base'),get('model')],id=s.source_id;
+ const band=(s.batch==='brightness'||s.batch==='captest'),warning=band||s.side==='red'&&['adjacent','outer'].includes(s.batch);
+ const t=s.tier.startsWith('screened')?' Earlier catalogues give no qualifying warning. A companion may still be present.':'';
+ let note={'no_hit':'No catalogue warning','Tau Ceti':'Signed visit correction applied before refitting the five astrometric parameters.','Beta Pic b + c':'External controls include β Pic b and c.'}[s.evidence]||s.evidence.replaceAll('|',' · ');
+ if(s.tier==='screened_RV')note+=' · Historical RV screen';
+ if(warning)note+=band?' · Outside the original brightness range.':' · Red-side gains are uncertain or negative.';
+ el('identity').innerHTML='<div class="names"><div><h2>'+esc(s.label)+'</h2><div class="sub">HIP '+s.hip_id+' · HD '+s.HD+' · Gaia DR4 '+id+'</div></div><span class="tag">'+esc(tiers[s.tier])+'</span></div><p class="sub">'+batches[s.batch]+' · G '+fmt(s.G,3)+' · BP−RP '+fmt(s.color,3)+' · '+esc(s.SpType)+' · '+v.n_train+' training stars</p><p class="note '+(warning?'warn':'')+'">'+esc(note+t)+'</p>';
+ const fields=[[modes[a],fmt(metric(s,a))+' μas'],[modes[b],fmt(metric(s,b))+' μas'],['Change in accuracy',signed(gain(s))+' μas']];
+ el('comparison').innerHTML='<div class="pair">'+fields.map(e=>'<div>'+esc(e[0])+'<b>'+e[1]+'</b></div>').join('')+'</div>';
+ const scans=v.scans,i=k=>data.columns.indexOf(k),ci=keys.map(k=>i('held_'+k));
+ let h=Math.max(...scans.flatMap(row=>ci.map(k=>Math.abs(row[k]))));
+ if(!Number.isFinite(h))throw Error('Missing prediction '+id);
+ let unit=10**Math.floor(Math.log10(Math.max(1,h))-.5);
+ let extent=unit*Math.ceil((h*1.06)/unit);
+ let start=Math.min(...scans.map(r=>r[1])),end=Math.max(...scans.map(r=>r[1]));
+ let ticks=[];for(let t=Math.ceil(start);t<=Math.floor(end);t++)ticks.push(t);
+ const g=chart(start-.09,end+.09,-extent,extent,ticks,'Error (μas)','Barycentric Julian year');
+ let body='';
+ for(const r of scans){
+  const xx=g.x(r[1]),y=g.y(r[ci[0]]),z=g.y(r[ci[ci.length-1]]);
+  body+=g.path(xx,y,xx,z,'#acbec6',1.2);
+  ci.forEach((k,j)=>{const tip='Visit '+r[0]+', group '+r[2]+', '+modes[keys[j]]+' '+fmt(r[k])+' μas';
+    body+='<circle cx="'+fmt(xx,2)+'" cy="'+fmt(g.y(r[k]),2)+'" r="'+(j?3.2:2.8)+'" fill="'+cols[keys[j]]+'" stroke="white" stroke-width=".65"><title>'+esc(tip)+'</title></circle>'})
+ }
+ el('resid').innerHTML=g.draw(body,'Grouped forecast errors for '+s.label);
+ el('rlegend').innerHTML=legend(keys);el('plegend').innerHTML=legend(keys);
+ const curves=spectra(v),top=Math.min(1,Math.ceil(Math.max(...keys.map(k=>Math.max(...curves[k])))*10.5)/10);
+ const w=chart(100,1000,0,Math.max(.1,top),[100,160,250,385.2,642,1000],'Fraction fitted','Period (days, log scale)',true);
+ let q='<rect x="'+w.x(335.25)+'" y="13" width="'+(w.x(395.25)-w.x(335.25))+'" height="188" fill="#f4e5d0" opacity=".72"/>'+w.path(w.x(365.25),13,w.x(365.25),201,'#8b7254',1.3,'stroke-dasharray="4 4"');
+ for(let k of keys)q+='<polyline fill="none" stroke-width="2" stroke="'+cols[k]+'" points="'+data.days.map((x,j)=>fmt(w.x(x),2)+','+fmt(w.y(curves[k][j]),2)).join(' ')+'"/>';
+ el('spectrum').innerHTML=w.draw(q,'Fitted orbital power for '+s.label);
+ el('period').textContent='Highest peaks at '+keys.map(k=>fmt(v['peak_'+k],2)+' d ('+modes[k]+')').join(' and ')+'. The band covers ±30 days around a year. This is a search statistic, not a detection.';
+ el('vtitle').textContent='Inspect '+scans.length+' visits across '+v.groups+' time groups';
+ el('methodNote').textContent='Values in μas. Subtract the predicted bias from the measured visit before refitting. The displayed five-parameter residual always uses the original visit correction.';
+ el('vhead').innerHTML='<tr>'+['Year','Group','Field','Row','Raw','Bias','Corrected','Residual','Held error'].map(x=>'<th>'+x+'</th>').join('')+'</tr>';
+ const k=(b==='capped'?i('capped_bias'):i('bias'));
+ el('scans').innerHTML=scans.map(r=>'<tr>'+[fmt(r[1],4),r[2],r[3],r[4],fmt(r[5]),fmt(r[k]),fmt(r[5]-r[k]),fmt(r[7]),fmt(r[i('held_'+b)])].map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');
+}
+
+
+function exportFile(name,rows){
+  const clean=x=>String(x==null?'':x).replace(/[\t\r\n]/g,' ');
+  let text=rows.map(r=>r.map(clean).join('\t')).join('\n')+'\n';
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([text],{type:'text/tab-separated-values;charset=utf-8'}));
+  link.download=name+'.tsv';document.body.appendChild(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(link.href),900);
+}
+function selected(){return state.shown.find(t=>t.source_id===state.active)}
+el('rows').addEventListener('click',e=>{
+ const r=e.target.closest('[data-id]');if(!r)return;
+ state.active=r.dataset.id;
+ for(let node of el('rows').querySelectorAll('tr'))node.classList.toggle('active',node.dataset.id===state.active);
+ detail(selected());
+});
+el('download').onclick=()=>exportFile('gaia-stars',[
+ ['source_id','hip_id','HD','batch','tier','side','G','BP_RP','method','baseline','model','before_uas','after_uas','gain_uas','peak_days'],
+ ...state.shown.map(s=>[s.source_id,s.hip_id,s.HD,s.batch,s.tier,s.side,s.G,s.color,get('method'),get('base'),get('model'),
+ metric(s,get('base')),metric(s,get('model')),+gain(s).toFixed(5),m(s)['peak_'+get('model')]])]);
+el('export').onclick=()=>{
+ let s=selected(),v=m(s);
+ exportFile('HIP'+s.hip_id+'-'+get('method')+'-visits',[
+ ['source_id','method',...data.columns,'visit_corrected','cap_corrected'],
+ ...v.scans.map(r=>[s.source_id,get('method'),...r,fmt(r[5]-r[6],3),fmt(r[5]-r[11],3)])]);
+};
+el('curve').onclick=()=>{
+ let s=selected(),w=spectra(m(s));
+ exportFile('HIP'+s.hip_id+'-'+get('method')+'-power',[
+ ['source_id','method','days',...Object.keys(w)],
+ ...data.days.map((v,i)=>[s.source_id,get('method'),v,...Object.values(w).map(x=>x[i])])]);
+};
+el('find').addEventListener('input',render);
+for (let k of ['method','tier','side','base','model','sort'])el(k).addEventListener('change',()=>{
+ if(k==='base'&&get('base')==='visits')el('model').value='capped';
+ if(k==='model'&&get('model')==='visits'&&get('base')==='visits')el('base').value='old';
+ render();
+});
+el('batch').addEventListener('change',()=>choose(get('batch')));
+el('tau').onclick=()=>choose('target');el('pic').onclick=()=>choose('positive');el('reset').onclick=init;
+init();
+</script></body></html>
+

@@ -1,0 +1,7 @@
+# HIP 80816 as a spectroscopic control
+
+26 December 2026. The magnitude analysis identified HIP 80816 (β Herculis) as the strongest remaining fixed track. It is a previously known spectroscopic binary. The annual period cut uses the published OA period, 409.69 days. The spectroscopic period lies just above the window. This post-selection check cannot be used as a blind recovery rate.
+
+Use the [published orbital elements in Gray (2016), Section 3 and Table 2](https://doi.org/10.3847/0004-637X/832/1/68), taking the period in days from the text. Keep the period, eccentricity and epoch fixed. Fit four sky coefficients to Gaia scans without using the reported spectroscopic amplitude or argument of periastron. Compare the fitted inclination, angular scale, implied velocity semiamplitude (at the nominal OA parallax) and argument of periastron modulo 180° with spectroscopy where available. Use CCD medians and weighted means. Repeat with the magnitude-only field offset and a target intercept. Hold out whole transit groups, rebuilding the CCD solution and all parameters on the training subset. Use group deletions to estimate sensitivity. Include the same fits with orbital period 411.04 ± 0.04 days as a timing sensitivity.
+
+The velocity reference is the published orbit. There are no newly retrieved velocity epochs in this test. Interpret changes in units of the dark-secondary approximation. The primary goal is to test whether the strong motion persists under changes of baseline.

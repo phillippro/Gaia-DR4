@@ -1,0 +1,17 @@
+alpha	injected	hip_noise	tag	n	gaia	hip	any_both	gaia_selected_both	all_three	true_both	true_gaia	true_hip	true_all_three	chosen_period_and_both
+590	False	block	median_visits	10000	996	4414	100	46	4					
+590	False	block	weighted_visits	10000	1758	4414	157	73	4					
+590	False	formal	median_visits	10000	996	7049	194	121	13					
+590	False	formal	weighted_visits	10000	1758	7049	351	203	13					
+590	True	block	median_visits	10000	10000	9956	9953	4343	9950	9866	9996	9870	9860	4162
+590	True	block	weighted_visits	10000	9998	9956	9950	4435	9950	9864	9994	9870	9860	4201
+590	True	formal	median_visits	10000	10000	9860	9836	4257	9833	9383	9996	9387	9377	4061
+590	True	formal	weighted_visits	10000	9998	9860	9837	4350	9833	9381	9994	9387	9377	4106
+350	False	block	median_visits	10000	5067	8180	2537	771	529					
+350	False	block	weighted_visits	10000	5607	8180	2616	772	529					
+350	False	formal	median_visits	10000	5067	9300	3138	1111	637					
+350	False	formal	weighted_visits	10000	5607	9300	3275	1066	637					
+350	True	block	median_visits	10000	9982	9856	9778	3564	9723	8889	9848	9030	8793	2744
+350	True	block	weighted_visits	10000	9963	9856	9768	3496	9723	8925	9882	9030	8793	2726
+350	True	formal	median_visits	10000	9982	9849	9774	3547	9713	8163	9848	8292	8073	2668
+350	True	formal	weighted_visits	10000	9963	9849	9762	3476	9713	8196	9882	8292	8073	2649

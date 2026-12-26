@@ -1,0 +1,35 @@
+{
+  "reference": "2026-12-25",
+  "reference_epoch_jd": 2457936.875,
+  "parallax_mas": 273.8097,
+  "source_id": "2452378776434477184",
+  "au_m": 149597870700.0,
+  "reference_geometry": {
+    "star": "Tau Ceti",
+    "period": 385.2,
+    "period_err": 5.8,
+    "axis_mas": 0.59,
+    "axis_err": 0.24,
+    "inc": 48.0,
+    "inc_err": 16.0,
+    "node": 60,
+    "node_err": 25,
+    "latitude": 311,
+    "latitude_err": 31
+  },
+  "parent": {
+    "inputs/reported.tsv": "756ed1d40b65b382f237d414dad5414f84ef3cf0f20045d35800326c5e233d14",
+    "inputs/calibration.json": "89408b5b90fbc5f1588531935d355b3ab1235cbd4706c35f296547ddea64ea7f",
+    "inputs/tau_lick.tsv": "e4461060981c6f615529b079766574f154152c97b2bc56c97ac0a799117ad20a",
+    "mirror/esa_tau.csv": "06c558163fe562258cd5d11441ecdce4f6ef2f25ef960cfed32942176ceb0486",
+    "output/face_geometry.tsv": "16add0a8be50d906539f7e34548a83be60536412ac01e3fe7ba508fb300d2caf",
+    "output/host_tau.tsv": "2e3e8235e3008243a95ed26b7233255f32a821235c859ddd5d08141b46b256de",
+    "output/tau_ceti_corrections.tsv": "9a36b0322310c8fa51baf98f462a69014fd988d026ed874c5cfb896aaa58d9de",
+    "output/tau_checks.tsv": "1da66f6e8bad1b7bb758a414e4b2034278bf5ea1fe6eb919286d5a2d8beee325"
+  },
+  "inputs": {
+    "scans.tsv": "4e9e24010b566c555e635d6d80befa280ddfd6ebf6e3cae68c1a041238bd1e4d",
+    "calibrations.tsv": "6e4ce6ea3b529da51f2a0a5935858d55de73c8e0764d7e95d2ac9d51d8e2511d",
+    "velocities.tsv": "cd72ac12fc0a925f8f45abda60512b72c7cd80c14c350f5cf9131e8a73a2c3e7"
+  }
+}

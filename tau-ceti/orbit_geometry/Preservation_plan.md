@@ -1,0 +1,10 @@
+# Preserving a specified periodic signal in residual offset estimation
+
+26 December 2026. The ordinary partial offset reduces median orbital power for 350 µas injections and the weighted reduction loses prediction gains. The original, adjacent and outer validation results are known. This additional exploratory comparison asks whether one can avoid attenuating an added 385.2-day sinusoid while still improving prediction.
+
+For each training fold estimate one signed along-scan constant simultaneously with position, proper motion, parallax and the four columns for a circular orbit at 385.2 days. Use only the constant to correct the training and omitted groups by a chosen fraction. Then fit the no-orbit and free-orbit predictions using those corrected training visits. With fixed masks and visit-level injections this makes the estimated offset invariant to any added linear combination of those four columns. Verify that property for all calibrators, the earlier 25 checks, the 99 colour checks and τ Ceti. Verify near-period leakage separately. Use a single frequency fixed before fitting. Do not tune it to the new forecasts.
+
+Train the fraction independently for median and weighted CCDs from the original 58 stars with the same paired nested resampling and symmetric loss as in Offset_plan.md. Share the external coefficient fits between the two rules. Test out of training on the same 25, 33 and 66 control groups. Compare both rules and the original fixed correction, with the 99-star pool reported by catalogue status. Compare freely fitted 385.2-day orbits at τ Ceti and repeat the 350 and 590 µas injections at that period. The only change to the target pipeline is how the residual constant is estimated. The externally learned calibration remains the reference in this investigation.
+
+This particular correction can protect a physical orbit and an instrumental artefact of the same form. It can increase uncertainty or degrade the nuisance fit. It supplies no evidence that an observed periodicity is astrophysical. Keep it experimental regardless of the results.
+

@@ -1,0 +1,19 @@
+origin	solution_type	sample	n	match	window	window_match	central	central_match	central_strict
+nss_multiple_orbits	OrbitalAlternativeAcceleration	all	8680	8395	1229	1185	439	430	
+nss_multiple_orbits	OrbitalAlternativeAcceleration	G<4	0	0	0	0	0	0	
+nss_multiple_orbits	OrbitalAlternativeAcceleration	4-6	46	29	5	3	1	1	
+nss_multiple_orbits	OrbitalAlternativeJerk	all	4073	3971	433	421	140	138	
+nss_multiple_orbits	OrbitalAlternativeJerk	G<4	0	0	0	0	0	0	
+nss_multiple_orbits	OrbitalAlternativeJerk	4-6	26	16	5	3	2	2	
+nss_multiple_orbits	OrbitalAlternativeMultiple	all	1065	1051	174	172	54	53	16
+nss_multiple_orbits	OrbitalAlternativeMultiple	G<4	0	0	0	0	0	0	0
+nss_multiple_orbits	OrbitalAlternativeMultiple	4-6	0	0	0	0	0	0	0
+nss_multiple_orbits_supp	OrbitalAlternativeAcceleration	all	732	732	73	73	27	27	
+nss_multiple_orbits_supp	OrbitalAlternativeAcceleration	G<4	12	12	6	6	3	3	
+nss_multiple_orbits_supp	OrbitalAlternativeAcceleration	4-6	76	76	8	8	4	4	
+nss_multiple_orbits_supp	OrbitalAlternativeJerk	all	384	384	24	24	12	12	
+nss_multiple_orbits_supp	OrbitalAlternativeJerk	G<4	10	10	4	4	3	3	
+nss_multiple_orbits_supp	OrbitalAlternativeJerk	4-6	25	25	1	1	0	0	
+nss_multiple_orbits_supp	OrbitalAlternativeMultiple	all	37	37	4	4	2	2	1
+nss_multiple_orbits_supp	OrbitalAlternativeMultiple	G<4	1	1	0	0	0	0	0
+nss_multiple_orbits_supp	OrbitalAlternativeMultiple	4-6	2	2	1	1	0	0	0

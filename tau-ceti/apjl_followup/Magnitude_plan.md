@@ -1,0 +1,11 @@
+# Independent prediction of the amplitude from the field stars
+
+26 December 2026. Follow-up to the field intercepts, the 28 central supplementary OA solutions, and the frozen calibration experiments. Their values, including the relation of offsets to magnitude, have already been inspected. This is an exploratory check. The target list, frequency band and magnitude cuts are retained.
+
+Use the 471 usable field stars without color, quality or multiplicity cuts. For each tested star estimate a signed AL intercept by taking the median fitted intercept of the 21 nearest field stars in absolute G difference. Break ties by decimal source identifier. Exclude the target itself from the field check. Repeat with 11 and 41 as bandwidth sensitivities. Use both reductions, medians first. This intentionally simple predictor is separate from the earlier 58-star models. It does not contain orbital elements or fit a target intercept.
+
+1. Evaluate predicted minus fitted offset for field stars by leave-one-star-out. Keep magnitude bins and aggregate bright interval, and compare to zero and one global bright median.
+2. For all 147 OA tracks and 18 named tracks, compare the prediction to the AL intercept equivalent of the nominal orbit and separately to the measured offset. Report median absolute differences and signed bias on the 28 primary stars, the 14 outside prior samples, the 11 brighter than the calibration range, the 17 within it, strict sample and magnitude and period comparison strata. Inspect residuals. Shared Gaia input and catalog selection preclude a discovery test.
+3. Subtract this constant and compare the prediction errors of the same fixed orbit against the five-term baseline, refitting both CCD and visit nuisance models after each time-group deletion. Include the calibrated and brighter magnitude ranges, shoulders, the fainter central population, all nearby-star examples and the known hosts. Include changes to the baseline itself. Scores are conditional on the published geometry and do not validate blind searches or the use of this predictor to recalibrate science observations.
+
+The primary frozen model and the existing injection study are unchanged. This additional comparison cannot tell whether saturation causes the signal.

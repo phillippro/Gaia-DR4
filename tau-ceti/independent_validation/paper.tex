@@ -1,0 +1,526 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext}
+\usepackage{amsmath}
+\usepackage{newtxmath}
+\usepackage[scaled=0.94]{sourcesanspro}
+\usepackage[letterpaper,left=.925in,right=.925in,top=.88in,bottom=.86in,headheight=22pt,headsep=15pt,footskip=29pt]{geometry}
+\usepackage{booktabs,graphicx,xcolor,microtype,fancyhdr}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{19354B}
+\definecolor{teal}{HTML}{006D6A}
+\definecolor{rust}{HTML}{AE481F}
+\definecolor{muted}{HTML}{4D6576}
+\definecolor{rulecol}{HTML}{B4C6CD}
+\definecolor{ink}{HTML}{192F3C}
+\hypersetup{pdftitle={Near-annual motion and the Gaia DR4 astrometry of Tau Ceti},pdfsubject={A target-blind test with new comparison stars},colorlinks=true,linkcolor=teal,urlcolor=teal}
+\newcommand{\tauC}{\ensuremath{\tau}\,Ceti}
+\newcommand{\uas}{\ensuremath{\mu\mathrm{as}}}
+\newcommand{\mps}{\ensuremath{\mathrm{m\,s}^{-1}}}
+\newcommand{\rms}{\operatorname{RMS}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\journal}{GAIA DR4 \quad / \quad BRIGHT-STAR CALIBRATION}
+\newcommand{\slug}{Results}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\color{teal}\fontsize{9}{10}\selectfont\bfseries\journal}
+\fancyhead[R]{\sffamily\color{muted}\fontsize{9.5}{11}\selectfont\slug}
+\fancyfoot[L]{\sffamily\color{muted}\small Working draft \enspace $\cdot$ \enspace 25 December 2026}
+\fancyfoot[R]{\sffamily\color{navy}\bfseries\small \thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecol}\leaders\hrule height .55pt\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .4pt minus .3pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.14}
+\setlength{\tabcolsep}{5pt}
+\newcommand{\headline}[3]{\clearpage\renewcommand{\slug}{#1}\pdfbookmark[1]{#3}{section#2}%
+{\sffamily\bfseries\fontsize{19.4}{22.4}\selectfont\color{navy}\textcolor{teal}{#2}\enspace #3\par}\vspace{0pt}}
+\newcommand{\sub}[1]{\par\addvspace{7pt}{\sffamily\bfseries\fontsize{12.7}{14.5}\selectfont\color{teal}#1\par}\nobreak\vspace{-2pt}}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{navy}#1}}
+\newcommand{\captiontext}[2]{{\sffamily\color{muted}\fontsize{9.65}{11.55}\selectfont
+\textcolor{navy}{\bfseries #1}\enspace #2\par}}
+\newcommand{\fig}[3]{\par\addvspace{6pt}\noindent\includegraphics[width=\linewidth]{figures/#1.pdf}\par\vspace{-2pt}\captiontext{Figure #2.}{#3}}
+\newcommand{\smallfig}[3]{\par\addvspace{4pt}{\centering\includegraphics[width=.925\linewidth]{figures/#1.pdf}\par}\vspace{-2pt}\captiontext{Figure #2.}{#3}}
+\newenvironment{tab}{\par\addvspace{4pt}\begingroup\sffamily\fontsize{10.25}{12.3}\selectfont\color{navy}\centering}{\par\endgroup\vspace{1pt}}
+\newcommand{\tabcap}[2]{\par\addvspace{5pt}\captiontext{Table #1.}{#2}\nobreak\vspace{-2pt}}
+\newcommand{\src}[2]{\par\begingroup\setlength{\hangindent}{1.3em}\sffamily\fontsize{10}{12.1}\selectfont\textcolor{teal}{\bfseries #1}\enspace #2\par\endgroup}
+\raggedbottom
+\newcommand{\OuterN}{66}
+\newcommand{\OuterB}{40}
+\newcommand{\OuterR}{26}
+\newcommand{\AdjBc}{14}
+\newcommand{\AdjRc}{20}
+\begin{document}\color{ink}
+
+\pdfbookmark[1]{Summary}{first}
+{\sffamily\bfseries\color{navy}\fontsize{24.3}{27.3}\selectfont
+Near-annual motion in bright Gaia stars\\[1pt]
+and the 385-day signal of \tauC\par}
+\vspace{2pt}
+{\sffamily\color{teal}\bfseries An external calibration test using Gaia DR4 epoch astrometry\par}
+
+\sub{Abstract}
+The Gaia DR4 study of the nearest stars flags a 385.2-day solution for \tauC{} as probably spurious. We ask whether a signed along-scan offset learned from other bright stars can predict apparent motion near one year. We estimate the calibration on 58 stars and apply it without adjustment to a new sample of 33 stars outside their original colour range. A brightness-only correction reduces the fitted 385.2-day component more than the mean reduction at 160 and 642 days in 27 stars. The median difference is $50.6$\,\uas{} (95\% bootstrap interval $13.5$ to $102.5$\,\uas).
+
+Adding visit information to a brightness-and-colour model improves held-out predictions for 24 of 33 stars. The median gain is $17.2$\,\uas{} ($2.7$ to $28.6$). Most of the gain occurs on the blue side. A separate sample of \OuterN{} stars confirms the gain in blue stars and shows a loss for the reddest stars. An extra colour term fails our test for adoption. In an orbital control, the corrected data recover a stellar reflex semimajor axis of $0.705$\,mas at the externally specified orbit of $\beta$\,Pictoris~c, close to the predicted $0.640$\,mas.
+
+Outside the training magnitude range, linear extrapolation raises the number of near-year peaks from three to 21 in 40 fainter stars. Limiting the brightness term improves prediction in a separate 51-star sample but fails two of our adoption criteria.
+
+\fig{lead}{1}{Two tests on the same 33 stars. The left panel compares the reduction at 385.2 days with two control periods. The right panel compares predictions with and without visit information. Points show paired medians and bars give 95\% intervals from resampling both training and evaluation stars. Positive values favour the correction under test.}
+
+\sub{Implications for \tauC}
+A five-parameter fit to corrected visits gives a prediction error of $335$\,\uas. A circular orbit with four free coefficients at 385.2 days raises it to $341$\,\uas. With the published geometry fixed, the fitted signed scale is $131$\,\uas{} against a reported $590$\,\uas. The corresponding central orbit would produce a Doppler amplitude of $45.2$\,\mps, far above a conditional Lick limit of $2.20$\,\mps. The Hipparcos--Gaia discrepancy is also ordinary among matched bright stars. These tests give no compelling evidence for either proposed companion. We cannot exclude smaller or more distant companions.
+
+\headline{Observations}{2}{Which stars can test the calibration?}
+A calibration derived from the residuals of \tauC{} could absorb its orbital signal. We instead learn a correction from other sources. The primary unit of external validation is a whole star. Within each star we also withhold entire time groups to assess prediction of its astrometry.
+
+\sub{Cohorts and chronology}
+We began with the Hipparcos--Gaia DR3 cross-match and $2.81\leq G\leq3.81$. The original comparison sample selected $0.545\leq c\leq1.545$, where $c=G_{\rm BP}-G_{\rm RP}$. Its split by $G$ yielded 58 training stars and 25 earlier test stars after quality cuts. Ten pilot sources, including \tauC, were set aside. The earlier results informed the design. We keep those 25 out of the new tests.
+
+\tabcap{1}{Disjoint candidate lists. Adjacent and outer refer to colour, irrespective of position on the sky. The two colour limits must hold separately in DR3 and DR4.}
+\begin{tab}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Group & Colour in magnitudes & Selected & Catalogue cuts passed & Used\\
+\midrule
+Adjacent blue & $0.245\leq c<0.545$ &21 & \AdjBc &13\\
+Adjacent red & $1.545<c\leq1.845$ &27 & \AdjRc &20\\
+Outer blue & $c<0.245$ &56 &43&\OuterB\\
+Outer red & $c>1.845$ &45 &26&\OuterR\\
+\bottomrule
+\end{tabular*}
+\end{tab}
+We require an unchanged source ID, position within $1''$ of the propagated DR3 position, and membership in the original magnitude and colour bins. In the adjacent sample, four IDs had no match, one lacked proper motion, two failed the magnitude cut and seven changed colour bins. One further star had too few visits. Possible replacements for two missing IDs stay excluded. We examine two later magnitude tests separately in Sections 17 and 18.
+
+\sub{From detector measurements to visits}
+We retain astrometric-field CCDs used in the Gaia solution with finite time, scan angle, parallax factor and along-scan (AL) position. A visit needs at least five such CCDs. A star needs 30 visits, 15 groups separated by gaps over seven days and at least 95\% Gate~4 use. In the adjacent sample, 20,653 CCD measurements give 2,354 visits in 1,228 time groups. We make no outcome-based cuts on binarity or fit quality.
+
+We fit position, proper motion and parallax at CCD level with perspective terms, then take the median residual within each transit. The sensitivity reduction uses inverse-variance weights inside a transit. Both give visits equal weight. For each held-out group we recompute the CCD fit on the remaining visits and use that solution to reduce the omitted visits.
+
+\sub{Two archives, one set of observations}
+We retrieved the \tauC{} epoch table through ESA DataLink and the Chinese National Astronomical Data Center (NADC) DR4 mirror. All 2,923 typed fields across 79 transits and 37 columns agree, including the arrays. Decimal formatting alone changes reduced values by at most $0.008$\,\uas. We use the 59 accepted transits once. The two archives distribute the same Gaia observations.
+
+\headline{Methods}{3}{How a signed offset can imitate an orbit}
+A positive AL bias pushes the estimated centroid in the scan direction. As the direction rotates, this can look like a changing position on the sky. A static two-dimensional position offset projects with a sine and cosine of the scan angle. A constant signed AL displacement therefore need not vanish in a five-parameter sky fit.
+
+\sub{Calibrating without the target}
+Write $X$ for a star's five astrometric columns, $H_X$ for the associated least-squares projector and $M_X=I-H_X$. For its visit vector $y$ and $d=M_X\one$, the fitted constant is $d^\top y/(d^\top d)$. We regress training-star constants on brightness using Huber loss with equal initial star weights. The original affine model adds colour. The visit model first estimates detector coefficients within stars after removing $X$ and one constant per star. We then refit the affine mean to the adjusted offsets. Each evaluation star receives a prediction computed entirely from its metadata and these fixed coefficients.
+
+\tabcap{2}{Coefficients for the median-CCD reduction in \uas. Brightness and colour use $G-3.31$ and $c-1.045$. The field sign $F$ is $-1$ for field 1 and $+1$ for field 2.}
+\begin{tab}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Prediction & Constant & Brightness & Colour & Field sign\\
+\midrule
+Brightness only & $-187.30$ & $420.58$ & --- & ---\\
+Original affine & $-195.94$ & $422.08$ & $45.92$ & ---\\
+Visit model & $-191.71$ & $415.13$ & $56.61$ & $91.16$\\
+\bottomrule
+\end{tabular*}
+\end{tab}
+The visit model also includes sum-constrained CCD row effects, epoch, across-scan rate, field angle and a clipped transit magnitude difference. The last term has negligible leverage here. The within-star regression averages covariances with inverse-variance weights capped at a $300$\,\uas{} floor and adds $0.05I$ on the scaled predictors. We subtract the predicted bias once and refit the five astrometric parameters. The released coefficients specify all scalings and sign conventions.
+
+\sub{Two distinct measurements of performance}
+For period $P$, $A_P$ contains the sine and cosine of orbital phase projected on each of the east and north axes. It adds four free coefficients. Put $R_P=H_{[X,A_P]}-H_X$. For a prediction $b$, the change in fitted orbital RMS is
+\[
+ D(P)=\big(\|R_P y\|-\|R_P (y-b)\|\big)/\sqrt{n},\qquad
+ C=D(385.2)-\tfrac12[D(160)+D(642)] .
+\]
+The first test uses the median $C$ for the brightness-only predictor. It measures preferential suppression near a year. The second test measures the paired change in prediction RMS between the original affine and visit models. Its sign is positive when the omitted observations are predicted more accurately. An amplitude reduction alone does not establish better prediction.
+
+Both designs were recorded locally before inspecting the adjacent epoch fits. We resample complete training and evaluation stars independently 10,000 times and refit the calibration on each training draw. Intervals are percentile intervals. They assume exchangeable stars and may be optimistic if stars share instrumental errors. The plans were not externally registered.
+
+
+\headline{First validation}{4}{A repeatable excess near one year}
+The first test asks whether an external correction preferentially suppresses motion near the period reported for \tauC. Brightness alone avoids predicting the mean bias from colours outside the training range. We required at least 20 stars overall, at least five per colour side and a positive lower interval bound. The adjacent sample meets all three criteria.
+
+\fig{annual}{2}{Left, median extra fraction of the five-parameter residual sum of squares fitted by four circular-orbit columns at each period. The band spans 30 days either side of a Julian year. Right, the brightness-only contrast $C$ for each star. A positive value means greater suppression at 385.2 days than at the comparison periods.}
+
+\tabcap{3}{Paired contrast $C$ in \uas. The first row is the original prospective test. The remaining rows show sensitivities in the adjacent cohort.}
+\begin{tab}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Calibration & Sample and CCD reduction & Positive & Median & 95\% interval\\
+\midrule
+$G$ only & All, median & 27/33 & 50.6 & $[13.5,102.5]$\\
+$G$ only & Blue, median & 12/13 & 119.9 & $[10.6,182.7]$\\
+$G$ only & Red, median & 15/20 & 45.0 & $[5.6,89.7]$\\
+$G$ only & All, weighted & 28/33 & 53.1 & $[20.2,95.5]$\\
+Affine & All, median & 24/33 & 53.4 & $[11.8,107.1]$\\
+Visit & All, median & 23/33 & 64.8 & $[9.2,113.5]$\\
+\bottomrule
+\end{tabular*}
+\end{tab}
+
+\sub{Where does the annual peak go?}
+The descriptive two-sided sign probability for 27 of 33 is $3.24\times10^{-4}$. Searching 100--1,000 days, 16 uncorrected maxima lie within 30 days of a year. After visit correction, 13 leave that band and two enter, leaving five. The affine correction alone leaves two. With the narrower 2\% window about a year, the counts are ten uncorrected and two with visit correction.
+
+Across these scan patterns, the median fraction of the residual power of a pure AL constant that a 385.2-day orbit can fit is 91.7\%. This geometric sensitivity explains why a constant can drive near-annual power. The observed response varies with the phase and amplitude of other signals. Maximising the number of removed peaks would reward a calibration for suppressing real motion as well.
+
+\headline{First validation}{5}{The gains depend on stellar colour}
+The median held-out RMS falls from $348.1$ to $330.2$\,\uas{} when we move from the affine correction to the visit model. The median of the 33 paired improvements is $17.2$\,\uas. Relative to no correction, the visit model improves 30 of 33 stars by a median $65.2$\,\uas{} ($37.2$ to $83.4$).
+
+\fig{field}{3}{Each symbol represents one adjacent-colour star. Left, improvement in held-out RMS over the affine model. Right, the field coefficient fitted to each star after removing astrometry, a constant and the other detector terms. These individual estimates are diagnostic only. Shading marks the original colour interval.}
+
+\tabcap{4}{Paired improvement over the affine correction in \uas. Catalogue groups overlap the two colour groups. Positives count stars with lower held-out RMS.}
+\begin{tab}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Sample & Positive & Median & 95\% interval\\
+\midrule
+Blue &13/13&41.4&$[22.7,48.6]$\\
+Red &11/20&2.6&$[-10.4,12.8]$\\
+Orbit listed &3/3&41.4&$[17.6,47.3]$\\
+Other warnings &13/14&15.5&$[3.8,28.4]$\\
+Screened &8/16&3.6&$[-11.6,32.3]$\\
+All, weighted CCDs &21/33&4.7&$[-2.3,13.5]$\\
+\bottomrule
+\end{tabular*}
+\end{tab}
+
+\sub{Separating colour from the detector terms}
+The estimated per-star field coefficient has median $168.4$\,\uas{} on the blue side and $28.8$\,\uas{} on the red side. The difference in prediction gains is $38.8$\,\uas{} ($18.7$ to $54.0$) in an exploratory subgroup comparison. Adding visit information to a brightness-only model also improves prediction by $18.4$\,\uas{} ($1.6$ to $27.4$). Thus extrapolating the mean colour coefficient is insufficient to explain the difference.
+
+Keeping only the 31 screened training stars gives a pooled gain of $15.0$\,\uas. Omitting the ten nearest training stars on the sky gives $14.8$\,\uas, omitting the ten with most similar field and row coverage gives $16.8$\,\uas, and excluding listed orbits gives $17.2$\,\uas. We use these comparisons to test sensitivity to the choice of training stars.
+
+\headline{Second validation}{6}{Testing a colour-dependent correction}
+After seeing the first sample, we recorded an additional test on 101 unused candidates. Three lacked a DR4 ID match, eleven lacked motion, thirteen failed the magnitude cut, five changed colour group and three had too few visits. This left 40 blue and 26 red stars with 4,237 visits, 2,362 time groups and 37,209 accepted CCDs. The selection is more restrictive on the red side in magnitude and on the blue side in motion.
+
+\fig{outer}{4}{The second sample tests transfer beyond the adjacent colour bands. Left, paired gains over the affine model with 95\% star-bootstrap intervals. Right, field coefficients inferred from each star. One red star has a large positive estimate. Horizontal coloured lines mark the two medians.}
+
+\sub{Two findings that lead to different decisions}
+The existing visit model improves 43 of 66 stars, with median gain $16.5$\,\uas{} ($4.8$ to $35.9$). Blue stars gain $39.7$\,\uas{} ($23.4$ to $46.7$), with 37 of 40 improving. Only six of 26 red stars improve. Their median gain is $-12.9$\,\uas{} ($-23.1$ to $0.3$). The median field estimates are now $+191.7$ and $-12.2$\,\uas. Omitting colour from both predictors still gives a red-side loss of $12.4$\,\uas{} (95\% interval for gain $-20.7$ to $-5.1$).
+
+We tested one new term, $\theta F\,\mathrm{clip}(c-1.045,-0.8,0.8)$. Only the original 58 stars determine $\theta=-4.86$\,\uas{} per magnitude ($-35.90$ to $22.50$). The implied change for \tauC{} is only $0.002$\,\uas{} per field. Even at the two colour limits it changes the fitted field coefficient by less than $4$\,\uas.
+
+Although 56 of 66 stars improve with this term, the pooled median gain over the visit model is $0.99$\,\uas{} ($-4.82$ to $6.54$). Repeating the analysis with weighted CCDs gives $2.59$\,\uas{} ($-0.63$ to $6.43$). Both colour medians are positive and period recovery changes by less than a tenth of a percentage point per side. The required positive lower bound fails. We retain the original coefficients and advise against a general extrapolation to very red stars.
+
+\headline{Robustness}{7}{How independent are the comparisons?}
+The same instrument observed every star and the same training data determine every correction. A sign count treats the fitted coefficients as given. Many positive signs can therefore coexist with substantial uncertainty when the training sample changes.
+
+\sub{Resampling the sky and the calibration together}
+We divided the sky into 24 equal-area regions in ecliptic coordinates, six longitude sectors by four equal intervals in sine of latitude. The training, adjacent and outer samples occupy 22, 16 and 20 regions, respectively. For each of 10,000 draws we sampled 24 regions with replacement and applied identical region multiplicities to all three samples. We refitted the models each time. These are sensitivity intervals for one partition of the sky.
+
+\tabcap{5}{Spatial checks in \uas. The last column gives the range of central estimates after removing each region from training and evaluation together.}
+\begin{tab}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Cohort & Statistic & Estimate & 95\% interval & Omit one region\\
+\midrule
+Adjacent & Brightness contrast & 50.6 & $[14.1,108.0]$ & $[47.6,59.6]$\\
+Adjacent & Visit gain & 17.2 & $[3.2,25.6]$ & $[13.3,18.8]$\\
+Outer & Visit gain & 16.5 & $[1.0,37.3]$ & $[10.8,21.3]$\\
+Outer red & Visit gain & $-12.9$ & $[-23.7,-1.6]$ & $[-14.5,-11.6]$\\
+Outer & Extra colour term & 1.0 & $[-4.5,5.6]$ & $[-0.4,2.8]$\\
+\bottomrule
+\end{tabular*}
+\end{tab}
+
+Holding the training coefficients fixed while resampling sky regions gives a much narrower $[0.75,1.16]$\,\uas{} interval for the extra colour term. Ignoring training uncertainty would change the decision. Sky blocks cannot account for all correlations across widely separated fields or a calibration error that affects every star.
+
+\sub{Should a star have a free residual offset?}
+For each training star $s$ we also estimated a conditional covariance model
+\[
+ V_s=\sigma_s^2[(1-\rho)I+\rho Z_sZ_s^\top]+\tau^2\one\one^\top .
+\]
+Here $Z_s$ indicates the time groups. The visit variance scale is specific to the star, $\rho$ is a shared within-group correlation and $\tau$ is residual star-to-star scatter in the signed constant. We fix the detector slopes, fit the shared brightness and colour terms and project out the stellar astrometry. We use restricted likelihood and profile each variance component. Near zero, a conventional $\Delta(-2\log L)=3.84$ cut is approximate.
+
+We find $\tau=9.4$\,\uas{} (profile range 0--25.6), below the typical $38.5$\,\uas{} uncertainty of one star's constant. We obtain $\rho=0.017$ (0--0.062). Adding known orbit columns gives $\tau=6.1$\,\uas, and the screened training subset gives zero. With weighted CCDs the estimate is $14.4$\,\uas. Unresolved motion and instrument noise both contribute.
+
+Shrinking a new star's residual offset toward zero improves adjacent-sample prediction by only $0.08$\,\uas{} ($-0.17$ to $0.29$). A free offset costs $2.08$\,\uas{} in median RMS. We retain the external prediction when testing a possible orbit.
+
+
+\headline{Signal recovery}{8}{Does the correction remove real signals?}
+If the correction is fixed, fitting a linear model at a known period preserves an added orbital signal. For a full-rank design $T=[X,A_P]$ and any injected coefficient vector $a$, the least-squares solutions obey
+\[
+ \widehat\beta(y+A_P a-b)-\widehat\beta(y-b)=(0,0,0,0,0,a^\top)^\top .
+\]
+This identity says nothing about which period wins a search. An external estimate can change the interference between the injected signal and the residuals already present in the data.
+
+\fig{recovery}{5}{Adjacent sample. The row labels give the period in days and the semimajor axis in \uas. Left, the fraction of searches that recover a period within 2\% of the injected value. Right, paired change between visit and affine corrections. Intervals resample stars at fixed calibration. The individual injected phases and orientations are paired across corrections.}
+
+\sub{A search over periods}
+For each star we added 512 isotropically oriented circular signals per period and amplitude to the measured visits. We used uniform phase and node, and uniform cosine of inclination. Each search fits four projected orbital coefficients and the five astrometric parameters. The grid has 721 uniformly spaced frequencies from $0.001$ to $0.010$\,d$^{-1}$ and 121 additional periods within three days of a Julian year. We use the largest reduction in residual sum of squares.
+
+At 385.2 days and $600$\,\uas, the visit model identifies 9,990 of 16,896 injections (59.1\%), compared with 9,732 (57.6\%) for the affine model and 47.3\% without correction. The visit model gains 940 and loses 682 identifications. The paired change is $+1.53$ percentage points ($-0.65$ to $+3.60$). At $300$\,\uas{} recovery is 23.3\% versus 23.2\%. Lower amplitudes are hard to identify even if the bias model is correct.
+
+Our criterion allowed at most a two-point observed loss at $600$\,\uas{} alongside a positive lower bound on pooled prediction gain. The adjacent sample passes. In the outer group, recovery changes from 42.0\% to 42.5\% overall and from 47.2\% to 45.4\% on the red side. These fractions describe period identification in data that may already contain companions. They cannot measure the probability of a false discovery.
+
+\headline{Known planet}{9}{Recovering the reflex motion of Beta Pic c}
+The most useful positive control has independent constraints on its orbital geometry. We use the externally measured orbits of $\beta$\,Pic b and c from Sutlieff et al.\ (2026), Table~4. This star was identified in advance as a control with a known Gaia signal. It has $G=3.81085$ and $c=0.227$, just outside the brightness cut. Its 76 usable visits span 51 time groups and 669 accepted Gate~4 CCDs.
+
+\fig{beta_pic}{6}{Left, the 76 observed AL residuals after subtraction of the predicted reflex motion from planet b and a five-parameter fit. The same projection is applied to the prediction for c. Right, estimates of the signed reflex semimajor axis of the host from four treatments of b. The dashed line marks the external prediction for c.}
+
+\sub{A prediction with sign and scale}
+We keep the nominal elements fixed, including $P_c=3.29$\,yr, $e_c=0.307$ and $T_{{\rm peri},c}=2019.490$. For b we use $P_b=23.77$\,yr and $e_b=0.105$. We model the motion of the host, reversing the sign of the relative planet position. The external c orbit predicts three GRAVITY relative positions to within 1.07\,mas of Nowak et al.\ (2020). We neglect light from the planets and additional bodies. The external orbit incorporates earlier absolute astrometry.
+
+The predicted reflex semimajor axis of the star due to c is $640$\,\uas. Its fitted scale is $710$\,\uas{} without correction and $705$\,\uas{} with the visit model. After subtracting b, the held-out RMS falls from $508$ to $368$\,\uas{} with a free scale for c and to $367$\,\uas{} with the predicted scale. Allowing the amplitude of b to vary gives $619$\,\uas{} for c. Replacing b by angular acceleration gives $651$\,\uas, and omitting b gives $728$\,\uas.
+
+The primary interval of $587$--$821$\,\uas{} uses 10,000 group sign draws of leverage-adjusted residuals and training-star resamples. It is conditional on the fixed elements. Gaia's own single-orbit solution and the analysis by Jaworska et al.\ (2026) also use DR4 data. The point of this control is to check signal preservation in a system with a known planet.
+
+\headline{Orbit checks}{10}{What the binary controls show}
+We distinguish periods specified by earlier observations from orbits inferred by the same Gaia release. We fit four projected coefficients using external periods and, where available, eccentricities and epochs.
+
+\smallfig{other_orbits}{7}{Both axes have the five astrometric columns removed. Left, $\xi$\,Ser at the SB9 spectroscopic period of 2.2923 days. Right, a same-release diagnostic for HIP 51172 at 137.82 days. The scatter plots show in-sample fits. The numerical comparisons use held-out groups.}
+
+For $\xi$\,Ser, adding the spectroscopic orbit reduces RMS from 497 to 370\,\uas{} and improves 18 of 24 groups. A 3.37-day Gaia astrometric alternative gives 446\,\uas. For HIP 51172, the DR4 template reduces RMS from 527 to 268\,\uas. The independent 4,028-day and 605.2-day tests on HIP 44127 and HIP 40526 both worsen prediction.
+
+\smallfig{outer_controls}{8}{Left, 20 historical ephemeris tests on 13 outer-colour systems with periods shorter than twice their observed spans. Values below one indicate lower prediction error. Some entries overlap. Right, observed and fitted AL residuals for the 290.984-day visual orbit of HIP 17847.}
+
+For HIP 17847 the 291-day orbit reduces RMS from 2.56 to 0.54\,mas, while the older 1,255-day solution raises it to 2.80\,mas.
+
+\headline{Target}{11}{What remains in Gaia for Tau Ceti?}
+The 59 visits of \tauC{} form 30 time groups. All 522 retained CCDs use Gate~4 and carry a saturation flag. We adopt the central solution of Gaia Collaboration, Kervella et al.\ (2026), Table~A.8, as a hypothesis to test. It has period $385.2\pm5.8$\,d, photocentre semimajor axis $0.59\pm0.24$\,mas, $i=48^\circ$, $\Omega=60^\circ$ and mean argument of latitude $311^\circ$ at J2017.5. The authors already flag likely saturation effects.
+
+\fig{tau_gaia}{9}{A, corrected Gaia AL residuals and the reported circular orbit projected through the same five-parameter fit. A different scan angle can change the sign of neighbouring observations. B, the fraction of residual variance explained at each period. C, improvement from adding a free 385.2-day orbit to each calibration, with training-star and time-group resampling. The target was excluded from every calibration.}
+
+\sub{In-sample power and prediction}
+The strongest uncorrected peak is at 365.2 days. With the visit correction it moves to 487.8 days. At 385.2 days the free orbit fits 8.1\% of the residual sum of squares, reducing in-sample RMS from 303 to 290\,\uas. Held-out RMS instead increases from 335 to 341\,\uas. The paired improvement is $-5.7$\,\uas{} ($-40.8$ to $21.7$). Fitting a signed scale for the reported shape gives 339\,\uas{} and imposing the full reported orbit gives 409\,\uas.
+
+With weighted CCDs, prediction RMS increases from 385 to 454\,\uas{} for the free orbit. Adding third and fifth scan-angle harmonics as nuisance terms gives 362 and 374\,\uas{} with median CCDs, respectively without and with the orbit. A free AL constant fitted on \tauC{} itself raises the signed scale of the reported shape from $131$ to $363$\,\uas. It also increases held-out RMS to $347$\,\uas{} without the free orbit and $354$\,\uas{} with it. The scale is sensitive to the nuisance model. The absence of predictive gain persists.
+
+
+\headline{Parallax}{12}{Why a 385-day signal can survive parallax}
+A one-year period alone does not specify a parallax ellipse. Parallax is a single fitted coefficient multiplying a known function of time and viewing direction. A projected circular orbit at a fixed period has four fitted coefficients. Its orientation, phase and axial ratio determine how much parallax can absorb.
+
+\fig{tau_exofit}{10}{ExoFit projections at 385.2 days. Left, the published central ellipse and the two unrestricted fits after the visit correction. Points mark the fitted stellar positions at observation times. East increases to the left. Right, measured residuals and the visible part of the median-CCD orbit after fitting the same five astrometric columns. Points at similar phase can have opposite scan directions.}
+
+\sub{Two projections with different answers}
+After removing position and proper motion, a free 385.2-day orbit can reproduce 91.2\% of the squared parallax vector. The maximum correlation is 0.955 and the corresponding parallax variance inflation factor is 11.35. At 365.25 days the fraction approaches 99.996\%. At 160 and 642 days it is only 4.4\% and 2.7\%.
+
+For a specific orbital shape the question is reversed. Let $p$ and $u$ denote the parallax and orbital signals after removal of position and proper motion. Fitting parallax removes a fraction $(p^\top u)^2/[(p^\top p)(u^\top u)]$ of the orbital power. For the reported shape that fraction is 42.6\%. The remaining orbital RMS is $221$\,\uas{} out of $292$\,\uas. Over five years the two periods can drift by about a quarter cycle.
+
+\sub{An independent implementation of the fit}
+With median CCDs, the four-parameter orbit gives a semimajor axis of $389$\,\uas{} and changes the fitted parallax from $273.924$ to $273.676$\,mas. With weighted CCDs the axis is $199$\,\uas{} and the parallax shift is $-80$\,\uas. Holding the reported shape fixed gives signed scales of $+131$ and $-11$\,\uas. The separate ExoFit calculation agrees with the least-squares AL residuals, including group omissions, to within $3\times10^{-6}$\,\uas. Agreement checks the implementation. It cannot establish the physical origin of the fitted motion.
+
+\headline{Target simulations}{13}{What would Gaia have measured?}
+We simulated the actual observing geometry of \tauC{} to compare two hypotheses. One contains the external calibration, five astrometric terms and residual noise. The other adds the reported central orbit at $590$\,\uas. The previous injection search varied the orientations of signals across other stars. Here we specify the geometry of this one star.
+
+\fig{simulations}{11}{Ten thousand paired simulations for each hypothesis using CCD medians. The vertical dashed lines mark the observed values. Left, four-parameter orbital power at the specified period. Right, the signed scale from a one-parameter fit with the reported orientation. The horizontal axes describe different statistics.}
+
+\sub{Accounting for repeated observations}
+We fit five terms to the visit-corrected data and multiply each residual group $g$ by $(I-H_{gg})^{-1/2}$ to correct for leverage, where $H$ is the five-parameter hat matrix. Each of the 30 time groups gets an independent random sign. We add the calibration predicted by a bootstrap draw of the training stars, then analyse the result with the original coefficients. This procedure preserves the observing epochs, scan geometry and grouped residual pattern.
+
+\tabcap{6}{Fractions from the corrected simulations. Power at the specified period is compared with 0.08075. Maximum power is compared with 0.17822 over the full grid.}
+\begin{tab}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Outcome & No added orbit & Reported central orbit\\
+\midrule
+385.2-day power at least as large as observed & 21.11\% & 100.00\%\\
+Maximum power at least as large as observed & 37.63\% & 99.88\%\\
+Best period within 2\% of 385.2 days & 0.24\% & 41.53\%\\
+Best period within 30 days of a year & 3.29\% & 77.87\%\\
+\bottomrule
+\end{tabular*}
+\end{tab}
+
+The uniform 721-frequency grid alone gives a no-orbit exceedance fraction of 37.61\% for the maximum. In the injected case the central 95\% of fitted signed radii spans 395--779\,\uas. None of these draws gave a scale as low as the observed $131$\,\uas. The simulation tests only the published central values. It assumes independent, sign-symmetric groups, and any real unresolved motion contributes to the noise estimate. The orbit was originally selected with Gaia data. These frequencies should not be read as planet probabilities.
+
+\headline{Radial velocities}{14}{Can the Doppler data allow this orbit?}
+For a circular orbit and a dark secondary, the stellar reflex semimajor axis $\alpha$ and parallax $\varpi$ in the same angular units imply
+\[
+ K=\frac{2\pi\,{\rm au}}{P}\frac{\alpha}{\varpi}\,|\sin i| .
+\]
+At $385.2$ days, $\alpha=0.590$\,mas, $i=48^\circ$ and $\varpi=273.81$\,mas, this gives $K=45.2$\,\mps. The ambiguity in the ascending node reverses the velocity sign but leaves its amplitude unchanged.
+
+\fig{tau_rv}{12}{Left, 608 Lick nightly bins after fitting four instrumental zero points and a common slope. Solid and dashed curves allow either node. The fitted sinusoid lies near zero on this scale. Right, prediction error of a nearly face-on alternative, optimising phase and sense of motion in each training fold. Lines connect the five trial periods.}
+
+\sub{A bound from the public Lick velocities}
+We combine 638 velocities into 608 bins over 24.1 years, adding in quadrature $5$\,\mps. Reversing signs of leverage-adjusted residuals by 90-day block gives 10,000 Fourier fits. We add the 95th percentile of vector displacement to $K=0.16$\,\mps{} for a pointwise bound of $2.20$\,\mps. We fit a separate offset for 97 early CCD~8 labels that predate the detector. Omission gives $2.40$\,\mps. Merging them with later CCD~8 gives $3.56$\,\mps.
+
+A $590$\,\uas{} circle would then need to lie within $2.07^\circ$ of face-on in either direction. Its maximum deviation from an exact face-on sky circle is below $0.39$\,\uas. The exact circle raises prediction error from $335$ to $390$\,\uas. Letting its radius vary gives $163$\,\uas{} and an error of $355$\,\uas. Both choices worsen prediction at all five tested periods.
+
+\sub{An overlapping archive check}
+An earlier fit used 2,642 instrument-night bins, 24 configurations, activity regressors, correlated noise and a slope. Its archived Fourier coefficients and covariance give $K=0.221$\,\mps{} with a conditional 95\% bound of $0.438$\,\mps. The six variants give bounds of 0.252--0.451\,\mps. These fits share Lick data. Only the public Lick analysis is rebuilt from individual velocities.
+
+\headline{Long baseline}{15}{Is the proper-motion discrepancy unusual?}
+The difference between mission proper motions and the displacement over 26.25 years can indicate orbital acceleration. It is also sensitive to perspective acceleration, calibration of two frames and the way the short observing windows estimate a slope. We propagate the Hipparcos-2 and DR4 positions using the three-dimensional rectilinear model, adopt $-16.597$\,km\,s$^{-1}$ for the radial velocity and compare directions in the appropriate tangent planes.
+
+\fig{tau_hip}{13}{Left, the Hipparcos-2 residuals with formal errors and a backward projection of the central 385.2-day solution after refitting five parameters. Right, the fraction of 80 matched stars with smaller Gaia proper-motion departures. Symbols mark \tauC. The comparison stars undergo the same epoch refit and calibration procedure.}
+
+\sub{Hipparcos scans}
+We use 71 of 72 intermediate measurements in 24 satellite-orbit groups. The catalogue reports one rejection. Removing row 27 uniquely reproduces a near-zero five-parameter adjustment under the stated numerical tolerance. The four-column fit at 385.2 days improves $\chi^2$ by only 2.11. Imposing the central solution worsens it by 7.36. Extrapolating the quoted period error back to Hipparcos gives about 0.37 cycles of phase uncertainty, so the fixed-phase comparison has limited force.
+
+\tabcap{7}{Magnitude of the Gaia proper-motion departure, in mas\,yr$^{-1}$. Last column counts comparison stars with equal or larger values. These are empirical ranks.}
+\begin{tab}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Estimator & \tauC{} & Comparison median & At least as large\\
+\midrule
+Published catalogue &0.069&0.082&47/80\\
+Catalogue with field rotation &0.055&0.072&50/80\\
+Visit model, median CCDs &0.111&0.077&21/80\\
+Visit model, weighted CCDs &0.053&0.080&59/80\\
+\bottomrule
+\end{tabular*}
+\end{tab}
+
+The catalogue rotation uses a separate large field of 788 stars. It corrects a population trend in the published proper motions. The external visit model corrects signed detector residuals before a fresh astrometric fit. Combining the two without recalibrating the field would mix different estimators. We keep their ranks separate. A comparison star may itself host a companion.
+
+\headline{Long baseline}{16}{Testing the earlier 15.96-year trial}
+The project's earlier joint velocity and proper-motion search identified a broad maximum near 16 years. The particular circular trial has a reflex radius of $0.163$\,mas and $K=0.380$\,\mps. It would be difficult to identify from either individual astrometric window, because much of a short orbital arc resembles position and proper motion.
+
+\fig{long_trial}{14}{Left, one cycle of the previously fitted stellar reflex orbit. Markers show model positions at the two sets of scan times. Right, Gaia proper-motion departures from the long-baseline motion. The catalogue point uses the earlier field rotation. The other two measurements use new epoch fits. The trial predicts predominantly eastward motion. These estimates share the same observations.}
+
+\sub{What can the epoch fits contribute?}
+We hold the previous period, phase, inclination, node and amplitude fixed. We first reproduce the prior ExoFit track and proper-motion projections. We then subtract the predicted Gaia displacement from individual CCDs and repeat the astrometry and time-group prediction. The AL component remaining after the five-parameter fit has RMS $16.94$\,\uas{} in Gaia and $3.69$\,\uas{} in Hipparcos. The latter gives only $\Delta\chi^2=0.10$.
+
+\tabcap{8}{Gaia prediction with the long orbit held fixed. Units are \uas. The descriptive intervals resample the 30 time groups of paired prediction errors.}
+\begin{tab}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+CCD summary & No orbit & With trial & Improvement & 95\% interval\\
+\midrule
+Median & 335.1 & 331.7 & $+3.4$ & $[-3.8,8.5]$\\
+Weighted & 385.3 & 387.2 & $-2.0$ & $[-8.4,4.8]$\\
+\bottomrule
+\end{tabular*}
+\end{tab}
+
+The fixed trial raises the remaining Gaia proper-motion discrepancy from 0.111 to 0.130\,mas\,yr$^{-1}$ in the median reduction and from 0.053 to 0.090 in the weighted reduction. Its alignment with the published, field-corrected catalogue changes when we refit the Gaia observations.
+
+The previous joint search gained 8.96 in $\chi^2$ and 2,871 of 10,000 no-companion simulations reached this level on its grid. These are archived search results. We do not add the scan likelihood to the same catalogue astrometry or treat these scans as an independent search. A longer observational baseline would test this slow motion more directly.
+
+
+\headline{Magnitude limits}{17}{Where linear extrapolation fails}
+Can we apply the visit correction half a magnitude outside its original limits? For an initial check we selected 55 unused candidates within 0.20\,mag of the target colour $c=1.045$. After one ID mismatch, four magnitude changes and one colour change, nine brighter stars ($2.31\leq G<2.81$) and 40 fainter stars ($3.81<G\leq4.31$) passed. We made no new fits to the calibration coefficients.
+
+\fig{brightness}{15}{Each pair of points gives the same star's reduction in held-out RMS relative to uncorrected visits. Only the magnitude entering the constant changes. Panel A motivated the separate test in panel B. Both panels use median CCDs. Negative gain indicates worse prediction.}
+
+\sub{A correction can introduce annual peaks}
+For the 40 fainter stars, extrapolating the visit model improved on the old affine prediction in 38 cases. Against raw visits only 21 improved, with median gain $2.6$\,\uas{} ($-17.6$ to $19.7$). The strongest peak fell within 30 days of one year in three uncorrected stars, 17 with affine extrapolation and 21 with visit extrapolation. The latter retained all three and added 18. A comparison between two extrapolations alone would have missed this failure.
+
+As a sensitivity test, we replaced $G$ by $3.81$ in the linear term for those 40 stars. This improved 39 relative to raw visits, by a median $22.3$\,\uas{} ($14.2$ to $25.2$). Three stars again peaked near a year, with one entering and one leaving. Period recovery for 600\,\uas{} injections at 385.2 days changed from 63.0\% to 65.7\%. The improvement over linear extrapolation of $15.8$\,\uas{} has a wide interval of $-1.7$ to $34.1$\,\uas.
+
+\sub{The brighter side remains uncertain}
+All nine brighter stars gained over raw visits with linear extrapolation, but eight lost relative to the old affine model. They fall below our minimum of 15 stars on a side. Fixing $G$ at 2.81 would reduce injected period recovery from 15.8\% to 9.6\%. We leave the brighter regime uncalibrated.
+
+
+\headline{Independent magnitude test}{18}{Does a limit on the correction help?}
+After the first magnitude test we fixed a decision rule for a separate sample with $3.81<G\leq4.31$. The new colour intervals, $0.545\leq c<0.845$ and $1.245<c\leq1.545$, lie inside the original colour selection. We selected 28 and 33 candidates. Two had no matching ID, one lacked motion, three failed the magnitude cut and four changed colour bins. The 51 survivors contributed 4,010 visits in 1,976 time groups from 35,134 CCD measurements.
+
+\sub{A predictive gain with a cost near one year}
+We required a positive lower bound on the pooled median gain, nonnegative point estimates on both sides and with the weighted reduction, a loss of at most two percentage points in median-CCD recovery and no increase in near-year maxima. We required at least 20 stars in total and five per colour interval. This rule addresses several ways a calibration might fail. It is deliberately conservative for a small change in peak counts.
+
+\tabcap{9}{Results against uncorrected visits. The cap fixes only the brightness term at $G=3.81$. Gain is the paired median change in held-out RMS in \uas. The last column counts strongest peaks within $365.25\pm30$ days before and after calibration.}
+\begin{tab}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+CCD reduction & Model and sample & Improved & Gain & 95\% interval & Near year\\
+\midrule
+Median & Linear, all & 25/51 & $-0.2$ & $[-29.6,29.1]$ & $12\to23$\\
+Median & Capped, all & 43/51 & $20.9$ & $[4.5,30.0]$ & $12\to13$\\
+Median & Capped, blue & 23/23 & $34.1$ & $[6.8,47.9]$ & $9\to11$\\
+Median & Capped, red & 20/28 & $6.3$ & $[-0.2,10.0]$ & $3\to2$\\
+Weighted & Capped, all & 24/51 & $-1.2$ & $[-15.9,10.9]$ & $5\to16$\\
+\bottomrule
+\end{tabular*}
+\end{tab}
+
+Three new near-year maxima replaced two lost ones in the median reduction. Eleven appeared with weighted CCDs. With median CCDs the capped model improved 27 of 31 screened stars, 10 of 12 with catalogued orbits and six of eight with other warnings. The respective median gains were 22.6, 16.1 and 19.6\,\uas. These subgroup estimates are descriptive.
+
+\sub{Recovery of an imposed 385.2-day signal}
+With 512 injections per star, 19,624 of 26,112 periods were recovered without correction (75.2\%), 18,353 with extrapolation (70.3\%) and 19,500 after capping (74.7\%). The paired difference between capped and raw is $-0.47$ percentage points ($-2.80$ to $+1.87$ from resampling stars). We apply the stated threshold to the point estimate. The weighted recovery decreases from 80.1\% to 77.6\%.
+
+\lead{Decision.} The weighted gain and the near-year count fail our rule. The cap remains an experimental comparison. It leaves the correction of \tauC{} unchanged. Peak location alone cannot tell us which stars have genuine companions.
+
+
+\headline{Planet hosts}{19}{What happens at known RV periods?}
+The two magnitude samples contain nine stars with 12 historical RV ephemerides in our snapshot of the NASA Exoplanet Archive. We test all of them. We fix the period, eccentricity and periastron time, fitting four sky coefficients. One entry lacks the epoch and uses a circular basis. These checks are exploratory and include systems with other companions.
+
+\fig{rv_hosts}{16}{Left, change in prediction error on adding each orbit separately. The order is by decreasing RV estimate of $\alpha\sin i$. Intervals for the capped model resample training stars and time groups. Right, the fit for $\upsilon$\,Andromedae~d after removal of five astrometric columns. Differences between observed and fitted AL positions are connected at the same epoch.}
+
+\sub{A strong control at a longer period}
+For $\upsilon$\,And~d, the archive period of 1,276.46 days gives an RMS improvement of $127$\,\uas{} in raw visits and $121$\,\uas{} ($62$ to $174$) after capping. The latter improves 25 of 32 groups and reduces RMS from 362 to 242\,\uas. The weighted reduction gives a $133$\,\uas{} improvement. After seeing this result, we repeated the fit at 1,281.507 days using the older McArthur et al.\ (2010) elements, again obtaining 242\,\uas. We allow a free sky orientation in both cases. Adding c to d increases prediction error to 271\,\uas. This comparison tests sensitivity to a large signal without verifying the full architecture.
+
+\sub{A matching period can have very different amplitude}
+The published RV period of $\upsilon$\,Leo~b is also 385.2 days. With $K=11.7$\,\mps, eccentricity 0.32 and parallax 18.40\,mas, its projected axis $\alpha\sin i$ is only $7.2$\,\uas. Its orbit raises the capped prediction error from 220 to 232\,\uas. Such a small minimum signal makes it a weak test of recovery. We keep it in the host sample. Treating every RV companion as detectable by Gaia would overstate the number of failures.
+
+
+\headline{Companion sensitivity}{20}{Should we train only on screened stars?}
+An orbit may affect training through either a biased mean or a correlation between orbital phase and detector conditions. We tested three ways to limit its influence. We removed ten training stars with orbit entries, kept only 31 stars passing the catalogue screen, or retained all 58 and projected out the available orbital templates for eight systems. We used the same whole-star resamples across fits. None of these sensitivity tests changes the primary calibration.
+
+\sub{Validation by catalogue evidence}
+Across the two colour studies we have 99 new stars at the original magnitudes. We pool these for a descriptive comparison, retaining the four colour-bin counts in 10,000 paired resamples. The earlier 25 test stars, both outer magnitude samples and the two named targets stay separate.
+
+\tabcap{10}{Visit correction versus the earlier affine correction. Both are trained on the same 58 stars. The last two columns give the median improvement in \uas{} and its star-resampled interval.}
+\begin{tab}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Catalogue evidence & Improved & Gain & 95\% interval\\
+\midrule
+Orbit on record & 15/18 & 40.8 & $[19.5,48.7]$\\
+Other caution & 28/35 & 13.4 & $[6.2,24.6]$\\
+Screened & 24/46 & 9.4 & $[-6.4,23.3]$\\
+All, median CCDs & 67/99 & 16.8 & $[8.6,27.2]$\\
+All, weighted CCDs & 61/99 & 5.5 & $[-1.3,13.1]$\\
+\bottomrule
+\end{tabular*}
+\end{tab}
+
+Orbit entries come from SB9, ORB6 or the NASA Exoplanet Archive. Caution includes Hipparcos or spectral duplicity, close WDS pairs, DR3 non-single-star flags, HGCA $\chi^2>5.991$ or identified Cepheids. Colour and brightness differ among these groups. Their gains do not measure a causal effect of companions.
+
+\fig{host_training}{17}{Gain from restricting training to screened stars, measured against the full visit model on all 124 test stars. Shading marks the original colour selection. Symbols identify the test stars.}
+
+\sub{Changing the training set}
+Relative to the 58-star visit model, removing listed orbits changes the gain by $-0.1$\,\uas{} ($-7.3$ to $2.8$). Modelling known templates gives $-0.2$\,\uas{} ($-4.2$ to $1.6$). Restricting training to screened stars gives $-18.9$\,\uas{} ($-55.8$ to $4.1$). It slightly improves 15 of 25 earlier test stars, yet improves only 21 of the 99 new stars. The narrower training set offers no clear advantage.
+
+Of 11 stars in the original set with historical RV stability measurements, eight also pass the catalogue screen. With one whole star omitted from training whenever necessary, seven of eight improve over the affine fit, by a median $22.9$\,\uas. One of the eight belongs to the original holdout. These are checks at the sensitivity of those surveys. Companions with weaker signals may remain.
+
+
+\headline{Interpretation}{21}{What the two time scales tell us}
+The field of view and other visit information improve the pooled predictions within the original magnitude limits. It reduces prediction error most clearly in the blue colour tests. Red stars and the alternative CCD combination show why the uncorrected fit must remain available. Removing more calibrators because they have a possible companion can change the range of detector conditions represented in training.
+
+\tabcap{11}{Sensitivity of \tauC{} to the training stars. All models use visit information. The orbit column gives the improvement from adding four coefficients at 385.2 days, after refitting five astrometric terms. Intervals resample both calibrators and held-out groups. The final column fits one scale at the reported geometry. All numerical results after the training count are in \uas.}
+\begin{tab}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Median CCDs & Training & RMS$_5$ & Orbit gain & 95\% interval & Scale\\
+\midrule
+All & 58 & 335.1 & $-5.7$ & $[-40.8,21.7]$ & $131$\\
+Omit listed orbits & 48 & 335.8 & $-3.5$ & $[-38.8,25.6]$ & $138$\\
+Screened only & 31 & 344.0 & $+2.5$ & $[-41.5,39.9]$ & $78$\\
+Fit known templates & 58 & 335.7 & $-5.1$ & $[-40.1,22.3]$ & $133$\\
+\bottomrule
+\end{tabular*}
+\end{tab}
+
+\sub{The near-year solution}
+The screened-only model gives a small positive change in median-CCD prediction. Its five-parameter fit is already worse than the all-star fit, and the weighted reduction loses $66.1$\,\uas{} (gain interval $-99.1$ to $-11.9$) when we add the orbit. No training choice here brings the fitted central geometry close to $590$\,\uas. The public RVs provide a separate physical test that does not depend on detector modelling. They strongly disfavor the central amplitude and inclination for a dark companion.
+
+Parallax can absorb some orbital motion and a scan-dependent bias can supply apparent orbital power. Neither fact alone identifies the cause of the reported signal. In particular, the coincidence of saturated measurements and a common offset cannot isolate a detector mechanism with this sample. A small companion at a nearby period or a different geometry remains possible.
+
+\sub{The long-period trial}
+The inferred proper-motion difference depends on the frame and the CCD combination. In both reductions its size is common among the comparison stars. The earlier joint RV and astrometric search also gives a large noise exceedance fraction. We find no basis for assigning an imaging ephemeris to this trial.
+
+The sharpest follow-up would keep the calibration fixed and score data obtained outside the present time window. A 385.2-day orbit accumulates a phase difference of about $19^\circ$ per year relative to parallax. New seasons can therefore test phase coherence. A longer baseline also increases the measurable curvature of a 16-year orbit.
+
+
+\headline{Access and references}{22}{Data, software and references}
+\sub{Reproducing the analysis}
+The accompanying archive contains the study plans, input manifests, fitted coefficients, epoch packets for the new comparison stars, retained and rejected IDs, training reductions, target time series, per-star scores and figure code. The original sample is pinned to the \href{https://github.com/phillippro/Gaia-DR4/tree/934f2b766416e540b7715ae40b532286d3598f0d/tau-ceti}{project snapshot}. The plans were recorded locally at successive stages. They have no external registration. We distinguish the original objective, follow-up checks and exploratory fits.
+
+Run \texttt{python3 verify.py} to check results, or \texttt{python3 reproduce.py --paper} to rebuild the study and figures from the supplied inputs. The optional \texttt{--exofit} check uses a separate copy of the original software. The default reuses its saved results and verifies agreement with an independent least-squares fit. The interactive \texttt{Explore.html} displays 284 stars. Its curves are rounded for display. Use the numerical tables for inference. The earlier multi-instrument RV series is represented by summary statistics.
+
+\sub{Data products and scope}
+The new comparison samples use 28 ESA epoch files. The supplied inputs include the NADC extraction and metadata for all 79 transits of \tauC. Both the archive records and individual orbit estimates preserve the source identifiers. The estimates use Python 3.9, NumPy, SciPy and pandas. Matplotlib produces the figures. See \texttt{Tables.md} for column definitions and \texttt{requirements.txt} for the numerical environment.
+
+The stability screen uses Hekker et al.\ (2006), Table 2. Its RV time spans and scatter are retained with the labels. Contemporary detections or activity warnings may change the interpretation of an individual control. The fitted offset describes the specific DR4 residual convention used here. Applying it to other gates or to previously corrected measurements would require a separate validation.
+
+\sub{Selected references and catalogues}
+\src{1}{Gaia Collaboration, Kervella et al.\ 2026. \href{https://arxiv.org/abs/2612.03619}{Gaia Data Release 4. High-accuracy dynamics of the nearest stars}, Sect.~5.1 and Table~A.8.}
+\src{2}{Sahlmann et al.\ 2026. \href{https://arxiv.org/abs/2612.02820}{Gaia Data Release 4. Astrometric orbit determination for exoplanet discovery}, Sect.~6.4.}
+\src{3}{van Leeuwen 2007. \href{https://arxiv.org/abs/0708.1752}{Validation of the new Hipparcos reduction}. Brandt 2021. \href{https://arxiv.org/abs/2105.11662}{The Hipparcos--Gaia Catalog of Accelerations, EDR3 edition}.}
+\src{4}{Fischer, Marcy \& Spronck 2014. \href{https://arxiv.org/abs/1310.7315}{Lick Planet Search}, ApJS 210, 5. Hekker et al.\ 2006. \href{https://arxiv.org/abs/astro-ph/0604502}{Precise radial velocities of giant stars. I. Stable stars}, Table~2.}
+\src{5}{Sutlieff et al.\ 2026. \href{https://doi.org/10.3847/2041-8213/ae80a0}{ApJL 1006, L10}, Table~4. Nowak et al.\ 2020. \href{https://www.aanda.org/articles/aa/pdf/2020/10/aa39039-20.pdf}{GRAVITY astrometry of $\beta$\,Pic c}, Table~2. Jaworska et al.\ 2026. \href{https://arxiv.org/abs/2612.31651}{Gaia time-series astrometry of the Beta Pictoris system}.}
+\src{6}{McArthur et al.\ 2010. \href{https://doi.org/10.1088/0004-637X/715/2/1203}{New observational constraints on the $\upsilon$\,Andromedae system}, ApJ 715, 1203, Table~13.}
+\src{7}{Pourbaix et al.\ 2004. \href{https://arxiv.org/abs/astro-ph/0406573}{SB9}. USNO \href{https://crf.usno.navy.mil/wds-orb6}{ORB6} and \href{https://crf.usno.navy.mil/wds}{WDS}. \href{https://exoplanetarchive.ipac.caltech.edu/}{NASA Exoplanet Archive}. Catalogue snapshots, selection rules and additional links are in \texttt{Sources.md}.}
+
+\sub{Acknowledgements}
+We used data from ESA's Gaia mission, processed by the Gaia Data Processing and Analysis Consortium (DPAC). National institutions, in particular those participating in the Gaia Multilateral Agreement, fund DPAC. We thank the Hipparcos and Gaia teams, the \href{https://nadc.china-vo.org/res/r103471/}{National Astronomical Data Center of China}, CDS VizieR, USNO, the NASA Exoplanet Archive and the observers who made these records available.
+\end{document}

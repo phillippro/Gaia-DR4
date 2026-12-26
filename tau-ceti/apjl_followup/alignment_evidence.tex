@@ -1,0 +1,20 @@
+\pageid{aligned}{05C \quad SIMULATION}{What fitting a target offset removes}
+After removing the five astrometric columns, let $\bm v$ be a particular projected orbit and $\bm d$ the residual of a negative unit AL constant. Fitting an additional intercept changes the available signal power to
+\[
+ \left\|\bm v-\bm d\,\frac{\bm d^{\mathsf T}\bm v}{\bm d^{\mathsf T}\bm d}\right\|^2
+       =(1-C^2)\|\bm v\|^2 .
+\]
+We checked the formula against explicit six-column fits for all 165 tabulated tracks. For the K26 orbit of \tc, fitting parallax reduces the rms from 291.6 to 221.0~\uas. Fitting an AL intercept as well reduces it to 137.2~\uas, losing a further 61.5\% of the remaining power. Subtracting a fixed prediction made without the target does not perform this extra projection.
+
+\head{Two ways of scoring recovery}
+We repeat the matched tests on the same 99 stars with the same noise realizations and add a target offset model (T). For T, project the data and orbit columns off six nuisance terms and replace $N-9$ by $N-10$ in the ranking statistic. Recalibrate using the same independent 999 draws per star. Its median-CCD null rate is 5.0\%. The other three decisions reproduce the earlier matched tests for every star.
+
+For each period fit four circular coefficients to the negative constant. The largest singular value of the resulting $2\times2$ sky matrix sets the scale. Normalize it to the injected angular semimajor axis. The two signs give $\pm C_{\max}$. The median $C_{\max}^2$ is 99.98\% at 365.25 days and 92.68\% at 385.2 days. These deliberately selected orientations illustrate the strongest degeneracy.
+\smalltxt{\textbf{Median CCDs, percent recovered.} The first four columns after Orientation use the original $0.5/T$ tolerance. The last four also require a frequency closer to the injected period's frequency than to the rival's. A is affine and V the visit model.}
+\grid{rrlrrrrrrrr}{$P$ (d) & $\alpha$ (\uas) & Orientation & Raw & A & V & T & Raw & A & V & T}{aligned}
+
+\head{Uncertainty of the paired difference}
+For the isotropic 600~\uas, 385.2-day test the visit model exceeds T by 17.0 percentage points (95\% interval 14.8--19.3) under the original tolerance and by 16.4 (14.6--18.2) under the stricter one. With weighted CCDs the corresponding stricter rates are 64.4\% and 50.9\%. Intervals resample stars in the two validation cohorts.
+
+\note{\ch{A directional bias}\quad At 385.2 days and 600~\uas, raw recovery is 90.3\% for the positive aligned sign and 52.7\% for the opposite sign. The affine correction brings both close to 86\%. A fitted target intercept can remove the preference while losing much of the sensitivity in both directions.}
+\run{target_loss.tsv   alignment_geometry.tsv   alignment_stars.tsv   alignment_summary.tsv   alignment.py}

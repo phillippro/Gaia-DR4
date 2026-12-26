@@ -1,0 +1,43 @@
+{
+  "g_only": "positive",
+  "contrast": 50.6158290970145,
+  "contrast_interval": [
+    13.497884182915382,
+    102.51048392752772
+  ],
+  "size": 33,
+  "min_n": true,
+  "rms_gain": 17.2272896645367,
+  "rms_interval": [
+    2.65514756762691,
+    28.6326437575099
+  ],
+  "primary_recovery_change": 0.0152698863636364,
+  "primary_recovery_interval": [
+    -0.00645271070075757,
+    0.0359848484848485
+  ],
+  "support_pooled": true,
+  "subgroup_checks": {
+    "blue": {
+      "n": 13,
+      "median_gain": 41.4134613219345,
+      "interval": [
+        22.7109364628389,
+        48.6030518008278
+      ],
+      "change": 0.02734375,
+      "any_reversal": false
+    },
+    "red": {
+      "n": 20,
+      "median_gain": 2.57280109907434,
+      "interval": [
+        -10.352289747002,
+        12.8352480934353
+      ],
+      "change": 0.007421875,
+      "any_reversal": false
+    }
+  }
+}

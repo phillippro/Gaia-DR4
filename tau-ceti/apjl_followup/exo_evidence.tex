@@ -1,0 +1,15 @@
+\pageid{exofit}{10B \quad EXOFIT CHECK}{What Gaia alone fits at the reported periods}
+We fitted each circular K26 period with ExoFit. We added four Thiele--Innes coefficients to the five usual terms, including parallax. We restored the initial prediction in every fold and weighted visits equally.
+
+{\centering\includegraphics[width=.88\linewidth]{figures/exosky.pdf}\par}
+\smalltxt{(a) K26 (orange) and ExoFit using median (green) and weighted CCDs (blue) after visit correction. Dots mark \gaia{} visits. East is left. (b) Five-parameter residuals (blue) and projected ExoFit orbit (crosses) at each visit. Lines join paired values. Scans at similar phases can have different directions.}
+
+\head{Withholding one time group at a time}
+With the visit correction, the \emph{astrometric} fits imply the stellar semiamplitudes $K$ (\RVe) below for a dark secondary. $\Delta\varpi$ is the nine- minus five-parameter parallax in \uas. Held-out rms and gains are also in \uas.
+\grid{llrrrrrrrr}{Star & CCD & Visits & $\alpha$ (mas) & $i$ ($^\circ$) & $K$ & $\Delta\varpi$ & RMS$_5$ & RMS$_9$ & Gain}{exosky}
+
+\head{Numerical agreement}
+Across 30 fits including raw and affine, ExoFit and project residuals, orbital contributions and forecasts agree within $3\times10^{-6}$~\uas{} on shared data. The gains for $\beta$ Hyi involve extrapolation in brightness.
+
+\note{\ch{Why the joint fit differs}\quad Both \tc{} ellipses predict much larger velocities than observed. Measured velocities constrain the line-of-sight component in the \hyperref[case01]{joint fit}.}
+\run{exofit_fits.tsv   exofit_points.tsv   exofit_tracks.tsv   exofit5.py   exofit_page.py}

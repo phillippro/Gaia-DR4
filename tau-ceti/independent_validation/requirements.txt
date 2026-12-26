@@ -1,0 +1,8 @@
+# Numerical environment tested with Python 3.9.0 on macOS
+numpy==1.24.4
+pandas==2.3.3
+scipy==1.8.0
+# Figures
+matplotlib==3.5.1
+# Optional PDF review
+PyMuPDF==1.26.4

@@ -1,0 +1,11 @@
+# The matching research ZIP holds the historical epoch files and Lick bins.
+tmp/
+**/__pycache__/
+**/.DS_Store
+historical/*.csv
+velocities.tsv
+my_visits.tsv
+!Orbit_check.pdf
+!Tau_Ceti_Study.pdf
+!figures/*.pdf
+my_weighted_visits.tsv

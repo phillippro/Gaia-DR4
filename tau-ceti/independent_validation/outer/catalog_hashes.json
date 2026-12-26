@@ -1,0 +1,13 @@
+{
+  "periodogram/data/HIP_DR3.csv": "9cad97e8146c854049a546a2162cfb4b9d65a2c9f67bc8b79a5bff09e356119e",
+  "periodogram/data/hip1.csv": "3a48c52062d2556c5846953d13139947f10e7e522f2ff75394e13a825c10816f",
+  "data/HGCA_vEDR3.csv": "eb73639ef3a9a2169aa98ef4e56494bb260188f11f77de300c74caf426ccfb6d",
+  "paper/BD/v1/sb9main.csv": "19817a96f2082f0df4860e8062d059048a986acf6b61ee83e060c883c4682b34",
+  "paper/BD/v1/sb9orbit.csv": "5c56d1e52eca39c00a2ddd0bf769e71e4055957696e475bc88309edaba0fb354",
+  "periodogram/data/orb6/orb6orbits.csv": "7a1d7e4fc8b1ad17c394fa2649f01771f6a09ac06fea2644bc3917936feb314b",
+  "binary/wdsweb_summ2.txt": "0e22a0705c6081fabd3b7cb83163e6239aa9779276954a73549c6b64abc40eb5",
+  "periodogram/data/exoplanet_nasa_240718.csv": "3c6d18bfcbf71661ba374e479da50f155137619733afcd49c48542c12dfe9b4b",
+  "periodogram/data/NssTwoBodyOrbit_1.csv": "3b38f228a6561b3d215a831c206a7d3ec264d67d57e33b2d535a7d7254382ab0",
+  "data/gdr3/NssAccelerationAstro_1.csv": "9c42363c574e2ab229f9cca2f68f8ed603b9f3b06bedec0991972f2aa4fd08a1",
+  "data/gdr3/NssNonLinearSpectro_1.csv": "54902ea5ca397b5595b04eb89735135f1af8887a4d6fbcf0f2c861df0e043e35"
+}

@@ -1,0 +1,6 @@
+# Additional controls for the optional residual offset
+
+The conventional visit model and its positive controls have already been tested. The ordinary partial and signal-preserving variants have also been seen on the 99 colour checks. This follow-up is a transfer check. Use all eight stars with both the historical RV stability flag and the comparison-star catalogue screen. For a star in the original training sample omit it from both the coefficient fit and the choice of the residual fraction. To estimate the remaining stars' training losses, omit each of those stars too. Check the 385.2-day orbit on these eight stars. RV stability at historical precision cannot guarantee the absence of a companion.
+
+Also evaluate the original β Pic c template after subtracting the same predicted b reflex and the full list of 12 historical NASA archive ephemerides from the two outer magnitude checks. Compare the original reference and the optional signal-preserving method. Keep the earlier experimental cap for out-of-domain magnitude controls so the residual-offset comparison has one unchanged reference. Reuse the 385.2-day offset estimate within a training fold for the two compared fits. Assess all archive periods without selecting on gain. Use the original observations, ephemerides and sources. The exercise cannot detect an orbit independently of the earlier work.
+

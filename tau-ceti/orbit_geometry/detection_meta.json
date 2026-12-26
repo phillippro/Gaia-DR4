@@ -1,0 +1,16 @@
+{
+  "median_visits_min_eigenvalue": 0.3015955420633489,
+  "weighted_visits_min_eigenvalue": 0.3015955420633489,
+  "hip_min_eigenvalue": 0.4847701272299139,
+  "seed": 2026122606,
+  "gaia_sign_seed": 23122567,
+  "train_seed": 23122501,
+  "n": 10000,
+  "grid": 7552,
+  "epoch": 2457936.875,
+  "base_periods": 59,
+  "angle_count": 64,
+  "senses": 2,
+  "median_period": 385.25907183005677,
+  "sense_plus": 4979
+}

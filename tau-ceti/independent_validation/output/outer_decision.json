@@ -1,0 +1,13 @@
+{
+  "conditions": {
+    "adequate": true,
+    "positive": false,
+    "nonnegative_both": true,
+    "signal": true
+  },
+  "support_interaction": false,
+  "size": 66,
+  "visits": 4237.0,
+  "ccd": 37209.0,
+  "groups": 2362.0
+}

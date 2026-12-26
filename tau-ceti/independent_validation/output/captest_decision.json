@@ -1,0 +1,15 @@
+{
+  "conditions": {
+    "adequate": true,
+    "positive": true,
+    "both_colours": true,
+    "weighted": false,
+    "recovery": true,
+    "year": false
+  },
+  "support": false,
+  "n": 51,
+  "visits": 4010,
+  "groups": 1976,
+  "ccd": 35134
+}

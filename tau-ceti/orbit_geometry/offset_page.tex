@@ -1,0 +1,35 @@
+\headline{Offset calibration}{S3}{How much of a target offset should we fit?}
+The reference correction predicts a bias in the along-scan (AL) coordinate from other stars. We test whether to subtract a fraction $\lambda$ of an additional signed offset estimated from the target's own training visits in each fold. The limits are $\lambda=0$ for the reference solution and $\lambda=1$ for a free offset. A constant in the AL coordinate rotates with the scan direction. It can absorb orbital motion.
+
+\fig{offset_choice}{S3}{Best change in \tauC{} prediction RMS at $590$\,\uas{} over 373.6--396.8~d with \Klim. Negative values indicate improvement. A, different external models and nuisance terms. B, partial allowance for an AL offset after calibration on 58 stars. The symbols mark fractions learned on those stars.}
+
+\sub{Choose the fraction without using \tauC}
+For each of the 58 calibrators, we refit the external correction on the other 57. Let $a$ and $b$ be that star's omitted-group error vectors at $\lambda=0$ and 1. We minimize the average over stars of
+\[
+  \frac{\|a+\lambda(b-a)\|^2}{\|a\|^2+\|b\|^2}.
+\]
+The fractions are 0 for median CCDs and 0.412 for weighted CCDs. Restricting this loss to the 31 screened calibrators gives 0 and 0.042. The external coefficients still use the other 57 calibrators.
+
+\sub{Test on other stars}
+On the 99 colour controls, the median-CCD rule coincides with the reference. The weighted rule improves 62 predictions, including 12 of 18 orbit hosts, 21 of 35 stars with caution flags and 29 of 46 screened stars. Its median gain is $3.6$\,\uas. The 95\% resampling interval is $1.1$ to $7.2$\,\uas{} with training fixed and $-1.5$ to $32.4$\,\uas{} when refitting both the calibration and the rule. For \tauC{}, adding a free circular orbit at $385.2$~d raises weighted prediction RMS from $385.3$ to $443.6$\,\uas{} with this rule.
+
+\sub{A reversal with a free offset}
+In 10,000 whole-star resamples of the reference calibration, the best allowed $590$\,\uas{} orbit still increases RMS in at least 9,991 median and all 10,000 weighted trials. These counts measure sensitivity to training alone. A completely free target offset permits gains of 13.4 and 8.1\,\uas. Adding scan harmonics also permits a median-CCD gain. The nuisance model matters for this comparison.
+
+\headline{Signal preservation}{S4}{Keeping a known period in the data}
+The weighted partial offset removes 40.2\% of the power of the reported orbit that survives the five-parameter fit. A free offset removes 61.5\%. We therefore test a version that leaves a chosen signal unchanged. This is an exploratory modification made after examining the first results.
+
+\sub{Estimate the offset jointly with a sinusoid}
+During each training fold we fit a constant together with the five astrometric terms and the four sky coefficients for a circular orbit at $385.2$~d. We use only the fitted constant from this first step. After subtracting a fraction of it, we fit the astrometric model with or without the orbit. Repeating the 58-star training gives fractions of 0.038 and 0.087 for median and weighted CCDs.
+
+Adding any linear combination of those four columns leaves the estimated constant unchanged in exact arithmetic. We checked this for all 183 stars in the original and two colour samples, including \tauC. The property holds for fixed visit inputs. It can preserve an instrumental signal at the chosen period just as effectively as a real orbit.
+
+\fig{preservation}{S4}{Weighted CCDs. A, largest norm of the change in the predicted orbital response divided by its original norm, over all orientations and phases. B, fraction of 2,048 known-period injections for which a free orbit reduces prediction RMS. Each of 1,024 isotropic trials has a partner of opposite sign. These tests use the measured background without an RV cut.}
+
+\sub{What the change buys}
+For $350$\,\uas{} injections at 385.2~d, the weighted gain fraction falls from 34.1\% with the reference model to 15.5\% with the ordinary partial offset. The modified estimate restores it to 33.6\%. This protection is specific to the period. At 373.6~d the response can still change by 11.35\%.
+
+On the 99 colour checks the modified rule improves 39 median and 56 weighted forecasts, with median gains of $-0.16$ and $+0.39$\,\uas. Both joint resampling intervals include zero. We retain the original external correction. For \tauC{}, a free $385.2$~d orbit still raises RMS, from 334.6 to 341.3\,\uas{} and from 382.1 to 451.0\,\uas. Even after optimizing the geometry across the full interval, a $590$\,\uas{} orbit under \Klim{} costs at least 12.2 and 27.7\,\uas{} with the modified rule.
+
+\sub{Do catalogue exclusions help?}
+Omitting nine Gaia DR4 non-single-star matches improves 32 of 99 median and 16 of 99 weighted forecasts. Removing only the two near-year matches, or all nine plus the earlier orbit hosts, also gives no median gain in either reduction. None of these six refits improves the \tauC{} prediction when a free $385.2$~d orbit is added.

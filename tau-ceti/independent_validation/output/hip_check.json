@@ -1,0 +1,12 @@
+{
+  "n": 72,
+  "omitted_row": 27,
+  "n_used": 71,
+  "n_groups": 24,
+  "fitted_uas": 90.50734112642257,
+  "formal_error_uas": 181.10779985257943,
+  "rms_uas": 747.2103586287491,
+  "rms_projected_uas": 304.71291527361933,
+  "delta_chi2_4dof": 2.1143969246845904,
+  "delta_chi2_590": -7.356740205886801
+}

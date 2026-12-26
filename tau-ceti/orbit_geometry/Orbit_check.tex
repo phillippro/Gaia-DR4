@@ -1,0 +1,165 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext}
+\usepackage{amsmath}
+\usepackage{newtxmath}
+\usepackage[scaled=0.94]{sourcesanspro}
+\usepackage[letterpaper,left=.925in,right=.925in,top=.88in,bottom=.86in,headheight=22pt,headsep=15pt,footskip=29pt]{geometry}
+\usepackage{booktabs,graphicx,xcolor,microtype,fancyhdr}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{19354B}
+\definecolor{teal}{HTML}{006D6A}
+\definecolor{rust}{HTML}{AE481F}
+\definecolor{muted}{HTML}{4D6576}
+\definecolor{rulecol}{HTML}{B4C6CD}
+\definecolor{ink}{HTML}{192F3C}
+\hypersetup{pdftitle={Can a near-annual orbit hide in the astrometry of Tau Ceti?},pdfsubject={Orbit geometry, independent velocity checks and a residual offset},colorlinks=true,linkcolor=teal,urlcolor=teal}
+\newcommand{\tauC}{\ensuremath{\tau}\,Ceti}
+\newcommand{\uas}{\ensuremath{\mu\mathrm{as}}}
+\newcommand{\mps}{\ensuremath{\mathrm{m\,s}^{-1}}}
+\newcommand{\rms}{\operatorname{RMS}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\journal}{GAIA DR4 \quad / \quad TAU CETI ORBIT CHECK}
+\newcommand{\slug}{Results}
+\renewcommand{\thepage}{S\arabic{page}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\color{teal}\fontsize{9}{10}\selectfont\bfseries\journal}
+\fancyhead[R]{\sffamily\color{muted}\fontsize{9.5}{11}\selectfont\slug}
+\fancyfoot[L]{\sffamily\color{muted}\small Research supplement \enspace $\cdot$ \enspace 26 December 2026}
+\fancyfoot[R]{\sffamily\color{navy}\bfseries\small \thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecol}\leaders\hrule height .55pt\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .4pt minus .3pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.14}
+\setlength{\tabcolsep}{5pt}
+\newcommand{\headline}[3]{\clearpage\renewcommand{\slug}{#1}\pdfbookmark[1]{#3}{section#2}%
+{\sffamily\bfseries\fontsize{19.4}{22.4}\selectfont\color{navy}\textcolor{teal}{#2}\enspace #3\par}\vspace{0pt}}
+\newcommand{\sub}[1]{\par\addvspace{7pt}{\sffamily\bfseries\fontsize{12.7}{14.5}\selectfont\color{teal}#1\par}\nobreak\vspace{-2pt}}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{navy}#1}}
+\newcommand{\captiontext}[2]{{\sffamily\color{muted}\fontsize{9.65}{11.55}\selectfont
+\textcolor{navy}{\bfseries #1}\enspace #2\par}}
+\newcommand{\fig}[3]{\par\addvspace{6pt}\noindent\includegraphics[width=\linewidth]{figures/#1.pdf}\par\vspace{-2pt}\captiontext{Figure #2.}{#3}}
+\newcommand{\smallfig}[3]{\par\addvspace{4pt}{\centering\includegraphics[width=.925\linewidth]{figures/#1.pdf}\par}\vspace{-2pt}\captiontext{Figure #2.}{#3}}
+\newenvironment{tab}{\par\addvspace{4pt}\begingroup\sffamily\fontsize{10.25}{12.3}\selectfont\color{navy}\centering}{\par\endgroup\vspace{1pt}}
+\newcommand{\tabcap}[2]{\par\addvspace{5pt}\captiontext{Table #1.}{#2}\nobreak\vspace{-2pt}}
+\newcommand{\src}[2]{\par\begingroup\setlength{\hangindent}{1.3em}\sffamily\fontsize{10}{12.1}\selectfont\textcolor{teal}{\bfseries #1}\enspace #2\par\endgroup}
+\raggedbottom
+\newcommand{\Klim}{\ensuremath{K\leq 5}\,\mps}
+\newcommand{\paper}{\textit{Bright-star calibration study}, 25 December 2026}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\begin{document}\color{ink}
+\headline{Geometry and radial velocity}{S1}{Can parallax hide the reported orbit?}
+\lead{Only part of it.}
+For the orbit reported for \tauC{}, fitting parallax removes 42.6\% of the projected orbital power. A different orientation at the same period can lose 91.2\%. We ask a second question. Could a nearly face-on orbit evade the velocity constraint and improve predictions for both Gaia and Hipparcos?
+
+\sub{The observed scan pattern sets the degeneracy}
+We use 59 accepted Gaia DR4 transits in 30 time groups. All 522 accepted CCD measurements use Gate~4 and carry a saturation flag. The \href{https://nadc.china-vo.org/res/r103471/}{NADC mirror} and ESA supply identical typed fields for this target. Each visit enters once. The external correction was trained on 58 other stars.
+
+After removing position and proper motion, let $p$ be the sampled parallax factor and $v$ the projected orbit. Parallax has one amplitude. The removed fraction of orbital power is $(p^\top v)^2/[(p^\top p)(v^\top v)]$. At $385.2$~d the reported angles give a decrease in orbital RMS from $291.6$ to $221.0$\,\uas. Even at $365.25$~d the same angles lose only 38.2\% of the power. Allowing the orientation and phase to match the annual pattern raises the loss to 99.996\%.
+
+\fig{parallax_velocity}{S1}{A, projection on the parallax factor after removing the four position and motion terms. B, pointwise velocity bounds from 608 Lick bins. Shading spans six reductions of overlapping measurements. The orange line is the ceiling used in the geometric test.}
+
+\sub{The velocity cost of the reported inclination}
+The \href{https://arxiv.org/pdf/2612.03619v2\#page=35}{Gaia DR4 solution (Kervella et al., Table A.8)}, flagged as probably affected by saturation, gives $\alpha=590\pm240$\,\uas, $P=385.2\pm5.8$~d, $i=48^\circ$, $\Omega=60^\circ$ and argument of latitude $311^\circ$ at J2017.5. For a dark companion the photocentre follows the star. A circular orbit then implies $K=(2\pi\,{\rm au}/P)(\alpha/\varpi)\sin i$, with a common angular unit. At $\varpi=273.8097$~mas this gives $45.23$\,\mps.
+
+The pointwise 95\% Lick bound at the central period is $2.20$\,\mps. Even the closer node sign misses the fitted Fourier vector by about $45.15$\,\mps, well beyond its $2.04$\,\mps{} bootstrap radius. Across 233 trial periods the largest bound in any of the six reductions is $3.81$\,\mps. We allow \Klim{} as a deliberately generous condition. The individual bounds give no simultaneous confidence region for an unknown period.
+
+\headline{Gaia predictions}{S2}{How well could any allowed orbit do?}
+We fix one stellar orbit for every prediction. For each time group we omit its visits, repeat the initial CCD reduction and refit five astrometric parameters on the other visits. The score is the RMS of the omitted errors. We then allow the common orbit to take the most favorable period, phase, direction and inclination within the stated conditions. This use of the errors is optimistic. Even an improved minimum would need a test on new data.
+
+\fig{period_cost}{S2}{Change relative to the externally corrected five-parameter solution, with \Klim. Each point along a curve allows a new geometry. Positive values mean worse predictions. Circles mark $385.2$~d and diamonds mark the lowest grid examples. The panels have different vertical scales.}
+
+\tabcap{S1}{Numerical brackets for the smallest possible Gaia prediction RMS in \uas. Both CCD reductions give each visit equal weight. Values round outward to 0.1\,\uas.}
+\begin{tab}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Median CCDs}&\multicolumn{2}{c}{Weighted CCDs}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Period range (d) & $590$\,\uas & $350$\,\uas & $590$\,\uas & $350$\,\uas\\
+\midrule
+No orbit & \multicolumn{2}{c}{335.124} & \multicolumn{2}{c}{385.259}\\
+385.2 & 375.6--375.7 & 331.6--331.7 & 470.5--470.6 & 415.3--415.4\\
+379.4--391.0 & 358.0--358.1 & 329.4--329.6 & 440.9--441.0 & 403.5--403.6\\
+373.6--396.8 & 346.5--346.6 & 329.1--329.2 & 412.9--413.0 & 391.2--391.3\\
+\bottomrule
+\end{tabular*}
+\end{tab}
+
+\sub{The amplitude matters}
+The two radii are the central estimate and one quoted marginal error below it. The widest interval extends two marginal period errors each way. It does not describe a joint posterior. At $590$\,\uas{} the best examples for both reductions occur at the short-period edge. Section S9 tests a wider interval. Doubling the velocity ceiling to $10$\,\mps{} still costs at least $10.29$ and $26.75$\,\uas{} respectively.
+
+At $350$\,\uas{} median CCDs can gain $6.0$\,\uas{} while weighted CCDs lose at least $5.95$\,\uas. In the widest interval the largest radius that can improve this particular score lies between $454.29$ and $454.54$\,\uas{} for median CCDs and $295.29$ and $295.53$\,\uas{} for weighted CCDs. These break-even values describe this sample and this objective. They have no confidence level.
+
+\input{offset_page.tex}
+\input{control_page.tex}
+
+\headline{Two observing windows}{S6}{One orbit must work in both missions}
+We propagate one orbit from J2017.5 to all Hipparcos scans, fitting the other astrometric parameters separately for each mission. Omitting row 27 of 72 reproduces the Hipparcos-2 catalogue solution. We use the 71 remaining scans in 24 satellite-orbit groups. The two scores are global $\chi^2$ and the sum of squared standardized errors when holding out one group at a time.
+
+\fig{mission_pair}{S6}{A, the most favorable $590$\,\uas{} orbit at each period under \Klim, with separate minimization for each Hipparcos score. B, a close view of the two grouped scores. Each point represents one face-on orbit evaluated on both missions using median Gaia CCDs. The shaded quadrant requires improvement in both. Of 7,552 trials per radius, only 12 at $350$\,\uas{} enter that quadrant.}
+
+\sub{Changing the Hipparcos analysis}
+The published central orbit raises global $\chi^2$ by 7.36. At $590$\,\uas{} under \Klim{}, optimizing all angles and the period still costs at least 1.14 in $\chi^2$. The grouped score can decrease by 0.42 from 59.01.
+
+The \href{https://arxiv.org/pdf/2109.06761\#page=5}{catalogue epoch convention} uses J1991.25 plus relative epochs. The local Julian dates differ by up to 0.49~d and give a best global increase of 1.15. Retaining the inferred rejection raises the no-orbit $\chi^2$ from 53.09 to 97.48 and permits a decrease of 2.36. We prioritize the 71 accepted scans.
+
+\sub{The overlap test}
+No $590$\,\uas{} orbit meeting our conditions improves both grouped scores in any of 16 Gaia variants. This holds for all fractions of a fitted target offset with the visit calibration. Among tracks that could help Hipparcos, Gaia RMS must rise by at least 59.6 and 47.4\,\uas{} for median and weighted CCDs, including the CCD timing allowance.
+
+At $350$\,\uas{}, one face-on trial with $P=380.3$~d and initial direction $62.93^\circ$ east of north gives Gaia RMS 332.0\,\uas{} and a Hipparcos score of 57.96. We selected this example using both missions. The gain disappears with weighted CCDs under the reference calibration.
+
+\sub{Sensitivity to individual satellite orbits}
+With a free AL offset and median CCDs, dropping Hipparcos group 227 or 1034 permits gains in both missions at $590$\,\uas. No group has that effect with weighted CCDs and a free offset. With the reference correction, Gaia alone disfavors this radius irrespective of Hipparcos.
+
+\headline{Sensitivity}{S7}{What the search recovers in simulations}
+An orbit that genuinely improves the two observing windows could be missed if the phase inferred from Gaia has drifted by the Hipparcos epoch. Conversely, selecting phase on both missions creates opportunities to fit noise. We estimate both effects with the actual visit times and scan directions. These experiments condition on the measured residuals and the chosen signal family.
+
+\fig{simulation}{S7}{Each bar summarizes 10,000 paired trials. The first two rows combine median-CCD Gaia predictions with Hipparcos. The first searches both datasets for any common improvement. The second transfers the Gaia choice to Hipparcos. The last row requires one trial to improve both Gaia reductions and Hipparcos.}
+
+\sub{Simulating a stellar reflex signal}
+We reverse signs by time group after adjusting five-parameter residuals for leverage. The two Gaia reductions share the signs, and Hipparcos receives an independent draw. We propagate a whole-star resample of the external calibration into each trial. We add face-on signals with uniform initial direction, equal probabilities for both senses and uniform period on $373.6$--$396.8$~d. Each injected series has a counterpart with no signal added. Real motion or unmodelled systematics can already be present in the residuals.
+
+The search uses 59 periods spaced by 0.4~d, 64 directions and both senses. This discrete face-on experiment differs from the continuous bounds. For median CCDs a common improving track appears in 9,953 of 10,000 injections at $590$\,\uas{} and 100 of 10,000 controls. At $350$\,\uas{} it appears in 9,778 injections and 2,537 controls. The 12 favorable observed trials at the smaller radius are highly correlated.
+
+\sub{Predicting the other mission is harder}
+Selecting the lowest Gaia score alone and then evaluating that orbit on Hipparcos succeeds in 4,343 of the 10,000 larger injections. Of these, 4,162 also recover the period within 1\%. For the actual data the Gaia-selected orbit fails on Hipparcos at either radius and in both reductions. A period error of 5.8~d at 385.2~d corresponds to about 0.37 cycles over 26.25 years.
+
+With independent Gaussian Hipparcos errors at the formal scales, the common-search fractions for median CCDs become 98.36\% with the larger injection and 1.94\% without it. The rates quantify these noise prescriptions and grid choices. They are unsuitable as posterior odds, a blind false-alarm rate or an exclusion level for \tauC.
+
+\headline{Numerical method}{S8}{Bounding the most favorable orbit}
+\sub{Translate a fixed orbit into omitted-group errors}
+Let $r$ denote the no-orbit error vector from training-only reductions, $X$ the design matrix and $g$ a group. For an along-scan orbit $t$, define
+\[
+ (Lt)_g=t_g-X_g X_{-g}^{+}t_{-g}, \qquad
+ Q(t)=\|r-Lt\|^2/n .
+\]
+The superscript $+$ denotes a least-squares pseudoinverse. Hipparcos uses inverse-error weighting in the fit and in the score. Partial offset predictions interpolate both $L$ and $r$ between their fixed and free values. We verified all 288 Gaia examples by independent group refits. Repeating 32 examples at the individual CCD times checks the visit approximation. For the reference model a uniform bound on the RMS change at $590$\,\uas{} is $0.059$\,\uas.
+
+\sub{Account for all orientations and periods}
+Write $D_s$ for the scan projection of a unit circle of sense $s=\pm1$ at the trial period, followed by $L/\sqrt n$. A projected circular orbit gives
+\[
+ Lt/\sqrt n=(\alpha-h)D_s v+hD_{-s}w,\qquad
+ h=\alpha(1-|\cos i|)/2 .
+\]
+The vectors $v,w$ have unit length and independent directions. The velocity ceiling implies $h\leq H(P)$. Define $z=r/\sqrt n-\alpha D_s v$. Dropping the nonnegative term in $h^2$ and minimizing the linear term over $w$ gives
+\[
+ Q(t)\ \geq\ \|z\|^2+
+ 2H\min\{0,\,z^\top D_s v-\|D_{-s}^{\top}z\|\}.
+\]
+A feasible choice of $w$ and $h$ gives an upper bound. We bound the interpolation error in squared RMS from second derivatives with the actual scan directions and times. Each period cell allows its largest $H$ at both endpoints. The Gaia mesh uses 2,048 initial directions and 0.1~d spacing. Hipparcos uses 0.025~d spacing. The separate two-mission check bounds both losses in each common period and direction cell. If either lower bound is positive, simultaneous improvement there is impossible. Calculations use ordinary floating-point arithmetic.
+
+\sub{Between grid points}
+For each squared score, a bound $B$ on the second derivative over a step of width $h_x$ allows an interpolation error of at most $B h_x^2/8$. We apply this once in period and once in initial direction, with the physical orbit parameters otherwise fixed. Taking the lowest corner after both allowances gives a lower bound in that cell. For a common track the maximum of the two fractional loss bounds must be nonpositive if both missions can improve. We checked 114,688 such component inequalities against direct evaluations, including both senses and the phase wraparound.
+
+\sub{Reproducibility and scope}
+The accompanying methods give the derivative bounds, the offset interpolation and the CCD calculation. Independent searches in sky coordinates reproduce eight primary minima. A random check of 55,296 additional tracks found no violation. The 22-page study gives the source selection, detector model, ExoFit cross-checks, references and longer-period analysis. This exploratory supplement uses the same observations. It introduces no new observing season.
+
+\input{wide_page.tex}
+\end{document}

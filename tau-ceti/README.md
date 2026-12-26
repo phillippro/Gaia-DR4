@@ -2,6 +2,18 @@
 
 **[Open the direct imaging feasibility calculator](https://phillippro.github.io/Gaia-DR4/tau-ceti/)** · [Roman 575 nm example](https://phillippro.github.io/Gaia-DR4/tau-ceti/?mode=wide575&hours=100&year=2027.5) · [Roman 825 nm example](https://phillippro.github.io/Gaia-DR4/tau-ceti/?mode=wide825&hours=100&year=2027.5)
 
+**26 December 2026 · [ApJL working draft](apjl_followup/Letter.pdf) · [40-page evidence supplement](apjl_followup/Evidence.pdf) · [Interactive orbit viewer](apjl_followup/Inspector.html) · [Data and methods](apjl_followup/README.md)**
+
+All 28 bright supplementary OrbitalAlternative solutions at G < 3.81 and 310–410 days have the projected sign expected from a negative along-scan offset. The fixed orbits improve held-out predictions for 17 of 17 stars in the calibration magnitude range before correction and none afterward. For τ Ceti, the predicted 45.2 m/s velocity signal at 385.2 days is absent. See supplement pages 15–17 and 20 for the velocity tests, ExoFit and the joint fit.
+
+**26 December 2026 · [Orbit and calibration tests](orbit_geometry/README.md) · [31-page paper](orbit_geometry/Tau_Ceti_Study.pdf) · [Compare 99 stars](orbit_geometry/Compare.html) · [Project an orbit](orbit_geometry/Orbit_explorer.html)**
+
+Fitting parallax absorbs 42.6% of the reported 385.2-day orbit's projected power. A near-year residual can remain. With the 58-star external correction, no 590 µas circular orbit of a dark companion at 310–410 days with a velocity semi-amplitude up to 7 m/s improved predictions for Hipparcos and either Gaia reduction together. A free target offset changes the result for one weighted-CCD example at 365.85 days. Pages 23–31 examine this dependence, recovery of known companions and historical velocity controls. Download the HTML files and open them locally to interact with the plots.
+
+**25 December 2026 · [Bright-star study](independent_validation/README.md) · [Working paper](independent_validation/Tau_Ceti_DR4.pdf) · [Offline viewer](independent_validation/Explore.html)**
+
+An external correction trained on 58 stars improved prediction for 67 of 99 new stars in the original magnitude interval compared with the earlier brightness and colour model. For τ Ceti, adding a 385.2-day orbit increased the held-out error from 335 to 341 µas. Pages 20–21 compare training samples with and without known companions. Download the viewer to open it locally.
+
 **24 December 2026.** The joint Hipparcos, Gaia and radial velocity search shows a weak feature near 16 years. Noise reached this level in 2,871 of 10,000 simulated searches. The calculator asks what we could image **if the signal comes from a planet**. It compares field coverage with reflected brightness and lets you change the year, planet size, albedo, exposure and instrument. Copy a link to share your settings or download the quarterly estimates as CSV.
 
 | Study | Main result |
@@ -17,6 +29,18 @@ The calculator runs entirely in the browser. For offline use, download [the stan
 **[打开直接成像可行性计算器](https://phillippro.github.io/Gaia-DR4/tau-ceti/)** · [Roman 望远镜示例](https://phillippro.github.io/Gaia-DR4/tau-ceti/?mode=wide575&hours=100&year=2027.5)
 
 Hipparcos、Gaia 和视向速度的联合搜索在约 16 年处出现一个弱峰。10,000 次无伴星模拟中有 2,871 次达到或超过这一水平。计算器假设这颗行星存在，分别给出进入视场和同时满足亮度要求的轨道比例。即使观测几何条件最有利，假设行星大小和反射光谱与海王星相同，Roman 在 100 小时内的最高模拟信噪比也只有 1.38。宽视场模式的实际表现仍待在轨验证。
+
+**2026 年 12 月 26 日 · [ApJL 草稿](apjl_followup/Letter.pdf) · [联合拟合与补充检验](apjl_followup/Evidence.pdf) · [离线交互图](apjl_followup/Inspector.html) · [中文摘要](apjl_followup/README.md#中文摘要)**
+
+在 Gaia DR4 补充处理的 28 个亮星近周年轨道中，扣除五参数后，轨道投影都与负的沿扫描偏移同号。对符合定标星等条件的 17 颗目标，外部校正前加入固定轨道都能降低留出观测的误差，校正后均无改善。τ Ceti 的 385.2 天名义轨道预期产生 45.2 米每秒的视向速度信号，独立观测不支持该信号。
+
+**2026 年 12 月 26 日 · [轨道与定标检验](orbit_geometry/README.md#中文摘要) · [31 页论文](orbit_geometry/Tau_Ceti_Study.pdf) · [比较 99 颗检验星](orbit_geometry/Compare.html) · [轨道交互图](orbit_geometry/Orbit_explorer.html)**
+
+拟合视差只能吸收所报告的 385.2 天轨道投影功率的 42.6%，因此残差中仍可能出现接近一年的信号。采用 58 颗亮星的外部校正，在 310–410 天、视向速度半振幅不超过 7 米每秒的范围内，未找到能同时改善 Hipparcos 和任一种 Gaia 归算预测的 590 微角秒暗伴星圆轨道。若允许单独拟合目标星的零点，加权 CCD 在 365.85 天处出现一个例外。论文第 23–31 页给出检验过程。
+
+**[亮星样本研究](independent_validation/README.md#中文摘要) · [论文草稿](independent_validation/Tau_Ceti_DR4.pdf) · [离线交互图](independent_validation/Explore.html)**
+
+用 58 颗亮星做外部定标后，同星等范围内的 99 颗新增样本中有 67 颗的预测精度得到改善。对鲸鱼座 τ 星，加入 385.2 天轨道后，留出观测的预测误差从 335 增至 341 微角秒。论文第 20–21 页比较了保留或剔除已知伴星系统对定标的影响。
 
 [短周期复核](validation/README.md#中文摘要) · [独立亮星定标](validation/BRIGHT.md#中文摘要) · [长期自行差异](long_baseline/README.md#中文摘要) · [复现步骤](long_baseline/README.md#reproduce-the-imaging-forecast)
 

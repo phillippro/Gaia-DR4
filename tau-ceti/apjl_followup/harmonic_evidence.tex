@@ -1,0 +1,21 @@
+\pageid{harmonic}{02B \quad ANNUAL HARMONICS}{Why the apparent eccentricity is near 0.033}
+\weblink{https://doi.org/10.1051/0004-6361/202245353}{Holl et al. (2023, p.~19)} recovered a one-year orbit near twice Earth's eccentricity from a constant offset. Here we fit a negative unit constant using the 226 DR4 scan patterns.
+
+\head{Direction and displacement have different harmonics}
+Represent ecliptic vectors as complex numbers with the real axis pointing toward the Sun at terrestrial perihelion. Set $z=\exp(i\ell)$ for the mean anomaly $\ell$. For small $e$, the eccentric anomaly is $E=\ell+e\sin\ell+O(e^2)$. The true anomaly is $f=\ell+2e\sin\ell+O(e^2)$. Thus
+\begin{align*}
+ \exp(if)&=z+e(z^2-1)+O(e^2),\\
+ \cos E-e+i\sqrt{1-e^2}\sin E&=z+\tfrac12 e(z^2-3)+O(e^2).
+\end{align*}
+Sky position absorbs constant terms. The second harmonics then agree if the displacement uses twice the eccentricity of the direction. Projection and rotation preserve the match. On 8,192 uniformly spaced anomalies, halving $e_\oplus$ then reduces the rms discrepancy fourfold.
+
+{\centering\includegraphics[width=.915\linewidth]{figures/harmonic.pdf}\par}
+\smalltxt{(a) Power left over from the synthetic offset after fitting the five astrometric parameters and a 365.25-day orbit, divided by power after five parameters. Reversed moves periastron half a year at $e=0.0334$. (b) Local fits to 226 scan patterns. The red diamond is the analytic prediction.}
+
+\head{Testing fixed predictions and free fits}
+We adopt perihelion at JD~2457758.0964 (ERFA). The first four fits vary the sky coefficients. Fixed uses the predicted ellipse at $e=0.0334$ and scale $\sqrt{2}$. Free varies the sky coefficients and eccentricity vector locally. We give median residual fractions in parts per million, eccentricity and epoch shift in days.
+\grid{lrrrrrrrrr}{Scans & $N$ & Circular & 0.0167 & 0.0334 & Reversed & Fixed & Free & $e$ & $\Delta t$}{harmonic}
+\smalltxt{Each fit requires 15 visits and full rank. The 5th--95th percentile interval in remaining power at $e=0.0334$ is 1.55--9.80 parts per million for the combined scans with fitted sky coefficients.}
+
+\note{\ch{Scope}\quad These are geometric responses to a synthetic offset. They predict neither the eccentricity of any physical companion nor a preferred period of exactly 385.2 days.}
+\run{Harmonic_plan.md   harmonic.py   plane_harmonics.tsv   annual_harmonics.tsv   harmonic_page.py}

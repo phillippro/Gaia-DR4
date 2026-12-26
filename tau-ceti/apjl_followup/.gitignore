@@ -1,0 +1,10 @@
+tmp/
+raw/
+**/__pycache__/
+**/.DS_Store
+!figures/*.pdf
+!Letter.pdf
+!Evidence.pdf
+!Study.pdf
+# Author discussion stays with the local working draft.
+/Review.md

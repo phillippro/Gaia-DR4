@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Inspect the bright-star calibration behind the τ Ceti Gaia DR4 orbit check. All 99 predictions and both CCD reductions are stored locally.">
+<title>τ Ceti · Compare bright-star corrections</title>
+<style>
+:root{--ink:#132f42;--sub:#4b6372;--paper:#f6f6f1;--line:#cbd7d8;--teal:#006962;--rust:#a53d19;--blue:#3857a0}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font:16px/1.48 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+main,nav{max-width:1160px;margin:auto;padding:0 3.4%}header{background:#112f40;color:#fff}nav,nav div,.row,.fields,.intro,.metrics,.legend,.foot,.star{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+nav{justify-content:space-between;padding-top:15px;padding-bottom:15px}nav div{gap:18px}nav a{font-size:14px;color:white}a{color:var(--teal);text-underline-offset:4px}
+.brand{letter-spacing:.07em;font-size:12px;text-transform:uppercase;font-weight:730}header span{color:#8ce0cf}main{padding-bottom:48px}
+.intro{justify-content:space-between;align-items:flex-start;padding:36px 0 24px;gap:25px}.intro>div:first-child{flex:1 1 470px}.intro aside{flex:1 1 280px;max-width:400px;border-left:3px solid #4d8f89;padding:2px 0 2px 20px;font-size:15px;color:var(--sub)}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;letter-spacing:-.03em;font-weight:500;line-height:1.08}h1{font-size:clamp(34px,4vw,51px);max-width:630px}h2{font-size:27px}h3{font-size:16px}.eyebrow{text-transform:uppercase;color:var(--teal);letter-spacing:.12em;font-size:12px;font-weight:720;margin-bottom:8px}
+.fields{gap:15px;align-items:end;padding:18px 0;border-top:1px solid var(--line)}.fields label{flex:1 0 155px}.fields .wide{flex:2 1 345px}
+label,button,select,input{font:inherit;color:var(--ink)}label{display:block;font-size:13px;font-weight:700}select,button,input{border:1px solid #acbdc1;background:#fff;border-radius:6px;min-height:42px;padding:8px 11px;font-size:15px;cursor:pointer}
+select,input{display:block;max-width:100%;width:100%;margin-top:5px;font-weight:450}input{cursor:text}button:hover{border-color:var(--teal);background:#f1faf8}button.primary{background:var(--teal);border-color:var(--teal);color:white;font-weight:650}button.primary:hover{background:#004d48}
+:focus-visible{outline:3px solid #2685bf;outline-offset:3px}.note{font-size:14px;color:var(--sub);max-width:94ch}.panel{background:white;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:19px 0 25px}
+.metrics{display:grid;grid-template-columns:1fr 1.35fr 1.45fr;gap:0;background:#f0f5f4;border-bottom:1px solid var(--line);align-items:stretch}
+.metric{padding:19px 21px}.metric+.metric{border-left:1px solid var(--line)}.metric strong{display:block;font-size:clamp(23px,2.5vw,30px);font-weight:630;letter-spacing:-.02em;line-height:1.3;margin:4px 0 2px}
+small,.label,.legend{font-size:13px;color:var(--sub)}.label{font-weight:680;color:#294958}.up{color:var(--teal)}.down{color:var(--rust)}
+.plot{padding:20px 22px 12px}.row{justify-content:space-between}.legend{gap:13px;line-height:1.8}.legend b{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:50%}
+.orbit{background:var(--rust)}.screened{background:var(--teal)}.caution{background:var(--blue)}
+#chart{margin:9px 0 0;width:100%;overflow:visible}#chart svg{display:block;width:100%;overflow:visible}svg text{font-family:system-ui,-apple-system,sans-serif;fill:#475d6a}
+circle[data-hip]{cursor:pointer;stroke:white;stroke-width:1;fill-opacity:.86}circle[data-hip]:hover,circle[data-hip]:focus{stroke:#1a2839;stroke-width:2;fill-opacity:1;outline:0}
+.star{background:#fafbf9;border-top:1px solid var(--line);padding:15px 22px;min-height:61px;gap:10px;justify-content:space-between}
+.star span{font-size:14px;color:var(--sub)}.star b{color:var(--ink)}.star p{font-size:15px}
+#caption{margin:2px 0 8px;font-size:13px}.tablebox{overflow:auto;max-height:350px;border-radius:6px;border:1px solid var(--line);margin-top:13px;background:white}
+table{width:100%;text-align:right;font-size:14px;white-space:nowrap;border-collapse:separate;border-spacing:0}td,th{padding:8px 13px;border-bottom:1px solid #e1e9e9}
+thead th{position:sticky;top:0;font-size:13px;color:var(--sub);background:#eef3f2;z-index:1}th:first-child,td:first-child,td:nth-child(3),th:nth-child(3){text-align:left}
+tr.chosen td{background:#e8f4ef}td button{border:none;background:none;padding:0;min-height:27px;font-size:14px;color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.row .search{min-width:170px;flex:1;max-width:260px}.tabletools{align-items:end}.tabletools h2{margin-right:auto}.foot{align-items:flex-start;margin-top:28px;border-top:1px solid var(--line);padding-top:22px;gap:26px}.foot div{flex:1 1 280px}.foot p{font-size:14px;color:var(--sub);margin-top:7px}footer{font-size:13px;color:var(--sub);margin-top:28px}
+@media(max-width:760px){.metrics{grid-template-columns:1fr 1fr}.metric:last-child{grid-column:1/-1;border:0;border-top:1px solid var(--line)}.metric{padding:13px}.intro{padding:24px 0 19px;gap:15px}.intro aside{max-width:none}.fields .wide{flex-basis:100%}.fields label{min-width:0;flex:1 1 140px}.fields{gap:11px}.plot{padding:16px 12px 9px}.tabletools h2{width:100%}nav div{gap:10px 14px}.row{gap:11px}.star{padding:11px 15px}.metrics small{font-size:12px}}
+@media(max-width:430px){nav{gap:10px}.fields label{flex-basis:100%}select{font-size:14px}.metric strong{font-size:21px}.star{gap:5px}.tabletools .search{min-width:125px}.legend{gap:7px;font-size:12px}nav a{font-size:13px}}
+</style></head><body>
+<header><nav aria-label="Study files"><strong class="brand">τ Ceti &nbsp; / &nbsp; <span>Gaia DR4</span></strong><div>
+<a href="Tau_Ceti_Study.pdf">Paper &amp; supplement</a><a href="Orbit_explorer.html">Orbit explorer</a>
+<a href="../independent_validation/Explore.html">284 stars</a><a href="../long_baseline/results/imaging/explore.html">Roman calculator</a>
+</div></nav></header>
+<main>
+<div class="intro"><div><p class="eyebrow">Calibration study &nbsp;·&nbsp; 26 December 2026</p><h1>Do other bright stars predict the bias in τ Ceti?</h1></div>
+<aside>We trained the correction on 58 stars, then tested it on 99 others. Each prediction omits a whole group of visits. Use the same stars to compare the corrections and see what happens when a 385.2-day orbit is added to the τ Ceti fit.</aside></div>
+<noscript>This page runs offline. Enable JavaScript to compare the fits or <a href="Tau_Ceti_Study.pdf">read the paper</a>.</noscript>
+<div class="fields">
+<label class="wide" for="model">Correction to test<select id="model">
+<option value="visits">All 58 stars vs brightness and colour</option>
+<optgroup label="Compare with all 58 stars"><option value="drop_orbits">Omit 10 earlier orbit hosts</option>
+<option value="screened_visits">Use only 31 screened stars</option>
+<option value="orbit_visits">Fit known orbital templates</option>
+<option value="near_year">Omit 2 near-year Gaia solutions</option>
+<option value="DR4">Omit 9 Gaia DR4 matches</option>
+<option value="DR4_or_prior">Omit Gaia matches and prior hosts</option>
+<option value="partial">Allow a partial target offset</option>
+<option value="preserve">Preserve a 385.2-day sinusoid</option></optgroup>
+</select></label>
+<label for="ccd">Within each visit<select id="ccd"><option value="0">Median CCDs</option><option value="1">Weighted CCDs</option></select></label>
+<label for="cohort">Test stars<select id="cohort"><option value="all">All 99 stars</option><option value="orbit">18 orbit hosts</option><option value="caution">35 with flags</option><option value="screened">46 screened</option></select></label>
+<button type="button" id="reset">Reset</button></div>
+<p class="note" id="method"></p>
+<div class="panel"><div class="metrics" aria-live="polite">
+<div class="metric"><div class="label">Stars with a lower RMS</div><strong id="count"></strong><small id="base"></small></div>
+<div class="metric"><div class="label">Median gain per star</div><strong id="gain"></strong><small id="interval"></small></div>
+<div class="metric"><div class="label">τ Ceti · before and after adding an orbit</div><strong id="change"></strong><small id="orb"></small></div>
+</div>
+<div class="plot">
+<div class="row"><h3>Change in prediction error across stellar colour</h3><div class="legend"><span><b class="orbit"></b>Orbit host</span><span><b class="caution"></b>Caution</span><span><b class="screened"></b>Screened</span></div></div>
+<div id="chart"></div><p id="caption" class="note">Above zero, predictions improve. An inverse hyperbolic sine scale expands small changes near zero. Select a point to inspect a star. The shaded band marks the colours of the 58 training stars.</p>
+</div><div class="star" id="star" aria-live="polite"></div></div>
+<div class="row tabletools"><h2>Individual stars</h2>
+<label class="search" for="find">Find in the table<input type="search" id="find" placeholder="HIP, HD or Gaia ID" autocomplete="off"></label>
+<label for="sort">Order by<select id="sort"><option value="hip">HIP number</option><option value="gain">Largest gain</option><option value="loss">Largest loss</option><option value="c">Colour</option></select></label>
+<button type="button" id="export" class="primary">Download CSV</button></div>
+<div class="tablebox" tabindex="0" aria-label="Control star measurements"><table><thead><tr><th scope="col">HIP</th><th scope="col">HD</th><th scope="col">Evidence</th><th scope="col">G</th><th scope="col">BP−RP</th><th scope="col">Visits</th><th scope="col">Reference</th><th scope="col">Test</th><th scope="col">Gain (µas)</th></tr></thead><tbody id="rows"></tbody></table></div>
+<small id="total"></small>
+<div class="foot">
+<div><h3>Reading the comparison</h3><p>Gain is the reference RMS minus the test RMS in microarcseconds. The interval resamples both training and test stars. Changing the test group filters the display only. It never retrains the correction. The two CCD reductions use the same observations.</p></div>
+<div><h3>What the labels mean</h3><p>Orbit hosts have an earlier orbital record. Caution flags include possible multiplicity, acceleration or variability. Screened stars lack those flags. Smaller companions may still be present. Colour and magnitude differ across groups.</p></div>
+<div><h3>What the target test means</h3><p>The τ Ceti comparison adds four circular-orbit coefficients at 385.2 days. Higher error weakens this interpretation. A lower error in one setting alone cannot establish a planet. <a href="Tau_Ceti_Study.pdf#page=25">See the sensitivity tests</a>.</p></div></div>
+<footer>ESA / Gaia / DPAC &nbsp;·&nbsp; <a href="../independent_validation/Sources.md">Sources</a> &nbsp;·&nbsp; <a href="Methods.md">Methods</a> &nbsp;·&nbsp; Measurements and chart work offline. The linked files use the folder layout of the downloaded study.</footer>
+</main>
+<script>
+'use strict';
+const dataset=@@DATA@@;
+
+const $=id=>document.getElementById(id);
+const label={orbit:'Orbit host',screened:'Screened',caution:'Caution'};
+const colour={orbit:'#a53d19',screened:'#006962',caution:'#3857a0'};
+const descriptions={
+ visits:'The model uses star and visit information, including detector row and field of view. The reference uses brightness and colour alone.',
+ drop_orbits:'Remove the ten stars with earlier orbital evidence and refit the visit model on the other 48.',
+ screened_visits:'Use the 31 calibrators without earlier orbit or caution flags. The smaller sample also changes the colour distribution.',
+ orbit_visits:'Use all 58 stars and include available orbit templates while estimating the calibration. The test-star predictions use no orbit template.',
+ near_year:'Omit the two calibrators with Gaia DR4 solutions between 330 and 400 days, HIP 68895 and HIP 83000. This check was added after seeing the data.',
+ DR4:'Omit the nine calibrators listed in the Gaia DR4 non-single-star products examined. These records use the same observing window.',
+ DR4_or_prior:'Omit the union of Gaia DR4 matches and earlier orbit hosts. Four stars have both labels, so 43 calibrators remain.',
+ partial:'Estimate a signed target offset in each fold and subtract a fraction learned on the 58 stars. The fitted fraction is zero for median CCDs and 0.412 for weighted CCDs.',
+ preserve:'Estimate the offset jointly with a 385.2-day orbit before applying the correction. The fraction is 0.038 for median CCDs and 0.087 for weighted CCDs. An instrumental 385.2-day signal would also survive.'
+};
+let data=[],selected=null,choice;
+const signed=(x,d=2)=>Math.abs(x)<.5*10**(-d)?(0).toFixed(d):(x<0?'−':'+')+Math.abs(x).toFixed(d);
+const mode=()=>Number($('ccd').value);
+const test=()=>$('model').value;
+const group=()=>$('cohort').value;
+const ref=()=>test()==='visits'?'old':'visits';
+function chooseStar(hip){
+ if(!data.some(p=>p.hip===hip))return;
+ selected=hip;const p=data.find(s=>s.hip===selected);
+ $('star').innerHTML='<p><b>HIP '+p.hip+'</b> &nbsp; HD '+p.hd+' &nbsp; · &nbsp; '+label[p.tier]+'</p><span>G '+p.g.toFixed(2)+' &nbsp; · &nbsp; BP−RP '+p.c.toFixed(2)+' &nbsp; · &nbsp; '+p.n+' visits</span><p>'+p.before.toFixed(2)+' → '+p.after.toFixed(2)+' µas &nbsp; <b class="'+(p.gain>=0?'up':'down')+'">'+signed(p.gain)+'</b></p>';
+ const halo=$('halo'),dot=$('dot'+hip);
+ if(halo&&dot){for(const k of ['cx','cy'])halo.setAttribute(k,dot.getAttribute(k));halo.setAttribute('visibility','visible')}
+ const old=$('rows').querySelector('.chosen');if(old)old.classList.remove('chosen');
+ const row=$('row'+hip);if(row)row.classList.add('chosen');
+}
+function draw(){
+ const w=Math.max($('chart').clientWidth||760,265),mobile=w<530,H=mobile?286:307;
+ const pad=mobile?43:58,L=w-pad-14,V=H-68;
+ const scale=5,m=Math.max(10,...data.map(x=>Math.abs(x.gain)))*1.12;
+ const f=x=>Math.asinh(x/scale)/Math.asinh(m/scale);
+ const X=x=>pad+L*(x+.5)/4.7,Y=y=>24+V*(1-f(y))*.5;
+ let h='<svg role="group" aria-label="Gains by BP minus RP colour" viewBox="0 0 '+w+' '+H+'">';
+ h+='<rect x="'+X(.72207594)+'" y="24" width="'+(X(1.5395112)-X(.72207594))+'" height="'+V+'" fill="#eef4f5"/>';
+ const line=(x,y,a,b,c,sw)=>'<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+c+'" stroke-width="'+sw+'"/>';
+ const text=(x,y,s,pos='middle',size=12)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+pos+'" font-size="'+size+'">'+s+'</text>';
+ h+=text(2,12,'Gain (µas)','start',11.5);
+ if(!mobile)h+=text(X(1.13),12,'Training colours','middle',11.5);
+ for(const x of (mobile?[0,1,2,3,4]:[-.5,0,.5,1,1.5,2,2.5,3,3.5,4])){
+    h+=line(X(x),24,X(x),H-44,'#e6eded',.8)+text(X(x),H-26,String(x));
+ }
+ h+=text(pad+L/2,H-4,'BP−RP (mag)');
+ const steps=m>250?[5,20,80,320,1280]:m>80?[5,20,80]:m>30?[3,10,30,65]:m>15?[2,6,15]:[2,5,10];
+ for(const y of [0,...steps,...steps.map(v=>-v)].filter(y=>Math.abs(y)<m)){
+    h+=line(pad,Y(y),pad+L,Y(y),y===0?'#567381':'#d5e1e2',y===0?1.3:.8)+text(pad-7,Y(y)+4,String(y).replace('-','−'),'end',11.5);
+ }
+ for(const p of data){
+  const info='HIP '+p.hip+', '+label[p.tier]+', gain '+signed(p.gain)+' µas';
+  h+='<circle data-hip="'+p.hip+'" id="dot'+p.hip+'" tabindex="0" role="button" aria-label="'+info+'" cx="'+X(p.c)+'" cy="'+Y(p.gain)+'" r="'+(mobile?4.5:5.7)+'" fill="'+colour[p.tier]+'" stroke="white" stroke-width="1" fill-opacity=".86"><title>'+info+'</title></circle>';
+ }
+ h+='<circle id="halo" cx="-18" cy="-18" visibility="hidden" r="9" stroke="#153748" stroke-width="1.6" fill="none" pointer-events="none"/></svg>';
+ $('chart').innerHTML=h;
+ chooseStar(selected);
+}
+function current(){
+ let q=$('find').value.replace(/^(hip|hd|gaia)\s*/i,'').trim(),t=$('sort').value;
+ return data.filter(x=>[String(x.hip),String(x.hd),x.id].some(z=>z.includes(q))).sort((a,b)=>t==='gain'?b.gain-a.gain:t==='loss'?a.gain-b.gain:a[t]-b[t]);
+}
+function table(){
+ const rows=current();
+ $('rows').innerHTML=rows.length?rows.map(x=>'<tr id="row'+x.hip+'" class="'+(x.hip===selected?'chosen':'')+'"><td><button type="button" data-hip="'+x.hip+'">'+x.hip+'</button></td><td>'+x.hd+'</td><td>'+label[x.tier]+'</td><td>'+x.g.toFixed(2)+'</td><td>'+x.c.toFixed(2)+'</td><td>'+x.n+'</td><td>'+x.before.toFixed(2)+'</td><td>'+x.after.toFixed(2)+'</td><td class="'+(x.gain>=0?'up':'down')+'">'+signed(x.gain)+'</td></tr>').join(''):'<tr><td colspan="9">No matching star. Try another identification number.</td></tr>';
+ $('total').textContent=rows.length+' of '+data.length+' stars shown. Search filters only the table and its download. Import Gaia IDs as text to keep every digit.';
+ $('export').disabled=rows.length===0;
+}
+function render(){
+ const a=dataset[mode()],k=test();choice=a.choices[k];const [n,up,mid,ci]=choice.summary[group()];
+ data=a.stars.filter(x=>group()==='all'||x.tier===group()).map(p=>{
+   const x=p.scores[ref()],y=p.scores[k],g=x-y;
+   return {...p,before:x,after:y,gain:Math.abs(g)<1e-7?0:g};
+ });
+ $('method').textContent=descriptions[k];
+ $('count').textContent=up+' / '+n;
+ $('base').textContent='Compared with '+(k==='visits'?'brightness and colour':'the full 58-star model');
+ $('gain').textContent=signed(mid)+' µas';$('gain').className=mid>0?'up':mid<0?'down':'';
+ $('interval').textContent=ci?'95% interval from '+signed(ci[0])+' to '+signed(ci[1])+' µas':'Interval available for all 99 stars';
+ $('change').textContent=choice.rms.toFixed(1)+' → '+choice.orb.toFixed(1)+' µas';
+ $('orb').textContent=(choice.orb>choice.rms?'RMS rises by ':'RMS falls by ')+Math.abs(choice.orb-choice.rms).toFixed(1)+' µas · '+choice.n+' training stars';
+ $('orb').className=choice.orb>choice.rms?'down':'up';
+ if(!data.some(x=>x.hip===selected))selected=[...data].sort((a,b)=>a.gain-b.gain)[Math.floor(n/2)].hip;
+ table();draw();
+}
+function csv(){
+ // The Gaia identifier is a decimal string. Read it as text in spreadsheet applications.
+ const m=mode()?'weighted':'median';
+ return ['gaia_source_id,hip,hd,evidence,cohort,G,BP_RP,n_visits,method,reference,model,reference_uas,test_uas,gain_uas',
+ ...current().map(p=>[p.id,p.hip,p.hd,p.tier,p.cohort,p.g,p.c,p.n,m,ref(),test(),p.before,p.after,p.gain].join(','))].join('\r\n')+'\r\n';
+}
+function exportCSV(){
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([csv()],{type:'text/csv;charset=utf-8'}));
+ a.download='tau-ceti-'+test()+'-'+(mode()?'weighted':'median')+'-'+group()+'.csv';
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+for(const id of ['ccd','model','cohort'])$(id).addEventListener('change',()=>{$('find').value='';selected=null;render()});
+$('sort').addEventListener('change',table);$('find').addEventListener('input',table);
+$('export').addEventListener('click',exportCSV);
+function reset(){$('model').value='visits';$('ccd').value='0';$('cohort').value='all';$('find').value='';$('sort').value='hip';selected=null;render()}
+$('reset').addEventListener('click',reset);
+function pick(e){
+ const p=e.target.closest('[data-hip]');if(p)chooseStar(+p.dataset.hip);
+}
+for(const id of ['chart','rows'])$(id).addEventListener('click',pick);
+$('chart').addEventListener('focusin',pick);
+$('chart').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e)}});
+window.addEventListener('resize',draw);
+reset();
+</script></body></html>

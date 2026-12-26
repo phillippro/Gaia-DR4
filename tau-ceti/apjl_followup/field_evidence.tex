@@ -1,0 +1,18 @@
+\pageid{field}{04 \quad FIELD SAMPLE}{A separate measurement of the offset}
+We removed the 226 census stars and the earlier sample of 284. From stars with epoch astrometry we took all 375 brighter than $G=4$ and 40 per half magnitude to $G=6$, sorted by a hash of the source ID. No cuts on multiplicity, color, velocity or astrometric quality were applied.
+
+\head{Offsets measured on individual stars}
+Full rank, 20 visits and ten time groups leave 471 stars and 31,121 visits. We count negative intercepts and give median offsets in \uas{} for both CCD reductions. Order-statistic intervals assume independent stars.
+\grid{lrrrrrrrr}{$G$ & Chosen & Used & $<0$ & Median & 95\% & Weighted & Peaks & After}{field}
+\smalltxt{Peaks counts stars with maximum power at 310--410 days among 185 periods from 100 to 1000 days. After adds an intercept to both null and orbital fits. There is no detection threshold. Real orbits can also lose power.}
+
+\head{Does each star retain its sign?}
+We fit six terms separately on each side of J2017.5, then in each field of view. Each subset requires ten visits and full rank. We show median offsets in \uas{} and counts agreeing in sign.
+\grid{lrrrrrrrr}{$G$ & $N_t$ & Early & Late & Same & $N_f$ & Field 1 & Field 2 & Same}{split}
+\smalltxt{The median sign in each bin predicts the sign of the AL coefficient for 30/31 central supplementary OA orbits at $G<4$ and 15/32 at $4\leq G<6$. The sign at $3.81<G<4$ depends on the CCD reduction.}
+
+\head{Predicting visits on stars excluded from training}
+The 58 stars in range in both magnitude and color differ from the 58 training stars. Median gains give reductions in held-out rms in \uas{} for affine (A) and visit (V) corrections. $+$ counts improvements. Paired intervals use 5,000 resamples of stars.
+\grid{llrrrrrrrr}{CCD & Color & $N$ & A & $+$ & V & $+$ & V gain over A & $+$ & 95\%}{fieldeval}
+\note{\ch{Transfer}\quad Most stars benefit from the visit correction. Its advantage over the affine model depends on CCD reduction and color. Both reductions share measurements.}
+\run{field.py, field_checks.py, out/field_*.tsv, Field_plan.md}

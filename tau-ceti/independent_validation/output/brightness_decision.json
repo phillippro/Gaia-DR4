@@ -1,0 +1,16 @@
+{
+  "faint": {
+    "n": 40,
+    "adequate": true,
+    "lo": -17.647447492734173,
+    "weighted_gain": 1.0741451300554559,
+    "support": false
+  },
+  "bright": {
+    "n": 9,
+    "adequate": false,
+    "lo": 92.38961350582024,
+    "weighted_gain": 235.24641803588065,
+    "support": false
+  }
+}

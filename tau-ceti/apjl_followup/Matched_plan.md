@@ -1,0 +1,7 @@
+# Additional comparison at equal simulated size
+
+The training thresholds are frozen and remain the primary experiment. The visit-corrected and uncorrected searches on the 99 stars produced different null exceedance rates. A difference in recovery at those thresholds alone cannot establish better sensitivity at equal size.
+
+For an explicitly exploratory sensitivity test, condition on each validation star's fitted constant, scan pattern, residual magnitudes and time groups. For each reduction and correction generate 999 additional null searches using an independent stream of group signs under the original star-constant generator. Compare the 256 retained trials with the 950th order statistic, using a strict greater-than rule. Under exchangeability and in the absence of ties the exceedance probability is 50/1000. No injection or recovered period is used in this conditional calibration. Use the original trial orientations and exposures and the same decision metric, recovery tolerance and paired uncertainty. Verify that the original results reproduce as part of this comparison.
+
+This is an oracle comparison because the assumed residual generator is known. It is not a proposed periodogram significance test on a discovery target. Also apply the threshold under misspecified offsets and on real backgrounds to expose its limitations. The matched experiment is motivated by the first results and is not a replacement for them.

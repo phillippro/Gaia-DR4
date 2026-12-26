@@ -1,0 +1,10 @@
+# Exploratory orbit check, 26 December 2026
+
+The main study and its 25 December archive are frozen. We have seen the 59 accepted visits, the Gaia published central orbit, the 385.2-day null and injection results, the Lick and Hipparcos checks and five fitted face-on alternatives. This is a follow-up to those results. This local note is neither external registration nor independent confirmation.
+
+We will compare one common, fixed, dark circular photocentre orbit to no orbit over all the withheld groups. The five nuisance parameters are refitted in each fold. We allow arbitrary phase, sky orientation and sense of motion. The phase and period can be chosen after seeing the errors, so a lower RMS from this envelope cannot be interpreted as new predictive evidence. A positive lower bound on the excess RMS for all such templates can rule out an improvement of this particular score.
+
+The main challenge uses 590 µas, the central reported radius, periods 373.6 through 396.8 days (twice the reported marginal period error on either side), a radial-velocity semiamplitude at most 5 m/s, and the unmodified 58-star visit correction. Compare both CCD reductions. Show narrower intervals and a radius of 350 µas (one quoted marginal error below the central radius), plus 0 and 10 m/s sensitivity checks. No cuts based on posterior probability. Repeat at least the central-radius challenge with alternative calibration choices and without correction. The velocity ceilings are explicit conditions, not joint confidence bounds. Check them against a grid of pointwise limits from the public Lick velocities.
+
+Use a face-on template with a rigorous bound on the change when inclination is allowed by the velocity condition, and bound changes between grid points. Compare with feasible examples and direct leave-group refits. State separately what the data imply and what remains dependent on the assumptions. Use the actual visit geometry and the same AL residual convention as the main study. Add no stars or revised calibration coefficients.
+

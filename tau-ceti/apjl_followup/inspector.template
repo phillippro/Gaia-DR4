@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Annual orbits in Gaia DR4 · Scan geometry and measured fits</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:#162e46;font:16px/1.47 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{max-width:1152px;width:95%;margin:0 auto}header{background:#122b43;color:#fff;padding:25px 0 29px;border-bottom:4px solid #54bfb4}
+header p{margin:8px 0 0;color:#c8d9e5;max-width:77ch}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3.2vw,35px);letter-spacing:-.025em;font-weight:650;line-height:1.2}h2{font-size:23px;font-weight:680;line-height:1.25}
+h3{font-size:17px;font-weight:670}.top{font-size:12px;color:#92ded3;text-transform:uppercase;display:flex;justify-content:space-between;font-weight:700;letter-spacing:.11em;margin-bottom:14px}
+.flex,.bar,.row{display:flex;gap:13px;align-items:center;flex-wrap:wrap}.bar{justify-content:space-between}button,input,select{font:inherit;color:inherit}
+select,input[type=search],input[type=number],button{border:1px solid #b6c8d0;border-radius:6px;padding:8px 11px;background:#fff;max-width:100%;min-height:40px}
+button{cursor:pointer;font-size:13.5px;font-weight:640}button:hover{background:#e9f5f3;border-color:#00716a}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #dd9343;outline-offset:2px}
+button:disabled{opacity:.5;cursor:auto}label{display:block}input[type=range]{width:100%;margin:0;cursor:pointer;min-height:30px;accent-color:#00716a}input[type=number]{width:122px}
+.box{padding:22px 26px;border:1px solid #d0dde1;border-radius:12px;background:#fff;margin:16px auto}
+small,.fine{font-size:13.2px;color:#486174;line-height:1.48}.small{font-size:14px;color:#3b5264;line-height:1.48}.hint{margin-top:10px}
+.pick{display:grid;grid-template-columns:minmax(143px,1fr) minmax(210px,1.24fr) minmax(270px,1.9fr);gap:15px;margin:21px auto 16px}.pick select,.pick input{width:100%}
+.tag{display:block;color:#00716a;letter-spacing:.06em;text-transform:uppercase;font-size:12px;font-weight:700;margin-bottom:5px}
+#meta{margin-top:5px;overflow-wrap:anywhere}#element{margin-top:6px}.buttons{gap:6px}
+.control{background:#f3f8f8;padding:13px 17px;border-radius:8px;margin-top:17px}.control .flex{gap:9px}.thread{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#strength{font-weight:680}.cardrow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:17px 0 14px}
+.kpi{padding:9px 13px 11px;background:#f5f7fa;border-left:3px solid #2e6198}
+.kpi b{display:block;color:#162e46;font-weight:650;font-size:25px;margin:2px 0}.kpi span{font-size:12.6px;display:block;color:#456075;line-height:1.38}
+.kpi:nth-child(2){border-left-color:#b5411a}.kpi:nth-child(3),.kpi:nth-child(4){border-left-color:#00716a}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.graph{min-width:0}.graph svg{width:100%;height:auto;display:block;overflow:visible}.legend{font-size:12.5px;color:#41586a;margin:7px 0 0;gap:12px}.key{display:inline-flex;gap:5px;align-items:center}.key::before{content:"";height:9px;width:9px;border-radius:50%;background:#2f65a1}.key.rust:before{border-radius:0;background:white;border:1.4px solid #ae411e}.key.teal:before{border-radius:0;transform:rotate(45deg);background:#00716a}.kg{height:18px;display:flex;overflow:hidden;border-radius:5px;margin:12px 0 6px}.kg span{height:100%}.plot{padding-top:12px;border-top:1px solid #e2e9ed;margin:12px 0 4px}
+.foot{padding:7px 1px 26px;font-size:13.5px;color:#46657a}.signal{background:#eaf6f4;padding:12px 14px;margin:14px 0 6px;border-radius:7px;color:#174842;font-size:14px}summary{cursor:pointer;font-weight:650}details{margin:12px 0}details p{padding-top:7px;font-size:14px;color:#395265}
+#fitbox[hidden],#empty[hidden],#app[hidden]{display:none}a{color:#00716a;text-underline-offset:3px}#rvtitle,#gtitle,#htitle{margin-top:4px}
+#qtitle{display:block}#fitselect{font-size:14px}.minor{font-size:13.7px;color:#3c5467}.muted{font-weight:420;color:#4d6572}
+#kex{border-left:3px solid #ba572e;padding:7px 13px;margin-top:14px;background:#fbf5ef;font-size:14px}
+.inventory{font-size:14px;margin:7px 0 11px;padding:10px 14px;border-left:3px solid #00716a;background:#e8f1f3}
+.inventory b{font-weight:670}.inventory[hidden],#quicklook[hidden]{display:none}
+#cohort{font-size:14px}#quicklook{margin:-8px 0 16px;padding:11px 15px;background:#fff;border:1px solid #d4dfe4;border-radius:9px}
+#quicklook summary{cursor:pointer;font-size:14px;color:#00716a}
+#quicklook .fine{max-width:95ch}
+.gridscroll{overflow:auto;max-height:375px;border-bottom:1px solid #dae3e8;margin:11px 0}
+table{border-collapse:collapse;width:100%;font-size:13.5px;white-space:nowrap;text-align:right}
+tbody tr:nth-child(even){background:#f6f9fa}td,th{padding:6px 9px;border-bottom:1px solid #dce5eb}
+th{position:sticky;top:0;z-index:1;color:#284a5c;background:#e5f0f3}td:first-child,th:first-child{text-align:left}
+table button{color:#065e77;border:0;background:none;text-decoration:underline;text-underline-offset:3px;min-height:25px;padding:0px 3px}
+@media(max-width:830px){.cardrow{grid-template-columns:repeat(2,1fr)}.pick,.twocol{grid-template-columns:1fr;gap:11px}.box{padding:16px}.control{padding:10px}.top{letter-spacing:.04em}.kpi{padding:9px}.kpi b{font-size:21px}.top span:last-child{display:none}header{padding:19px 0}.flex{gap:8px}h2{font-size:21px}.plot h3{font-size:16px}#picker{font-size:14px}}
+@media print{header{background:#fff;color:#162e46}.top,header p{color:#486174}.control,button,.pick{display:none}.box{border:0;break-inside:avoid;padding:9px}#fitbox{break-before:page}}
+</style>
+<header><div>
+<div class="top"><span>Gaia DR4 &nbsp; / &nbsp; Bright stars</span><span>Research draft &nbsp; · &nbsp; 26 December 2026</span></div>
+<h1>How much of an orbit survives a parallax fit?</h1>
+<p>Change the period at a star’s actual scan times. Compare the power lost to parallax with the additional loss from fitting an along-scan offset.</p>
+</div></header>
+<main>
+<div class="pick"><label><span class="tag">Filter by name, HIP or Gaia ID</span><input type="search" id="find" placeholder="Try 68895 or τ Ceti" autocomplete="off"></label>
+<label><span class="tag">Sample</span><select id="cohort">
+<option value="all">All tracks · 165</option>
+<option value="cases">Joint fit atlas · 18</option>
+<option value="family">Full OA sample · 147</option>
+<option value="bright">Bright central OA · 28</option>
+<option value="external">Outside prior samples · 14</option>
+<option value="eligible">Calibration test · 17</option>
+<option value="inside">In color range · 10</option></select></label>
+<label><span class="tag" id="qtitle">Choose a published solution</span><select id="picker"></select></label></div>
+<details id="quicklook"><summary id="cohorttitle">Compare catalog solutions</summary>
+<p class="fine">Each row represents one OrbitalAlternative solution. Select a star to inspect its sky orbit. C is the signed alignment. C₅ is the fifth percentile after perturbing the reported elements with their covariance. Missing values mean a test was unavailable. The three gains use CCD medians, in µas. Positive values mean the published orbit lowers held-out rms.</p>
+<div class="gridscroll" tabindex="0"><table><thead><tr><th>Inspect</th><th>Run</th><th>G</th><th>Days</th><th>C</th><th>C₅</th><th>Raw gain</th><th>Affine gain</th><th>Visit gain</th><th>In color range</th></tr></thead><tbody id="lookup"></tbody></table></div>
+<div class="bar"><span id="cohortstats" class="fine"></span><button id="savecohort">Save matching OA rows · CSV</button></div>
+</details>
+<section class="box" id="empty" hidden>No matching solution. Try a shorter name or clear the filter.</section>
+<div id="app">
+<section class="box">
+<div class="bar"><div><h2 id="title"></h2><p class="fine" id="meta"></p></div><div class="flex buttons"><button id="tau">τ Ceti</button><button id="host">HD 33564</button><button id="next">Next solution →</button></div></div>
+<p class="small" id="element"></p>
+<div class="inventory" id="inventory" hidden></div>
+<div class="control"><div class="bar"><div class="thread"><label for="period"><b>Trial period</b></label><input id="period" type="number" min="100" max="1000" step="any" inputmode="decimal"> days</div>
+<div class="thread"><button id="y1">365.25 days</button><button id="y2">385.2 days</button><button id="reset">Restore published orbit</button></div></div>
+<input type="range" id="slider" min="100" max="1000" step=".01" aria-label="Trial period in days">
+<div class="bar"><label class="minor"><input id="reverse" type="checkbox"> Rotate the sky orbit by 180°</label><span id="state" class="fine" role="status"></span></div></div>
+<div class="cardrow" id="metrics" aria-live="polite"></div>
+<div class="twocol"><div class="graph"><h3>Where the projected power goes</h3>
+<div class="kg" id="partition"></div><p id="remaining" class="small"></p>
+<p class="fine hint">The width represents the power left after removing position and proper motion. Parallax is fitted first. The offset is then fitted to what remains.</p>
+<div class="signal" id="constant"></div></div>
+<div class="graph" id="sky"></div></div>
+<div class="plot"><h3>Displacement at each Gaia visit</h3>
+<div class="flex legend"><span class="key">Trial track after five parameters</span><span class="key rust">Part absorbed by an offset</span><span class="key teal">Remaining track</span></div>
+<div class="graph" id="al"></div><p class="fine">Model projections in µas. The points follow different directions on the sky. Hover over a point for its date and value.</p></div>
+<div class="bar"><details><summary>What changes when I move the slider?</summary>
+<p>The displayed orbit belongs to the star’s center of light. The trial holds all elements except period fixed, including the periastron epoch, or the phase at J2017.5 for the K26 circular solutions. Rotating by 180° flips the sky track. The usual choice of ascending node would leave the sky track unchanged.</p>
+<p>After the five ordinary astrometric terms are removed, C is the normalized dot product of the trial orbit with a negative unit along-scan constant. A free constant on this star removes C² of the remaining power. A calibration computed on other stars subtracts a prediction without fitting a new constant on this one. No value of C alone classifies a companion.</p>
+</details><button id="save">Save scan projections · CSV</button></div>
+</section>
+<section class="box" id="fitbox">
+<div class="bar"><div><span class="tag" id="fitid"></span><h2>Joint fit at the published ephemeris</h2></div><label><span class="tag">Gaia calibration</span><select id="fitselect"></select></label></div>
+<p class="small hint" id="fitdesc"></p>
+<div id="fitstats" class="cardrow"></div>
+<div id="kex"></div>
+<div class="flex legend"><span class="key">Measured</span><span class="key rust">Published</span><span class="key teal">Common physical fit</span></div>
+<div class="plot"><h3 id="rvtitle"></h3><div class="graph" id="rv"></div></div>
+<div class="twocol"><div class="plot"><h3 id="gtitle"></h3><div class="graph" id="gaia"></div></div>
+<div class="plot"><h3 id="htitle"></h3><div class="graph" id="hip"></div></div></div>
+<p class="fine">Measurements and model points have the same nuisance terms removed, separately for each mission or velocity series. Gray bars give the working error scales before projection. Magnified velocity residuals can be inspected by hiding the published prediction. The fit and data remain unchanged.</p>
+<div class="bar hint"><label class="minor"><input type="checkbox" id="show" checked> Show the published prediction</label><button id="savedata">Save three data series · CSV</button></div>
+</section>
+<section class="box" id="fieldbox">
+<details id="fieldtest">
+<summary>Can other stars predict the offset? &nbsp; · &nbsp; Explore the field test</summary>
+<p class="small hint">This exploratory test uses 471 field stars, separate from the original 58-star calibration. Only G magnitude enters the prediction. It subtracts the median intercept of the nearest stars in magnitude. All scores use the selected published orbit, regardless of the period slider.</p>
+<div class="bar"><div class="flex"><label><span class="tag">Field stars</span><select id="neighbors"><option value="21">21 nearest</option><option value="11">11 nearest</option><option value="41">41 nearest</option></select></label>
+<label><span class="tag">CCD reduction</span><select id="aggregation"><option value="median">Median</option><option value="weighted">Weighted mean</option></select></label></div>
+<button id="hercules">Inspect β Herculis</button></div>
+<div class="cardrow" id="fieldstats" aria-live="polite"></div>
+<p class="small" id="fielddetail"></p><p class="small hint" id="fieldcontext"></p>
+<p class="small hint" id="binarynote" hidden>β Herculis is a known binary. Gray (2016) measured K = 13.05 ± 0.05 km/s. At the independent 411.04-day timing, a separate Gaia sky refit with CCD medians gives 13.30 km/s before and 11.07 km/s after the 21-star correction. The latter improves astrometric prediction but moves K farther from spectroscopy. See the evidence companion, page 39.</p>
+<div class="bar"><span class="fine">Export all six settings for this track.</span><button id="savefield">Save field test · CSV</button></div>
+</details></section>
+<section class="box" id="info"><h3>Reading the sample</h3>
+<p class="small hint">The first 18 records are selected fits for 13 stars. The other 147 cover every bright OrbitalAlternative solution in the 210–510 day window. Some stars and solutions appear in both lists. The joint fits are available for the first 18 only. The 58-star external calibration is limited in magnitude and color.</p>
+<p class="small hint" id="taunote" hidden>For τ Ceti, the nominal 385.2-day orbit predicts 45.2 m/s under the dark-secondary assumption. Later ESPRESSO nights give +0.20 ± 0.18 m/s at the published phase. In a separate search, 1,740 of 9,999 randomized series admit a physical orbit on the trial grid reaching the observed 363.58-day peak. See pages 15–17 and 20.</p>
+<p class="small hint">K26 denotes the five circular orbits that the Gaia nearby-star study flagged as likely spurious. The comparison tests fixed amplitudes under a dark-companion assumption. A free or luminous companion, additional variability and instrumental offsets can give different answers. None of these projections establishes a planetary detection.</p>
+</section>
+</div>
+<footer class="foot">All calculations run locally. The page includes the observed scan geometry and tabulated predictions. Time is relative to J2017.5. See the accompanying Letter and evidence supplement for data sources and selection limits.</footer>
+</main>
+<script>
+'use strict';
+const DB=__DATA__;
+const $=s=>document.getElementById(s);
+const cap=(x,a,b)=>Math.max(a,Math.min(b,x));
+const fmt=(x,n=1)=>Number(x).toFixed(n).replace(/^-/, '−');
+const pct=x=>fmt(x*100,1)+'%';
+const signed=(x,n=1)=>(x>0?'+':'')+fmt(x,n);
+const esc=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const color=['#2f65a1','#ae411e','#00716a'],tau=2*Math.PI;
+const dot=(v,w)=>v.reduce((a,x,i)=>a+x*w[i],0);
+const sub=(v,w,b)=>v.map((x,i)=>x-b*w[i]);
+const unit=v=>{const a=Math.sqrt(dot(v,v));if(a<1.e-11)throw Error('Insufficient rank');return v.map(x=>x/a)};
+function project(v,U){for(const w of U)v=sub(v,w,dot(v,w));return v}
+function qr(columns,begin=[]){let u=begin.slice();for(let x of columns)u.push(unit(project(project(x,u),u)));return u}
+function trial(o,p,reverse=false){
+ const data=DB.samples[o.sid].visits, col=i=>data.map(v=>v[i]);
+ const t=col(0), E=col(1), N=col(2), X=[E,N,col(3),col(4),col(5)],Q=qr(X);
+ const phase=t.map(v=>tau*(v*365.25-o.t0)/p);
+ const i=o.i*tau/360,O=o.O*tau/360,w=o.w*tau/360;
+ const east=[],north=[];
+ function sky(a,b){const u=Math.cos(w)*a-Math.sin(w)*b,v=Math.cos(i)*(Math.sin(w)*a+Math.cos(w)*b),k=o.alpha*(reverse?-1:1);
+ return [k*(Math.sin(O)*u+Math.cos(O)*v),k*(Math.cos(O)*u-Math.sin(O)*v)]}
+ const root=Math.sqrt(1-o.e*o.e);
+ let path=Array.from({length:301},(_,j)=>sky(Math.cos(j*tau/300)-o.e,root*Math.sin(j*tau/300)));
+ const displacement=phase.map((m,j)=>{
+    m=((m%tau)+tau)%tau;
+    let a=0,b=tau;
+    for(let k=0;k<55;k++){const z=.5*(a+b); if(z-o.e*Math.sin(z)<m)a=z;else b=z}
+    let xy=sky(Math.cos(a)-o.e,root*Math.sin(a));
+    east.push(xy[0]);north.push(xy[1]);return E[j]*xy[0]+N[j]*xy[1]
+ });
+ const before=project(displacement,Q.slice(0,4)),v=project(displacement,Q),d=project(t.map(()=>-1),Q);
+ const vv=dot(v,v),dd=dot(d,d),b=dot(before,before),C=dot(v,d)/Math.sqrt(vv*dd),k=dot(v,d)/dd;
+ const mode=d.map(z=>z*k),rem=sub(v,mode,1);
+ const cols=[Math.cos,Math.sin].flatMap(f=>[E,N].map(y=>y.map((x,j)=>x*f(phase[j]))));
+ const e=project(d,qr(cols,Q));
+ return {t,east,north,displacement,before,v,mode,rem,path,C,p,off:-k,loss:1-vv/b,absorb:1-dot(e,e)/dd,remain:dot(rem,rem)/b,final:Math.sqrt(dot(rem,rem)/v.length)}
+}
+const jd0=2457936.875;
+const labels={raw:'No external calibration',old:'Affine correction',visits:'Visit correction'};
+const typeName={G:'Gaia',H:'Hipparcos',V:'Ground velocities',R:'Gaia velocities'};
+const show=(where,html)=>{$(where).innerHTML=html};
+const plain=(where,label)=>{$(where).textContent=label};
+const item=(title,value,note)=>'<div class="kpi"><span>'+esc(title)+'</span><b>'+esc(value)+'</b><span>'+esc(note)+'</span></div>';
+function ticks(lo,hi,count=5){
+ const d=(hi-lo)/count, q=Math.pow(10,Math.floor(Math.log10(d)));
+ const step=[1,2,2.5,5,10].find(a=>a>=d/q)*q;
+ const decimals=Math.min(8,Math.max(0,-Math.floor(Math.log10(step))+((step/q===2.5)?1:0)));
+ const range=[];
+ for(let a=Math.ceil(lo/step);a<=Math.floor(hi/step);a++)range.push([a*step,fmt(a*step,decimals)]);
+ return range;
+}
+const F=x=>x.toFixed(2);
+function point(x,y,s,label,r,alpha){
+ const w=F(x-r),n=F(y-r),t=F(2*r);
+ const pos=s===1?'<rect x="'+w+'" y="'+n+'" width="'+t+'" height="'+t+'" fill="white" fill-opacity=".4" stroke="'+color[s]+'" stroke-width="1.2"':
+ s===2?'<rect x="'+w+'" y="'+n+'" width="'+t+'" height="'+t+'" transform="rotate(45 '+F(x)+' '+F(y)+')" fill="'+color[s]+'"':
+ '<circle cx="'+F(x)+'" cy="'+F(y)+'" r="'+F(r+.25)+'" fill="'+color[s]+'"';
+ return pos+' opacity="'+alpha+'"><title>'+esc(label)+'</title></'+(s===0?'circle':'rect')+'>';
+}
+function chart(rows,unit,wide,name,visible=true){
+ const W=wide?888:454,H=wide?251:246,L=70,R=W-14,T=20,B=H-45;
+ const xx=rows.map(v=>v[0]),ymax=1.095*Math.max(1e-5,...rows.map(z=>Math.max(Math.abs(z[1])+z[2],visible?Math.abs(z[3]):0,Math.abs(z[4]))));
+ const min=Math.min(...xx),max=Math.max(...xx),pad=Math.max((max-min)*.026,.001);
+ const X=x=>L+(R-L)*(x-min+pad)/(max-min+2*pad),Y=y=>(B+T)/2-(B-T)*y/ymax/2;
+ const line=(x1,y1,x2,y2,c)=>'<path stroke="'+c+'" d="M'+F(x1)+','+F(y1)+'L'+F(x2)+','+F(y2)+'"/>';
+ let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(name+', '+unit)+'" fill="#476276" font-size="12.2">';
+ for(const [y,str] of ticks(-ymax,ymax,5)){
+  s+=line(L,Y(y),R,Y(y),y===0?'#9aafbe':'#dfe8ee')+'<text x="'+(L-8)+'" text-anchor="end" y="'+F(Y(y)+4)+'">'+str+'</text>';
+ }
+ for(const [x,str] of ticks(min-pad,max+pad,wide?9:5)){
+  s+=line(X(x),T,X(x),B,'#edf2f5')+'<text text-anchor="middle" x="'+F(X(x))+'" y="'+(B+18)+'">'+str+'</text>';
+ }
+ s+='<text x="'+L+'" y="12">'+esc(unit)+'</text><text x="'+F((R+L)/2)+'" y="'+(H-5)+'" text-anchor="middle">Julian year</text>';
+ if(rows.some(z=>z[2]>0))s+='<g opacity=".60">'+rows.map(([x,y,e])=>line(X(x),Y(y-e),X(x),Y(y+e),'#a5b3bd')).join('')+'</g>';
+ const large=rows.length>300;
+ for(let j of [0,1,2]){
+  if(j===1&&!visible)continue;
+  for(const z of rows){
+   const value=z[[1,3,4][j]];
+   s+=point(X(z[0]),Y(value),j,fmt(z[0],5)+'  ·  '+signed(value,3)+' '+unit,large?1.55:2.65,j===0&&large?.55:.85);
+  }
+ }
+ return s+'</svg>';
+}
+function orbit(g){
+ const W=408,H=265,cx=W/2,cy=131;
+ const ext=Math.max(...g.path.flatMap(v=>v.map(Math.abs))),r=101/ext;
+ const X=x=>cx-x*r,Y=y=>cy-y*r;
+ let s='<h3>Reflex orbit in the sky</h3><svg viewBox="0 0 408 265" role="img" aria-label="Projected orbit with east to the left and north up" fill="#476276" font-size="12.2">';
+ s+='<path d="M24 131H384 M204 16V243" fill="none" stroke="#c1d1db"/><text x="17" y="120">E</text><text x="196" y="14" text-anchor="end">N</text>';
+ s+='<path d="M'+g.path.map(([x,y])=>F(X(x))+','+F(Y(y))).join('L')+'" fill="none" stroke="'+color[0]+'" stroke-width="1.4"/>';
+ for(const [j,x] of g.east.entries())s+=point(X(x),Y(g.north[j]),0,fmt(2017.5+g.t[j],4)+'  ·  E '+signed(x)+'  N '+signed(g.north[j])+' µas',2.45,.75);
+ s+=point(cx,cy,2,'Focus',3.5,1);
+ const bar=ticks(0,ext,2).at(-1)[0];
+ s+='<path d="M14 237v6m0 -3h'+F(r*bar)+'m0 -3v6" stroke="#455b6e"/><text x="14" y="257">'+fmt(bar,bar<1?2:bar<10?1:0)+' µas</text>';
+ return s+'</svg><p class="fine">Blue points mark Gaia visits. The green diamond marks the focus. East is to the left.</p>';
+}
+let current=0,active=DB.cases[0],result=null,indices=[],requested='visits';
+const norm=r=>Math.sqrt(dot(r,r)/r.length);
+const nameFor=o=>(o.fit?'Fit '+String(o.fit).padStart(2,'0'):'Search')+'  ·  '+o.name+'  ·  '+o.origin+'  ·  '+fmt(o.P,2)+' d';
+function drawTrial(p,flip){
+ const o=active,g=result=trial(o,p,flip),extra=g.C*g.C,rms=norm(g.v);
+ const shifted=(Math.abs(p-o.P)>.00000001||flip);
+ plain('state',shifted?'Trial projection only · measured fits below stay fixed':'Published orbit and actual scan directions');
+ $('slider').value=p;$('reverse').checked=flip;
+ show('metrics',item('Lost to parallax',pct(g.loss),'after position and proper motion')+
+ item('Signed alignment C',signed(g.C,3),'with a negative scan offset')+
+ item('Removed by an offset',pct(extra),'of power left after parallax')+
+ item('Final rms',fmt(g.final)+' µas','after all six terms'));
+ const parts=[g.loss,(1-g.loss)*extra,g.remain];
+ show('partition',parts.map((f,j)=>'<span style="width:'+f*100+'%;background:'+color[j]+'" title="'+['Parallax','Offset','Survives'][j]+' · '+pct(f)+'"></span>').join(''));
+ show('remaining','<span style="color:'+color[0]+'">'+pct(parts[0])+' parallax</span> &nbsp; <span style="color:'+color[1]+'">'+pct(parts[1])+' offset</span> &nbsp; <b style="color:'+color[2]+'">'+pct(parts[2])+' survives</b><br>Rms falls from '+fmt(norm(g.before))+' to '+fmt(rms)+' to '+fmt(g.final)+' µas. The track projects onto a '+signed(g.off)+' µas constant. This is a geometric prediction.');
+ show('constant','<b>What if the data contained only an offset?</b><br>A free circular orbit at '+fmt(p,2)+' days would absorb <b>'+fmt(100*g.absorb,g.absorb>.999?4:2)+'%</b> of that offset’s power after fitting five parameters.');
+ show('sky',orbit(g));show('al',chart(g.t.map((t,j)=>[2017.5+t,g.v[j],0,g.mode[j],g.rem[j]]),'Along scan, µas',true,'Trial displacement'));
+}
+function measured(){
+ const o=active,which=$('fitselect').value,m=o.models[which];
+ if(!m)return;
+ const rv='V' in m.blocks?'V':'R';
+ plain('fitid','Evidence atlas  /  Fit '+String(o.fit).padStart(2,'0')+'  ·  '+o.origin);
+ plain('fitdesc','The three panels use the published '+fmt(o.P,3)+' day orbit. The common fit varies the sky geometry and scale while keeping period, eccentricity and orbital timing fixed. Both node choices were tested. The Gaia reduction uses CCD medians.');
+ show('fitstats',item('Expected K',fmt(o.K,2),'m/s for a dark companion')+
+ item('Measured B',signed(o.B,2),'± '+fmt(o.se,2)+' m/s at fixed phase')+
+ item('Common fit K',fmt(m.K,2),'m/s at inclination '+fmt(m.i,2)+'°')+
+ item('Common fit axis',fmt(m.alpha,3),'mas on the sky'));
+ const cautions=[
+   'B is signed. Compare it with both +K and −K. The common fit can be nearly face-on, even when the quoted inclination predicts a large velocity.',
+   m.extrapolated?'This star lies outside the calibration color range.':'',
+   !o.models.visits?'External calibration is unavailable at this magnitude.':'',
+   o.name==='δ Pav'?'One RVBank night is displaced by about 2.18 km/s. The atlas checks a separate reduction.':'',
+   o.name==='τ Ceti'?'Earlier HARPS and Lick velocities enter this fit. The later ESPRESSO nights provide a separate test in the supplement.':'',
+   o.name==='HD 33564'?'The measured velocities favor an eccentric orbit near 398 days. This system has a known companion.':'',
+   rv==='R'?'Only Gaia radial velocities enter this fit. These measurements share the spacecraft with the astrometry.':'',
+   [6,7,8].includes(o.fit)?'The Hekker velocities were digitized from the published plots.':''
+ ];
+ plain('kex',cautions.filter(Boolean).join(' '));
+ for(const [code,target,key] of [[rv,'rv','rvtitle'],['G','gaia','gtitle'],['H','hip','htitle']]){
+  const f=code===rv?1:.001,data=m.blocks[code],name=typeName[code]+(code==='H'?' · '+m.hip:'');
+  plain(key,name+'  ·  '+data.length+' points');
+  const rows=data.map(([jd,y,e,a,b])=>[2017.5+(jd-jd0)/365.25,y*f,e*f,a*f,b*f]);
+  show(target,chart(rows,f===1?'Velocity, m/s':'Along scan, mas',f===1,name,$('show').checked));
+ }
+}
+function setPeriod(p,flip=$('reverse').checked){
+ $('period').value=Number(p.toFixed(8));drawTrial(p,flip);
+}
+function updateField(){
+ const k=Number($('neighbors').value||21),m=$('aggregation').value||'median';
+ const setting=o=>o.field.find(r=>r.k===k&&r.method===m);
+ const x=setting(active);
+ const u=v=>signed(v,1)+' µas';
+ show('fieldstats',item('Predicted offset',u(x.prediction),'from '+k+' other stars')+
+  item('Orbit as offset',u(x.catalog),'at the published elements')+
+  item('Raw orbit gain',u(x.raw_gain),'held-out rms improvement')+
+  item('After field correction',u(x.corrected_gain),'held-out rms improvement'));
+ plain('fielddetail','Neighbors span G = '+fmt(x.G_min,3)+' to '+fmt(x.G_max,3)+'. '+(x.inside?'':'The target is outside that span. ')+
+ 'The correction changes the baseline rms by '+u(-x.base_gain)+'. The fixed orbit '+(x.corrected_gain>0?'improves':'worsens')+' the corrected prediction.');
+ const sample=DB.cases.filter(o=>!o.fit&&DB.annual[o.sid].primary);
+ const helps=sample.filter(o=>setting(o).corrected_gain>0).length;
+ plain('fieldcontext','Across the 28 bright central OA solutions, '+helps+' still improve the prediction with this setting. The default uses 21 neighbors and CCD medians. A small gain and a change of sign between settings warrant caution.');
+ $('binarynote').hidden=active.HIP!=='80816';$('taunote').hidden=active.label!=='Tau Ceti';
+}
+$('aggregation').onchange=updateField;$('neighbors').onchange=updateField;
+$('hercules').onclick=()=>{$('find').value='';$('cohort').value='all';filter(DB.cases.findIndex(o=>o.HIP==='80816'))};
+$('savefield').onclick=()=>{
+ const keys=Object.keys(active.field[0]);
+ download(active.sid+'-field-'+(active.fit||'oa')+'.csv',[['source_id','sample','label',...keys],...active.field.map(x=>[active.sid,active.source,active.label,...keys.map(k=>x[k])])]);
+};
+function choose(j){
+ current=j;active=DB.cases[current];const o=active,d=DB.samples[o.sid];
+ $('picker').value=current;plain('title',o.name+'  ·  '+o.origin);
+ plain('meta',[o.HIP?'HIP '+o.HIP:'',o.HD?'HD '+o.HD:'','Gaia DR4 '+o.sid,'G = '+fmt(d.G,3),d.visits.length+' visits'].filter(Boolean).join('  ·  '));
+ plain('element','Published period '+fmt(o.P,3)+' days   ·   axis '+fmt(o.alpha,1)+' µas   ·   inclination '+fmt(o.i,1)+'°   ·   eccentricity '+fmt(o.e,3)+'   ·   node '+fmt(o.O,1)+'°   ·   ω '+fmt(o.w,1)+'°');
+ $('inventory').hidden=!!o.fit;
+ if(!o.fit){
+   const z=DB.annual[o.sid];
+   const fmtGain=v=>v===null?'unavailable':signed(v,1)+' µas';
+   show('inventory','<b>Published solution</b> &nbsp; Raw gain '+fmtGain(z.median_raw_gain_uas)+' &nbsp; · &nbsp; Visit-corrected gain '+fmtGain(z.median_visit_gain_uas)+' &nbsp; · &nbsp; '+(z.C_p05===null?'Formal covariance unavailable':'C₅ to C₉₅ from '+signed(z.C_p05,3)+' to '+signed(z.C_p95,3))+(z.eligible&&!z.color_inside?'<br>Color lies outside the training range.':''));
+ }
+ setPeriod(o.P,false);$('fitbox').hidden=!o.fit;updateField();
+ if(o.fit){
+  const keys=Object.keys(o.models);
+  show('fitselect',keys.map(k=>'<option value="'+k+'">'+labels[k]+'</option>').join(''));
+  $('fitselect').value=o.models[requested]?requested:'raw';
+  $('fitselect').disabled=keys.length<2;measured();
+ }
+}
+function cohort(o,k){
+ if(!k||k==='all')return true;
+ if(k==='cases')return !!o.fit;
+ if(o.fit)return false;
+ if(k==='family')return true;
+ const x=DB.annual[o.sid];
+ return x.primary&&({bright:true,external:x.external,eligible:x.eligible,inside:x.eligible&&x.color_inside})[k];
+}
+function inventory(){
+ const ids=indices.filter(i=>!DB.cases[i].fit);
+ $('quicklook').hidden=!ids.length;
+ if(!ids.length)return;
+ const data=ids.map(j=>DB.annual[DB.cases[j].sid]);
+ const covered=data.filter(x=>x.median_visit_gain_uas!==null);
+ plain('cohorttitle','Compare '+ids.length+' OrbitalAlternative solution'+(ids.length>1?'s':'')+' · catalog and prediction gains');
+ plain('cohortstats',data.filter(x=>x.C>0).length+' of '+ids.length+' have positive C.'+
+   (covered.length?' With visit correction, the published orbit improves prediction for '+covered.filter(x=>x.median_visit_gain_uas>0).length+' of '+covered.length+' tested.':''));
+ const cell=(v,n)=>v===null?'…':signed(v,n);
+ show('lookup',ids.map((j,i)=>{
+   const o=DB.cases[j],x=data[i];
+   const vals=[x.run,fmt(x.G,2),fmt(x.P_d,2),cell(x.C,3),cell(x.C_p05,3),cell(x.median_raw_gain_uas,1),cell(x.median_affine_gain_uas,1),cell(x.median_visit_gain_uas,1),x.color_inside?'Yes':'No'];
+   return '<tr><td><button data-index="'+j+'">'+esc(o.name)+'</button></td>'+vals.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>';
+ }).join(''));
+ $('savecohort').onclick=()=>{
+    const keys=Object.keys(data[0]);
+    const rows=[['source_id',...keys]];
+    data.forEach((v,i)=>rows.push([DB.cases[ids[i]].sid,...keys.map(k=>v[k])]));
+    download('gaia-dr4-oa-'+ids.length+'.csv',rows);
+ };
+}
+$('lookup').onclick=e=>{
+ const j=e.target.dataset&&e.target.dataset.index;
+ if(j!==undefined&&indices.includes(+j)){choose(+j);$('quicklook').open=false;$('picker').focus()}
+};
+$('cohort').onchange=()=>filter(current);
+function filter(prefer){
+ const q=$('find').value.toLowerCase().replace(/\s/g,'');
+ indices=DB.cases.map((o,j)=>[j,[o.name,o.label,o.HIP,'HIP'+o.HIP,'HD'+o.HD,o.sid,o.origin,o.P.toFixed(2)].join('/').toLowerCase().replace(/\s/g,'')]).filter(row=>row[1].includes(q)).map(row=>row[0]).filter(j=>cohort(DB.cases[j],$('cohort').value));
+ inventory();
+ show('picker',indices.map(j=>'<option value="'+j+'">'+esc(nameFor(DB.cases[j]))+'</option>').join(''));
+ plain('qtitle','Published solution · '+indices.length+' matching');
+ $('picker').disabled=!indices.length;$('app').hidden=!indices.length;$('empty').hidden=!!indices.length;
+ $('next').disabled=indices.length<2;
+ if(indices.length)choose(indices.includes(prefer)?prefer:indices[0]);
+}
+function download(name,rows){
+ const data=rows.map(row=>row.join(',')).join('\r\n')+'\r\n';
+ const link=document.createElement('a'),blob=new Blob([data],{type:'text/csv;charset=utf-8'});
+ link.href=URL.createObjectURL(blob);link.download=name;document.body.appendChild(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(link.href),1500);
+}
+$('find').oninput=()=>filter(current);
+$('picker').onchange=()=>choose(Number($('picker').value));
+$('fitselect').onchange=()=>{requested=$('fitselect').value;measured()};
+$('tau').onclick=()=>{$('find').value='';$('cohort').value='all';filter(0)};
+$('host').onclick=()=>{$('find').value='';$('cohort').value='all';filter(10)};
+$('next').onclick=()=>choose(indices[(indices.indexOf(current)+1)%indices.length]);
+$('reverse').onchange=()=>drawTrial(result.p,$('reverse').checked);
+$('reset').onclick=()=>setPeriod(active.P,false);
+$('y1').onclick=()=>setPeriod(365.25);$('y2').onclick=()=>setPeriod(385.2);
+$('slider').oninput=()=>setPeriod(Number($('slider').value));
+$('period').oninput=()=>{const p=Number($('period').value);if(p>=100&&p<=1000)drawTrial(p,$('reverse').checked)};
+$('period').onchange=()=>setPeriod($('period').value?cap(Number($('period').value),100,1000):result.p);
+$('show').onchange=measured;
+$('save').onclick=()=>{
+ const o=active,g=result,s=DB.samples[o.sid];
+ const rows=[['source_id','transit_id','period_days','rotated_180','julian_year','east_uas','north_uas','raw_projection_uas','after_motion_uas','after_parallax_uas','constant_component_uas','remaining_uas']];
+ g.t.forEach((v,j)=>rows.push([o.sid,s.ids[j],g.p,Number($('reverse').checked),2017.5+v,g.east[j],g.north[j],g.displacement[j],g.before[j],g.v[j],g.mode[j],g.rem[j]]));
+ download(o.sid+'-scan-'+g.p.toFixed(4)+'.csv',rows);
+};
+$('savedata').onclick=()=>{
+ const o=active,k=$('fitselect').value,m=o.models[k];
+ const rows=[['source_id','fit','gaia_calibration','series','unit','jd','observed','working_error','published','common_fit']];
+ for(const [b,d] of Object.entries(m.blocks)){
+  for(const z of d)rows.push([o.sid,o.fit,k,b,['G','H'].includes(b)?'uas':'m/s',...z]);
+ }
+ download(o.sid+'-fit-'+o.fit+'-'+k+'.csv',rows);
+};
+filter(0);
+</script>
+</html>

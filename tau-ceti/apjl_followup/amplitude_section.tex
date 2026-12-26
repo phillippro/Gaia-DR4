@@ -1,0 +1,28 @@
+\pageid{magnitude}{14 \quad FIELD CHECK}{Can other stars predict the amplitude?}
+To extend beyond the original $G=2.81$ limit we use the median signed AL intercept of the 21 nearest stars in $G$ among 471 separate controls. Only magnitude enters this exploratory prediction. We chose the test after seeing the magnitude dependence.
+\par\smallskip
+{\centering\includegraphics[width=.948\linewidth]{figures/magnitude.pdf}\par}
+\smalltxt{(a) Field prediction versus intercept fitted to the orbit with five nuisance terms for 28 central supplementary OA stars at $G<3.81$. Shading marks the original training range. (b) Fixed-orbit gains on log and inverse hyperbolic sine axes (scale $115$~\uas). The dashed curve marks equality. Negative values favor no orbit. Fainter center uses $4\le G<6$.}
+
+\head{Prediction with CCD medians}
+\grid{lrrrrrrrr}{Group & $n$ & Field & Orbit & Error & Flat & Raw & After & Help}{field_amplitude}
+\smalltxt{Field and Orbit are sample medians in \uas. Error is the median absolute paired difference. Flat substitutes one median for all field stars at $G<3.81$. Raw and After are median gains in held-out rms in \uas. Help counts positive gains after correction. All gains were positive before it. Rows 2--5 are subsets of row 1. Only the shoulders use noncentral periods.}
+
+For the 204 field stars at $G<3.81$, leave-one-star-out prediction of their measured offsets has median absolute error $141$~\uas, compared with $272$~\uas{} for one bright median. Among the 28 central stars the baseline without an orbit improves for all 28. Only three fixed orbits still help. With 11 and 41 neighbors, six and four help. Weighted CCD means give five for 21 neighbors.
+
+\note{\ch{Exceptions}\quad The three remaining gains are $5{,}858$~\uas{} for HIP~80816, $50$~\uas{} for HIP~2920 and $24$~\uas{} for HIP~35350. The last two gains change sign under the original visit correction. The comparison groups have larger initial gains. These counts cannot establish search completeness.}
+\run{magnitude_field.tsv   magnitude_orbits.tsv   magnitude_summary.tsv   Magnitude_plan.md}
+
+\pageid{hercules}{15 \quad SPECTROSCOPIC CONTROL}{A real binary inside the bright sample}
+The largest surviving track is $\beta$~Herculis (HIP~80816). The supplementary OA period $409.69\pm0.85$ days places the orbit just inside the central interval. Its spectroscopic period $411.04\pm0.04$ days lies just outside. Its $C=+0.085$ has the preferred sign but small magnitude. The catalog implies $K=13.31$~km~s$^{-1}$ under the dark-secondary approximation.
+
+\head{A test using spectroscopy for the timing}
+We take $P=411.04$ days, $e=0.5613$ and $T_0={\rm JD}\ 2453315.12$ from \weblink{https://doi.org/10.3847/0004-637X/832/1/68}{Gray (2016), Section 3 and Table 2}. We fit four sky coefficients and the five astrometric terms at 50 visits. We reserve Gray's $K=13.05\pm0.05$~km~s$^{-1}$ and $\omega=21.9^\circ$ for comparison. Each of 30 group deletions repeats the CCD and sky fits.
+\par\smallskip
+{\centering\includegraphics[width=.99\linewidth]{figures/hercules.pdf}\par}
+\smalltxt{(a) Median CCD positions after the field correction. Both the data and the fitted track have the five terms projected out. The scan direction changes between visits. (b) Circles use CCD medians and diamonds use weighted means. The vertical band is the reported spectroscopic interval. Horizontal bars are group jackknife standard errors conditional on timing and parallax.}
+\grid{llrrrrrrr}{CCD & AL & Offset & $\alpha$ & $i$ & $\omega$ & $K$ & Base & Orbit}{hercules}
+\smalltxt{Offset in \uas, semimajor axis in mas, angles in degrees with $\omega$ modulo $180^\circ$, $K$ in km~s$^{-1}$. Base and Orbit give held-out rms in mas. Field fixes the offset from the 21 nearest field stars in magnitude. Free AL estimates one extra constant jointly with the other parameters. We use the OA parallax $22.106$~mas. Adding the relative change of fitted parallax shifts $K$ by less than 0.04~km~s$^{-1}$. Moving $P$ by 0.04 days changes it by less than 0.06~km~s$^{-1}$.}
+
+\note{\ch{Prediction and physical accuracy}\quad The orbit helps in every reduction. For CCD medians, the field correction reduces the orbital prediction error from 0.646 to 0.553~mas but moves the implied $K$ farther from spectroscopy. A more accurate forecast of the positions need not imply more accurate physical parameters. Companion light is another possible source of mismatch.}
+\run{beta_her_fits.tsv   beta_her_points.tsv   beta_her.py   Binary_plan.md}

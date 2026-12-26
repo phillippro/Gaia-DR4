@@ -1,0 +1,17 @@
+{
+  "locked": "visits",
+  "reference": "old",
+  "adoption_tests": {
+    "train": true,
+    "new_better": true,
+    "recovery": true,
+    "delta_Mus": true
+  },
+  "primary": "visits",
+  "median_test_gain": 22.422996452208,
+  "lo": 16.327702941941,
+  "hi": 29.974358453527,
+  "trial_change": 0.0215625,
+  "delta_mus_radius_change": 0.00013554572999630032,
+  "supplemental_ccd_change": 0.0215625
+}

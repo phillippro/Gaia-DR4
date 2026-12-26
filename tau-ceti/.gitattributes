@@ -1,0 +1,8 @@
+# Retain LF bytes for the three studies' file manifests on all platforms.
+apjl_followup/** text=auto eol=lf
+independent_validation/** text=auto eol=lf
+orbit_geometry/** text=auto eol=lf
+# Trailing tabs carry missing fields in machine-readable tables.
+apjl_followup/**/*.tsv whitespace=-blank-at-eol
+independent_validation/**/*.tsv whitespace=-blank-at-eol
+orbit_geometry/**/*.tsv whitespace=-blank-at-eol

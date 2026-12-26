@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>τ Ceti · Orbit and parallax</title>
+<style>
+*{box-sizing:border-box}html{--navy:#153348;--ink:#163243;--slate:#496474;--teal:#006e6b;--light:#d0dfe2;--sea:#e4f2ef;--amber:#a2451b;--cream:#fff1e4;--paper:#fff;background:#f1f5f5;color:var(--ink);font:15px/1.49 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+body,h1,h2,h3,p{margin:0}button,input,select{font:inherit;color:inherit;min-width:0;max-width:100%;background:var(--paper)}
+button,select,input[type=number]{border:1px solid #abc0c7;border-radius:7px;padding:.4rem .7rem;font-size:.91rem}
+select{cursor:pointer}button{font-weight:580;cursor:pointer}button:hover,select:hover{border-color:var(--teal);background:#eff9f7}
+:focus-visible{outline:3px solid #d68f2a;outline-offset:3px}button[aria-pressed=true],button.accent{background:var(--teal);color:white;border-color:var(--teal)}
+button.accent:hover{background:#005450}button:disabled{cursor:default;opacity:.6}
+main,.wrap{max-width:1270px;margin:auto;padding:0 28px}header{background:var(--navy);color:white}
+header .wrap{padding-top:22px;padding-bottom:25px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+header p{color:#d9e7ec;font-size:.98rem}h1{font:normal clamp(1.93rem,3.4vw,2.9rem)/1.18 Georgia,serif;letter-spacing:-.022em;margin:.27rem 0 .5rem}
+h2{font-size:1.14rem;line-height:1.25;letter-spacing:-.015em}h3,.label,.eyebrow{font-size:.74rem;text-transform:uppercase;font-weight:700;letter-spacing:.115em;color:var(--teal)}
+header .eyebrow{color:#9be0d4}.status{font-size:.85rem;color:#b8cfd9;white-space:nowrap;text-align:right}main{padding-top:20px;padding-bottom:30px}
+.panel{border:1px solid var(--light);border-radius:12px;background:var(--paper);padding:19px;min-width:0}.hero{padding:14px 18px;margin-bottom:16px}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.between{justify-content:space-between}.hero .row{gap:7px}.hero .label{margin-right:5px}
+.small,.note,small{color:var(--slate);font-size:.856rem}.hero p{margin-top:9px}b,strong{font-weight:650}
+.layout{display:grid;grid-template-columns:310px minmax(0,1fr);gap:16px;align-items:start}
+aside section+section{margin-top:18px;padding-top:16px;border-top:1px solid var(--light)}
+.field{margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr) 92px;align-items:center;gap:3px;font-size:.91rem;font-weight:540}
+.field input[type=number]{width:100%;text-align:right;padding:3px 7px;font-weight:500}
+input[type=range]{display:block;grid-column:1/-1;width:100%;margin:3px 0;accent-color:var(--teal);outline-offset:2px;cursor:pointer}
+.select,.br{display:block;margin-top:.65rem;font-weight:580;font-size:.9rem}.select select{margin-top:3px;width:100%;padding:.55rem .45rem;font-weight:450}
+aside .note{margin-top:10px}aside .row button{flex:1;padding:.36rem .58rem}
+#sideNote{font-size:.824rem;color:var(--slate);margin-top:8px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.card{padding:16px 18px 15px}.number{display:block;font-size:clamp(1.45rem,2.45vw,2.12rem);font-weight:620;letter-spacing:-.035em;line-height:1.25;margin:5px 0;color:var(--navy);overflow-wrap:anywhere}
+.mark{height:6px;background:#e1eaec;border-radius:4px;margin:9px 0 8px;overflow:hidden}.mark i{display:block;height:100%;background:var(--teal)}
+.up,.warn{color:var(--amber)}.down,.ok{color:var(--teal)}.panel p.small{margin-top:6px}
+#verdict{margin-top:13px;font-size:.92rem;line-height:1.5;background:var(--sea);padding:12px 15px;border-radius:8px;overflow-wrap:anywhere}
+#verdict.caution{background:var(--cream)}.charts{margin-top:14px}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}.chart{min-width:0}.axis{stroke:#d8e3e6;stroke-width:1;vector-effect:non-scaling-stroke}
+.chart text{fill:#506775;font-size:12.3px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.chart text.key{fill:var(--navy);font-size:12px;font-weight:600}.switch{display:flex;gap:5px}.switch button{font-size:.82rem;padding:.3rem .51rem}
+.legend{display:flex;gap:15px;align-items:center;flex-wrap:wrap;color:var(--slate);font-size:.82rem;margin:10px 0 1px}.dot{display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:50%;background:var(--teal)}.dot.before{background:white;border:1.6px solid #6b8190}.dot.after{background:var(--amber)}
+#inspect{background:#f4f7f8;padding:9px 13px;border-radius:7px;display:grid;grid-template-columns:auto minmax(65px,1fr);column-gap:15px;font-size:.86rem;align-items:center}#visit{grid-column:2}#obsinfo{grid-column:1/-1;overflow-wrap:anywhere}
+#sky{max-width:370px;margin:2px auto 0}.fine{color:var(--slate);font-size:.81rem;margin-top:.5rem}#formula{background:#f0f5f6;border-radius:6px;padding:8px 11px;font-family:Georgia,serif;margin:.6rem 0}
+footer{margin-top:15px}footer nav{margin-top:12px}footer nav a{color:var(--teal);font-size:.89rem;font-weight:600;text-underline-offset:.2em;padding:.1rem .6rem .1rem 0}.footline{margin:13px 0 0;color:var(--slate);font-size:.83rem}.wide{width:100%}details summary{cursor:pointer;font-weight:620;color:var(--teal)}
+details p{margin-top:.7rem;font-size:.92rem}#obsinfo{margin-top:4px}noscript{padding:1rem;display:block;background:white}
+@media(max-width:960px){.layout{grid-template-columns:275px minmax(0,1fr)}.wrap,main{padding-left:15px;padding-right:15px}.panel{padding:14px}.grid{grid-template-columns:1fr}.metrics{gap:9px}.card{padding:12px}.status{display:none}.switch{margin-top:4px}.number{font-size:1.6rem}}
+@media(max-width:730px){.layout{grid-template-columns:1fr}.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}.controls section+section{margin:0;border:0;padding:0}.controls section:first-child{grid-column:1/-1}.knobs{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.field{grid-template-columns:minmax(0,1fr) 78px}header .wrap{padding-top:17px;padding-bottom:17px}.row{gap:6px}.panel{padding:13px}.controls{padding:14px}.grid{gap:12px}.hero button{font-size:.84rem}.chart text{font-size:13.5px}}
+@media(max-width:460px){.controls{display:block}.controls section+section{margin-top:16px;border-top:1px solid var(--light);padding-top:14px}.knobs{grid-template-columns:1fr}.wrap,main{padding-left:10px;padding-right:10px}.panel{padding:12px}.metrics .label{font-size:.677rem;letter-spacing:.05em}.number{font-size:1.41rem}.small,.note,.fine{font-size:.815rem}.hero .row button{padding:.4rem .52rem}.field{margin-top:8px}.chart text{font-size:14px}}
+@media print{body,html{background:white}header{background:white;color:var(--navy)}header p,header .eyebrow{color:var(--slate)}.hero,aside,#export,.switch{display:none}.layout{display:block}.panel{break-inside:avoid}.grid{grid-template-columns:1fr 1fr}main{padding:5px}.status{display:none}.grid .chart{max-width:345px}details{display:block}}
+</style></head>
+<body>
+<header><div class="wrap"><div><div class="eyebrow">τ Ceti &nbsp; / &nbsp; Gaia DR4 &nbsp; · &nbsp; HD 10700</div>
+<h1>How much can parallax hide?</h1><p>Project a circular stellar orbit onto the 59 accepted Gaia visits and compare it with the observations.</p></div>
+<div class="status">30 time groups<br>522 CCD measurements<br>26 December 2026</div></div></header>
+<noscript>Enable JavaScript to calculate the projections. All data are included in this file.</noscript>
+<main>
+<section class="panel hero"><div class="row"><span class="label">Try a geometry</span>
+<button id="central">Reported 385.2 d</button><button id="yearsame">Same angles at 1 yr</button>
+<button id="closest">Closest to parallax at 1 yr</button><button id="near">Closest at 385.2 d</button>
+<button id="face">Face-on</button><button id="shared">Two-mission example</button>
+<button id="matchRV">362 d · Lick phase</button><button id="annualFree">365.85 d · free offset</button></div>
+<p class="small" id="presetNote"></p></section>
+<div class="layout">
+<aside class="panel controls">
+<section><h2>Stellar orbit</h2><div class="knobs">
+<div class="field"><label for="pnum">Period · days</label><input id="pnum" type="number" min="300" max="480" step="any"><input id="p" type="range" aria-label="Period in days" min="300" max="480" step=".05"></div>
+<div class="field"><label for="anum">Radius α · µas</label><input id="anum" type="number" min="0" max="1200" step="any"><input id="a" type="range" aria-label="Stellar reflex radius in microarcseconds" min="0" max="1200" step="1"></div>
+<div class="field"><label for="inum">Inclination i · °</label><input id="inum" type="number" min="0" max="180" step="any"><input id="i" type="range" aria-label="Inclination in degrees" min="0" max="180" step=".01"></div>
+<div class="field"><label for="onum">Node Ω · °</label><input id="onum" type="number" min="0" max="360" step="any"><input id="o" type="range" aria-label="Node east of north in degrees" min="0" max="360" step=".01"></div>
+<div class="field"><label for="unum">Phase u · °</label><input id="unum" type="number" min="0" max="360" step="any"><input id="u" type="range" aria-label="Argument of latitude at the reference epoch" min="0" max="360" step=".01"></div></div>
+<p class="note">Ω runs east of north. Phase is the argument of latitude at J2017.5. Both 0° and 180° are face-on.</p></section>
+<section><h2>Gaia reduction</h2>
+<label class="select" for="method">Within each visit<select id="method"><option value="median">Median CCD</option><option value="weighted">Weighted CCD</option></select></label>
+<label class="select" for="cal">Calibration and refit<select id="cal">
+<option value="visits">External · 58 stars</option>
+<option value="partial">External + partial offset</option>
+<option value="preserve">Keep the 385.2 d pattern</option>
+<option value="visits_freeAL">External + free offset</option>
+<option value="visits_K35">External + scan harmonics</option>
+<option value="drop_orbits">Exclude 10 orbit hosts</option>
+<option value="screened_visits">Screened · 31 stars</option>
+<option value="orbit_visits">Fit 8 orbital templates</option>
+<option value="old">Brightness and colour</option>
+<option value="raw">Uncorrected</option></select></label><p id="sideNote"></p>
+</section>
+<section><h2>Best-case examples</h2>
+<p class="note">For the selected CCD reduction with the 58-star external correction. These buttons reset the calibration. Choose the original range or the broader Gaia caution interval.</p>
+<label class="select" for="range">Period interval<select id="range"><option value="core">373.6–396.8 days</option><option value="wide">310–410 days</option></select></label>
+<label class="select" for="limit">Velocity condition<select id="limit"><option value="0">Face-on · K = 0</option><option value="5">K ≤ 5 m/s</option></select></label>
+<div class="row" style="margin-top:9px"><button id="big">590 µas</button><button id="little">350 µas</button></div>
+<p class="note">These examples use the errors to choose the orbit. A gain here cannot establish a detection.</p></section>
+</aside>
+<div>
+<div class="metrics" aria-live="polite">
+<section class="panel card"><div class="label">Power lost to parallax</div><output class="number" id="lost"></output><div class="mark"><i id="bar"></i></div><p id="pnote" class="small"></p></section>
+<section class="panel card"><div class="label">Remaining orbital RMS</div><output class="number" id="visible"></output><p id="rnote" class="small"></p></section>
+<section class="panel card"><div class="label">Predicted stellar RV · K</div><output class="number" id="rv"></output><p id="rvtext" class="small"></p></section>
+<section class="panel card"><div class="label">Change in prediction RMS</div><output class="number" id="shift"></output><p class="small" id="score"></p></section>
+</div>
+<p id="verdict" role="status"></p>
+<section class="panel charts"><div class="row between"><h2 id="ctitle">Orbit projected along the scan</h2>
+<div class="switch"><button id="signal">Parallax</button><button id="errors">Held-out errors</button></div></div>
+<div id="legend" class="legend"></div><div class="chart" id="scanplot"></div>
+<div id="inspect"><label for="visit" id="visitname">Visit 1 / 59</label><input id="visit" type="range" min="1" max="59" step="1" aria-label="Inspect a Gaia visit"><span id="obsinfo"></span></div>
+<p class="small" id="explain"></p></section>
+<div class="grid">
+<section class="panel"><h2>Projected sky orbit</h2><div id="sky" class="chart"></div><p class="small" id="skyNote"></p></section>
+<section class="panel"><h2>Velocity check</h2><div id="velocity" class="chart"></div><p id="velocityNote" class="small"></p>
+<p class="fine">The Lick fits give pointwise 95% bootstrap regions. The six reductions use overlapping data. The model assumes a dark companion, a circular orbit and 273.8097 mas parallax.</p></section>
+</div>
+</div></div>
+<section class="panel charts"><div class="row between"><h2 id="missionHeadline">Cross-checks on the same orbit</h2>
+<div class="switch"><button id="hipmode">Hipparcos</button><button id="lickmode">Lick velocities</button></div></div>
+<p id="missionLegend" class="small"></p><div class="chart" id="missionPlot"></div><p id="missionText" class="small"></p><div class="row between" style="margin-top:10px"><span class="fine">Each panel reuses the orbit above. The Gaia calibration controls affect only Gaia.</span><button id="otherExport">Download scans</button></div></section>
+<footer class="panel"><div class="row between"><h2>Reading this comparison</h2><button class="accent" id="export">Download 59 visits · TSV</button></div>
+<p class="small" id="summary"></p>
+<details open><summary>Why a near-year orbit can survive</summary>
+<p>After removing position and proper motion, parallax has one known pattern <i>p</i> with one fitted amplitude. A particular orbit gives another pattern <i>v</i>. The removed share of orbital power is their squared correlation through the origin.</p>
+<div id="formula">Power removed = (p · v)² / [(p · p)(v · v)]</div>
+<p>Changing just the period to one year leaves a mismatch in orientation and phase. The closest-orbit presets also change those angles and the projected axial ratio. The parallax panels always use the standard astrometric fit. The chosen reduction affects the prediction test.</p></details>
+<details><summary>Prediction, velocity and uncertainty</summary>
+<p>Each time group is omitted in turn. Astrometry is refitted on the remaining visits, including the training-only CCD reduction. The orbit keeps its chosen parameters in every fold. Smaller RMS means closer predictions. Searching this page for favorable parameters uses the held data, so it cannot measure the performance of a newly selected orbit on fresh data. The paper also tests a fully refitted orbit.</p>
+<p>The reported parameters are the central values of Gaia Collaboration, Kervella et al., Table A.8. The Lick calculation fits four offsets, a slope and a sinusoid to 608 nightly bins. The pointwise velocity test considers both possible node signs and the phase implied by the orbit. Inside a velocity region means consistent with that particular check. It provides no evidence for an orbit.</p>
+<p>A free signed along-scan (AL) offset is a constant measured along each scan direction. The partial version uses a fraction learned outside τ Ceti. Both can absorb orbital motion as well as instrumental errors. The experimental 385.2 d rule first includes the four sinusoid columns in the offset estimation, preserving the response at that one period. It can preserve instrumental patterns too. The calibration sample contains candidate and known companions. A catalogue screen cannot establish singleness.</p></details>
+<nav class="row" aria-label="Related files in the study folder"><a href="Compare.html">Compare calibrations</a><a href="Tau_Ceti_Study.pdf">Read the study</a><a href="Methods.md">Methods</a><a href="../long_baseline/results/imaging/explore.html">Imaging calculator</a></nav>
+<p class="footline">Gaia DR4 · ESA / DPAC, cross-checked with NADC. Lick velocities from Fischer, Marcy &amp; Spronck (2014). This file works offline. Full methods, source links and limitations accompany the working paper.</p>
+</footer>
+</main>
+<script>
+'use strict';
+const data=/*GEOMETRY*/;
+
+const $=id=>document.getElementById(id),TAU=2*Math.PI,rad=TAU/360;
+const ink='#18384d',teal='#006e6b',slate='#68808e',amber='#ae4b1c',faint='#b2c6ce';
+const keys=['p','a','i','o','u'],limits=[[300,480],[0,1200],[0,180],[0,360],[0,360]];
+const T=data.yr.map(y=>y+2017.5),N=T.length,arr=f=>T.map((v,j)=>f(j));
+const dot=(a,b)=>a.reduce((s,x,j)=>s+x*b[j],0),rms=a=>Math.sqrt(dot(a,a)/a.length);
+const mat=(M,v)=>M.map(row=>dot(row,v)),minus=(a,b)=>a.map((v,j)=>v-b[j]);
+const num=(v,n=1)=>Number(v).toFixed(n),sgn=(v,n=1)=>(Math.abs(v)<.5*10**(-n)?num(0,n):(v<0?'−':'+')+num(Math.abs(v),n));
+const set=(id,t)=>{$(id).textContent=t},press=(id,b)=>$(id).setAttribute('aria-pressed',String(b));
+const as=(v,n=1)=>num(v,n)+' µas',clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const names={visits:'External 58-star visit calibration. Refits only position, proper motion and parallax.',
+ raw:'No external correction. This makes the result sensitive to detector systematics.',
+ old:'The earlier affine correction uses brightness and colour only.',
+ visits_K35:'The 58-star correction plus sine and cosine of the third and fifth scan-angle harmonics.',
+ visits_freeAL:'All 58 calibrators plus a separate signed offset fitted to the target in each training fold.',
+ preserve:'An experimental offset estimated while fitting the 385.2-day columns. Those columns have no effect on the estimated offset.',
+ partial:'The residual offset is shrunk toward zero using a fraction chosen on the 58 training stars.',
+ drop_orbits:'The visit model was retrained after removing 10 catalogued orbit hosts.',
+ screened_visits:'Only 31 screened stars entered training. Undetected companions are possible.',
+ orbit_visits:'All 58 training stars, with known orbital templates projected out for eight systems.'};
+let orbit=data.ref.slice(),mode='signal',focus=0,current=null,preset='central',choice=0;
+function calc(inputs,method,cal){
+ const [p,a,ideg,odeg,udeg]=inputs,ci=Math.cos(ideg*rad),o=odeg*rad,u=udeg*rad;
+ function sky(th){
+   const major=a*Math.cos(th),minor=a*ci*Math.sin(th);
+   return [major*Math.sin(o)+minor*Math.cos(o),major*Math.cos(o)-minor*Math.sin(o)]
+ }
+ const xy=arr(j=>sky(TAU*365.25*data.yr[j]/p+u));
+ const along=xy.map(([x,y],j)=>x*data.east[j]+y*data.north[j]);
+ const before=along.slice();
+ for(const q of data.X4){const c=dot(q,along);for(let j=0;j<N;j++)before[j]-=c*q[j]}
+ const plx=dot(data.pf,before)/dot(data.pf,data.pf);
+ const after=arr(j=>before[j]-plx*data.pf[j]);
+ const frac=a>0?clamp(1-dot(after,after)/dot(before,before),0,1):null;
+ const k=Math.abs(a*Math.sin(ideg*rad))*TAU*data.au/(1e3*data.plx*86400*p);
+ function result(key){
+  const d=data.model[method+'_'+key];
+  return [d.err,minus(d.err,mat(data.L[d.variant],along))]
+ }
+ let [base,test]=result(cal==='partial'?'visits':cal);
+ if(cal==='partial'){
+  const [b,t]=result('visits_freeAL'),w=data.mix[method];
+  base=arr(j=>base[j]+w*(b[j]-base[j]));test=arr(j=>test[j]+w*(t[j]-test[j]));
+ }
+ const ref=rms(base),score=rms(test),idx=Math.round((p-310)*10);
+ let rv=null;
+ if(idx>=0&&idx<data.rv.length&&p>=310&&p<=410){
+  const special=Math.abs(p-365.85)<1e-8;
+  const [c,s,q,cap]=special?data.offgrid:data.rv[idx],days=special?365.85:(3100+idx)/10;
+  const dist=Math.min(...[-1,1].map(sign=>Math.hypot(k*Math.cos(u)-sign*c,-k*Math.sin(u)-sign*s)));
+  rv={days,dist,q,cap,ok:dist<=q+1e-8,exact:Math.abs(p-days)<1e-7};
+ }
+ return {inputs:inputs.slice(),method,cal,sky,xy,along,before,after,plx,frac,k,base,test,ref,score,delta:score-ref,rv}
+}
+function svg(w,h,title,body){return '<svg role="img" aria-label="'+title+'" viewBox="0 0 '+w+' '+h+'"><title>'+title+'</title>'+body+'</svg>'}
+function line(x,y,X,Y,col=faint,width=1,extra=''){return '<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+col+'" stroke-width="'+width+'" '+extra+'/>'}
+function label(x,y,s,align='middle',key=''){return '<text x="'+x+'" y="'+y+'" text-anchor="'+align+'" class="'+key+'">'+s+'</text>'}
+function point(x,y,r,color,stroke=color,extra=''){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'" stroke="'+stroke+'" stroke-width="1.25" '+extra+'/>'}
+function path(pts,color,width=2,dash=''){return '<polyline points="'+pts.map(([x,y])=>num(x,3)+','+num(y,3)).join(' ')+'" stroke="'+color+'" stroke-width="'+width+'" fill="none" stroke-linecap="round" stroke-linejoin="round" '+dash+'/>'}
+function scans(){
+ const r=current,first=mode==='signal',a=first?r.before:r.base,b=first?r.after:r.test;
+ const h=245,w=$('scanplot').clientWidth<480?402:720,l=53,t=30,R=w-12,B=h-31,yr=Math.floor(Math.min(...T)),ye=Math.ceil(Math.max(...T));
+ const max=Math.max(1,...a.map(Math.abs),...b.map(Math.abs)),step=max>700?250:max>300?100:max>60?50:max>15?10:1;
+ const m=Math.ceil(max/step)*step;
+ const X=y=>l+(R-l)*(y-yr)/(ye-yr),Y=v=>t+(B-t)*(.5-v/(2*m));
+ let body=label(l,15,'Along scan · µas','start','key');
+ for(let d=-2;d<=2;d++){
+   const z=m*d/2;body+=line(l,Y(z),R,Y(z),d?'#dfebee':'#a2b8c2',d?.9:1.2)+label(l-7,Y(z)+4,String(z),'end');
+ }
+ for(let y=yr;y<=ye;y++){if(w<480&&(y-yr)%2===1&&y<ye)continue;body+=label(X(y)-(y===ye?4:0),B+22,y)}
+ const color=first?teal:amber;
+ body+=line(X(T[focus]),t,X(T[focus]),B,ink,1,'stroke-dasharray="3 4"');
+ for(let j=0;j<N;j++){
+  const x=X(T[j]);body+=line(x,Y(a[j]),x,Y(b[j]),faint,.9);
+  body+=point(x,Y(a[j]),3,'white',slate,'data-j="'+j+'"');
+  body+=point(x,Y(b[j]),2.7,color,color,'data-j="'+j+'"');
+ }
+ const x=X(T[focus]);
+ body+=point(x,Y(b[focus]),5.8,'none',ink,'pointer-events="none"');
+ $('scanplot').innerHTML=svg(w,h,first?'Orbital displacements before and after fitting parallax':'Held-out errors without and with this orbit',body);
+ set('ctitle',first?'Orbit projected along the scan':'Prediction errors by visit');
+ $('legend').innerHTML='<span><i class="dot before"></i>'+(first?'Before parallax':'Without orbit')+'</span><span><i class="dot '+(first?'':'after')+'"></i>'+(first?'After parallax':'With orbit')+'</span><span>Julian year</span>';
+ set('visitname','Visit '+(focus+1)+' / '+N);
+ $('visit').value=String(focus+1);
+ set('obsinfo','J'+num(T[focus],4)+' · group '+data.group[focus]+' · field '+data.fov[focus]+' · row '+data.row[focus]+' · '+sgn(a[focus])+' → '+sgn(b[focus])+' µas');
+ set('explain',first?'A line connects two values for the same visit. Nearby visits may have very different scan directions. Select a point or move the slider.':'Every group is omitted in turn. Both predictions use the same calibration. Each point measures observed minus predicted displacement.');
+ press('signal',first);press('errors',!first)
+}
+function drawSky(){
+ const r=current,[p,a,i,o,u]=r.inputs,cx=160,cy=118,scale=87/Math.max(a,1);
+ const X=x=>cx-scale*x,Y=y=>cy-scale*y;
+ const coords=([x,y])=>[X(x),Y(y)];
+ let s=line(39,cy,280,cy,'#cddee4')+line(cx,21,cx,215,'#cddee4')+label(cx,13,'N')+label(25,cy+4,'E');
+ s+=path(Array.from({length:205},(_,j)=>coords(r.sky(TAU*j/204))),teal,1.6);
+ r.xy.forEach((pt,j)=>{const [x,y]=coords(pt);s+=point(x,y,1.6,teal,teal,'data-j="'+j+'"')});
+ const [x,y]=coords(r.xy[focus]),[x0,y0]=coords(r.sky(u*rad));
+ s+=line(cx,cy,x,y,ink,1.4)+point(x0,y0,3.8,'white',amber)+point(x,y,4.3,amber,'white');
+ s+=line(cx-73*data.east[focus],cy-73*data.north[focus],cx+73*data.east[focus],cy+73*data.north[focus],slate,1.3,'stroke-dasharray="4 3"');
+ s+=point(cx,cy,2.2,ink)+label(cx,231,'α = '+as(a,a%1?1:0),'middle','key');
+ $('sky').innerHTML=svg(320,240,'Projected orbit in the sky with east left and north up',s);
+ set('skyNote','The filled orange point marks visit '+(focus+1)+'. The open point marks J2017.5. The dashed line shows the scan axis. East and north use the same scale.')
+}
+function drawRV(){
+ const r=current,p=r.inputs[0],l=37,t=32,R=300,B=178,h=240;
+ const X=d=>l+(R-l)*(d-310)/100,Y=k=>B-(B-t)*k/7;
+ let s=label(l,16,'Velocity amplitude · m/s','start','key');
+ for(let j=0;j<=7;j++){s+=line(l,Y(j),R,Y(j),'#d8e5e9')+label(l-8,Y(j)+4,j,'end')}
+ for(const day of [310,335,365,385.2,410])s+=label(X(day)+(day===410?-4:0),B+20,day);
+ s+=label((l+R)/2,B+44,'Trial period · days');
+ const curve=f=>data.rv.map((row,j)=>[X((3100+j)/10),Y(f(row,j))]);
+ s+=path(curve((row,j)=>data.rvmax[j]),slate,1.7,'stroke-dasharray="4 4"');
+ s+=path(curve(row=>row[3]),teal,2.3);
+ if(r.rv){
+  const x=X(p);
+  s+=line(x,t,x,B,amber,1.2,'stroke-dasharray="2 3"');
+  if(r.k<=7)s+=point(x,Y(r.k),4,amber,'white');
+  else s+=path([[x-4,t+5],[x,t-3],[x+4,t+5]],amber,2.4)
+ }
+ $('velocity').innerHTML=svg(320,h,'Pointwise upper bounds on the Lick velocity amplitude',s);
+ let msg='Solid teal shows the standard upper bound. Dashes show the largest of six reductions.';
+ if(!r.rv)msg+=' This period is outside the tested range.';
+ else if(!r.rv.exact)msg+=' The nearest trial is '+num(r.rv.days)+' d. Phase compatibility requires the exact grid period.';
+ else msg+=' For the closer node sign, the Fourier distance is '+num(r.rv.dist,2)+' m/s. The 95% radius is '+num(r.rv.q,2)+' m/s.';
+ if(r.rv&&r.k>7)msg+=' The orbit is above the plot.';
+ set('velocityNote',msg)
+}
+
+/*MISSIONS*/
+function render(){
+ const method=$('method').value,cal=$('cal').value,r=calc(orbit,method,cal);
+ current=r;r.other=missionFits(r);
+ keys.forEach((k,j)=>{$(k).value=String(orbit[j]);$(k+'num').value=String(+orbit[j].toFixed(5))});
+ set('sideNote',names[cal]+(cal==='partial'?' Current fraction '+num(data.mix[method]*100)+'%.':cal==='preserve'?' Current fraction '+num(data.preserve[method]*100)+'%.':''));
+ const frac=r.frac;
+ set('lost',frac===null?'No orbit':num(100*frac,frac>.999?3:1)+'%');
+ $('bar').style.width=(100*(frac||0))+'%';
+ set('pnote',frac===null?'Power fraction is undefined.':'Omitting this orbit shifts the fitted parallax by '+sgn(r.plx)+' µas in a noiseless fit.');
+ set('visible',as(rms(r.after),rms(r.after)<10?2:1));
+ set('rnote','Starting from '+as(rms(r.before))+' after position and proper motion. The fit removes power, so RMS changes by a different fraction.');
+ set('rv',num(r.k,2)+' m/s');
+ const checked=r.rv&&r.rv.exact;
+ set('rvtext',!r.rv?'Lick check covers 310–410 days.':(checked?'Pointwise':'Nearest grid')+' bound '+num(r.rv.cap,2)+' m/s at '+num(r.rv.days,2)+' d.');
+ $('rv').className='number'+(checked&&!r.rv.ok?' warn':'');
+ const eq=Math.abs(r.delta)<.05,inc=r.delta>0;
+ set('shift',sgn(r.delta)+' µas');
+ $('shift').className='number'+(eq?'':inc?' up':' down');
+ set('score',as(r.ref)+' without this orbit → '+as(r.score)+' with it. '+(eq?'No change at this precision.':inc?'Predictions worsen.':'Predictions improve.'));
+ const msg=frac===null?'A zero radius returns the no-orbit prediction.':(frac>.98?'Parallax absorbs nearly all of this projected signal.':frac>.5?'Parallax absorbs most of this orbit’s projected power.':'At least half of the orbital power survives parallax.');
+ const rvMsg=!checked?'No phase check is available here. Choose a 0.1-day grid period in the Lick range.':r.rv.ok?'At this period the predicted velocity lies inside the standard Lick region for at least one node sign.':'The predicted velocity lies outside the standard Lick region for both signs of the node.';
+ set('verdict',msg+' '+rvMsg);$('verdict').className=checked&&!r.rv.ok?'caution':'';
+ const docs={central:'Gaia Table A.8 gives the central values used here. The authors flag a possible instrumental origin.',
+  yearsame:'Only the period changes from the reported geometry. A year-long period does not force the correct orientation or phase.',
+  closest:'These angles maximize overlap with the sampled parallax pattern at 365.25 days. This is a geometric illustration.',
+  near:'The closest 385.2-day orbit uses four free projected coefficients. It illustrates the largest possible overlap.',
+  face:'Inclination is set to the nearest face-on pole. The period, node, radius and phase are unchanged.',
+  shared:'This 350 µas face-on trial improves the two group prediction scores. It was selected on the same observations. It sets median CCDs and the 58-star calibration. Try weighted CCDs to see the difference.',
+  matchRV:'A 590 µas example at 362 days matches the fitted Lick velocity phase and amplitude. Its small improvement for weighted CCDs disappears with median CCDs. Check the Hipparcos score below.',
+  annualFree:'At 365.85 days the 590 µas face-on example improves Hipparcos and weighted Gaia when a free target offset is allowed. Try the external calibration without the offset.',
+  custom:'Custom orbit. The parallax panels show the signal alone. The prediction test uses the observed residuals.',
+  best:'Favorable example selected on these same visits. '+($('limit').value==='0'?'The face-on choice has zero radial velocity.':'The 5 m/s allowance can exceed the Lick bound.')};
+ set('presetNote',docs[preset]);
+ for(const id of ['central','yearsame','closest','near','face','shared','matchRV','annualFree'])press(id,preset===id);
+ press('big',preset==='best'&&choice===590);press('little',preset==='best'&&choice===350);
+ set('summary','P = '+num(orbit[0],2)+' d · α = '+as(orbit[1])+' · i = '+num(orbit[2],3)+'° · Ω = '+num(orbit[3],3)+'° · u = '+num(orbit[4],3)+'° · '+method+' CCD · '+names[cal]);
+ scans();drawSky();drawRV();extraPlot()
+}
+function loadPreset(id,values){preset=id;orbit=values.slice();render()}
+function best(alpha){
+ choice=alpha;$('cal').value='visits';
+ const key=($('range').value==='wide'?'wide_':'')+$('method').value+'_visits_'+alpha+'_'+$('limit').value;
+ loadPreset('best',data.presets[key].orbit)
+}
+function save(){
+ const r=current;
+ const header='source_id transit_id group fov row julian_year east_axis north_axis method calibration offset_fraction P_day alpha_uas inclination_deg node_deg latitude_deg K_mps sky_east_uas sky_north_uas al_orbit_uas before_parallax_uas after_parallax_uas held_null_uas held_orbit_uas'.split(' ');
+ const w=r.cal==='preserve'?data.preserve[r.method]:r.cal==='partial'?data.mix[r.method]:(r.cal==='visits_freeAL'?1:0);
+ const rows=arr(j=>[data.sid,data.transit[j],data.group[j],data.fov[j],data.row[j],T[j],data.east[j],data.north[j],r.method,r.cal,w,...r.inputs,r.k,...r.xy[j],r.along[j],r.before[j],r.after[j],r.base[j],r.test[j]]);
+ const blob=new Blob([[header,...rows].map(z=>z.join('\t')).join('\n')+'\n'],{type:'text/tab-separated-values;charset=utf-8'});
+ const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='tau-ceti-'+r.method+'-'+r.cal+'-'+num(orbit[0],2)+'d.tsv';
+ document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),1500)
+}
+$('method').value='median';$('cal').value='visits';$('limit').value='0';$('range').value='core';
+keys.forEach((id,j)=>{
+ function update(el){
+  const v=Number(el.value);
+  if(el.value!==''&&Number.isFinite(v)){orbit[j]=clamp(v,...limits[j]);preset='custom'}
+  render()
+ }
+ $(id).oninput=()=>update($(id));$(id+'num').onchange=()=>update($(id+'num'));
+});
+$('central').onclick=()=>loadPreset('central',data.ref);
+$('yearsame').onclick=()=>loadPreset('yearsame',[365.25,...data.ref.slice(1)]);
+$('closest').onclick=()=>loadPreset('closest',data.year);
+$('near').onclick=()=>loadPreset('near',data.mimic);
+$('face').onclick=()=>loadPreset('face',[orbit[0],orbit[1],orbit[2]<=90?0:180,orbit[3],orbit[4]]);
+$('shared').onclick=()=>{$('method').value='median';$('cal').value='visits';otherMode='hip';loadPreset('shared',data.shared)};
+for(const id of ['matchRV','annualFree'])$(id).onclick=()=>{
+ $('method').value='weighted';$('cal').value=id==='matchRV'?'visits':'visits_freeAL';
+ $('range').value='wide';otherMode='hip';loadPreset(id,data.extras[id].orbit)
+};
+$('big').onclick=()=>best(590);$('little').onclick=()=>best(350);
+$('cal').onchange=()=>{if(['best','shared','matchRV','annualFree'].includes(preset))preset='custom';render()};
+$('method').onchange=()=>{if(['shared','matchRV','annualFree'].includes(preset))preset='custom';preset==='best'?best(choice):render()};
+$('range').onchange=$('limit').onchange=()=>preset==='best'?best(choice):render();
+$('signal').onclick=()=>{mode='signal';scans()};$('errors').onclick=()=>{mode='errors';scans()};
+function chooseVisit(j){if(Number.isInteger(j)&&j>=0&&j<N){focus=j;scans();drawSky()}}
+$('visit').oninput=()=>chooseVisit(Number($('visit').value)-1);
+for(const id of ['scanplot','sky'])$(id).onclick=e=>{if(e.target.dataset&&e.target.dataset.j!=null)chooseVisit(Number(e.target.dataset.j))};
+$('export').onclick=save;
+if(typeof window!=='undefined')window.addEventListener('resize',()=>{if(current){scans();extraPlot()}});
+render();
+</script>
+</body></html>

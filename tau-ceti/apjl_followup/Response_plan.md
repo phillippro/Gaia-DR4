@@ -1,0 +1,8 @@
+# Scan geometry, controls and prior information
+
+26 December 2026. The first 88 supplementary and main orbit projections include 20 central cases at G < 3.81 with positive inner product against the negative along-scan vector. This record fixes a secondary, explanatory experiment. It does not create an independent discovery sample. The exact number in the first batch can vary if a DataLink packet finishes while a partial run is starting.
+
+For each of the 226 requested sources use only the visit times, scan geometry and parallax factors after the same CCD selection. Replace all the data with a unit constant vector. After projecting off five astrometric parameters, fit a circular orbit with four sky coefficients using ordinary least squares over the 185 search frequencies. Report where its largest response occurs, what fraction of the offset power it absorbs, and how well this synthetic period tracks the independently tabulated eccentric solutions. Refine the largest peak in frequency and compute the response at each catalogue period. Compare the central interval with its shoulders and report behaviour in different magnitude ranges. Calculations with the orbital elements describe a projection, not a test with independent data. A large absolute correlation is possible for a real orbit. Solar-system parallax is a single vector.
+
+For sign robustness tabulate comparison frequencies including the entire G < 4 interval, controls, distinct ecliptic sky sectors (quadrants in longitude by hemisphere) and a sensitivity weighting all occupied sectors equally. The instrument is common to all stars. No sign calculation removes shared systematics. Show unrounded per-star values and all criteria for inclusion.
+

@@ -1,0 +1,19 @@
+{
+  "transits": 79,
+  "columns": 37,
+  "typed_cells": 2923,
+  "disagreements": {},
+  "usable_visits": 59,
+  "ccd": 522,
+  "csv_decimal_change_uas": {
+    "median": 0.007866637929510034,
+    "weighted": 0.00786956646420256
+  },
+  "typed_change_uas": {
+    "median": 0.0,
+    "weighted": 0.0
+  },
+  "groups": 30,
+  "esa_sha256": "06c558163fe562258cd5d11441ecdce4f6ef2f25ef960cfed32942176ceb0486",
+  "nadc_sha256": "ba5ee2ccdf9de0794567024aec904776c827ed1d87087675c20c8e4108a84c1b"
+}

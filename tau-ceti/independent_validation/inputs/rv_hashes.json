@@ -1,0 +1,13 @@
+{
+  "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FApJS%2F210%2F5%2Ftable2&Name=10700&-out.max=2000",
+  "catalogue": "Fischer et al. (2014), J/ApJS/210/5/table2",
+  "date": "2026-12-25",
+  "query_result_sha256": "cb13c2924a814190031748f81847ade11a9a7100570eb11001a0b5679e578be6",
+  "stripped_table_sha256": "4f19b5e865ff18691e7886f99759ca017a4bb56b280b7b69ff16584f1f741caf",
+  "prior_full_Lick_table_sha256": "a7b2608fbc68f310ea41481205af981b34138b45eff95ad1f34721e4ac0aa2a8",
+  "binned_input_sha256": "e4461060981c6f615529b079766574f154152c97b2bc56c97ac0a799117ad20a",
+  "rows": 638,
+  "bins": 608,
+  "disagreeing_records": 0,
+  "comparison": "Multiset of stripped strings in all six columns. Only HD 10700, with duplicates retained."
+}

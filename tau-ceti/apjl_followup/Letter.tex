@@ -1,0 +1,142 @@
+\documentclass[twocolumn,amsmath,anonymous]{aastex702}
+\usepackage{booktabs}
+\usepackage{bm}
+\newcommand{\uas}{\ensuremath{\mu\mathrm{as}}}
+\newcommand{\msunit}{\ensuremath{\mathrm{m\,s^{-1}}}}
+\newcommand{\oa}{\texttt{OrbitalAlternative}}
+\newcommand{\tauCet}{\ensuremath{\tau}\,Ceti}
+\newcommand{\gdr}{\textit{Gaia} DR4}
+\newcommand{\bb}[1]{\boldsymbol{#1}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\shorttitle{Annual orbits and along-scan offsets in Gaia DR4}
+\shortauthors{Working draft}
+\begin{document}
+\title{An Orientation Asymmetry in Gaia DR4 Orbits near One Year}
+\author{Anonymous}
+\affiliation{Working draft for scientific review}
+\begin{abstract}
+All 28 supplementary \textit{Gaia} DR4 \oa{} solutions with periods of 310--410 days and $G<3.81$ have the orientation sign expected from a negative along-scan offset. Fourteen lie outside our previously inspected samples. At fixed solar aspect, a parallax ellipse rotated by $90^\circ$ has nearly constant along-scan projection. Ordinary parallax leaves this mode available to an orbit. A harmonic expansion predicts an apparent eccentricity of 0.0334 for a constant offset. Fitting a synthetic offset at the actual scans of 226 stars gives a median of 0.0332. Separate field stars show median offsets of $-590$ and $-136$~\uas{} below $G=2.81$ and between 2.81 and 3.81, respectively. For all 17 solutions in the calibration magnitude interval, the published orbit reduces held-out astrometric errors before calibration and increases them after a correction learned from other stars. Historical velocities of three giants are incompatible with the hundreds of meters per second predicted by their nominal dark-companion orbits. For \tauCet, the 385.2-day solution implies 45.2~\msunit. We measure $-0.54\pm0.28$~\msunit{} in HARPS and Lick data and $+0.20\pm0.18$~\msunit{} on 113 later ESPRESSO nights. Conversely, the known companion of HD~33564 shows that real orbits can share the same sign. Fitting an offset on the target itself removes a fraction of the residual orbit power equal to the squared alignment with this mode.
+\end{abstract}
+\keywords{Astrometry --- Astrometric binary stars --- Exoplanet detection methods --- Radial velocity}
+
+\section{An annual ambiguity}\label{sec:intro}
+The annual parallax of \tauCet{} is almost 274~mas. Why would a submilliarcsecond orbit at 385 days survive a parallax fit? The answer matters for the interpretation of bright nearby stars in \gdr. The nearest-star analysis flagged circular solutions for \tauCet, $\delta$~Pav, $\beta$~Hyi, $\pi^3$~Ori and $\delta$~Eri as probably spurious and identified image-core saturation as a possible cause \citep[][Section~5.1 and Table~A.8, hereafter K26]{k26}. The exoplanet catalog cautions against interpreting the $\beta$~Hyi entry as a companion \citep{z26}. The 385.2-day solution for \tauCet{} comes from K26. It is separate from the exoplanet catalog and the low-amplitude velocity candidates \citep{feng}.
+
+Orbital and single-star parallaxes show greater disagreement near one year \citep{arenou}.\footnote{\href{https://gea.esac.esa.int/archive/documentation/GDR4/Data_analysis/chap_cu4nss/sec_cu4nss_astrobin/ssec_cu4nss_astrobin_qa.html}{\textit{Gaia} DR4 documentation, Section~11.2.5, Figure~11.9}.} Irregular sampling moves power between frequencies \citep{alias}. Scanning geometry also allows specific variations of the basic angle to mimic a global parallax shift \citep{butkevich}. Crucially, \citet[][p.~19]{holl} already found that a constant along-scan (AL) offset in simulations produces a one-year orbit with eccentricity near 0.033. Here we derive the eccentricity and the preferred \emph{sign} of the projected displacement. We test that sign in published orbits, measure offsets on other stars and confront nominal orbits with independent velocities.
+
+\section{A second annual ellipse}\label{sec:rotation}
+Let $\bb u$ point to the star, $\bb l$ along the positive scan direction, and $\bb h=\bb u\times\bb l$ across the scan. At across-scan field angle $\zeta$ the spin axis is $\bb z=\bb h\cos\zeta+\bb u\sin\zeta$. The nominal scanning law keeps the direction to the Sun $\bb s$ at aspect angle $\xi\simeq45^\circ$ to $\bb z$ \citep{mission}. For a unit circular observer orbit the parallax displacement is $\bb p=\bb s-\bb u(\bb u\cdot\bb s)$. Rotating it in the tangent plane gives
+\begin{align}
+ \bb l\cdot(\bb u\times\bb p)&=-\bb h\cdot\bb p \nonumber\\
+ &=-\frac{\cos\xi-\sin\zeta\,(\bb u\cdot\bb s)}{\cos\zeta}
+ \simeq-\cos\xi .\label{eq:rot}
+\end{align}
+A negative AL offset of magnitude $b$ therefore resembles an annual reflex orbit of angular semimajor axis $b\sec\xi$ in the ideal limit. Real barycentric motion, the finite field and imperfect sampling perturb the relation. The free parallax multiplies just one of the two ellipses.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.95\textwidth]{figures/geometry.pdf}
+\caption{An annual signal from a constant AL displacement. (a) Unit parallax ellipse at the latitude of \tauCet{} in the circular approximation. Arrows show simultaneous displacements. (b) Actual AL and negative across-scan parallax factors. The latter measures the AL projection of the rotated ellipse. (c) Fraction of the residual power of a \emph{synthetic constant} fitted by four circular-orbit columns. The blue-green interval marks the 310--410 day selection. No measured displacement enters this panel.}\label{fig:geo}
+\end{figure*}
+
+The aspect angle follows solar \emph{direction}. In the ecliptic plane write $z=\exp(i\ell)$ for terrestrial mean anomaly $\ell$ from perihelion. To first order in Earth's eccentricity $e_\oplus$, the unit direction in axes aligned with the Sun at perihelion is $z+e_\oplus(z^2-1)$. A Keplerian displacement of unit semimajor axis is $z+(e/2)(z^2-3)$ to first order in $e$. Position absorbs the constant. The second harmonics agree for $e=2e_\oplus\simeq0.0334$, explaining the numerical result of \citet{holl}. With $P=365.25$ days and periastron at terrestrial perihelion, this prediction fits a synthetic constant better than a circle in all 226 scan patterns below. Allowing eccentricity and epoch to vary locally gives median $e=0.0332$ (5th--95th percentiles 0.0320--0.0347).
+
+Let $M$ remove the two position, two proper-motion and parallax columns at a star's visit times by least squares. Set $\bb d=-M\bb 1$. For the projected AL track $\bb v=M\bb v_{\rm pub}$ of a published photocenter solution we measure
+\begin{equation}
+ C=\frac{\bb v^{\mathsf T}\bb d}{\|\bb v\|\,\|\bb d\|}.\label{eq:sign}
+\end{equation}
+Fitting a free AL intercept removes the projection of $\bb v$ on $\bb d$, leaving exactly $(1-C^2)\|\bb v\|^2$. For an ensemble with no preferred sky sign, rotating a track by $180^\circ$ in the tangent plane is a symmetry that changes $C$ to $-C$. Exchanging the two possible ascending nodes of the same sky orbit leaves $C$ unchanged.
+
+We also project $\bb d$ onto the four residualized sky coefficients of a circular orbit at each frequency. Over 226 scan patterns (Section~\ref{sec:census}), the median cosine of $\bb d$ with the residualized negative across-scan parallax factor is 0.99997. A circular fit at 365.25 days absorbs a median 99.982\% (range 99.964--99.997\%) of $\|\bb d\|^2$ (Figure~\ref{fig:geo}). For \tauCet{} it absorbs 93.3\% even at 385.2 days. This fraction has a different denominator from the loss of an actual orbit to parallax. Removing position and proper motion leaves the K26 track with 291.6~\uas{} rms. Fitting parallax reduces this to 221.0~\uas, a loss of 42.6\% in squared amplitude. Its $C=0.784$ means that a free AL intercept removes a further 61.5\% of the remaining power, leaving 137.2~\uas{} rms.
+
+\section{A test at the bright end}\label{sec:census}
+We searched both runs of the two-body and multiple-orbit tables in the \textit{Gaia} archive, including second periods. The interval $210\leq P<510$ days contains 563,689 components on 529,726 sources. Our central interval $310\leq P<410$ days follows K26. We use the two adjacent 100-day intervals as comparisons. All 224 distinct sources with $G<6$ in the full interval, plus \tauCet{} and $\delta$~Eri, have public epoch astrometry. Separate solutions for the same star do not constitute independent detections.
+
+We retained astrometric-field (AF) CCDs used in the underlying single-star solution \citep{astro}, requiring at least five per transit. Before this last cut the per-source counts agree for all 226 stars with \texttt{all\_source\_astrometry}. For 38, the main source table gives a different count. The cut removes 73 of 157,803 CCD measurements. We subtract an initial five-parameter CCD fit, form visit medians or inverse-variance means, and give visits equal weight. The nominal analysis uses medians. These reductions share observations with the catalog and need not reproduce its internal filtering.
+
+For comparison within one pipeline we use \oa{} (OA), an astrometric solution class. A Gate~4 filtering error removed the brightest stars in the original processing \citep{sahlmann}. We therefore compare within the supplementary run, keeping the 22 main-run solutions with $G<6$ separate. Among the 125 supplementary OA solutions, 31 of 39 at $G<4$ are central, compared with 32 of 86 at $4\leq G<6$ (sample odds ratio 6.54, exact 95\% interval 2.51--18.27, two-sided Fisher $p=1.49\times10^{-5}$). Stratifying by three color and three absolute ecliptic latitude intervals gives a conditional odds ratio of 7.81 (2.77--25.95). Removing the eight pilot stars in the first two groups of Table~\ref{tab:checks} leaves 25 of 33 versus 32 of 86. In the archive's strict sample the contrast is 12/20 versus 24/76. Requiring semimajor axis divided by formal error of at least five reduces it to 5/13 versus 21/72 ($p=0.52$). All ratios condition on catalog selection and period.
+
+\input{field_section.tex}
+
+
+\section{Calibration and recovery}\label{sec:correction}
+We predict the AL bias using \emph{other stars}. Our frozen training set contains 58 stars with $2.81\leq G\leq3.81$, $0.545\leq G_{\rm BP}-G_{\rm RP}\leq1.545$, and at least 95\% of accepted CCDs at Gate~4. The affine model regresses each star's fitted AL intercept on magnitude and color with Huber loss. The visit model first estimates within-star dependence on field, CCD row, time, across-scan rate and angle, and the visit's magnitude departure by ridge regression after projecting out each star's five parameters and intercept. It then refits the affine part. We exclude the evaluated star from training. No intercept is fitted to the target in this test.
+
+First we test the correction on the 58 of 139 new field stars in range in both color and magnitude. We withhold each group of visits delimited by gaps exceeding seven days, repeating the CCD reduction and the five-parameter fit on the other groups. The visit correction lowers prediction rms for 48/58 stars (median gain $25$~\uas). Its paired advantage over the affine model is only $6$~\uas{} ($-1$ to $+13$~\uas{}, 95\% bootstrap interval).
+
+For 17 central OA stars in the magnitude interval passing the gate cut, seven outside the training color range, we now test the orbit with the same withholding procedure. The gain is the difference in prediction rms without and with the \emph{fixed} archive orbit on the same reduction. The published orbit was selected on the full series. This comparison tests sensitivity to calibration and cannot establish discovery significance.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.95\textwidth]{figures/calibration.pdf}
+\caption{Effect of external calibration. (a) Predictions improve to the right of zero. Each line joins results for the same star. Filled symbols mark the six outside all earlier samples and the five central exoplanet entries. (b,c) Mean period recovery in simulations on 99 other stars using star-specific simulated thresholds. Bars show 95\% intervals from resampling stars within the two color cohorts. The horizontal displacements distinguish reductions.}\label{fig:cal}
+\end{figure*}
+
+Before correction all 17 benefit from the fixed orbit (median $+123$~\uas). After the visit correction none do (median $-98$~\uas), including all six in the previously unexamined subset (Figure~\ref{fig:cal}). Weighted CCD means give $+113.5$ and $-93$~\uas. The affine model alone leaves one improvement with medians and none with means. Excluding both overlapping calibrators simultaneously gives $-97$~\uas{} (95\% resampling interval $-164$ to $-39$~\uas{}, resampling calibrators, stars and time groups). Removing all known or cataloged orbit hosts in the training screen leaves 43 calibrators and $-96$~\uas{} ($-171$ to $-30$~\uas). The weighted interval then includes zero. Allowing four free sky coefficients at the catalog ephemeris still improves nine median and seven weighted predictions after visit correction.
+
+Could this correction erase companions? We injected isotropically oriented circular orbits in 99 separate color-validation stars at their actual visit times. To simulate noise we fitted a constant and five parameters, randomized the signs of leverage-adjusted residuals by time group, then restored the constant. We evaluated 185 trial periods spanning 100--1000 days, including the four injection periods. Recovery requires a peak above threshold within half an inverse observing span of the injected frequency. Every star contributes 256 paired trials per signal.
+
+The 95th-percentile thresholds from the training stars yield unequal null exceedance rates of 6.1\%, 11.1\% and 11.4\% for raw, affine and visit reductions. As a sensitivity test we used 999 additional null trials per validation star to set separate thresholds under the same assumed generator. The corresponding rates are 4.8\%, 5.0\% and 5.0\%. At 385.2 days and 600~\uas, recovery is 66.1\%, 75.6\% and 74.3\%, respectively. The paired visit-minus-raw increase is 8.2 percentage points (95\% interval 5.5--11.0). The affine model slightly outperforms the visit model here. At 300~\uas{} near a year, gains are small. If the true offset is absent, applying the visit correction with these same thresholds raises the simulated null rate to 43.2\%. These tests cannot calibrate catalog false alarms.
+
+The adopted frequency tolerance includes a one-year peak for a 385.2-day injection. Requiring the peak also to lie closer in frequency to 385.2 days than to one year gives 56.2\%, 67.2\% and 65.5\% recovery at 600~\uas. Fitting a free AL intercept to each target and projecting the orbit columns off it gives 49.1\% at a simulated null rate of 5.0\%. The paired visit-minus-intercept difference is 16.4 percentage points (14.6--18.2). The loss is especially severe for aligned tracks. At each star's most aligned circular orientation, found by fitting $\bb d$ at 385.2 days and rescaling to 600~\uas, the free-intercept fit recovers only 18\% for either sign by the stricter criterion.
+
+\section{Independent velocity tests}\label{sec:rv}
+Assuming a dark companion, angular semimajor axis $\alpha$, parallax $\varpi$ in the same units, inclination $i$ and eccentricity $e$ imply a stellar velocity semiamplitude
+\begin{equation}
+ K_{\rm ast}=\frac{2\pi\,{\rm au}}{P}\frac{\alpha}{\varpi}
+             \frac{\sin i}{\sqrt{1-e^2}} .
+\end{equation}
+We fit a signed coefficient $B$ multiplying the corresponding unit velocity curve. Both node choices predict $|B|=K_{\rm ast}$. We use equal night weights, independent instrument-era constants and, for $\alpha$~Cir, a rotation term and its first harmonic. Table~\ref{tab:checks} gives conditional errors at fixed elements. Luminous secondaries, additional signals, velocity systematics or incorrect orbital elements can invalidate the comparison.
+
+\begin{table*}[t]
+\caption{Astrometric predictions and contemporaneous or historical tests with ground-based velocities\label{tab:checks}}
+\centering
+\small
+\setlength{\tabcolsep}{6.0pt}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Star & $G$ & $P$ & $\alpha$ & $C$ & Raw gain & Visit gain & Nights & $K_{\rm ast}$ & $B$ \\
+ & (mag) & (days) & (mas) & & (\uas) & (\uas) & & (\msunit) & (\msunit) \\
+\midrule
+\input{tables/cases.tex}
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{.96\textwidth}\footnotesize
+The groups give the five K26 circular orbits, three supplementary OA orbits of velocity-stable giants, and four exoplanet-catalog entries with ground-based series. $\beta$~Hyi occurs twice with different ephemerides. $C$ and prediction gains use five nuisance columns and median CCDs. Positive gain favors the published track. $B$ errors are residual-based standard errors. For $\delta$~Pav a discrepant night is retained. Omitting it gives $+0.12\pm0.14$~\msunit. $^\dagger$Magnitude or $^\ddagger$color extrapolation. $^\star$The five-column diagnostic omits the jerk terms and $B$ omits the long-term velocity trend. See Section~\ref{sec:rv}. Ellipses indicate no correction attempted.
+\end{minipage}
+\end{table*}
+
+For all five K26 stars we used HARPS RVBank \citep{trifonov}, adding the Lick series for \tauCet{} \citep{fischer}. The predicted signals greatly exceed the fitted amplitudes. We also fitted each K26 period in astrometry alone with ExoFit. For \tauCet{} after visit correction, the fitted orbits imply 37.3 and 20.5~\msunit{} for median and weighted CCD reductions. Neither improves held-out predictions. For the three giants, we recovered all 53 dated points from Figure~1 of \citet{hekker}. These stars were selected for low velocity scatter. Their value is a test of the actual phase coverage. Holding $\alpha$, $i$, $\varpi$ and $e$ fixed, we scanned arbitrary phase and periastron angle over periods within two quoted errors, rescaling $K_{\rm ast}$ at each period. The smallest sampled rms values were 162, 253 and 48~\msunit{} in table order. Observed values are 12, 19 and 16~\msunit. The three OA solutions are outside the exoplanet list.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.91\textwidth]{figures/joint.pdf}
+\caption{Common physical fits at the published period, eccentricity and reference phase. Left, the K26 solution of \tauCet. Right, the \texttt{Orbital} solution of HD~33564. (a,b) Ground velocities after removing the common fit's era offsets. Phase starts at J2017.5 for the circular orbit and at periastron otherwise. Dashed curves use the preferred node sign. (c--f) AL data and common predictions versus the published AL displacement, with each mission's five nuisance columns projected out of all three series. The dashed diagonal is the published prediction. Bars show the working noise scales. \textit{Hipparcos} has little leverage alone.}\label{fig:joint}
+\end{figure*}
+
+We fitted a common three-dimensional reflex orbit to the dated velocities, \textit{Gaia} visits and \textit{Hipparcos} intermediate astrometry \citep{hip,hipnew,htof}. We profile separate five-parameter baselines per mission and hold parallax fixed only for the angular-to-velocity conversion. This tests orbital coherence within each mission. It discards the long-baseline proper-motion constraint. At fixed ephemeris the projected periastron and quadrature vectors must be orthogonal and equally long in three dimensions before the eccentricity factor. We vary the plane and solve linearly for size and periastron orientation. We use empirical per-series scales and \textit{Hipparcos} uncertainties (see the accompanying analysis).
+
+For \tauCet{}, the 385.2-day common fit after visit correction has $K=0.13$~\msunit{} (Figure~\ref{fig:joint}). Searching 310--410 days gives 363.58 days, $\alpha=0.073$~mas and $K=0.85$~\msunit. Velocities contribute 20.61 of the 21.31 improvement in the weighted sum of squares. The strongest velocity-only peaks are at 361.5 days in HARPS and 339.5 in Lick. In a combined velocity-only search, 1,403 of 9,999 sign randomizations of entire observing seasons reach the observed maximum ($p=0.1404$). We also randomized the signs of null residuals independently by \textit{Gaia} time group, \textit{Hipparcos} spacecraft orbit and velocity season, holding the weights fixed and refitting nuisance terms. In 1,740 of 9,999 trials a physical circular orbit on a 205-period grid reached the refined joint gain. Both tests assume sign symmetry within independent blocks. Annual velocity systematics merit particular care \citep{dumusque}.
+
+We tested the predictions separately on later ESPRESSO velocities \citep{pepe}. The 2019 instrument configuration yields 113 nights from 2019 to 2023, after the HARPS and Lick observations. At the K26 ephemeris $B=+0.201\pm0.185$~\msunit{} (standard error 0.359~\msunit{} grouping by five seasons). The rms rises from 0.90 to 20.69~\msunit{} under the more favorable nominal sign. Transferring the 363.58-day joint fit changes it from 0.900 to 0.901~\msunit. The earlier ESPRESSO configuration contains extreme velocities and is reported separately.
+
+For $\beta$~Hyi the OA exoplanet entry predicts 143~\msunit{} despite $B=0.1\pm1.1$~\msunit. For $\alpha$~Cir, fitting the 4.479-day rotation \citep{weiss} to 36 HARPS nights from DACE gives $1.8\pm17.4$~\msunit{}, consistent with an earlier public check \citep{skydex}. HD~128198, the fifth central bright entry, lacks a ground series here. Its 69 selected \textit{Gaia} velocity epochs \citep{blomme} give $-65\pm64$~\msunit{} with group errors versus 304~\msunit{} predicted. A flexible eccentric fit leaves the case open.
+
+Two known planet hosts illustrate the limits of this test. Despite $C=0.65$, HD~33564 has a large velocity signal in 15 ELODIE epochs digitized from \citet{galland}. Including \textit{Gaia} velocities gives a spectroscopic period of 397.94 days and adding both astrometric missions gives 398.43 days. For HD~113337, allowing a quadratic velocity drift and astrometric acceleration and jerk gives 326 days and 70~\msunit{}, close to the inner companion of \citet{borgniet}. A mismatch with fixed elements can coexist with a real companion.
+
+
+\section{What can be inferred?}\label{sec:limits}
+There is also information in the exceptions. Of 31 central supplementary OA stars at $G<4$, eight have at least four usable \textit{Gaia} velocities. The only two negative-$C$ tracks, HIP~61199 and HIP~113638, both show large velocity variations in phase with a choice of node. The corresponding fitted $|B|$ values are 8.18 and 8.60~km~s$^{-1}$. Seven epochs constrain the latter. Composite spectra and companion light preclude a simple mass inference.
+
+As an exploratory check extending to $G<2.81$, we subtracted the median offset of the 21 field stars nearest each target in $G$. Using CCD medians, three of the 28 central orbits at $G<3.81$ still improve held-out predictions, compared with all eight bright shoulder orbits. The latter had substantially larger gains initially. The strongest survivor, $\beta$~Her, has $C=+0.085$ and catalog period 409.69 days. At the 411.04-day spectroscopic ephemeris of \citet{gray}, refitting four sky coefficients gives a held-out rms of 0.646~mas before this correction and 0.553~mas after. Yet the implied $K$ at fixed parallax moves from 13.30 to 11.07~km~s$^{-1}$, farther from the measured $13.05\pm0.05$~km~s$^{-1}$.
+
+A constant AL error explains why fitting a scalar parallax can leave an orbit-like signal with a preferred orientation. Its physical cause remains uncertain. Of the accepted AF CCDs at $G<4$ in our supplementary OA comparison, 21,234/21,235 central measurements and 3,957/3,958 shoulder measurements carry the saturation bit. In the eight pilot systems, 5,008 of 5,009 matched images have both that bit and the highest clipping code. This leaves almost no unsaturated comparison at fixed brightness. The result is consistent with K26's suggestion, but cannot isolate saturation from calibration, centroiding, or other image effects.
+
+A large $|C|$ measures vulnerability to the AL zero point. It cannot by itself classify an orbit. For a bright near-year solution, we recommend reporting $C$, the change under an independently trained correction, and a velocity test at the actual observing dates. Simply fitting an AL intercept risks projecting away a physical orbit with the same geometry. Conversely, the data allow lower masses, other inclinations and longer periods around \tauCet.
+
+\section*{Data, software and disclosure}
+The accompanying analysis contains archive queries, numerical reductions, selection histories and code. We used ESA/\textit{Gaia}/DPAC data \citep{mission,dr4}. National institutions, especially members of the \textit{Gaia} Multilateral Agreement, fund DPAC. We also used ESA \textit{Hipparcos} products, CDS VizieR and the DACE platform at the University of Geneva. The astrometry-only check used a local copy of ExoFit. Computations use Python, NumPy, SciPy, pandas, ERFA and Matplotlib. OpenAI Codex assisted with data retrieval, analysis design, programming, numerical checks, literature searches, plotting and drafting. All figures derive from tabulated data or explicit models. This working draft requires scientific review and verification by the authors before submission.
+\input{references.tex}
+\end{document}
+
