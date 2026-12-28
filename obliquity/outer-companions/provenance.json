@@ -1,0 +1,73 @@
+{
+  "download_date": "2026-12-28",
+  "format": "TAP GET in CSV format, ADQL with MAXREC=50000 at ESA",
+  "inputs": {
+    "coords.csv": {
+      "endpoint": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync",
+      "query": "select hostname,gaia_dr3_id,gaia_dr4_id,ra,dec,sy_pmra,sy_pmdec,sy_gaiamag,sy_plx from ps where (pl_projobliq is not null or pl_trueobliq is not null) and gaia_dr4_id is null"
+    },
+    "orbits.csv": {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "query": "select * from gaiadr4.nss_two_body_orbit where source_id in (4623036865373793408,5313031504751276032,4955371367334610048,2881784280929695360)"
+    },
+    "masses.csv": {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "query": "select * from gaiadr4.nss_masses where source_id in (4623036865373793408,5313031504751276032,4955371367334610048,2881784280929695360)"
+    },
+    "resolve.csv": {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "query": "select source_id,ra,dec,ref_epoch,parallax,pmra,pmdec,phot_g_mean_mag,ruwe from gaiadr4.gaia_source where source_id in (1560420854826284928,2312679845530628096,2086512227851023872,5313031504751276032,3406687485600728192,1675923009431370880,3607877948613218304,2248126315275354496)"
+    },
+    "orbits_supp.csv": {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "query": "select source_id,solution_type,period,period_error,eccentricity,eccentricity_error,inclination,inclination_error,significance,flags from gaiadr4.nss_two_body_orbit_supp where source_id in (4623036865373793408,5313031504751276032)"
+    },
+    "rv_constrained_single_systems.csv": {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "query": "select * from gaiadr4.rv_constrained_single_systems"
+    },
+    "rv_constrained_multiple_systems.csv": {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "query": "select * from gaiadr4.rv_constrained_multiple_systems"
+    },
+    "rv_combined_orbital_solutions.csv": {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "query": "select * from gaiadr4.rv_combined_orbital_solutions"
+    },
+    "periods.csv": {
+      "endpoint": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync",
+      "query": "select pl_name,hostname,pl_orbper from pscomppars where pl_name in ('WASP-120 b','WASP-140 b','HAT-P-16 b','WASP-20 b','WASP-136 b')"
+    },
+    "transits_missing.csv": {
+      "endpoint": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync",
+      "query": "select hostname,gaia_dr3_id,gaia_dr4_id,ra,dec,sy_pmra,sy_pmdec,sy_gaiamag,sy_plx from ps where default_flag=1 and gaia_dr4_id is null and tran_flag=1"
+    },
+    "resolve_extra.csv": {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "query": "select source_id,ra,dec,ref_epoch,parallax,pmra,pmdec,phot_g_mean_mag,ruwe from gaiadr4.gaia_source where source_id in (5057924844082070016)"
+    },
+    "gec.csv": {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "query": "select * from gaiadr4.gaia_exoplanet_candidates"
+    },
+    "ps.csv": {
+      "endpoint": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync",
+      "query": "select pl_name,hostname,gaia_dr4_id,pl_orbper,pl_orbincl,pl_projobliq,pl_projobliqerr1,pl_projobliqerr2,pl_projobliqlim,pl_trueobliq,pl_trueobliqerr1,pl_trueobliqerr2,pl_trueobliqlim,pl_bmassj,pl_bmassprov,pl_orbeccen,pl_orbsmax,st_teff,st_mass,st_rad,sy_dist,tran_flag,default_flag,pl_refname from ps where default_flag=1 or pl_projobliq is not null or pl_trueobliq is not null"
+    },
+    "tepcat.csv": {
+      "url": "https://www.stellarobliquity.com/tepcat/obliquity.csv"
+    },
+    "mirror.html": {
+      "url": "https://www.stellarobliquity.com/tepcat/obliquity"
+    },
+    "friends.html": {
+      "url": "https://arxiv.org/html/2612.06423v1"
+    },
+    "dai.html": {
+      "url": "https://arxiv.org/html/2612.10883v1"
+    },
+    "dai_fig1.svg": {
+      "url": "https://arxiv.org/html/2612.10883v1/fig_architecture.svg"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+host,source_id,sample,obliquity_planets,shortest_obliquity_period_d,table,model,slot,period_d,eccentricity,i_deg,i_plus_deg,i_minus_deg,passes_outer_screen
+55 Cnc,704967037090946688,NASA,55 Cnc e,0.7365474,rv_constrained_multiple_systems,OrbitalAlternativeMultipleExtRvConstrained,1,259.879425,0.08223,78.4654,3.8388,2.8508,1
+55 Cnc,704967037090946688,NASA,55 Cnc e,0.7365474,rv_constrained_multiple_systems,OrbitalAlternativeAccelerationExtRvConstrained,1,259.888092,0.082374,89.9173,1.6062,1.5282,1
+55 Cnc,704967037090946688,NASA,55 Cnc e,0.7365474,rv_constrained_multiple_systems,OrbitalAlternativeMultipleExtRvConstrained,2,5563.149902,0.135833,77.4772,1.2362,2.0931,1
+HAT-P-11,2086512227851023872,NASA,HAT-P-11 b,4.888,rv_constrained_single_systems,OrbitalAlternativeExtRvConstrained,1,3360.995361,0.651829,116.3918,22.9413,13.5687,1
+HAT-P-13,1014520826353577088,NASA,HAT-P-13 b,2.91625,rv_constrained_single_systems,OrbitalAlternativeExtRvConstrained,1,446.266937,0.661588,115.2695,0.3024,0.3034,1
+HAT-P-17,1849786481032616960,NASA,HAT-P-17 b,10.33852,rv_constrained_single_systems,OrbitalAlternativeExtRvConstrained,1,3973.676025,0.294947,72.9953,4.7983,13.2937,1
+HAT-P-2,1380825667768742144,NASA,HAT-P-2 b,5.6335158,rv_constrained_single_systems,OrbitalAlternativeExtRvConstrained,1,9357.615234,0.370214,88.4672,0.3518,0.4558,1
+HD 118203,1560420854826284928,NASA,HD 118203 b,6.1349779,rv_constrained_single_systems,OrbitalAlternativeExtRvConstrained,1,5102.976074,0.260323,55.457,0.687,0.6696,1
+HD 191939,2248126315275354496,NASA,HD 191939 b,8.8803256,rv_constrained_multiple_systems,OrbitalAlternativeMultipleExtRvConstrained,1,101.147621,0.031146,90.8061,13.9267,12.2594,1
+HD 191939,2248126315275354496,NASA,HD 191939 b,8.8803256,rv_constrained_multiple_systems,OrbitalAlternativeJerkExtRvConstrained,1,101.149506,0.031082,86.0471,0.8583,0.8614,1
+HD 191939,2248126315275354496,NASA,HD 191939 b,8.8803256,rv_constrained_multiple_systems,OrbitalAlternativeMultipleExtRvConstrained,2,2900.344971,0.289071,97.9067,14.0086,6.2128,1
+HD 39091,4623036865373793408,NASA,pi Men c,6.267823,rv_combined_orbital_solutions,RvCombined,1,2088.042,0.6590894,90.0588,6.753,6.9829,1
+HD 39091,4623036865373793408,NASA,pi Men c,6.267823,rv_constrained_single_systems,OrbitalAlternativeExtRvConstrained,1,2088.798584,0.641979,62.2928,0.0296,0.0296,1
+HD 80606,1019003226022657920,NASA,HD 80606 b,111.436765,rv_constrained_single_systems,OrbitalAlternativeExtRvConstrained,1,111.436699,0.555377,79.9851,23.2549,17.8461,0
+HD 80606,1019003226022657920,NASA,HD 80606 b,111.436765,rv_constrained_single_systems,OrbitalAlternativeAccelerationExtRvConstrained,1,111.436699,0.519959,95.7097,14.4165,17.5286,0
+KELT-6,1464700950221781504,NASA,KELT-6 b,7.8457,rv_constrained_single_systems,OrbitalAlternativeExtRvConstrained,1,1276.321777,0.210208,109.1588,2.4209,2.1008,1
+Kepler-1656,2103392720630278656,TEPCat addition,Kepler-1656 b,31.562,rv_constrained_single_systems,OrbitalAlternativeExtRvConstrained,1,1918.868652,0.52892,101.9371,6.4014,5.4332,1
+Kepler-25,2100451630105041152,NASA,Kepler-25 c,12.7207,rv_constrained_single_systems,OrbitalAlternativeExtRvConstrained,1,122.62661,0.149871,112.3047,3.5526,3.3652,1
+TOI-1386,2005028761147595648,NASA,TOI-1386 b,25.8401,rv_constrained_single_systems,OrbitalAlternativeExtRvConstrained,1,235.215576,0.397444,86.8646,7.9243,5.1715,1
+TOI-1694,1104269596843209472,TEPCat addition,TOI-1694 b,3.7701389,rv_constrained_single_systems,OrbitalAlternativeExtRvConstrained,1,393.049194,0.472368,44.1012,16.4835,13.1497,1
+WASP-107,3578638842054261248,NASA,WASP-107 b,5.7214875,rv_constrained_single_systems,OrbitalAlternativeExtRvConstrained,1,1089.335815,0.283256,113.3786,1.1351,1.0607,1
+WASP-41,6160877943251930368,NASA,WASP-41 b,3.0524,rv_combined_orbital_solutions,RvCombined,1,432.0938,0.3234303,58.7543,26.2908,14.7918,1
+WASP-41,6160877943251930368,NASA,WASP-41 b,3.0524,rv_constrained_single_systems,OrbitalAlternativeExtRvConstrained,1,421.316132,0.293626,76.5384,1.395,1.6922,1
+WASP-47,2613413008919918976,NASA,WASP-47 b,4.159151,rv_constrained_single_systems,OrbitalAlternativeExtRvConstrained,1,589.570129,0.263978,85.6562,1.0977,4.506,1
+WASP-53,5136559128264765184,NASA,WASP-53 b,3.3098443,rv_constrained_single_systems,OrbitalAlternativeExtRvConstrained,1,2851.10498,0.836765,92.9573,1.7168,1.7275,1
+WASP-8,2312679845530628096,NASA,WASP-8 b,8.15872,rv_constrained_single_systems,OrbitalAlternativeExtRvConstrained,1,4343.092285,0.203,96.5695,2.4139,1.4691,1

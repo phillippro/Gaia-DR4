@@ -2,6 +2,8 @@
 
 [English report](Gaia_DR4_Mutual_Inclinations.pdf) · [Published curves](published_cdf.csv) · [Common fits](common_models.csv) · [Solar injections](recovery.csv) · [Earlier inner-mass study](Mass_Study.pdf)
 
+[Stellar obliquity and inner–outer orbital tilt](../obliquity/outer-companions/mutual_inclinations/) examines a separate sample of hosts with spin–orbit measurements.
+
 ## How unusual is the Jupiter-Saturn alignment?
 
 The fraction of **selected giant-planet pairs** with mutual inclination at most 1.25° depends strongly on the population family. Evaluating three published curves at their central parameters gives 16.87%, 6.64% and 0.84%. These are derived values. At 15° the corresponding fractions are 77.93%, 68.27% and 70.29%. None describes the fraction of all stars with eight Solar System analogues.

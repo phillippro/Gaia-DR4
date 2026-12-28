@@ -1,0 +1,10 @@
+host,inner,lambda_deg,abs_lambda,lambda_err,angle_ref,epoch_clean,outer,msini,period_day,msini_ref
+55 Cnc,55 Cnc e,10.0,10.0,18.5,2023NatAs...7..198Z,0,55 Cnc d,3.82,4799.0,Moutou et al. 2026
+HD 191939,HD 191939 b,3.7,3.7,5.0,2024AJ....168..196L,1,HD 191939 f,2.88,2898.0,Lubin et al. 2024
+Kepler-1656,Kepler-1656 b,35.0,35.0,18.5,2024ApJ...971L..40R,1,Kepler-1656 c,0.337,1919.0,Angelo et al. 2022
+Kepler-25,Kepler-25 c,-0.9,0.9,7.050000000000001,2023A+A...669A..63B,1,Kepler-25 d,0.226,122.4,Mills et al. 2019
+TOI-1386,TOI-1386 b,23.0,23.0,14.5,arXiv:2603.23713,1,TOI-1386 c,0.23660565998432,232.0,Polanski et al. 2024
+TOI-1694,TOI-1694 b,9.0,9.0,20.0,2025AJ....169..212H,1,TOI-1694 c,0.996,386.25,Mancini et al. 2026
+WASP-107,WASP-107 b,-158.0,158.0,17.0,2023A+A...669A..63B,1,WASP-107 c,0.35,1091.0,Wu et al. 2026
+WASP-41,WASP-41 b,6.0,6.0,11.0,2016MNRAS.457.4205S,1,WASP-41 c,3.18,421.0,Neveu-VanMalle et al. 2015
+WASP-47,WASP-47 b,0.0,0.0,24.0,2015ApJ...812L..11S,1,WASP-47 c,1.2550797575498,589.57,Bryant & Bayliss 2022

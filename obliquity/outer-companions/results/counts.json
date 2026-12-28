@@ -1,0 +1,26 @@
+{
+  "PS_hosts": 234,
+  "PS_psi_hosts": 65,
+  "TEPCat_additional_hosts": 69,
+  "unlinked_TEPCat_labels": 20,
+  "parent_hosts": 303,
+  "checked_missing_ids": 9,
+  "candidate_rows": 141,
+  "candidate_hosts": 138,
+  "astrometric_hosts": 2,
+  "RV_outer_hosts": 18,
+  "intersection": [
+    "HD 39091"
+  ],
+  "archive_union": 19,
+  "literature_overlap_with_parent": 16,
+  "extra_from_papers": [
+    "K2-232",
+    "TOI-1130",
+    "TOI-778",
+    "WASP-22",
+    "WASP-99"
+  ],
+  "all_review_hosts": 24,
+  "archive_hosts_min365d": 17
+}

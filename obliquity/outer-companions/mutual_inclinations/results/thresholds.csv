@@ -1,0 +1,5 @@
+case,n,large_lambda_N,large_tilt_in_large_lambda,other_N,large_tilt_in_other,fisher_p
+planets,9,3,1,6,2,1.0
+all_mass,12,3,1,9,2,1.0
+original_giant_hosts,10,2,0,8,1,1.0
+giant_planet_pairs,7,2,0,5,1,1.0

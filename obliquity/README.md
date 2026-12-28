@@ -1,13 +1,27 @@
 # 恒星自转与行星轨道几何
 
-[总目录](../README.md) · [研究报告](report.pdf) · [Python](analysis.py) · [离线自检](test_demo.py)
+[总目录](../README.md) · [研究概览](outer-companions/) · [303 颗主星的交叉匹配表](outer-companions/mutual_inclinations/results/host_crossmatch.csv) · [复现说明](outer-companions/REPRODUCE.md)
+
+## 外行星摄动能否解释恒星自转轴与内行星轨道的错位？
+
+2026 年 12 月 28 日的探索性研究从 303 颗主星出发，分别检验了三个问题。
+
+- **错位较大的系统是否更常出现长周期天体测量信号？** [Gaia DR4 历元分析](outer-companions/epoch_study/)在 262 颗符合筛选条件的主星中发现，投影自旋轨道夹角绝对值大于 30° 的一组有 5/74 颗出现非周年信号，其余一组为 11/188，Fisher 双侧检验 p = 0.778。外轨道拟合未使用径向速度。这些信号还需确认其来源。
+- **内外行星互倾角是否随恒星倾角增大？** [几何检验](outer-companions/mutual_inclinations/)采用已发表的天体测量与径向速度联合解。在外伴天体质量中位数低于 13 倍木星质量的 9 个系统中，投影自旋轨道夹角绝对值与互倾角下限的 Spearman ρ = +0.017，双侧置换检验 p = 0.982。内轨道升交点通常未知，真实互倾角仍有较大不确定性。
+- **若每个系统都保留一颗能引起摄动的行星，Gaia 应能发现多少个信号？** [动力学与注入模拟](outer-companions/mutual_inclinations/dynamics/)选出 13 个内行星质量较小的系统，实际有 1 个信号。在指定的周期和动力学假设下，外行星质量按对数均匀分布时，1–10 倍木星质量的情景预期有 9.31 个信号，0.1–0.55 倍木星质量的情景预期有 0.51 个。该比较只适用于这一子样本和指定模型。
+
+按[独立环境说明](outer-companions/REPRODUCE.md)安装依赖后，在本目录执行 `sh outer-companions/check.sh` 即可离线核验。请将 Gaia 源编号按字符串读取。
+
+## 原有教学实验
+
+[教学报告](report.pdf) · [Python](analysis.py) · [离线自检](test_demo.py)
 
 投影角较小是否足以说明三维对齐？
 
 每行抽取 4096 组高斯投影角和自转倾角，丢弃超界值。等概率保留自转轴镜像。通过球面余弦公式计算真实自旋轨道夹角，另对未知升交点差均匀采样。
 
 
-## 真实观测数据
+### 教学实验的真实观测数据
 
 [下载脚本](download.py) · [共用程序及缓存说明](../DATA.md) · [实测接口复验](../VALIDATION.md)
 

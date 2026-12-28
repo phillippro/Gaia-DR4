@@ -1,0 +1,26 @@
+{
+  "snapshot": "2026-12-28",
+  "primary_parent": "../provenance.json",
+  "epochs_parent": "../epoch_study/provenance.json",
+  "input_checksums": "inputs.sha256",
+  "new_inputs": {
+    "raw/transit.csv": {
+      "service": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync",
+      "format": "csv",
+      "query": "select pl_name,hostname,pl_orbper,pl_orbincl,pl_orbinclerr1,pl_orbinclerr2,pl_orbincllim,pl_orbincl_reflink,st_teff,pl_bmassj,pl_bmassjerr1,pl_bmassjerr2,pl_bmassprov,tran_flag from pscomppars where tran_flag=1"
+    },
+    "raw/fig2_cosi_psimin.svg": "https://arxiv.org/html/2612.10883v1/fig2_cosi_psimin.svg",
+    "raw/fig_ecc_psimin.svg": "https://arxiv.org/html/2612.10883v1/fig_ecc_psimin.svg"
+  },
+  "orbit_source": "https://arxiv.org/html/2612.06423v1#A2.T2",
+  "transit_data": {
+    "file": "../epoch_study/results/transits.csv.gz",
+    "sha256_uncompressed": "a853bcfd043ed15a47051bc9bc9f24e7ecd114e49140e408585eae6d8dd476ac"
+  },
+  "notes": [
+    "Local research copy. Use the original sources, dates and credit in the parent studies.",
+    "The release-specific identifiers in CSV tables must be imported as text.",
+    "Quoted uncertainties are reconstructed marginally for published fits. The original posterior chains are not included.",
+    "The Gaia-only orbits use compressed epoch astrometry from the parent work. They have no outer-planet RV inputs."
+  ]
+}

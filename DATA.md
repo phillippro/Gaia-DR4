@@ -33,7 +33,7 @@ Luhman 16 的 [联合程序](luhman-16/run_joint.py) 从原始历元表和 CCD �
 | [wd-accelerations](wd-accelerations/README.md) | [下载程序](wd-accelerations/download.py) | 自动输出诊断表，完整模型需补充数据 |
 | [neutron-stars](neutron-stars/README.md) | [下载程序](neutron-stars/download.py) | 可显式运行情景分析，正式模型需补充数据 |
 | [gold](gold/README.md) | [下载程序](gold/download.py) | 可显式运行情景分析，正式模型需补充数据 |
-| [obliquity](obliquity/README.md) | [下载程序](obliquity/download.py) | 可显式运行情景分析，正式模型需补充数据 |
+| [obliquity](obliquity/README.md) | [教学下载程序](obliquity/download.py) · [研究数据与复现](obliquity/outer-companions/REPRODUCE.md) | 303 颗主星的交叉匹配、Gaia 历元分析和轨道模拟可离线核验。教学样例的情景参数另列。 |
 | [xray-binaries](xray-binaries/README.md) | [下载程序](xray-binaries/download.py) | 自动输出诊断表，完整模型需补充数据 |
 | [kepler-long-transits](kepler-long-transits/README.md) | [下载程序](kepler-long-transits/download.py) | 可显式运行情景分析，正式模型需补充数据 |
 | [direct-imaging](direct-imaging/README.md) | [下载程序](direct-imaging/download.py) | 可显式运行情景分析，正式模型需补充数据 |

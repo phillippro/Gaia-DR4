@@ -1,0 +1,4 @@
+# Versions used for the archived analysis on CPython 3.9
+numpy==1.24.4
+scipy==1.8.0
+matplotlib==3.5.1

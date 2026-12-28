@@ -1,0 +1,25 @@
+# Only the small numerical snapshots and the model samples used by the tests.
+!/inputs/*.csv
+!/results/*.csv
+!/epoch_study/raw/*.csv
+!/epoch_study/results/*.csv
+!/mutual_inclinations/raw/*.csv
+!/mutual_inclinations/results/*.csv
+!/mutual_inclinations/results/draws/*.npz
+!/mutual_inclinations/dynamics/*.csv
+!/mutual_inclinations/dynamics/paired.npz
+!/mutual_inclinations/dynamics/small.npz
+__pycache__/
+*.so
+*.log
+!/epoch_study/validate.log
+!/mutual_inclinations/logs/verify.log
+!/mutual_inclinations/logs/validate_math.log
+!/mutual_inclinations/logs/validate_draws.log
+!/mutual_inclinations/dynamics/verification.log
+/epoch_study/raw/*.gz
+/epoch_study/raw/initial.csv
+/epoch_study/raw/*.headers
+/inputs/*.html
+/inputs/*.svg
+/mutual_inclinations/raw/*.svg

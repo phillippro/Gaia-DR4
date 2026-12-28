@@ -1,0 +1,9 @@
+Verified 25 frozen files and the decompressed epoch table
+All star, planet and source matches checked. Sample sizes 303, 262, 12, 9, 16 and 233
+Verified correlations, posterior summaries, simulations, geometry examples and controls
+quick rank over draws -0.2176 0.2147 0.6
+intermediate rank over draws -0.1971 0.2324 0.6206
+astro rank over draws -0.2029 0.2235 0.6147
+Verified all 96 particle populations at three resolutions
+Checked report links, three PNG figures and 68 CSV tables
+All checks passed

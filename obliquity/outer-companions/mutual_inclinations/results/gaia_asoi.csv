@@ -1,0 +1,3 @@
+host,inner,id,solution,in_i,out_i,out_err,period_days,lambda_deg,nominal_minimum_deg
+TOI-677,TOI-677 b,Gaia-ASOI-05479,OrbitalPoorlyConstrained,85.77,94.89870635780261,3.9570615,1503.6003808334135,0.0,0.6687063578026056
+HD 39091,pi Men c,Gaia-ASOI-07588,Orbital,87.3,63.834302131336614,2.3361747,2248.78070301472,-24.0,23.465697868663383

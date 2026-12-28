@@ -1,0 +1,9 @@
+Python 3.9.0 NumPy 1.24.4 SciPy 1.8.0 Matplotlib 3.5.1
+Snapshot checks and 262 IDs passed. Prot over Pmax above unity 37 of 84
+Reaggregated all 6,288 cells, 799,398 valid original trials and 100,581 additional paired low-mass trials
+Torque identity, 19 critical periods, analytic cone, 9 drift bounds and 18 measured rank tests passed
+Poisson-binomial distributions and 95% endpoints checked by full polynomial convolution
+1,631 sources include all targets. Environment counts, binary ranks, broad acceleration and held-out noise checks passed
+Independent circular orbit projections at both nearby stars passed
+70 transit forecasts checked against a direct node sweep and numerical duration derivatives
+Links and static plot present. All checks passed.

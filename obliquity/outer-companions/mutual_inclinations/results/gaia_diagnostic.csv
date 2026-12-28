@@ -1,0 +1,5 @@
+scope,n,rho,p_two_sided,reference,permutations,tau_b,num_25yr,note
+all_with_lambda,19,0.6066727535717338,0.006889965550172249,Monte Carlo,200000,0.45294901302649376,16,Unvetted mass and incomplete orbital arcs. Diagnostic only.
+quality_flags,16,0.6136867003577339,0.012994935025324873,Monte Carlo,200000,0.4769916229907622,14,Unvetted mass and incomplete orbital arcs. Diagnostic only.
+beyond_acc,5,0.4,0.5166666666666667,exact,120,0.39999999999999997,2,Unvetted mass and incomplete orbital arcs. Diagnostic only.
+quality_beyond_acc,4,0.4,0.75,exact,24,0.3333333333333334,2,Unvetted mass and incomplete orbital arcs. Diagnostic only.

@@ -1,0 +1,152 @@
+{
+  "inputs/coords.csv": {
+    "archive_sha256": "0876a3626810d3d4facbae831dfd0b517e97594ea8509eeaf5f3e0cc716ee8dd",
+    "archive_rows": 14,
+    "included": 14
+  },
+  "inputs/transits_missing.csv": {
+    "archive_sha256": "31112657ccb51cb5c611bfde6f67651394617d5f712272a542a59c1f56282c43",
+    "archive_rows": 84,
+    "included": 11
+  },
+  "inputs/ps.csv": {
+    "archive_sha256": "4695e1ddc3ae4f237944a94b726ccd50cdd8fb297970d8561ae6b1742c0c99b0",
+    "archive_rows": 6699,
+    "included": 612
+  },
+  "inputs/periods.csv": {
+    "archive_sha256": "ac1e21b7e5277156e16bf91a6ca09efe2ac7d81533af752a7255482fe4d12bc7",
+    "archive_rows": 5,
+    "included": 5
+  },
+  "inputs/gec.csv": {
+    "archive_sha256": "bb7847b8e81c2ec83030be7c44398eb6fe96c430003f830cc5e0017d291f9be2",
+    "archive_rows": 9595,
+    "included": 141
+  },
+  "inputs/resolve.csv": {
+    "archive_sha256": "b193153e4102c2a305f1e592fca3b1fde370bb16f51291e81b1bf8e50801d66d",
+    "archive_rows": 8,
+    "included": 8
+  },
+  "inputs/resolve_extra.csv": {
+    "archive_sha256": "f1ee9e6d27c3d8c06f278d8be4ce806cd9c925fac1cd5ac617bc6eb59bdeb5a0",
+    "archive_rows": 1,
+    "included": 1
+  },
+  "inputs/orbits.csv": {
+    "archive_sha256": "29f057deb036369dd49818ccde3a1d0b20bf7c1db4354ecf5cd887120ac8089c",
+    "archive_rows": 4,
+    "included": 4
+  },
+  "inputs/orbits_supp.csv": {
+    "archive_sha256": "009af23c35d68cfc31789a601155147fb97236a1e427d49deff0feaa1bf28cd6",
+    "archive_rows": 2,
+    "included": 2
+  },
+  "inputs/rv_combined_orbital_solutions.csv": {
+    "archive_sha256": "73ff3d29c5140fe60cb32de3808ed905e2ecef4489d8c72e932a55cf8ee27da3",
+    "archive_rows": 163,
+    "included": 2
+  },
+  "inputs/rv_constrained_single_systems.csv": {
+    "archive_sha256": "1c2523e981189b36a793a36487ae4f0e657e1d73dcf959e436aa111157417f82",
+    "archive_rows": 546,
+    "included": 18
+  },
+  "inputs/rv_constrained_multiple_systems.csv": {
+    "archive_sha256": "de03a9f240a5addd309d92e7e40ce4a2534245586788054f321acf405239b91c",
+    "archive_rows": 165,
+    "included": 4
+  },
+  "epoch_study/raw/acc0.csv": {
+    "archive_sha256": "94b81c90e0648f861767e891c183a42dddb564b53cf77cbd8494a5c59349431c",
+    "archive_rows": 5,
+    "included": 5
+  },
+  "epoch_study/raw/acc170.csv": {
+    "archive_sha256": "f26bb9b3ab41f625c8768e4c42e573988181b781ff4bc4e6528f0c5d14b4cbbb",
+    "archive_rows": 3,
+    "included": 3
+  },
+  "epoch_study/raw/acc255.csv": {
+    "archive_sha256": "15adba9001af5c02add4c75b8150ee0e38fe4e3ddd5c1dc013f9ccdb6fb74405",
+    "archive_rows": 2,
+    "included": 2
+  },
+  "epoch_study/raw/acc85.csv": {
+    "archive_sha256": "6ecbe9150c72ce099a99d644a44effcfadc830aa71ff489d2e6e9af01d9617fd",
+    "archive_rows": 6,
+    "included": 6
+  },
+  "epoch_study/raw/gaia0.csv": {
+    "archive_sha256": "1dd3b83f651d98a50644d48b415de4b4a2c5ab447ad71e00c03d578fa00fd3b9",
+    "archive_rows": 85,
+    "included": 85
+  },
+  "epoch_study/raw/gaia170.csv": {
+    "archive_sha256": "e2522ac53534ca5e48bd3200f41c878fb153770d36c9bf0d6387626e25d2cdb0",
+    "archive_rows": 85,
+    "included": 85
+  },
+  "epoch_study/raw/gaia255.csv": {
+    "archive_sha256": "85c78d2fae9fd97a9039ca80d18d24ff5f2dd7f2b5177c78a5ccb7c7a77620d9",
+    "archive_rows": 48,
+    "included": 48
+  },
+  "epoch_study/raw/gaia85.csv": {
+    "archive_sha256": "f126e1672eb25a62972c1cf1da45c6f36a89b61622f579e96f3e563b780a8400",
+    "archive_rows": 85,
+    "included": 85
+  },
+  "epoch_study/raw/nss0.csv": {
+    "archive_sha256": "4b53a243ad3a2046775ed00144303292aff431f6721fa2eede2a8f45b8a3d02e",
+    "archive_rows": 3,
+    "included": 3
+  },
+  "epoch_study/raw/nss170.csv": {
+    "archive_sha256": "a8336d2167872ef6c14a463b276534d37431d9827015556467369ecde7dc050a",
+    "archive_rows": 7,
+    "included": 7
+  },
+  "epoch_study/raw/nss255.csv": {
+    "archive_sha256": "707e643d17ca691d008214a5905e73f881971091a83d502721573928463c1a14",
+    "archive_rows": 0,
+    "included": 0
+  },
+  "epoch_study/raw/nss85.csv": {
+    "archive_sha256": "338b2473fcec675086e0d097d736292c446d21871ef8d27ddc85fcaf18c806e6",
+    "archive_rows": 3,
+    "included": 3
+  },
+  "epoch_study/raw/nea.csv": {
+    "archive_sha256": "0d342401f26514be04f68c603e7d3f70f0767b47775479d1c3df87f70897807b",
+    "archive_rows": 4833,
+    "included": 374
+  },
+  "mutual_inclinations/raw/transit.csv": {
+    "archive_sha256": "123031a2deea5174c1d674531ea1f2bdd6ff3bed8373345ff49652becaec0d7b",
+    "archive_rows": 4833,
+    "included": 374
+  },
+  "mutual_inclinations/dynamics/stellar.csv": {
+    "archive_sha256": "9c624d752037a92b0c4d72fbcfb60d2c54b5ebbef6528b8c954f57beb5a10dcf",
+    "archive_rows": 4833,
+    "included": 374
+  },
+  "mutual_inclinations/dynamics/outer.csv": {
+    "archive_sha256": "a720cd5587447ccbc322abeaf2c5157ef56fc53c57ef79bb4891849029395c72",
+    "archive_rows": 1026,
+    "included": 32
+  },
+  "mutual_inclinations/dynamics/multiples.csv": {
+    "archive_sha256": "db84ac18d201e9a1bd5d6dd5bb298742194dc52a8c6bbab5a8c36a6650d030fd",
+    "archive_rows": 2696,
+    "included": 155
+  },
+  "inputs/tepcat.csv": {
+    "archive_sha256": "ed3a775bcd69e8d3452836a8621ecde91a8103889ba9d547ad6182e321f8db32",
+    "archive_rows": 525,
+    "included": 337
+  }
+}

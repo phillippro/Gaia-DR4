@@ -1,0 +1,145 @@
+<section id="gp9-tilts" aria-label="Orbital geometry of nine planet pairs">
+  <style>
+    #gp9-tilts {display:grid; gap:.65em; container-type:inline-size}
+    #gp9-tilts .topline {display:flex; flex-wrap:wrap; gap:.35em 1em; justify-content:space-between; align-items:baseline}
+    #gp9-tilts .level {display:grid; grid-template-columns:minmax(36px,1fr) 4em; gap:.55em; align-items:center}
+    #gp9-tilts .levelvalue {text-align:right}
+    #gp9-tilts .scale {display:block; position:relative; height:1em; margin:0 .35em}
+    #gp9-tilts .scale::before {content:""; position:absolute; top:calc(50% - 1px); left:0; right:0; height:2px; background:var(--border)}
+    #gp9-tilts .interval {position:absolute; top:calc(50% - 1.5px); height:3px; background:var(--viz-series-1)}
+    #gp9-tilts .dot {position:absolute; top:50%; height:.67em; width:.67em; border-radius:50%; transform:translate(-50%,-50%); background:var(--viz-series-1)}
+    #gp9-tilts .hypothesis .dot {border-radius:1px; transform:translate(-50%,-50%) rotate(45deg); background:var(--viz-series-2)}
+    #gp9-tilts .node {display:grid; grid-template-columns:minmax(52px,1fr) 3.75em; gap:.35em; align-items:center}
+    #gp9-tilts .nodeval {text-align:right}
+    #gp9-tilts .measurement {min-width:5em}
+    #gp9-tilts .angle-col {width:47%}
+    #gp9-tilts .hypothesis .angle-col {width:34%}
+    #gp9-tilts .srplot {font-size:var(--font-size-base); font-variant-numeric:tabular-nums}
+    @container (max-width:500px) {
+      #gp9-tilts .hypothesis .scale {display:none}
+      #gp9-tilts .hypothesis .level {display:block;text-align:right}
+      #gp9-tilts .hypothesis .angle-col {width:auto}
+      #gp9-tilts .hypothesis .node {display:flex;flex-direction:column-reverse;gap:0}
+      #gp9-tilts .srplot {font-size:12px}
+      #gp9-tilts .nodeval {align-self:end}
+    }
+  </style>
+  <h3>Orbital tilt across nine planet pairs</h3>
+  <div class="viz-controls">
+    <label class="form-label">Tilt estimate or geometry example
+      <select class="form-select" id="gp9-mode">
+        <option value="data">Published minimum tilts</option>
+        <option value="zero">Hypothetical · equal nodes</option>
+        <option value="up">Hypothetical · increasing tilt</option>
+        <option value="down">Hypothetical · decreasing tilt</option>
+      </select>
+    </label>
+  </div>
+  <div class="topline">
+    <span class="text-small" id="gp9-key"></span>
+    <strong class="tabular-nums" id="gp9-rank" aria-live="polite"></strong>
+  </div>
+  <div id="gp9-table" class="srplot">
+    <table class="table table-sm" aria-label="Systems ordered by projected stellar obliquity">
+      <thead>
+        <tr>
+          <th scope="col">System</th>
+          <th scope="col" class="text-end" data-tooltip="Absolute sky-projected stellar obliquity">|λ|</th>
+          <th scope="col" class="text-end" id="gp9-nhead" hidden>Node gap ΔΩ</th>
+          <th scope="col" class="angle-col text-end" id="gp9-yhead">Minimum tilt</th>
+        </tr>
+      </thead>
+      <tbody id="gp9-body"></tbody>
+    </table>
+  </div>
+  <div class="text-small text-muted" id="gp9-foot"></div>
+</section>
+<script>
+(() => {
+  const root=document.getElementById('gp9-tilts');
+  const el=id=>root.querySelector('#gp9-'+id);
+  const mode=el('mode');
+  const rows=[
+    ['HAT-P-2',0.2,93.84,93,21,17,19],
+    ['K2-232',11.1,89.83,89.5,4.6,3.3,6],
+    ['WASP-22',22,90.8,97,14,10,14],
+    ['HD 118203',23,91.52,91,10.6,8.1,11.1],
+    ['π Men',24,87.3,62.3,24.75,.68,.68],
+    ['HAT-P-17',27.5,89.2,85.3,5.4,4.2,6.3],
+    ['KELT-6',36,88.81,90,8.3,6.7,10.4],
+    ['HAT-P-11',96,90.973,123.8,32.3,4.5,4],
+    ['WASP-8',143,91.45,98.8,7.3,4.1,3.8]
+  ];
+  const deg=Math.PI/180, clamp=x=>Math.max(-1,Math.min(1,x));
+  const parts=r=>[Math.cos(r[2]*deg)*Math.cos(r[3]*deg),Math.sin(r[2]*deg)*Math.sin(r[3]*deg)];
+  function preset(name){
+    return rows.map((r,j)=>{
+      if(name!=='up'&&name!=='down')return 0;
+      const target=38+4*(name==='up'?j:8-j);
+      const [a,b]=parts(r);
+      return Math.acos(clamp((Math.cos(target*deg)-a)/b))/deg;
+    });
+  }
+  function tilt(r,d){
+    const [a,b]=parts(r);
+    return Math.acos(Math.abs(clamp(a+b*Math.cos(d*deg))))/deg;
+  }
+  function rho(v){
+    const y=v.map(u=>v.reduce((s,z)=>s+(u>z?1:u===z?0.5:0),0)-v.length/2);
+    const top=y.reduce((s,z,j)=>s+z*(j-4),0);
+    return top/Math.sqrt(60*y.reduce((s,z)=>s+z*z,0));
+  }
+  let gaps=[],edited=false;
+  const cells=rows.map((r,j)=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML='<td>'+r[0]+'</td><td class="text-end">'+r[1]+'°</td><td><div class="node"><input class="form-range" type="range" min="0" max="180" step="0.1" aria-label="Assumed node gap for '+r[0]+'"><output class="nodeval"></output></div></td><td><div class="level"><span class="scale" aria-hidden="true"><span class="interval"></span><span class="dot"></span></span><span class="levelvalue"></span></div></td>';
+    el('body').append(tr);
+    const slider=tr.querySelector('input');
+    slider.addEventListener('input',()=>{
+      gaps[j]=slider.valueAsNumber;
+      edited=true;
+      paint();
+    });
+    slider.addEventListener('change',()=>save());
+    return {slider,td:tr.cells[2],gap:tr.querySelector('.nodeval'),band:tr.querySelector('.interval'),dot:tr.querySelector('.dot'),label:tr.querySelector('.levelvalue')};
+  });
+  function paint(){
+    const data=mode.value==='data';
+    el('table').classList.toggle('hypothesis',!data);
+    el('nhead').hidden=data;
+    el('yhead').textContent=data?'Minimum tilt':'Plane tilt';
+    const values=rows.map((r,j)=>data?r[4]:tilt(r,gaps[j]));
+    const r=rho(values);
+    el('rank').textContent='Spearman ρ = '+(Number.isFinite(r)?r.toFixed(2).replace('-','−'):'undefined');
+    el('key').textContent=data?'Median lower bounds · 68% intervals':(edited?'Custom node gaps':'Assumed node gaps')+' · fixed inclinations';
+    el('foot').textContent=data?'Projected stellar obliquity |λ| · tilt scale 0–90° · Espinoza-Retamal et al., Table B2':'Hypothetical angles between orbital planes · input inclinations fixed at their central values';
+    rows.forEach((p,j)=>{
+      const c=cells[j];
+      c.td.hidden=data;
+      c.gap.textContent=gaps[j].toFixed(1)+'°';
+      c.slider.setAttribute('aria-valuetext',c.gap.textContent);
+      c.band.hidden=!data;
+      c.band.style.left=(100*(p[4]-p[5])/90)+'%';
+      c.band.style.width=(100*(p[5]+p[6])/90)+'%';
+      c.dot.style.left=(100*values[j]/90)+'%';
+      c.label.textContent=(data?p[4]:values[j].toFixed(1))+'°';
+      if(data)c.label.setAttribute('aria-label',p[4]+' degrees, minus '+p[5]+', plus '+p[6]);
+      else c.label.removeAttribute('aria-label');
+    });
+  }
+  function save(){
+    window.openai?.setWidgetState?.({modelContent:{view:mode.value,edited,nodeGapsDeg:gaps.slice()},privateContent:null}).catch(()=>{});
+  }
+  function restore(state){
+    const s=state?.modelContent||{};
+    mode.value=['zero','up','down','data'].includes(s.view)?s.view:'data';
+    edited=Boolean(s.edited&&mode.value!=='data'&&Array.isArray(s.nodeGapsDeg)&&s.nodeGapsDeg.length===9&&s.nodeGapsDeg.every(d=>Number.isFinite(d)&&d>=0&&d<=180));
+    gaps=edited?s.nodeGapsDeg.slice():preset(mode.value);
+    cells.forEach((c,j)=>{c.slider.value=gaps[j].toFixed(1)});
+    paint();
+  }
+  mode.addEventListener('change',()=>{restore({modelContent:{view:mode.value}});save()});
+  restore(window.openai?.widgetState);
+  window.addEventListener('openai:set_globals',({detail})=>{if(detail?.globals&&'widgetState' in detail.globals)restore(detail.globals.widgetState)});
+})();
+</script>

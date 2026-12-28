@@ -1,0 +1,14 @@
+host,inner,preferred,selected,psi,psi_lo,psi_hi,ref,reference
+HAT-P-11,HAT-P-11 b,0,0,106.0,11.0,15.0,2011ApJ...743...61S,Sanchis-Ojeda_et_al._(2011)_solution_1
+HAT-P-11,HAT-P-11 b,0,0,97.0,4.0,8.0,2011ApJ...743...61S,Sanchis-Ojeda_et_al._(2011)_solution_2
+HAT-P-11,HAT-P-11 b,0,1,104.9,9.1,8.6,2023A+A...669A..63B,Bourrier_et_al._(2023)
+TOI-1842,TOI-1842 b,1,1,73.0,13.0,16.0,2023ApJ...949L..35H,Hixenbaugh_et_al._(2023)
+TOI-4201,TOI-4201 b,1,1,21.3,12.8,12.5,2024ApJ...969L..24G,Gan_et_al.(2024)
+HAT-P-7,HAT-P-7 b,0,0,94.6,3.0,5.5,2009ApJ...703L..99W,Winn_et_al._(2009)
+HAT-P-7,HAT-P-7 b,0,1,115.0,16.0,19.0,2014PASJ...66...94B,Benomar_et_al._(2014)
+HAT-P-7,HAT-P-7 b,0,0,97.0,14.0,14.0,2014A+A...570A..54L,Lund_et_al._(2014)
+HAT-P-7,HAT-P-7 b,0,0,101.0,2.0,2.0,2015ApJ...805...28M,Masuda_(2015)_solution_1
+HAT-P-7,HAT-P-7 b,0,0,87.0,2.0,2.0,2015ApJ...805...28M,Masuda_(2015)_solution_2
+HAT-P-7,HAT-P-7 b,0,0,116.4,14.7,30.2,2016ApJ...819...85C,Campante_et_al._(2016)
+KELT-20,KELT-20 b,1,1,5.0,11.0,11.0,2024A+A...683A...1S,Singh_et_al._(2024)
+TOI-2202,TOI-2202 b,1,1,31.0,11.0,13.0,2023AJ....166..266R,Rice_et_al._(2023)

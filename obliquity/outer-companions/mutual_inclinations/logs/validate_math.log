@@ -1,0 +1,9 @@
+3.9.0 1.24.4 1.8.0 3.5.1
+All 362880 permutations agree with both exact recursions 0.9815696649029982
+Exact ties and both node constructions verified
+Normalized node likelihood and direct integration agree. Max error 2.4147350785597155e-15
+Injected [years, e, folded i, Jupiter masses] [2.44, 0.28, 60.0, 3.8]
+Recovered quantiles 2.5 / 50 / 97.5 percent [[2.31416787e+00 8.30043829e-03 1.88344711e+01 2.58003084e+00]
+ [2.42776522e+00 1.74095481e-01 5.22944392e+01 3.42226381e+00]
+ [2.58674737e+00 5.58221879e-01 7.01638636e+01 4.42100447e+00]]
+Synthetic orbit check passed

@@ -1,0 +1,4 @@
+host,dbdt_yr,err_plus,err_minus,J2,J2_type,source,reference
+KELT-9,-0.0144,0.0025,0.0025,0.000326,central,https://arxiv.org/pdf/2203.02546#page=9,Table 3 central values
+WASP-33,-0.0143,0.0013,0.0013,0.000063,central,https://arxiv.org/pdf/2203.02546#page=9,Table 3 central values
+TOI-1518,-0.01047,0.00063,0.00062,0.0000441,lower,https://arxiv.org/pdf/2611.27589#page=5,Section on the joint transit fit for the rate. J2 lower estimate from https://arxiv.org/abs/2402.17325

@@ -1,0 +1,10 @@
+Python 3.9.0 (v3.9.0:9cf6752276, Oct  5 2020, 11:29:23)
+[Clang 6.0 (clang-600.0.57)] SciPy 1.8.0 NumPy 1.24.4 Matplotlib 3.5.1
+ESA crosscheck 411 max differences [2.73669976e-14 4.10893541e-13 2.08610906e-13 2.89604187e-08
+ 1.14122116e-08 1.08210791e-09]
+raw 303 28152 used 303 24133 CCDs 211730
+fewer than 25 []
+SHA and independent repeat of reduction passed
+All 303 observed scores, IDs, selections and 303 synthetic sinusoidal orbit tests passed
+Verified injection, sensitivity subset, model intervals, stability and target counts
+Mass inversion 0.1 to 3000 Jupiter masses, inclination, and sample totals passed
