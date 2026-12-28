@@ -1,0 +1,7 @@
+{
+  "lite6": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&MAXREC=2000000&QUERY=SELECT+source_id%2Crandom_index%2Cphot_g_mean_mag+FROM+gaiadr4.gaia_source+WHERE+phot_g_mean_mag%3E%3D6+AND+phot_g_mean_mag%3C7+AND+random_index%3C29000000",
+  "lite9": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&MAXREC=2000000&QUERY=SELECT+source_id%2Crandom_index%2Cphot_g_mean_mag+FROM+gaiadr4.gaia_source+WHERE+random_index%3E59575+AND+random_index%3C85000+AND+phot_g_mean_mag%3E%3D9+AND+phot_g_mean_mag%3C12",
+  "lite12": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&MAXREC=2000000&QUERY=SELECT+source_id%2Crandom_index%2Cphot_g_mean_mag+FROM+gaiadr4.gaia_source+WHERE+random_index%3E5851+AND+random_index%3C10300+AND+phot_g_mean_mag%3E%3D12+AND+phot_g_mean_mag%3C15",
+  "lite15": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&MAXREC=2000000&QUERY=SELECT+source_id%2Crandom_index%2Cphot_g_mean_mag+FROM+gaiadr4.gaia_source+WHERE+random_index%3E685+AND+random_index%3C2350",
+  "lite18": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&MAXREC=2000000&QUERY=SELECT+source_id%2Crandom_index%2Cphot_g_mean_mag+FROM+gaiadr4.gaia_source+WHERE+random_index%3E114+AND+random_index%3C480"
+}

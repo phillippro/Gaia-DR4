@@ -1,0 +1,4 @@
+{
+  "all_main.csv": "SELECT a.source_id,a.ra,a.dec,a.parallax,a.parallax_error,a.astrometric_params,a.astrometric_n_good_obs_al,a.ruwe FROM gaiadr4.nss_two_body_orbit AS o JOIN gaiadr4.all_source_astrometry AS a ON a.source_id=o.source_id WHERE o.solution_type='OrbitalAlternative' AND o.period>=210 AND o.period<510",
+  "all_supp.csv": "SELECT a.source_id,a.ra,a.dec,a.parallax,a.parallax_error,a.astrometric_params,a.astrometric_n_good_obs_al,a.ruwe FROM gaiadr4.nss_two_body_orbit_supp AS o JOIN gaiadr4.all_source_astrometry AS a ON a.source_id=o.source_id WHERE o.solution_type='OrbitalAlternative' AND o.period>=210 AND o.period<510"
+}

@@ -2,9 +2,17 @@
 
 **[Open the direct imaging feasibility calculator](https://phillippro.github.io/Gaia-DR4/tau-ceti/)** · [Roman 575 nm example](https://phillippro.github.io/Gaia-DR4/tau-ceti/?mode=wide575&hours=100&year=2027.5) · [Roman 825 nm example](https://phillippro.github.io/Gaia-DR4/tau-ceti/?mode=wide825&hours=100&year=2027.5)
 
-**26 December 2026 · [ApJL working draft](apjl_followup/Letter.pdf) · [40-page evidence supplement](apjl_followup/Evidence.pdf) · [Interactive orbit viewer](apjl_followup/Inspector.html) · [Data and methods](apjl_followup/README.md)**
+## Annual astrometric orbits across the Gaia DR4 magnitude range
 
-All 28 bright supplementary OrbitalAlternative solutions at G < 3.81 and 310–410 days have the projected sign expected from a negative along-scan offset. The fixed orbits improve held-out predictions for 17 of 17 stars in the calibration magnitude range before correction and none afterward. For τ Ceti, the predicted 45.2 m/s velocity signal at 385.2 days is absent. See supplement pages 15–17 and 20 for the velocity tests, ExoFit and the joint fit.
+**28 December 2026** · [Updated Letter](apjl_followup/Letter.pdf) · [Editable TeX](apjl_followup/across_G/output/Annual_orbits_TeX.zip) · [New reference samples](apjl_followup/across_G/README.md) · [Six-page evidence note](apjl_followup/across_G/output/pdf/Evidence.pdf)
+
+**A near-year orbit can be sensitive to an along-scan error even when that error is too small to explain the orbit.** We checked 1,632 previously unused sources. Of these, 1,033 field stars and 576 published orbital solutions passed the cuts. The orbital solutions were already known from the catalog. The new test uses their actual Gaia scans.
+
+* The earlier bright sample has 28/28 positive projected signs at G < 3.81. At 4 ≤ G < 5, the field offset reverses to +27.3 µas, but the orbits split 9–9. At G ≥ 6, 123/240 near-year main-run orbits in a new sample have the bright-star sign.
+* In an exploratory test at 9 ≤ G < 12 and 350–380 days, 40/43 orbits with a semimajor axis below five times its formal error have this sign, versus 47/101 with higher precision. The field correction changes the weaker group's fitted amplitude by a median absolute 0.68% of the published amplitude. The origin of the imbalance remains open.
+* For τ Ceti the nominal 385.2-day dark-companion orbit predicts a 45.2 m/s velocity semiamplitude. The scatter over 113 ESPRESSO nights is 0.90 m/s. The longer-period search and imaging forecast below concern a separate hypothesis.
+
+[Joint Gaia, Hipparcos and RV fits, p. 20](apjl_followup/Evidence.pdf#page=20) · [Instrument study](apjl_followup/mechanism/paper/Origin.pdf) · [Interactive orbit viewer](apjl_followup/Inspector.html) · [Data and methods](apjl_followup/README.md)
 
 **26 December 2026 · [Orbit and calibration tests](orbit_geometry/README.md) · [31-page paper](orbit_geometry/Tau_Ceti_Study.pdf) · [Compare 99 stars](orbit_geometry/Compare.html) · [Project an orbit](orbit_geometry/Orbit_explorer.html)**
 
@@ -30,9 +38,9 @@ The calculator runs entirely in the browser. For offline use, download [the stan
 
 Hipparcos、Gaia 和视向速度的联合搜索在约 16 年处出现一个弱峰。10,000 次无伴星模拟中有 2,871 次达到或超过这一水平。计算器假设这颗行星存在，分别给出进入视场和同时满足亮度要求的轨道比例。即使观测几何条件最有利，假设行星大小和反射光谱与海王星相同，Roman 在 100 小时内的最高模拟信噪比也只有 1.38。宽视场模式的实际表现仍待在轨验证。
 
-**2026 年 12 月 26 日 · [ApJL 草稿](apjl_followup/Letter.pdf) · [联合拟合与补充检验](apjl_followup/Evidence.pdf) · [离线交互图](apjl_followup/Inspector.html) · [中文摘要](apjl_followup/README.md#中文摘要)**
+**2026 年 12 月 28 日 · [论文修订稿](apjl_followup/Letter.pdf) · [新增样本和证据](apjl_followup/across_G/output/pdf/Evidence.pdf) · [联合拟合与补充检验](apjl_followup/Evidence.pdf) · [沿扫描方向偏差的成因](apjl_followup/mechanism/paper/Origin.pdf) · [中文摘要](apjl_followup/README.md#中文摘要)**
 
-在 Gaia DR4 补充处理的 28 个亮星近周年轨道中，扣除五参数后，轨道投影都与负的沿扫描偏移同号。对符合定标星等条件的 17 颗目标，外部校正前加入固定轨道都能降低留出观测的误差，校正后均无改善。τ Ceti 的 385.2 天名义轨道预期产生 45.2 米每秒的视向速度信号，独立观测不支持该信号。
+新增 1,632 个源的实际扫描数据，其中 1,033 颗场星和 576 个轨道解通过筛选。先前 G < 3.81 的 28 个近周年轨道都与负的沿扫描方向偏移同号。在 4 ≤ G < 5，场星偏移中位数变为 +27.3 微角秒，但轨道投影正负各半。在 9 ≤ G < 12、周期 350–380 天的探索性样本中，半长轴小于其形式误差 5 倍的轨道有 40/43 与亮星同号。用场星中位数校正后，这 43 个轨道的拟合振幅变化绝对值中位数仅为公布振幅的 0.68%，偏向的成因仍需研究。τ Ceti 的 385.2 天名义暗伴星轨道与独立视向速度观测不符。
 
 **2026 年 12 月 26 日 · [轨道与定标检验](orbit_geometry/README.md#中文摘要) · [31 页论文](orbit_geometry/Tau_Ceti_Study.pdf) · [比较 99 颗检验星](orbit_geometry/Compare.html) · [轨道交互图](orbit_geometry/Orbit_explorer.html)**
 

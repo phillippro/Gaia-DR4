@@ -1,0 +1,20 @@
+\pageid{floor}{25 \quad TAU CETI AT ANY PHASE}{Could the Doppler signal fall between visits?}
+We vary phase freely, retaining the K26 circular orbit's scale (0.59~mas), inclination ($48^\circ$) and adopted parallax (273.884~mas). A dark companion then implies $K(P)=45.2131\,(385.2~\mathrm{d}/P)$~\RVe.
+
+{\centering\includegraphics[width=.921\linewidth]{figures/velocity_floor.pdf}\par}
+\smalltxt{Blue covers all phases at the 113 ESPRESSO19 times (page~\pageref{late}). Green spans twice the period error on either side of 385.2 days. Dots mark its minima. Horizontal lines give measured rms.}
+
+\head{A bound using the observing times alone}
+Let $Q(P)$ contain cosine and sine at the centered dates $\Delta t_j$ and let $M$ remove one common mean or five season means. Each unit vector $\bm u$ specifies a phase. The signal rms satisfies
+\[
+ \min_{\|\bm u\|=1}\frac{K(P)}{\sqrt N}\,\|M Q(P)\bm u\|
+ = \frac{K(P)}{\sqrt N}\,\sigma_{\min}[M Q(P)] .
+\]
+For $P\ge P_0$ the absolute derivative of rms at fixed phase is bounded by
+$K(P_0)[1/P_0+2\pi\,{\rm rms}(\Delta t)/P_0^2]$. This follows by differentiating the signal and using that projection cannot increase the norm. Minimizing over phases preserves the bound. We subtract this rate times half the 0.002~day grid step from each sampled minimum, a margin below 0.002~\RVe.
+
+\head{Signal and residual floors in \RVe}
+$n_0$ counts free velocity constants. $P_*$ gives the grid minimum. For both standard and telluric-corrected velocities, the residual rms is at least the signal floor minus the measured rms. Floors are rounded down.
+\grid{rlrrrrrr}{$n_0$ & Days & $P_*$ & Signal & Observed & Residual & Telluric & Residual}{ext_cadence}
+\note{\ch{Scope}\quad The observing dates exclude a phase gap as an explanation. A different scale, inclination, eccentricity or contribution of companion light requires a new test. These are geometric bounds.}
+\run{magnitude_extension/  Coverage.md   velocity_bound.py   data/velocity_bound.tsv   data/velocity_curve.tsv}

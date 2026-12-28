@@ -1,0 +1,55 @@
+\pageid{faintoa}{22 \quad ORBIT DIRECTIONS}{Do the actual scans support the sky comparison?}
+\setlength{\parskip}{3.0pt}
+\renewcommand{\arraystretch}{1.06}
+We evaluated 19,569 orbits at 256 equally spaced times between J2014.58 and J2020.08. We compared the Thiele--Innes orbit with the solar direction rotated by $90^\circ$ in the tangent plane. ERFA supplies that direction and the barycentric parallax vector. Removing position, proper motion and a shared parallax in east and north gives the track cosine $S$. Doubling the grid changes five signs, one in the central interval.
+
+{\centering\includegraphics[width=.888\linewidth]{figures/sky_scan.pdf}\par}
+\smalltxt{Dashed lines mark $C=S$. Neither cosine uses the measured centroid residuals.}
+
+\head{Selecting orbits for the scan calculation}
+To the 147 bright OA solutions we add all 96 supplementary orbits at $G\ge6$ and 64 central and 32 adjacent main-run orbits per magnitude bin, ranked by a hash of source ID. The 576 fainter stars yield 48,559 visits. CCD counts agree with the single-star table before the visit cut removes 289 of 427,254 measurements.
+\grid{llrrrrrrr}{Run & $G$ & $C^+$ & 95\% CI & Median $C$ & $S^+$ & Agree & $\rho$ & $C^+_{\rm adj}$}{ext_scans}
+\smalltxt{All but the last column refer to central periods. Bounds on the percentage with $C>0$ are exact binomial intervals under independence. Agree counts matching signs. $\rho$ is Spearman's correlation.}
+
+\note{\ch{Alignment and sign}\quad At $G\ge6$, 161/320 main and 35/56 supplementary central orbits have $C>0$. Median $|C|$ is 0.498 and 0.885, respectively. The 350--380 day interval contains 103/320 and 42/56 orbits.}
+\run{magnitude_extension/  Plan.md   Direction.md   epoch_study.py   data/alignments.tsv}
+
+\pageid{leak}{23 \quad COMPARING THE TWO FITS}{When does an omitted orbit bias parallax?}
+\setlength{\parskip}{3.9pt}
+\renewcommand{\arraystretch}{1.12}
+An omitted AL orbit $\bm v$ can shift a single-star parallax. Let $M_4$ remove position and proper motion, and $\bm p$ denote the parallax column. Projecting the remaining orbit onto the remaining parallax vector gives the shift in the single-star fit. Our catalog difference uses the opposite sign,
+\[
+ \widehat{\Delta\varpi}=-\frac{\bm p^{\mathsf T}M_4\bm v}{\bm p^{\mathsf T}M_4\bm p},
+ \qquad \Delta\varpi=\varpi_{\rm OA}-\varpi_{\rm single}.
+\]
+{\centering\includegraphics[width=.929\linewidth]{figures/parallax_leak.pdf}\par}
+\smalltxt{At left, 147 OA solutions with $G<6$. At right, the additional sample at $G\ge6$. Dashed lines mark equality. Axes use an inverse hyperbolic sine scale with transition at 0.12~mas. Both panels use the actual scans with equal visit weights.}
+
+\head{Do the sign and scale of the shift agree?}
+Data, Model and Error are median absolute values of $\Delta\varpi$, $\widehat{\Delta\varpi}$ and their difference in \uas. Same counts equal signs. $\rho$ compares signed changes. The last two columns correlate $|D|$ from page~\pageref{scatter} with the fraction of projected orbital power lost to parallax ($L$) and with $C$, using Spearman ranks.
+\grid{llrrrrrrrr}{Run & Periods & $n$ & Data & Model & Error & Same & $\rho$ & $\rho_L$ & $\rho_C$}{ext_leak}
+\smalltxt{For the 320 fainter main-run central orbits the projection predicts the sign of the change in 310 cases. The median absolute error is 17~\uas{} for a typical absolute shift of 306~\uas. The first two rows pool bright cases for this within-star comparison only.}
+
+\note{\ch{Interpretation}\quad This projection describes the coupling of two fits to shared measurements. Agreement can occur for real motion or a biased centroid. The mission solutions can use different observations, weights, calibration terms and a pseudocolor constraint. For those 320 stars $|D|$ correlates with $L$ ($\rho=0.51$) but barely with the signed alignment $C$ ($\rho=0.01$).}
+\run{magnitude_extension/  summaries.py   data/alignment_summary.tsv   data/orbit_visits.tsv}
+
+\pageid{faintfield}{24 \quad COMPARISON STARS}{Do fainter field stars show a common offset?}
+\setlength{\parskip}{2.8pt}
+\renewcommand{\arraystretch}{1.055}
+We took the first 96 stars with public scans per bin by catalog random index, excluding five orbital matches without replacement. CCD counts agree with the single-star table for all 475 stars before the visit cut removes 330 of 319,397 measurements. At $G\ge18$, 24 stars, including all 11 with positions only, have fewer than 20 visits. The other 451 pass the cuts on page~\pageref{field} and contribute 36,138 visits.
+
+{\centering\includegraphics[width=.920\linewidth]{figures/fainter_field.pdf}\par}
+\smalltxt{The selection changes at the dashed line. The ordinate uses an inverse hyperbolic sine scale with a 0.03~mas transition. Diamonds and bars show medians and nominal 95\% intervals across stars.}
+
+\head{Measured offsets in \uas}
+Start excludes orbit matches. Neg counts negative offsets. W uses weighted CCDs. Free adds the color factor. SE is the median offset error per star, grouping visits separated by gaps of at most seven days.
+\grid{lrrrrrrrrr}{$G$ & Start & Used & Neg & Median & 95\% & Quartiles & W & Free & SE}{ext_faint_offsets}
+
+\head{Annual peaks and field differences}
+\grid{lrrrrrrrrr}{$G$ & Raw & Fit & Left & Entered & W raw & W fit & Paired & F2$-$F1 & 95\%}{ext_faint_peaks}
+\smalltxt{Raw and Fit count 310--410 day maxima among 185 trial periods (100--1000 days) without and with a fitted intercept. Left and Entered count changes for median CCDs. Paired counts stars with five or more pairs, followed by their median contrast and its interval in \uas{} (page~\pageref{pairs}).}
+
+\note{\ch{Scale}\quad All five median intercept intervals include zero. At $6\le G<9$ the paired contrast drops to $+2.4$~\uas{} ($-1.4$ to $+10.2$) for weighted CCDs. Central maxima change from 46 to 45 (medians) and from 52 to 42 (weighted), without a detection threshold.}
+\run{magnitude_extension/  summaries.py   data/faint_field_summary.tsv   data/faint_pair_summary.tsv}
+\setlength{\parskip}{3.9pt}
+\renewcommand{\arraystretch}{1.12}

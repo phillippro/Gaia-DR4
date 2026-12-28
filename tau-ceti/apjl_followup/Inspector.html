@@ -43,7 +43,7 @@ table button{color:#065e77;border:0;background:none;text-decoration:underline;te
 @media print{header{background:#fff;color:#162e46}.top,header p{color:#486174}.control,button,.pick{display:none}.box{border:0;break-inside:avoid;padding:9px}#fitbox{break-before:page}}
 </style>
 <header><div>
-<div class="top"><span>Gaia DR4 &nbsp; / &nbsp; Bright stars</span><span>Research draft &nbsp; · &nbsp; 26 December 2026</span></div>
+<div class="top"><span>Gaia DR4 &nbsp; / &nbsp; Bright stars</span><span>Research draft &nbsp; · &nbsp; 28 December 2026</span></div>
 <h1>How much of an orbit survives a parallax fit?</h1>
 <p>Change the period at a star’s actual scan times. Compare the power lost to parallax with the additional loss from fitting an along-scan offset.</p>
 </div></header>
@@ -52,13 +52,14 @@ table button{color:#065e77;border:0;background:none;text-decoration:underline;te
 <label><span class="tag">Sample</span><select id="cohort">
 <option value="all">All tracks · 165</option>
 <option value="cases">Joint fit atlas · 18</option>
-<option value="family">Full OA sample · 147</option>
+<option value="family">All OA at G &lt; 6 · 147</option>
 <option value="bright">Bright central OA · 28</option>
-<option value="external">Outside prior samples · 14</option>
+<option value="external">Restricted bright sample · 14</option>
 <option value="eligible">Calibration test · 17</option>
 <option value="inside">In color range · 10</option></select></label>
 <label><span class="tag" id="qtitle">Choose a published solution</span><select id="picker"></select></label></div>
 <details id="quicklook"><summary id="cohorttitle">Compare catalog solutions</summary>
+<p class="fine">The 28 bright central solutions come from the supplementary run at G &lt; 3.81 with periods from 310 to just under 410 days. The restricted set excludes ten stars in this study’s calibration and control samples, three further case studies and one more exoplanet-catalog entry.</p>
 <p class="fine">Each row represents one OrbitalAlternative solution. Select a star to inspect its sky orbit. C is the signed alignment. C₅ is the fifth percentile after perturbing the reported elements with their covariance. Missing values mean a test was unavailable. The three gains use CCD medians, in µas. Positive values mean the published orbit lowers held-out rms.</p>
 <div class="gridscroll" tabindex="0"><table><thead><tr><th>Inspect</th><th>Run</th><th>G</th><th>Days</th><th>C</th><th>C₅</th><th>Raw gain</th><th>Affine gain</th><th>Visit gain</th><th>In color range</th></tr></thead><tbody id="lookup"></tbody></table></div>
 <div class="bar"><span id="cohortstats" class="fine"></span><button id="savecohort">Save matching OA rows · CSV</button></div>

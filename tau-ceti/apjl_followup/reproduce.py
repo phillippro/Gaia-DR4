@@ -7,6 +7,15 @@ TMP=ROOT/'tmp'
 LOG=TMP/'log'
 TEX=TMP/'tex'
 AAS_SHA='008ed27b62a3b1689a256a53893df05080cd01b754b206f4833f864cb16fc25f'
+CLASS_PATH=ROOT/'across_G'/'paper'/'aastex702.cls'
+CLASS_DIGEST='0ee51ff72a4d0b608a1885e87cddad4bcb41efacb852889de97637671c74d8ad'
+
+def bundled_class():
+    data=CLASS_PATH.read_bytes()
+    if hashlib.sha256(data).hexdigest()!=CLASS_DIGEST:
+        raise RuntimeError('Unexpected AASTeX class digest')
+    return data
+
 # The two literature figures are passive inputs on a normal replay.
 STEPS={
     'extract':['digitize','check_figure','galland'],
@@ -17,7 +26,8 @@ STEPS={
     'joint':['check_physical','joint','rephase','rv_orbits','sophie_check','tau_profile','check_tau','season','espresso','joint_null','joint_null_check'],
     'power':['controls','simulation','matched','alignment'],
     'field':['field','field_checks','transfer','tau_example','magnitude','beta_her'],
-    'render':['plots','checksplots','atlas','tables','make_atlas','exofit_page','harmonic_page','magnitude_page','catalogue','inspector'],
+    'extension':['replay_extension'],
+    'render':['plots','extension_plots','checksplots','atlas','tables','make_atlas','exofit_page','harmonic_page','magnitude_page','catalogue','inspector'],
     'paper':['Letter','Evidence'],
     'check':['verify'],
 }
@@ -30,6 +40,9 @@ def environment():
     return ev
 def prepare_tex():
     """Use the unmodified AAS class, either from the official archive or TeX Live."""
+    if CLASS_PATH.is_file():
+        (TEX/'aastex702.cls').write_bytes(bundled_class())
+        return
     for src in [TMP/'aastex702.zip',ROOT/'vendor'/'aastex702.zip']:
         if not src.is_file():continue
         if hashlib.sha256(src.read_bytes()).hexdigest()!=AAS_SHA:raise RuntimeError('Check the official AASTeX archive')

@@ -1,0 +1,7 @@
+# An all-phase check of the velocity statement
+
+The revised opening uses the conditional velocity result. The 113-night ESPRESSO19 data, their dispersion and fixed-phase coefficients are known. The reported orbit is circular. Perform a period and phase sensitivity check at the same displacement, inclination and parallax. No claim about other sizes or inclinations is intended.
+
+* Use the standard and the telluric-corrected products with the existing broad exposure guard. Use the exact 113 observing times and equal nightly weights. Remove either a single constant or a separate independent constant in each of the five observing seasons. The seasonal constants deliberately give up the information in the differences of seasonal means.
+* Minimize the RMS of the implied sinusoid after projecting out the constant terms over **all** phases with the smallest singular value of the two quadratures. Keep angular semimajor axis, inclination and parallax fixed, so the velocity semiamplitude scales as the reciprocal of period.
+* Evaluate 385.2 d, 385.2 ± 2 × 5.8 d, and the full 310 to 410 d window. Bound interpolation error from a derivative bound using centered times. Cross-check with a separate direct projection at the minimum. Report the observed RMS after the same constants and a lower bound on the residual RMS using the reverse triangle inequality. The standard product with one offset in the two-error range is the primary comparison. No confidence level for the reported orbit follows from this deterministic bound.

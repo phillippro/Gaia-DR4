@@ -1,0 +1,13 @@
+# Sensitivity of a masked fit to three profile errors
+
+The capped-moment experiment reproduces the signed image asymmetry well but gives the wrong curvature sign for the following field in an exploratory subset. Gaia fits the unmasked samples rather than a clipped first moment. This motivates a distinct and explicitly synthetic test. The first 50 controls and the first 54 new comparison stars in the pixel diagnostics, plus the earlier eight stars, have already been inspected at this point.
+
+Use the same real, unsaturated Gate 4 control windows as input. Require AF2–9 without additional gate flags, a single peak, no blend, and a recorded background. Use a separate source model per observed CCD image. Scale the image, after subtracting the published background, to a grid of magnitudes 2.5 to 4.9 in steps of 0.4. Use a numerical saturation mask at 250,000 electrons, with checks at 220,000 and 280,000. No assertion is made that these are DPAC thresholds. Estimate derivatives by a central difference and a higher-order or spline alternative. Omit the outer border from fitting and solve for a local flux multiplier, constant background and translations in AL and AC. Use approximate inverse-variance weights and a constant-weight sensitivity test. Fit a first-order shift, not a full Gaia image-parameter determination. Preserve all changes in profile weighting even under an exact null, which must give zero displacement.
+
+In each actual profile apply a small, fixed perturbation in three ways.
+
+* Transfer 1 percent of the estimated charge of each sample to its two AL neighbours in equal shares. On a complete array this conserves the first moment. It represents an error in the width of the profile along scan.
+* Repeat across scan, leaving the AL centre of charge unchanged on a complete array.
+* Transfer 1 percent of each sample to the next one in the positive AL direction, representing an asymmetric trail. Contrast a uniform displacement and an error confined to a bright core by repeating the AL operations with only the part of the flux above the mask threshold.
+
+One percent fixes units of response. It is neither a measured charge fraction nor a model of the detector electronics. All derivatives hold the sample mask fixed. Include a known translation recovery, reflection and zero-error check. Conditions are not fitted to the observations. Compare each trial's trends and signs with the observed quadratic coefficients in both fields. A response of the right size indicates susceptibility only. Test whether the predicted detector pattern agrees with the data of stars excluded from the pixel sample. Field-level agreement alone is inadequate to identify a specific mechanism.

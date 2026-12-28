@@ -6,3 +6,17 @@ orbit_geometry/** text=auto eol=lf
 apjl_followup/**/*.tsv whitespace=-blank-at-eol
 independent_validation/**/*.tsv whitespace=-blank-at-eol
 orbit_geometry/**/*.tsv whitespace=-blank-at-eol
+
+# Preserve the official AASTeX distribution and the archived ESA records.
+apjl_followup/**/*.cls binary
+apjl_followup/**/*.gz binary
+apjl_followup/**/*.pdf binary
+apjl_followup/**/*.zip binary
+apjl_followup/across_G/raw/*.csv -text
+
+# These input snapshots and dated study plans have published byte hashes.
+apjl_followup/across_G/check_geometry.py whitespace=-blank-at-eof
+apjl_followup/across_G/inputs/earlier.tex whitespace=-blank-at-eof
+apjl_followup/magnitude_extension/Contrast.md whitespace=-blank-at-eof
+apjl_followup/mechanism/paper/Letter.tex whitespace=-blank-at-eof
+apjl_followup/mechanism/Replication.md whitespace=-blank-at-eol

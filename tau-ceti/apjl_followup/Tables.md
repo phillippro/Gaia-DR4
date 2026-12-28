@@ -1,4 +1,4 @@
-# Guide to the public results
+# Guide to the results
 
 All links below open tab-separated files in [out](out/). The files use a header row, decimal points and UTF-8 text. Read `source_id`, `transit_id`, generic `id` and bit fields as **strings**, including in spreadsheets. Ordinary floating-point conversion loses low digits. Blank means unavailable or outside the chosen reduction. A zero is a measured or computed value. Rows with different processing, model, method or noise columns can contain the same observations.
 
@@ -16,7 +16,7 @@ All links below open tab-separated files in [out](out/). The files use a header 
 | `incl_deg`, `node_deg`, `omega_deg`, `tp_d` | Inclination, longitude of the ascending node and argument of periastron in degrees. Time of periastron is a day offset from J2017.5, as in the input elements. The sky track has a twofold node ambiguity. |
 | `nominal_K_ms` | Positive radial-velocity semiamplitude in m/s predicted if the companion contributes negligible light and the elements describe the primary. Companion light can invalidate this mapping. |
 | `central`, `primary` | Central means $310\le P<410$ days. Primary also requires the supplementary run and $G<3.81$. There are 28 primary entries. |
-| `external` | The source belongs to none of the earlier 284 comparisons, eight pilot systems or five central bright exoplanet entries. There are 14 such primary cases. They still use the same Gaia data release and processing. |
+| `external` | This flag excludes this study’s 284 calibration and control stars, the eight velocity case studies and five central bright exoplanet-catalog entries. In that order the exclusions remove 10, 3 and 1 of the 28 primary cases after overlap. All 14 remaining cases use the same Gaia release and processing. |
 | `eligible`, `color_inside` | Eligibility requires $2.81\le G\le3.81$, a finite color and at least 95% Gate 4 among retained CCDs. The independent color flag tests $0.545\le {\rm BP-RP}\le1.545$. Among 17 eligible primary cases, ten pass both. |
 | `n_visits`, `n_groups` | Accepted transits with at least five usable AF CCDs, and contiguous time groups separated by gaps longer than seven days. |
 | `gate4_fraction`, `saturation_fraction` | Fractions of accepted AF CCDs at Gate 4 and with processing flag mask 256. These are CCD fractions. Independent image clipping is recorded in [clipping.tsv](out/clipping.tsv). |
@@ -80,4 +80,18 @@ In [magnitude_field](out/magnitude_field.tsv) each fitted intercept is predicted
 * `raw_base` and `corrected_base` are held-out five-term rms values and `base_gain` is their difference. `raw_gain` and `corrected_gain` give the incremental improvement from adding the fixed orbit within each reduction. All amplitudes and rms values are in µas. [magnitude_summary](out/magnitude_summary.tsv) aggregates the results. For this exploratory sensitivity test we tabulate 11, 21 and 41 neighbors. The adopted 21-neighbor result is separate from the two frozen 58-star models.
 
 [beta_her_fits](out/beta_her_fits.tsv) uses the period in days, eccentricity and Julian date of periastron from [Gray (2016)](https://doi.org/10.3847/0004-637X/832/1/68), with ±0.04-day period checks. `field` fixes a constant from the 21-neighbor predictor. `free` estimates a constant from the target. `B A G F` in µas are the four sky coefficients. `jk_*` gives conditional standard errors from omitting one of 30 groups. `K_kms` is the velocity semiamplitude in **km/s** at the OA parallax. `K_shifted_kms` uses that parallax plus the change from the corresponding raw fit. These are inferred from the sky solution. The measured velocity reference is a published number. [beta_her_points](out/beta_her_points.tsv) contains 50 visits in six reductions at 411.04 days. `al_uas orbit_uas res_uas` are the projected observation, prediction and difference. `cv0_uas cv_orbit_uas` are the two held-out residuals.
+
+
+## The expanded comparison on pages 41–49
+
+The [extension guide](magnitude_extension/README.md) gives the sample design and inventory. Read `source_id` and `transit_id` as strings in all joins.
+
+| Question | File and interpretation |
+|---|---|
+| Do the two fields differ? | [Pairs](magnitude_extension/data/pairs.tsv) lists visits of each star seen through the two fields within a few hours. The contrast is field 2 minus field 1. A displacement common to both cancels by construction. |
+| Can a star's early offset predict its late offset? | The split at J2017.5 uses separate CCD fits and a correction trained on other stars. See [the time test](magnitude_extension/Repeat.md). |
+| Are annual solutions also peculiar at fainter magnitudes? | [Uniform sky directions](magnitude_extension/data/sky_directions.tsv) records the comparison with the rotated solar direction at 256 equal time steps. [Actual scans](magnitude_extension/data/alignments.tsv) gives the corresponding measurements from observed times and directions for a subset. Each cosine removes the corresponding five-parameter model. |
+| Do fitted parallaxes differ? | In the [comparison by period and brightness](magnitude_extension/data/alignment_summary.tsv), `med_diff`, `med_proj` and `med_abs_resid` are medians of absolute values in µas. `rho_difference` compares the signed observed and projected shifts. The shared inputs preclude treating the normalized difference `D` as an independent Gaussian significance. |
+| Does a field offset persist? | [Fainter field summaries](magnitude_extension/data/faint_field_summary.tsv) count negative intercepts and central peak locations separately for each CCD reduction. Membership in this sample is independent of the sign or size of a residual. |
+| Can the ESPRESSO cadence miss the nominal velocity amplitude? | [Phase bounds](magnitude_extension/data/velocity_bound.tsv) gives the least rms over phase and a period interval after projecting out the specified constants. `lower` is a lower bound on the model rms and `residual_lower` is a lower bound on the rms of data minus model, both in m/s. |
 

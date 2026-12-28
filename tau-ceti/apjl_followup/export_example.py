@@ -3,7 +3,7 @@ from pathlib import Path
 import argparse,hashlib,os,shutil,sys,tempfile,subprocess,zipfile
 from reproduce import ROOT,TMP,environment
 README="""Tau Ceti | Why 385.2 days survives a parallax fit
-Research example from the 26 December 2026 working draft
+Research example from the 28 December 2026 working draft
 
 Run python3 example.py in this folder with NumPy installed. No network or
 specialized astronomy packages are required. The program solves the initial CCD
@@ -56,7 +56,7 @@ def build(target):
         base=Path(td)
         with zipfile.ZipFile(base/'demo.zip','w') as z:
             for k,v in items.items():
-                entry=zipfile.ZipInfo(k,date_time=(2026,12,26,0,0,0))
+                entry=zipfile.ZipInfo(k,date_time=(2026,12,28,0,0,0))
                 entry.external_attr=0o100644<<16
                 z.writestr(entry,v,compress_type=zipfile.ZIP_DEFLATED,compresslevel=8)
         with zipfile.ZipFile(base/'demo.zip') as z:

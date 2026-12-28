@@ -1,0 +1,431 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,graphicx,booktabs,tabularx,array,amsmath,amssymb,bm}
+\usepackage[table]{xcolor}
+\usepackage[letterpaper,top=.88in,bottom=.85in,left=.8in,right=.8in,headheight=16pt,headsep=16pt,footskip=28pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage[bookmarks=true]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\definecolor{ink}{HTML}{162E46}
+\definecolor{mint}{HTML}{00716A}
+\definecolor{steel}{HTML}{46657A}
+\definecolor{light}{HTML}{D1DEDF}
+\definecolor{paper}{HTML}{EDF5F4}
+\definecolor{brick}{HTML}{A93E1D}
+\color{ink}
+\hypersetup{colorlinks=true,urlcolor=mint,linkcolor=mint,citecolor=mint,pdftitle={The origin of the along-scan offset in Gaia DR4 bright stars},pdfauthor={Research draft}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\color{steel}\textbf{GAIA DR4}\hspace{9pt} ANNUAL ORBITS}
+\rhead{\small\sffamily\color{steel}Bright-star astrometry\hspace{8pt}/\hspace{8pt}\hyperlink{home}{Overview}}
+\lfoot{\footnotesize\sffamily\color{steel}Research draft\hspace{7pt}$\cdot$\hspace{7pt}28 December 2026}
+\rfoot{\footnotesize\sffamily\color{steel}Instrument study\hspace{12pt}\textbf{\thepage}}
+\renewcommand{\headrulewidth}{0.45pt}
+\renewcommand{\footrulewidth}{0.45pt}
+\renewcommand{\arraystretch}{1.105}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\tabcolsep}{4pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\linespread{1.01}
+\raggedbottom
+\newcommand{\RVe}{\ensuremath{\mathrm{m\,s^{-1}}}}
+\newcommand{\uas}{\ensuremath{\mu\mathrm{as}}}
+\newcommand{\gaia}{\textit{Gaia}}
+\newcommand{\hip}{\textit{Hipparcos}}
+\newcommand{\tc}{\ensuremath{\tau} Ceti}
+\newcommand{\src}[1]{{\small\ttfamily\color{steel}\detokenize{#1}}}
+\newcommand{\ch}[1]{{\sffamily\bfseries\color{mint}#1}}
+\newcommand{\head}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{mint}\fontsize{12}{14}\selectfont #1\par}\vspace{-1pt}}
+\newcommand{\smalltxt}[1]{\par{\small\color{steel}#1\par}}
+\newcommand{\run}[1]{\par\vfill{\fontsize{8.3}{10}\selectfont\color{steel}\sffamily\textbf{Files}\hspace{8pt}\normalfont\ttfamily\detokenize{#1}\par}}
+\newcommand{\pageid}[3]{\clearpage\phantomsection\label{#1}\pdfbookmark[1]{#2}{bm-#1}\noindent{\sffamily\bfseries\color{mint}#2\par}\vspace{2pt}{\sffamily\bfseries\color{ink}\fontsize{20}{23}\selectfont #3\par}\vspace{3pt}}
+\newcommand{\note}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\colorbox{paper}{\parbox{\dimexpr\linewidth-16pt\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\qmu}{\ensuremath{\mu{\rm as}\,{\rm mag}^{-2}}}
+\newcommand{\scope}[1]{\par\begingroup\centering\includegraphics[width=\linewidth]{figures/#1.pdf}\par\endgroup}
+\newcommand{\captiontext}[1]{\par\vspace{-3pt}{\small\color{steel}#1\par}}
+\newcommand{\tbl}[2]{\par\begingroup\centering\small\sffamily\arrayrulecolor{light}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule
+\rowcolor{paper}#2\\\midrule}
+\newcommand{\etbl}{\bottomrule\end{tabular*}\par\endgroup}
+\newcommand{\astroref}{\href{https://arxiv.org/html/2612.03167v1\#S3.SS4}{Hern\'andez et al. (2026), Section 3.4}}
+\newcommand{\rowref}{\href{https://arxiv.org/html/2602.20906v1\#S7.SS3}{Rowell et al. (2026), Section 7.3}}
+\newcommand{\ipdref}{\href{https://gea.esac.esa.int/archive/documentation/GDR4/Data_processing/chap_cu3pre/sec_cu3pre_cal/ssec_cu3pre_cal_dipd.html}{image fitting}}
+\newcommand{\psfref}{\href{https://gea.esac.esa.int/archive/documentation/GDR4/Data_processing/chap_cu3pre/sec_cu3pre_cal/ssec_cu3pre_cal_psflsf.html}{profile calibration}}
+\newcommand{\imageurl}{\href{https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrometry/ssec_dm_epoch_image.html}{epoch images}}
+\newcommand{\alurl}{\href{https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrometry/ssec_dm_epoch_astrometry.html}{epoch astrometry}}
+\begin{document}
+\hypertarget{home}{}
+\pdfbookmark[0]{Where the along-scan error may arise}{opening}
+{\sffamily\bfseries\color{mint}TAU CETI\quad /\quad INSTRUMENT STUDY\par}
+{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont What shifts the center of a bright Gaia image?\par}
+
+\textbf{The leading explanation is a small error in locating saturated images that survives calibration.} As a star brightens, more pixels in the core cease to constrain its position. The fit then depends on the remaining wings. If the light distribution differs from the fitted profile on one side more than the other, those weights move the inferred center. The direction and size of the shift can depend on which telescope formed the image.
+
+\scope{fields}
+\captiontext{The same 391 field stars contribute to both panels. Each point is a fitted offset in one field. Lines show robust fits at the effective wavenumber of \tc. The vertical transformation is $\operatorname{asinh}(y/0.2\,{\rm mas})$. Shading marks $2.81\le g\le3.81$. The rightward triangle denotes a star with $g=6.35$.}
+
+\head{What the images and positions tell us}
+At the same exposure gate, the trend bends strongly in the following field. The difference between fields persists for observations of the same star hours apart on the same physical CCDs. A fixed electronics offset shared by the two telescopes would cancel in this comparison. In a separate fit to the recorded pixels, excluding one more layer along scan reproduces the strong brightness dependence in the following field. Excluding pixels across scan reverses the sign.
+
+It is the \emph{mean} of the two shifts that matters most for the apparent 385.2-day orbit. The mean fitted to \tc{} is $-177$~\uas. A regression on 391 other stars predicts $-167$~\uas. At roughly $58.92$~mas per along-scan pixel, this is a displacement of only $0.0028$ pixel. Subtracting the two predicted field offsets reduces the fitted multiple of the published orbit from 0.79 to 0.30.
+
+\note{\textbf{The physical cause remains open.} The mask test misses the pattern across detectors. For \tc{} the difference between the initial and wider masks is $+154$~\uas{}, opposite in sign to the mean astrometric error. Charge spreading, imperfect image profiles and the subsequent calibration can all affect the result.}
+
+\head{The decisive test}
+Reprocess the same exposures with Gaia's image model and exact pixel masks. Vary the mask and the flux dependence of the profile separately. Repeat the astrometric calibration on independent stars, then test predictions of both field offsets on withheld stars. The second stage determines how much of an image error survives in the final positions.
+
+\smalltxt{\textbf{In this note}\quad
+\hyperref[cal]{Calibration, p.~\pageref{cal}}\quad
+\hyperref[ccd]{Detectors, p.~\pageref{ccd}}\quad
+\hyperref[pixels]{Real images, p.~\pageref{pixels}}\quad
+\hyperref[remask]{Wider masks, pp.~\pageref{remask}--\pageref{robust}}\\[2pt]
+\hyperref[model]{Perturbations, p.~\pageref{model}}\quad
+\hyperref[mask]{Clipping, pp.~\pageref{mask}--\pageref{cut}}\quad
+\hyperref[coordinate]{Alternatives, pp.~\pageref{coordinate}--\pageref{flags}}\\[2pt]
+\hyperref[transfer]{Other stars, p.~\pageref{transfer}}\quad \hyperref[info]{Information and noise, p.~\pageref{info}}\quad \hyperref[last]{Validation, p.~\pageref{last}}\quad
+\hyperref[target]{Target, p.~\pageref{target}}}
+\run{levels.tsv, curvature_main.tsv, tau_effect.tsv, tau_uncertainty.tsv}
+
+\pageid{cal}{01\quad CALIBRATION}{Why a brightness dependence can remain}
+\href{https://arxiv.org/html/2612.03619v2\#S5.SS1}{Kervella et al. (2026), Section 5.1}, already suggested problems with saturated images in five nearby stars. Our question is whether the observations retain the dependence on brightness, optical path and image shape expected from imperfect centroiding.
+
+\head{Two stages in the Gaia pipeline}
+For \href{https://gea.esac.esa.int/archive/documentation/GDR4/Data_processing/chap_cu3pre/sec_cu3pre_cal/ssec_cu3pre_cal_psflsf.html}{point-spread function calibration}, Gaia excludes an entire window when any sample is saturated. Charge in neighboring pixels can also be affected. During \ipdref{}, the pipeline masks nonlinear samples and fits a model to the remaining data. This fit has no explicit model for charge trapping or blooming beyond masking. A saturated source can therefore have a reported position. Brightness-dependent spreading can also change an image (\rowref).
+
+The astrometric solution also corrects for saturation. For Gate~4 and two-dimensional window class~0, consider the explicit large-scale along-scan (AL) magnitude and saturation terms at fixed field, device, position, epoch and other calibration variables. From \astroref, Tables~3--4 and Equations~16--20, the relevant functions for calibration magnitude $G_{\rm cal}<7$ are
+\[
+              G_{\rm cal}-8.7, \qquad S,\qquad (G_{\rm cal}-5.6)S .
+\]
+Here $S$ flags saturation. Once $S=1$ these functions span an intercept and a slope. The Gate~4 quadratic activates at $G_{\rm cal}\ge7$. The two reference magnitudes center basis functions. Neither specifies a pixel threshold. Color, charge injection, small-scale structure and other calibration components can still absorb part of a nonlinear response.
+
+\head{A direct measurement within one gate}
+In the field sample just 18 of 167,690 accepted CCD observations at catalog $G<4$ lack the saturation flag. We hold gate and flag fixed. There are 218,018 saturated Gate~4 CCD measurements in 24,850 accepted transits for 391 field stars with $G<5$. We use the image-fit magnitude $g$ supplied with the \alurl{} as a proxy for $G_{\rm cal}$. Substituting $G$ gives a following-field coefficient of $-331$~\qmu.
+
+We subtract an initial five-parameter fit at CCD times. In a visit with at least five retained CCDs we take the median residual $y_j$. We jointly refit the five sky columns $H_j$ and the field offsets,
+\[
+ y_j=H_j\beta + b+(f_j-1.5)d+\epsilon_j,\quad f_j\in\{1,2\},\qquad
+ b_1=b-d/2,\quad b_2=b+d/2 .
+\]
+The mean $b$ gives the fields equal weight. A fit with a single intercept can give a different number. We require 20 visits, ten groups separated by gaps longer than seven days, and full rank.
+
+\tbl{lrrr}{Quantity & 391 field stars & 313 comparison stars & Same-CCD pairs}
+Preceding $b_1$ & $+54\ [-2,+89]$ & $+61\ [-30,+116]$ & \\
+Following $b_2$ & $-320\ [-358,-275]$ & $-382\ [-438,-324]$ & \\
+Mean $b$ & $-139\ [-178,-92]$ & $-165\ [-205,-129]$ & \\
+Contrast $d$ & $-364\ [-425,-298]$ & $-464\ [-530,-367]$ & $-335\ [-436,-242]$\\
+\etbl
+\captiontext{Coefficients of $(g-4)^2$ in \qmu, with 95\% whole-star bootstrap intervals. Each fit includes an intercept, $g-4$, $u$ and $u^2$ with $u=\nu_{\rm eff}/({\rm \mu m}^{-1})-1.5$. Stars have equal initial weight, with Huber loss changing regime at 150~\uas. Separate robust fits need not add exactly. The first column uses 2,000 draws and the others 1,200.}
+\run{scans.py, levels.py, external.py, curves.py, primary_counts.tsv, paired_transits.tsv}
+
+\pageid{ccd}{02\quad THE SAME HARDWARE}{Which part follows the telescope?}
+\head{Change the optical path while holding the detectors fixed}
+From consecutive transits of the same star we require different fields, elapsed time under five hours, scan directions within $1^\circ$, the same CCD row and at least five identical astrometric field (AF) strips. We subtract the preceding-field residual from the following-field residual on each shared CCD before taking medians over strips, then over pairs per star. Both measurements have the same gate and the saturation flag set.
+
+There are 9,929 matched CCD differences in 1,141 pairs on 146 stars with at least five pairs. The coefficient of $(g-4)^2$ in the contrast is $-335$~\qmu. Allowing for both mean across-scan velocities gives $-353$. Excluding AF1, AF9 row 3, and measurements outside 100--1899 lines since charge injection gives $-319$. Only 19 stars have five pairs in the less frequent time order. This subset gives little information about timing effects.
+
+\head{Remove every shift shared by the CCDs in one transit}
+\scope{map}
+\captiontext{For 139 stars near the brightness of \tc{} ($2.81\leq G<3.81$) we subtract each transit's CCD mean. For each field and detector we take medians within each star and then over stars, and center each row. Values are in \uas. The missing detector is marked with a cross. The two panels use the same physical CCD grid.}
+
+The maps repeat across disjoint stars (Spearman $\rho=0.715$ across 124 cells) and across disjoint stars and time periods ($\rho=0.530$). Matching each physical CCD across the two fields gives $\rho=-0.059$ across 62 detectors. A map learned on the other stars reduces the within-transit rms for 104 of 139 stars. Swapping fields on the same hardware helps only 21.
+
+\note{\textbf{What this isolates.} A stellar orbit and a common pointing displacement change very little during a transit. Removing the transit mean suppresses both. This leaves evidence for a field-dependent response on individual CCDs. An optical profile, its interaction with the detector, and independent calibrations for the two fields can all produce this behavior. These maps contain no measurement of the common offset.}
+\run{paired_stars.tsv, curvature_main.tsv, detector_maps.tsv, detector_tests.tsv, detector_transfer.tsv}
+
+\pageid{pixels}{03\quad RECORDED PIXELS}{The two images have different shapes}
+\scope{windows}
+\captiontext{Two \tc{} windows on the same CCD, row 2 and AF5, 1.776 hours apart. This is the closest pair on the middle AF strip. Time-delay integration (TDI) samples increase to the right. The intensity scale is square root. The windows have different centers. A few thousandths of a pixel is invisible here.}
+
+\head{An image test that does not use the fitted position}
+We matched 116,713 Gate~4 CCDs on 216 stars across the \imageurl{} and \alurl{}. All saturation flags agree. Every one of the 522 accepted CCDs for \tc{} has the highest code, indicating seven or more samples removed. We use unbinned AF2--9 windows without extra gate flags, multiple peaks or blends.
+
+Let $p_j$ denote the sum of the 12 samples across scan at AL index $j$. With increasing TDI as positive, form two Fourier coefficients and their relative phase,
+\[
+   F_k=\sum_{j=0}^{17}p_j e^{2\pi i k j/18},\qquad
+   D=\frac{18}{4\pi}\arg\!\left(F_2(F_1^\ast)^2\right).
+\]
+An ideal translation, constant background and positive flux scaling cancel in $D$. Reflection reverses it. We require at least five windows in three visits per star and field. Removing weak harmonics and poorly centered images preserves the pattern.
+
+\tbl{lrrr}{Median $D$ in pixels & Stars & Preceding & Following}
+Unsaturated controls & 62 & $-0.0437$ & $+0.0563$\\
+Same images scaled to $g=3.3$ and capped & 62 & $-0.0840$ & $+0.0653$\\
+Real stars at $2.81\leq G<3.31$ & 23 & $-0.0906$ & $+0.0677$\\
+Real stars at $3.31\leq G<3.81$ & 24 & $-0.0743$ & $+0.0657$\\
+\tc{} alone & 1 & $-0.0800$ & $+0.0557$\\
+\etbl
+\head{A successful shape test and a failed position test}
+We subtracted background and scaled each control by $10^{0.4(g-3.3)}$. Capping it at 250,000 electrons per sample reduces the median absolute mismatch in $D$ from 0.0281 to 0.0052 pixel across 110 field and CCD combinations near the brightness of \tc{}. The row-centered rank correlation is 0.983.
+
+The shift of the first Fourier center correlates weakly with positions on other stars ($\rho=-0.18$). Its following-field curvature has the wrong sign. Clipped moments do not recover the fitted centroid.
+\run{image_audit.tsv, shape_values.tsv, cap_curvature.tsv, pixel_tests.tsv, example_windows.tsv}
+
+\pageid{remask}{04\quad CHANGING THE MASK}{Which pixels move the fitted center?}
+
+We refitted the same bright exposures twice. First we excluded samples above the threshold inferred for each detector from Gaia's clipping counts (p.~\pageref{mask}). We then excluded their immediate neighbors along scan as well. The wider mask removes eight additional samples in the median image. We define a positive response to mean that the first fit lies farther along the readout direction than the second.
+\[
+  \Delta x = (x_{\rm initial\ mask} - x_{\rm wider\ mask})\,58{,}920\ {\rm \mu as\ pixel}^{-1}.
+\]
+\scope{remask}
+\captiontext{The first row shows the brightness dependence of the fitted astrometric offsets. The other rows show the response of an empirical image fit to expanding the mask. The two observables need not agree. Bars give nominal 95\% whole-star bootstrap intervals, or an order-statistic interval for the scaled controls.}
+
+\head{Learn the profile from other stars}
+We used 26,069 unsaturated Gate~4 windows of 64 control stars. For each field and AF2--9 CCD we interpolated the normalized flux in an $11\times7$ patch as a function of position within the pixel. We subtracted the integrated background. The model uses fourth-degree polynomials in the two positions, with terms for color, across-scan (AC) velocity, column and time. The initial center uses the published geometry (p.~\pageref{coordinate}). This is an independent choice of profile but shares Gaia's starting coordinates.
+
+For each mask we fitted flux, a constant background and two displacements to first order. We used weights $1/\max(I+100,100)$ with $I$ the sample in electrons. We required positive flux, a well-conditioned fit, at least 24 samples and shifts below 0.20 pixel on both axes. Of 50,952 centered windows from 120 bright field stars, 48,940 passed. We took the median $\Delta x$ in each field of each star with at least five windows and three visits in both fields, leaving 117 stars.
+
+\head{The strongest effect occurs in the following field}
+The coefficient is $-506$~\qmu{} ($-576$ to $-416$). Requiring shifts below 0.08 pixel gives $-429$. Using a cubic profile or equal weights gives $-641$ and $-653$. Artificially increasing the flux of unsaturated controls gives a median coefficient of $+61$ ($-8$ to $+126$). For this control the profile came from a disjoint group of stars and we fitted each star at seven simulated magnitudes.
+\run{refit.py, refit_input.tsv, refit_stars.tsv, refit_checks.tsv, refit_comparison.tsv}
+
+\pageid{robust}{05\quad WHAT THE MASK TEST CAN EXPLAIN}{A similar curve can have a different origin}
+\head{Compare at the same brightness and color}
+We selected 91 bright stars within both the simulated magnitude range, $2.5\le g\le4.9$, and the range of control colors. At each real star's $g$ we interpolated the response of its ten nearest controls in effective wavenumber and took their median. We fitted the same brightness and color terms to the real and simulated responses using identical predictors. The controls are reused, so 91 predictions do not represent 91 independent controls.
+
+\tbl{lrr}{Coefficient of $(g-4)^2$ in \qmu & Preceding & Following}
+Real bright windows & $+5$ & $-513$\\
+Artificially brightened controls & $-37$ & $+103$\\
+Paired difference & $+60$ & $-604$\\
+\etbl
+\captiontext{Robust regressions are fitted separately. The comparison includes differences in noise, detector sampling and the accuracy of the empirical profile. Multiplying a recorded image cannot reproduce a physical change in the detector.}
+
+\head{Change the starting point and the direction of the mask}
+Moving the initial AL position by 0.01 pixel changes the one-step response by a median of 27~\uas{}. To reduce this dependence we updated both coordinates seven times and required a final step below $10^{-4}$ pixel. We trained the threshold on a disjoint set of stars. We also expanded the mask by one pixel across scan instead of along it. We required convergence for both directions and for the displaced AL starts. On the 43,699 successful windows, the 95th percentile of the change on restarting is 0.035~\uas.
+
+\tbl{lrrr}{Mask test & Stars & Preceding (\qmu) & Following (\qmu)}
+One step with independent threshold & 117 & $+100$ & $-501$\\
+Iterated, extend along scan & 117 & $+136\ [32,236]$ & $-565\ [-656,-438]$\\
+Iterated, extend across scan & 117 & $-23\ [-84,42]$ & $+208\ [57,367]$\\
+Along scan, clear AC edges & 103 & $-61$ & $-525$\\
+Across scan, clear AC edges & 103 & $-157$ & $+224$\\
+\etbl
+\captiontext{The clear-edge check excludes windows with high samples on either AC edge of the patch. The AL and AC masks remove different numbers of pixels with different weights. The preceding-field sign is sensitive to selection.}
+
+\head{Two predictions fail}
+The iterated response gives only $\rho=-0.005$ and $-0.019$ against the differential curvature of 271 and 313 other stars across 110 field and detector combinations. For each map we removed a transit mean, fitted the magnitude and color terms per detector and centered the coefficients within each row and field.
+
+\note{For \tc{} the first fit minus the wider AL fit gives $-383$ and $+691$~\uas{} in the two fields. Their mean is $+154$~\uas{} or $+184$ after iteration. The astrometric mean is $-177$~\uas{}. Mask sensitivity reveals where positions are vulnerable. Its sign and magnitude do not supply a correction for this star.}
+We checked all 378 converged \tc{} windows with an independent numerical fit. We solved for flux and sky at each candidate position, then optimized the two coordinates using numerical derivatives. The mean AL response changes from $+184.111$ to $+184.105$~\uas. The 95th percentile of the absolute change per window is 0.16~\uas.
+\run{matched_coefficients.tsv, boundary_results.tsv, boundary_transfer.tsv, independent_masks.tsv}
+
+\pageid{model}{06\quad CONTROLLED PERTURBATIONS}{Can a symmetric error move the fitted center?}
+A perfect profile with a fixed mask, exact translation and no noise leaves no positional residual. Now let $\Delta I$ describe an error on the retained pixels. If $J$ contains derivatives for position in two dimensions, flux and background, the first-order response is
+\[
+    \Delta\theta=(J^{\mathsf T} W J)^{-1}J^{\mathsf T}W\Delta I.
+\]
+The AL component changes when the residual projects onto the AL derivative after allowing the other three parameters to move. Even symmetric broadening can do this to an \emph{asymmetric} image. A symmetrized control gives zero. Reflection reverses the predicted sign.
+
+We used 27,009 real unsaturated windows from 64 control stars. Each window is its own local template, scaled to seven magnitudes from 2.5 to 4.9. We mask samples at 250,000 electrons, omit the border and weight by $1/(\max(I,0)+100)$, with $I$ in electrons. A 1\% perturbation sets a common scale. This fraction is illustrative. We fit no strength to the astrometry.
+
+\tbl{lrrrr}{Numerical perturbation & Preceding & Following & 271 stars & 313 stars}
+Spread each sample to both AL neighbors & $-12.8$ & $-22.2$ & 0.42 & 0.25\\
+Spread each sample to both AC neighbors & $+2.8$ & $-4.0$ & 0.03 & 0.17\\
+Share above-limit excess between AL neighbors & $-15.4$ & $-17.2$ & 0.38 & 0.20\\
+Move above-limit excess one AL sample forward & $-50.7$ & $-50.1$ & 0.27 & 0.20\\
+\etbl
+\captiontext{First two columns give median quadratic coefficients in \qmu{} for 62 controls with adequate coverage in both fields. The measured coefficients are $+54$ and $-320$. The last two columns give rank correlations for differential curvature. A full-profile one-sided trail is omitted because with central differences it adds exactly 589.2~\uas{} to the symmetric spread at every magnitude. Its curvature is identical by construction.}
+
+\scope{pattern}
+\captiontext{Each point is one field and physical CCD, centered within its row before ranking. The vertical axis uses a disjoint set of stars in both panels. Panel (a) tests reproducibility. Panel (b) tests the simulated transfer of above-limit charge to both AL neighbors. Lines are descriptive fits to the ranks.}
+
+The astrometric tests use stars disjoint from the profile controls. In the 313-star comparison the two-neighbor trial gives $\rho=0.20$ ($0.05$--$0.31$ resampling stars on fixed hardware). Swapping fields gives 0.02. Omitting one detector row at a time gives 0.07--0.28. The one-sided trial gives 0.20 but still 0.18 after a field swap. Both trials give similar curvature in the two fields, missing their large observed contrast.
+The differential patterns for AL spreading and for sharing only excess charge correlate at $\rho=0.91$. When training on the first astrometric sample and predicting one withheld detector row at a time on the second, adding the excess term to the spreading term changes the rms error from 162.5 to 163.6~\qmu{}. Only two of seven rows improve. The comparison cannot isolate overflow.
+\run{mask_curvature.tsv, mask_matches.tsv, replication_tests.tsv, attribution_prediction.tsv}
+
+\pageid{mask}{07\quad HOW MANY PIXELS ARE LOST?}{A saturation flag is a coarse measure}
+The recording limit and the threshold used to exclude pixels can differ. For each of 55 unbinned CCDs, we sorted the sample values in each window and selected the threshold that most often reproduced the archived number of saturated samples discarded, with counts capped at seven. The fit uses 68,114 windows of 142 field stars. We fit one subset of stars and score the other, then reverse the split. Both fields share a physical CCD's threshold. No position residual enters this estimate.
+
+\tbl{lrrr}{Exact clipping code on held-out stars & All windows & Codes 1--6 & Code 7}
+Fixed at 250,000 electrons & 40.5\% & 34.7\% & 40.5\%\\
+Single fitted threshold & 84.3\% & 71.6\% & 92.2\%\\
+Separate threshold for each CCD & 88.0\% & 77.0\% & 95.1\%\\
+Number of windows & 68,114 & 25,019 & 40,603\\
+\etbl
+\captiontext{Each image gets one vote. With one vote per star, the per-CCD accuracy on codes 1--6 is 66.6\%. Validation predicts how many samples were removed for saturation. Their locations and any other mask flags remain uncertain.}
+
+\head{Sensitivity of the simulated shifts}
+Using all eligible stars, the median threshold is 231,115 electrons. Values range from 189,217 to 253,145 electrons. The median of the per-device peak levels observed at $G<4$ is 250,017 electrons. We therefore repeated the perturbation test with the estimated threshold defining the mask and the measured peak defining the numerical excess. We also grew the mask by one AL sample on each side.
+
+The two-neighbor trial gives $-21.2$~\qmu{} in the following field, compared with $-17.2$ at the nominal threshold. The correlation in the 313-star test rises to 0.28. The wider mask necessarily removes this specific perturbation. For a width error affecting the whole profile the following-field coefficient changes from $-26.5$ to $+15.7$~\qmu. The sensitivity changes even for an extended error.
+
+\captiontext{For synthetic scaling we convert the background rate to electrons per sample. Gate~4 integrates for 16 TDI periods of 0.9828~ms, or 0.0157248~s (\href{https://gea.esac.esa.int/archive/documentation/GDR4/Introduction/chap_cu0int/cu0int_sec_mission/cu0int_ssec_spacecraft_intro.html}{Gaia DR4, Table 1.3}). AF2--9 have one pixel per sample. The count reconstruction uses the original sample values.}
+\head{Does the position jump at the first saturation flag?}
+We compared observations of the same star at the same field and CCD, allowing a separate offset per transit. This is possible at $5\leq G<6$, where the same star can switch saturation state. All 80 stars in this interval enter, with 72 and 51 contributing within-cell variation in the preceding and following fields before phase adjustment. We included two harmonics of the subpixel coordinate separately for each detector and field. The table gives effects associated with the flag after astrometric calibration.
+
+\tbl{lrr}{Quantity & Preceding & Following}
+Change in AL position (\uas) & $-16\ [-236,+216]$ & $+25\ [-163,+197]$\\
+Relative change in formal image-fit error & $+3.0\%\ [1.2,4.4]$ & $+5.8\%\ [3.1,7.6]$\\
+\etbl
+\captiontext{48,685 AF2--9 measurements with 95\% intervals from 1,200 whole-star bootstrap draws. The errors are the formal uncertainties reported by image fitting. Effects are conditional associations. Which pixels saturate depends on the position within the pixel and on the image shape.}
+
+For 119 brighter stars we repeated the test within already saturated images. We counted pixels within 2\% of the window peak. In field 2 the AL estimate changes by $-24$~\uas{} per extra pixel ($-40$ to $-6$) with common phase terms but by $+6$~\uas{} ($-16$ to $+29$) with separate terms per star. Field 1 is consistent with zero. Thus the evidence for a signed response within a star depends on how we model pixel phase. The loss of precision is clearer than the sign of a shift.
+\run{threshold_levels.tsv, threshold_tests.tsv, threshold_response.tsv, threshold_match.tsv, onset.tsv}
+
+\pageid{cut}{08\quad ONE MORE REJECTED PIXEL}{A loss of precision is easier to establish}
+\head{Can we see a jump as a sample crosses the threshold?}
+At $4\le G<6$ we can sometimes identify a single pixel near a detector's estimated rejection threshold. Let $k$ be its rank by recorded intensity, brightest first. We ask whether the number of rejected samples reaches $k$. The \imageurl{} provide that count up to seven, without identifying the exact rejected pixels. We infer the threshold from other stars. Uncertainty in this approximation smooths any real transition.
+
+We used AF2--9 windows with a single candidate within 2\% of the threshold, no other sample within 2.5\%, $k\le7$, and a typical detector peak at least 4\% above threshold. We subtract the median AL residual of the other CCDs in the same visit. We then multiply by the sign of the pixel's AL displacement from the first Fourier center, excluding distances below 0.25 pixel. A positive result means a displacement toward the candidate. We fit local straight lines on each side with triangular weights.
+
+\tbl{lrrr}{Boundary test & Windows & Change in probability & Toward pixel (\uas)}
+Both fields & 2,129 & $+0.078\ [0.013,0.139]$ & $+72\ [-32,+175]$\\
+Preceding field & 973 & $-0.013\ [-0.114,0.083]$ & $+96\ [-31,+222]$\\
+Following field & 1,156 & $+0.156\ [0.067,0.241]$ & $+54\ [-94,+202]$\\
+False cutoff at 92\% & 1,979 & $+0.016\ [-0.040,0.071]$ & $+3\ [-89,+100]$\\
+\etbl
+\captiontext{46 stars and 41 physical CCDs. Intervals use 1,500 whole-star draws. In the inner 0.5\% we count 305 windows below and 295 above threshold. The count changes little at the cutoff, particularly in the preceding field. The AL jump without orienting by side is $+5$~\uas{} ($-104$ to $+124$).}
+
+\head{Compare the actual count within a star and detector}
+We also compare cases where the recorded count equals $k-1$ or $k$, restricting to $k\le6$. We require both states on the same star, field and CCD. We fit a separate intercept for each such combination, include the count indicator and its interaction with side, and adjust for distance to threshold, pixel location, rank, pixel phase, AC motion, column and time. The log formal position error gives a relative change after exponentiation. Each interval uses 1,200 resamples of stars.
+
+\tbl{lrrrr}{Range & Windows & Stars & Position toward pixel (\uas) & Formal error}
+$\pm1\%$ & 92 & 24 & $-129\ [-641,+701]$ & $+7.0\%\ [-6.7,20.7]$\\
+$\pm2\%$ & 276 & 37 & $-148\ [-303,+55]$ & $+7.6\%\ [4.1,11.1]$\\
+$\pm3\%$ & 626 & 40 & $+57\ [-77,+226]$ & $+7.6\%\ [5.9,9.7]$\\
+\etbl
+\captiontext{117 of 1,157 star, field and CCD combinations vary in the central test. The count can change when a different pixel is rejected. The cuts also select on photon noise, which can affect the measured position.}
+
+\note{Both approaches leave substantial uncertainty in the direction of a shift. Changes in formal error show that Gaia assigns less precision when more of the core is lost. All 522 measurements for \tc{} have the maximum code. This local experiment cannot measure the effect of losing, for example, a tenth pixel in that star.}
+\run{edge_results.tsv, edge_counts.tsv, edge_bins.tsv, rank_association.tsv, Edge.md, Rank.md}
+
+\pageid{coordinate}{09\quad CHECKING ALTERNATIVE CAUSES}{A variable position error and a constant offset}
+\head{Which metadata predict differences within a transit?}
+We trained separate linear models for each field and CCD on the transit-centered AL residuals of other stars. The model uses magnitude, effective wavenumber, across-scan (AC) column and velocity, time, pixel phase and distance since charge injection, with selected interactions. We removed one group of terms at a time. Each of five folds withholds whole stars. We clipped training residuals at $\pm5$~mas and used a fixed ridge penalty of 30. Test residuals are untrimmed.
+
+\tbl{lrrr}{Terms added back & Stars helped / 391 & Median rms gain (\uas) & 95\% interval}
+Pixel phase & 325 & $+35.3$ & $[+32.1,+38.9]$\\
+All magnitude terms and interactions & 324 & $+12.2$ & $[+10.5,+16.3]$\\
+AC column & 361 & $+11.9$ & $[+10.6,+13.3]$\\
+Color & 238 & $+1.6$ & $[+0.9,+2.2]$\\
+Epoch & 229 & $+1.0$ & $[+0.5,+1.6]$\\
+AC velocity & 159 & $-0.6$ & $[-1.1,-0.3]$\\
+Distance since charge injection & 96 & $-1.7$ & $[-2.2,-1.3]$\\
+\etbl
+\captiontext{Differences of per-star rms errors with nominal order-statistic intervals. Overlapping terms and the shared calibration limit interpretation. Charge trapping can survive an imperfect model of the injection dependence.}
+
+\head{A pixel phase correction leaves the mean almost unchanged}
+For \tc{}, transferring only the first harmonic of pixel phase from other stars lowers the rms after fitting the sky and two field terms from 311 to 265~\uas. Yet $b$ moves only from $-177.2$ to $-176.6$~\uas. The curvature in $b$ for 391 stars moves from $-139$ to $-134$~\qmu. The reported phase depends on the fitted time and is not an independent measurement. If true phases were uniform, a varying measurement error would distort their density. The observed first moment agrees better with the corresponding detector model than with the opposite field, but this test is blind to a constant and vulnerable to selection.
+
+\head{A coordinate check using the image geometry}
+We inverted the two-dimensional mapping in \href{https://arxiv.org/html/2612.03167v1\#S5.SS2}{Hern\'andez et al., Equation 51} with both shear terms and the calculated AC position. We compared its fractional AL coordinate to the released fractional TDI time. Unwrapping about an arbitrary 0.38 pixel and multiplying by local pixel size gives a coordinate difference $Q$. We decompose the position $y$ as $Q+(y-Q)$. Linear visit means and identical robust weights on stars make the following partition additive.
+
+\tbl{lrrr}{Quadratic coefficient (\qmu) & Published $y$ & Difference $Q$ & Remainder $y-Q$}
+Preceding & $+66.6$ & $-2.4$ & $+69.0$\\
+Following & $-299.2$ & $-9.2$ & $-290.0$\\
+Mean & $-133.5$ & $-8.5$ & $-124.9$\\
+Contrast & $-360.3$ & $-12.5$ & $-347.8$\\
+\etbl
+\captiontext{120 field stars. The two public coordinate systems differ in timing, geometry and calibration content. Their difference carries little curvature here. Neither component is an internal Gaia correction or an independent centroid. Moving the reference by 0.01 pixel leaves the mean curvature unchanged to 0.1~\qmu.}
+\run{effects.tsv, phase_refit.tsv, phase_moments.tsv, coordinate_stars.tsv, coordinate_fits.tsv}
+
+\pageid{flags}{10\quad TIMING AND PROCESSING FLAGS}{Could one detector mode explain the offset?}
+\head{Compare saturated and unsaturated stars in the same gate}
+A shift of $-167$~\uas{} corresponds to about $-2.8\,\mu{\rm s}$ if expressed as a timing change at one pixel per TDI period. This conversion only sets a scale. A fixed error in the time origin of Gate~4 would affect fainter stars too. We repeated the fit for that gate alone in stars with enough unsaturated measurements.
+
+\tbl{lrrr}{Catalog magnitude and status & Stars & Visits & Median $b$ (\uas)}
+$2.81\le G<3.31$, saturated & 43 & 2,300 & $-337\ [-524,-257]$\\
+$3.31\le G<3.81$, saturated & 96 & 6,430 & $-52\ [-86,-19]$\\
+$5\le G<6$, saturated & 71 & 4,983 & $+4\ [-13,+42]$\\
+$6\le G<9$, unsaturated & 55 & 3,517 & $0\ [-4,+6]$\\
+\etbl
+\captiontext{Separate stars, all at Gate~4. Brackets are nominal 95\% intervals for medians. The magnitude and saturation effects are difficult to separate because saturation is nearly universal for bright stars. A single constant for this gate cannot reproduce the observed variation.}
+
+\head{Remove other reasons for discarding samples}
+The first ten processing codes in the \imageurl{} describe the same flags as the astrometry. They differ in four of the 116,713 matched AF measurements. All saturation indicators agree. The next ten codes give extra information. Among 463 accepted AF2--9 measurements of \tc{}, 52 report pixels excluded because of limited profile reliability. All 463 use a fitted background. All 59 AF1 images flag fallback in electronic bias mitigation, which is expected for AF1. The word \emph{bias} in that flag refers to detector electronics.
+
+We re-estimated the sky and field terms after restricting the measurements. For each cut the comparison uses exactly the same stars and visits, with at least five CCDs both before and after. Different rows can use different visits.
+
+\tbl{lrrrr}{Restriction & Stars & $\tau$ visits & $\tau$ mean $b$ (\uas) & Following (\qmu)}
+AF2--9 only & 120 & 59 & $-177\ \to -147$ & $-312\ \to -292$\\
+Also omit reliability masks & 114 & 51 & $-162\ \to -122$ & $-322\ \to -282$\\
+Also require nominal processing & 110 & 51 & $-162\ \to -124$ & $-344\ \to -309$\\
+Also central 80\% of background rates & 98 & 50 & $-163\ \to -135$ & $-332\ \to -329$\\
+Nominal and 100--1899 lines from injection & 110 & 51 & $-162\ \to -144$ & $-311\ \to -317$\\
+\etbl
+\captiontext{Each arrow starts from all eligible strips on the retained visits. The last column gives the following-field curvature. Nominal processing excludes reduced windows, alternate backgrounds, extra gate and other flags, multiple peaks, blends and inconsistent codes. The cosmetic and discarded-sample flags remain eligible. The cosmetic flag alone occurs on all 463 unbinned images of \tc.}
+
+For the nominal subset, the mean curvature is $-184$ before and $-186$~\qmu{} after the cut. The target and the ensemble both retain a residual. A model error present in otherwise nominal observations remains possible.
+\run{flag_counts.tsv, flag_tests.tsv, flag_stars.tsv, levels_summary.tsv, Flags.md}
+
+\pageid{transfer}{11\quad OTHER STARS}{Where does the correction predict well?}
+We compare a model linear in $g$ with one adding $(g-4)^2$. Both include an intercept, color and color squared. Five-fold prediction within the 391 training stars lowers the median absolute error in $b$ from 126 to 86~\uas. We fixed the model and fitted its coefficients on all 391 before testing other stars.
+\scope{predict}
+\captiontext{Errors on 473 stars outside the training sample. Points show medians and bars give nominal 95\% intervals on a log scale. Each label on the horizontal axis gives the upper edge of a bin in catalog $G$. A zero prediction tests whether applying any correction helps. The panels show the same stars, excluding the eight initial cases.}
+
+\tbl{lrrrrr}{Prediction of $b$, in \uas & Stars & Zero & Linear & Quadratic & Improved vs.\ zero}
+Earlier sample & 313 & 85 & 73 & 35 & 239\\
+\quad Subset at $2.81\le G<3.81$ & 199 & 120 & 81 & 42 & 152\\
+New sample at $4\le G<5$ & 160 & 57 & 180 & 93 & 72\\
+\etbl
+\captiontext{The 313 earlier stars include 44 orbital-census stars and 269 other comparisons. We had previously inspected these samples. The 160 new stars were chosen by a pre-existing hash order, 80 per half magnitude. None failed the coverage test. The brightness interval around \tc{} is a subset of the first row.}
+
+\head{The difference between fields transfers more widely}
+In the 160 new stars, the median error for $d$ falls from 175 to 93~\uas{} against a zero prediction. The quadratic improves the contrast for 108 stars. For $b$ the median paired reduction in absolute error is $-21$~\uas{} ($-54$ to $+12$). Around the brightness of \tc{} it is $+64$~\uas{} ($+48$ to $+98$). Intervals condition on the trained regression. The narrow range at $4\le G<5$ by itself gives a following-field quadratic coefficient of $+74$~\qmu{} ($-259$ to $+208$). The full-range quadratic is a summary of a brighter-star effect.
+
+\head{Coverage of the brightest calibration stars}
+Of the 632 sources below $G=4$ in the frame, 569 have usable fits. Among 180 below $G=3$, only four have the primary astrometric flag, compared with 1,055 of 1,485 at $4\le G<5$. Selection into the primary set is uneven. The following-field coefficient remains $-321$~\qmu{} for the 145 primary stars in the training sample. Sparse coverage is a possible contributor to imperfect calibration.
+\run{held_summary.tsv, test_predictions.tsv, test_summary.tsv, primary_counts.tsv, curvature_fresh.tsv}
+
+\pageid{info}{12\quad SATURATION AND NOISE}{How much position information is lost?}
+A bright pixel constrains position through the slope of the image at its location. A pixel near the peak can carry a great deal of flux and little information about a translation. The loss of position information therefore depends on the profile sampled by each telescope.
+\scope{sensitivity}
+\captiontext{We varied the flux of 27,009 unsaturated AF2--9 images and applied the inferred CCD thresholds. Curves use medians per control star and then across stars, 64 in field 1 and 63 in field 2. The band in panel (b) gives pointwise 95\% intervals. The dotted line marks $g=3.3$ and the shaded interval spans one magnitude.}
+
+For each image we compare the same model with the complete and masked sets of pixels. With the derivatives and weights on p.~\pageref{model}, let $V=(J^{\mathsf T}WJ)^{-1}$. Our measure is
+\[
+ A = \sqrt{V^{\rm mask}_{xx}/V^{\rm full}_{xx}},
+\]
+where $x$ is the AL translation. Both fits allow changes in flux, background and AC position. At $g=3.3$ the typical mask excludes 12 samples in the preceding field and 11 in the following field. The predicted AL uncertainty increases by 30\% in the first and 53\% in the second. The field losing fewer samples loses more precision. These are local model errors relative to a hypothetical linear detector at the same flux.
+
+\head{Can noise at the rejection threshold shift a center?}
+A sample close to threshold is more likely to survive a negative fluctuation. We treat each scaled control image as exact and add independent Gaussian noise with variance $\sigma^2=\max(I,0)+100$ in electron units. For threshold $T$ the probability of retention is $\Phi(z)$, with $z=(T-I)/\sigma$. The retained noise has mean $-\sigma\phi(z)/\Phi(z)$, where $\phi$ and $\Phi$ are the standard normal density and cumulative probability. We average the first-order displacement over every combination of decisions within eight standard deviations of threshold, keeping the rest fixed.
+
+\note{At $g=3.3$, the mean absolute expected shift per window is only $0.077$~\uas{} and the 99th percentile is $2.27$~\uas{}. The median over 62 stars of the two-field mean is $+0.004$~\uas{}. These are expectations over noise realizations. Individual measurements have much larger scatter. This channel is far too small in the stated model.}
+\run{information_curve.tsv, information_controls.tsv, noise_summary.tsv, noise_stars.tsv, noise_curve.tsv}
+
+\pageid{last}{13\quad FURTHER VALIDATION}{Does lost information predict a signed error?}
+\head{A test motivated by the result at $4\le G<5$}
+A change in formal precision need not create an offset. If a small profile mismatch grows in importance as the core loses weight, the independent estimate of lost information might predict where the relation with brightness turns. We tested this possibility after finding the poor performance of a quadratic for the 160 new stars on p.~\pageref{transfer}.
+
+We kept the same 391 training stars, two color terms, intercept, linear dependence on $g$ and robust fitting procedure. We replaced $(g-4)^2$ in turn by $\min(g-4,0)^2$, which permits curvature only at the bright end, and by $A(g)-1$, where $A$ is the mean of the two field medians on p.~\pageref{info}. The first alternative uses no information from pixels. The second uses a fixed numerical grid at 0.1~mag spacing and linear interpolation. Both learn their sign from astrometry.
+
+We reserved 48 further stars before scoring those alternatives, taking the next 24 in the fixed order in each half of the $4\le G<5$ range. The model choices, training source and test order are documented in \src{Information.md}. This test examines the change of regime at fainter magnitudes. No comparable unexamined sample remained below $G=4$.
+
+\tbl{lrrrrr}{Absolute error in \uas & Stars & No correction & Quadratic & Bright end & Information}
+Mean $b$ near \tc & 199 & 120 & 42 & 37 & 41\\
+Mean $b$, initial $4\le G<5$ & 160 & 57 & 93 & 92 & 105\\
+Mean $b$, further test & 46 & 46 & 81 & 90 & 101\\
+\midrule
+Contrast $d$ near \tc & 199 & 216 & 80 & 76 & 75\\
+Contrast $d$, initial $4\le G<5$ & 160 & 175 & 93 & 59 & 72\\
+Contrast $d$, further test & 46 & 228 & 106 & 53 & 76\\
+\etbl
+\captiontext{Median absolute errors at fixed coefficients. The first two rows in each block use data already examined when this additional test was designed. Two of the 48 reserved stars have only 11 and six eligible visits and fail the coverage requirement.}
+
+\head{What the new stars say}
+The information model reduces the absolute error in $b$ relative to zero for 18 of 46 stars. Its median paired improvement is $-28$~\uas{} ($-92$ to $+12$). Relative to the original quadratic the change is $-2$~\uas{} ($-22$ to $+3$). For $d$ it improves on the quadratic for 34 of 46 stars, with a median gain of $+29$~\uas{} ($+13$ to $+37$). The bright-end alternative gives an even smaller median error for $d$. These data favor a change in slope at the bright end but do not isolate a particular image mechanism.
+
+\head{A check at the position of \tc}
+For \tc{} the information model gives $b=-153$ and $d=+279$~\uas. The bright-end alternative gives $-156$ and $+234$~\uas. Both are close to the observed mean of $-177$~\uas, while each overpredicts the measured contrast of $+149$~\uas. The original quadratic estimates $-167$ and $+180$~\uas. We retain that original model for the orbit comparison.
+
+\note{A fit to a brightness trend can predict the mean on other stars while giving a poor account of the individual detectors. A physical account of the offset must also explain its sign, the pattern across both fields and its survival through the global calibration.}
+\run{Information.md, information_fit.tsv, reserve_fits.tsv, information_predictions.tsv, information_tests.tsv}
+
+\pageid{target}{14\quad THE 385.2-DAY SIGNAL}{The mean offset does most of the work}
+The 59 visits of \tc{} cover 30 time groups. Fitting the five sky terms and a single AL intercept gives $-166$~\uas. Allowing two field offsets gives $b_1=-252$ and $b_2=-103$~\uas{}, hence $b=-177$ and $d=+149$~\uas. The 391-star regression predicts $b=-167$ ($-204$ to $-135$) and $d=+180$ ($+138$ to $+220$)~\uas. We subtract those predictions without fitting a coefficient to \tc.
+\scope{target}
+\captiontext{Visit medians from 522 CCD measurements. We project the same five astrometric columns out of the positions and the fixed \href{https://arxiv.org/html/2612.03619v2\#S5.SS1}{Kervella et al. (2026)} orbit. The orange marks show the full model evaluated at the observed scan angles. Overlapping visits can hide points.}
+
+\tbl{lrrr}{Subtraction & Signed multiple & Sky rms (\uas) & Gain from published orbit (\uas)}
+None & $0.793$ & 388 & $+52$\\
+Predicted mean $b$ only & $0.239$ & 357 & $-68$\\
+Predicted difference $d$ only & $0.854$ & 388 & $+66$\\
+Both terms & $0.299$ & 346 & $-58$\\
+Pixel phase alone & $0.749$ & 350 & $+46$\\
+\etbl
+\captiontext{Column 2 is a signed least-squares scale on the fixed template. The last two columns withhold one time group at a time, refit both sky reductions and compare rms with and without the full published orbit. Positive gain favors the orbit. The published template itself was selected with access to these data.}
+
+In 1,500 resamples of calibrators and time groups the corrected multiple spans $-0.09$ to $+0.77$ and the gain spans $-125$ to $+9$~\uas{} (central 95\%). These are sensitivity intervals, conditional on the CCD reduction. We reweight the existing validation errors for the gain. Using inverse-variance visit means changes the scale from 0.60 to 0.10. A linear magnitude correction can overcorrect the mean.
+
+\textbf{Interpretation.} Parallax removes 42.6\% of the published track power after fitting position and proper motion. A free AL intercept removes another 61.5\% of the remainder. The scan angles project a constant onto a near-annual motion with a different orientation. The image tests support an instrumental origin but leave the absolute zero point unresolved. The ESPRESSO rms of 0.90~\RVe{} independently disfavors the nominal dark companion ($K=45.2$~\RVe). A much longer period requires a separate test.
+\run{tau_track.tsv, tau_effect.tsv, tau_uncertainty.tsv, tau_model.py, audit.py}
+\end{document}

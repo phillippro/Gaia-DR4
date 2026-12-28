@@ -236,15 +236,15 @@ def pairfits():
 
 
 def census(preview=False):
-    if preview:
-        d=read(TMP/'pre_field.tsv').query("method=='median'")
-    else:
-        d=tab('field_coverage').merge(tab('field_measurements').query("method=='median'"),on='source_id',validate='one_to_one')
+    d=tab('field_coverage').merge(tab('field_measurements').query("method=='median'"),on='source_id',validate='one_to_one')
+    pairs=read(R/'magnitude_extension/data/pairs.tsv').query("method=='median'").dropna(subset=['all_pairs'])
+    assert len(d)==471 and len(pairs)==443 and set(pairs.source_id)<=set(d.source_id)
     from scipy.stats import binom
-    fig=plt.figure(figsize=(7.14,5.2))
-    a=fig.add_axes([.084,.581,.319,.314])
-    b=fig.add_axes([.518,.581,.458,.314])
-    c=fig.add_axes([.100,.112,.876,.319])
+    fig=plt.figure(figsize=(7.14,5.53))
+    a=fig.add_axes([.087,.596,.324,.308])
+    b=fig.add_axes([.52,.596,.456,.308])
+    c=fig.add_axes([.098,.107,.375,.315])
+    e=fig.add_axes([.599,.107,.377,.315])
     h=tab('orientation').query("run=='supp'").copy()
     for j,(t,col,name) in enumerate([(h[h.G<4],RUST,'G < 4'),(h[h.G>=4],BLUE,'4 ≤ G < 6')]):
         counts=np.histogram(t.period,bins=[210,310,410,510])[0]
@@ -275,30 +275,33 @@ def census(preview=False):
     b.legend(handles=[marker('o',RUST,text='310–410 days',size=4.5),marker('s','none',GREY,'Shoulders',size=4)],
              loc='lower left',ncol=2,bbox_to_anchor=(-.025,1.005),fontsize=7.1,handletextpad=.24)
     decorate(b);heading(b,'Orientation of published orbits','b',1.16)
-    c.axvspan(2.81,3.81,color=PALE,zorder=-6,lw=0)
-    c.axhline(0.,color=INK,lw=.77,zorder=-1)
     def sy(x):return np.arcsinh(x/.12)
-    y=d.offset/1000.
-    c.scatter(d.G,sy(y),s=9.6,c=BLUE,ec='white',lw=.21,alpha=.53,zorder=2)
-    for k in [2.81,3.81,4.,4.5,5.,5.5]:
-        c.axvline(k,color=GREY if k==3.81 else LIGHT,zorder=-3,lw=.63,ls=':' if k==3.81 else '-')
-    for k,g in d.groupby('band'):
-        t=np.sort(g.offset.values)/1000.
-        i=max(0,int(binom.ppf(.025,len(t),.5))-1)
-        x=g.G.median()
-        c.plot([x,x],sy(np.array([t[i],t[-1-i]])),color=RUST,lw=2.5,solid_capstyle='round',zorder=4)
-        c.plot(x,sy(np.median(t)),marker='D',mec='white',mew=.47,mfc=RUST,ms=5.4,zorder=5)
-    c.set_xlim(1.,6.08);c.set_xticks(np.arange(1.,6.01,.5))
-    c.set_ylabel('AL offset (mas)');c.set_xlabel('Gaia G magnitude')
-    tt=np.array([-100,-10,-1,-.2,0.,.2,1,10,100.])
-    ymin=sy(min(y.min(),-1.))-.42;ymax=sy(max(y.max(),1.))+.42
-    tt=tt[(sy(tt)>ymin-.03)&(sy(tt)<ymax+.03)]
-    c.set_ylim(ymin,ymax)
-    c.set_yticks(sy(tt));c.set_yticklabels([emdash(v) for v in tt])
-    c.legend(handles=[marker('o',BLUE,text='Field stars (n = %d)'%len(d),size=3.8),marker('D',RUST,text='Binned medians',size=4.2),
-                      Patch(facecolor=PALE,label='Calibration interval')],loc='lower left',ncol=3,bbox_to_anchor=(-.012,1.014),
-             handlelength=1.2,columnspacing=1.55,fontsize=7.36)
-    decorate(c);heading(c,'Measured offsets in a separate sample','c',1.16)
+    for ax,frame,key,color,ylabel,title,letter in [
+        (c,d,'offset',BLUE,'AL intercept (mas)','Offset along the scan','c'),
+        (e,pairs,'all_pairs',TEAL,'Field 2 − field 1 (mas)','Paired field differences','d')]:
+        y=frame[key]/1000.
+        ax.axvspan(2.81,3.81,color=PALE,zorder=-6,lw=0)
+        ax.axhline(0.,color=INK,lw=.8,zorder=0)
+        ax.scatter(frame.G,sy(y),s=8.1,c=color,ec='white',lw=.22,alpha=.59,zorder=2)
+        for k in [2.81,3.81,4.,4.5,5.,5.5]:
+            ax.axvline(k,color=GREY if k==3.81 else LIGHT,zorder=-3,lw=.65,ls=':' if k==3.81 else '-')
+        for k,g in frame.groupby('band'):
+            t=np.sort(g[key].values)/1000.
+            i=max(0,int(binom.ppf(.025,len(t),.5))-1)
+            x=g.G.median()
+            ax.plot([x,x],sy(np.array([t[i],t[-1-i]])),color=RUST,lw=2.3,solid_capstyle='round',zorder=4)
+            ax.plot(x,sy(np.median(t)),marker='D',mec='white',mew=.44,mfc=RUST,ms=4.9,zorder=5)
+        ax.set_xlim(1.,6.12)
+        assert frame.G.min()>1 and frame.G.max()<6 and abs(y).max()<17.5
+        ax.set_xticks([1,2,3,4,5,6])
+        ax.set_ylabel(ylabel);ax.set_xlabel('Gaia G magnitude')
+        tt=np.array([-10,-1,-.2,0.,.2,1,10.])
+        ax.set_ylim(sy(-18.),sy(18.))
+        ax.set_yticks(sy(tt));ax.set_yticklabels([emdash(v) for v in tt])
+        ax.legend(handles=[marker('o',color,text=f'{len(frame)} stars',size=3.7),marker('D',RUST,text='Binned medians',size=4.1)],
+                  loc='lower left',ncol=2,bbox_to_anchor=(-.024,1.005),handlelength=1.1,
+                  handletextpad=.26,columnspacing=.98,fontsize=7.1)
+        decorate(ax);heading(ax,title,letter,1.16)
     if preview:fig.savefig(TMP/'census.png',dpi=150);plt.close(fig)
     else:export(fig,'census','Supplementary Gaia DR4 catalogue and independent field comparison')
 

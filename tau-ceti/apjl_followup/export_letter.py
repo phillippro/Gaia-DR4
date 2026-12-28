@@ -2,7 +2,7 @@
 """Build and verify an editable, stand-alone AASTeX working draft."""
 from pathlib import Path
 import argparse,hashlib,os,re,shutil,subprocess,tempfile,zipfile
-from reproduce import ROOT,TMP,AAS_SHA
+from reproduce import ROOT,TMP,bundled_class
 README="""Working draft for author review. No submission is implied.
 
 Compile Letter.tex with pdfLaTeX three times. The references and numerical table
@@ -19,17 +19,10 @@ See https://journals.aas.org/author-llm-guidelines/ for journal guidance.
 """
 def build(target,check=True):
     source=(ROOT/'Letter.tex').read_text()
-    for fn in ['field_section.tex','tables/cases.tex','references.tex']:
-        marker=r'\input{'+fn+'}'
-        assert source.count(marker)==1
-        source=source.replace(marker,(ROOT/fn).read_text().rstrip())
     assert r'\input{' not in source
     figs=re.findall(r'\\includegraphics\[[^]]+\]\{(figures/[a-z]+\.pdf)\}',source)
     assert len(figs)==len(set(figs))==4
-    path=next((p for p in [TMP/'aastex702.zip',ROOT/'vendor/aastex702.zip'] if p.is_file()),None)
-    if path is None:raise RuntimeError('Official AASTeX ZIP unavailable. See Reproduce.md.')
-    assert hashlib.sha256(path.read_bytes()).hexdigest()==AAS_SHA
-    with zipfile.ZipFile(path) as dist:cls=dist.read('aastex702.cls')
+    cls=bundled_class()
     entries={'Letter.tex':source.encode(),'README.txt':README.encode(),'aastex702.cls':cls}
     entries.update({fn:(ROOT/fn).read_bytes() for fn in figs})
     TMP.mkdir(exist_ok=True)
@@ -39,7 +32,7 @@ def build(target,check=True):
         out=root/'source.zip'
         with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_DEFLATED) as z:
             for name,content in entries.items():
-                item=zipfile.ZipInfo(name,date_time=(2026,12,26,0,0,0))
+                item=zipfile.ZipInfo(name,date_time=(2026,12,28,0,0,0))
                 item.external_attr=0o100644<<16
                 z.writestr(item,content,compress_type=zipfile.ZIP_DEFLATED,compresslevel=8)
         with zipfile.ZipFile(out) as z:

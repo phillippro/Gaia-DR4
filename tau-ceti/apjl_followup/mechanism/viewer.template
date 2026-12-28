@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>τ Ceti · From Gaia pixels to a 385-day orbit</title>
+<style>
+:root{--ink:#172f46;--muted:#4d6377;--sea:#006e66;--sky:#235b9c;--red:#aa3d20;--line:#d2dfe2;--fog:#eff6f5;--bg:#f5f7f8;--paper:#fff}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.56 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;margin:0}
+main,nav,footer{max-width:1096px;margin:auto;padding-left:30px;padding-right:30px}
+nav{padding-top:18px;padding-bottom:14px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:17px}
+nav strong,small,.kicker{font-size:12px;letter-spacing:.115em;color:var(--sea);font-weight:750;text-transform:uppercase}
+nav strong{margin-right:auto}
+a{color:var(--sea);text-underline-offset:3px}
+nav a{font-size:14px}
+h1,h2,h3,p{margin:0}
+header{padding:28px 0 25px}
+h1,h2{font:500 clamp(31px,4.6vw,49px)/1.13 Georgia,serif;letter-spacing:-.028em}
+header p{margin-top:10px;font-size:17px;color:var(--muted);max-width:875px}
+h2{font-size:clamp(26px,3vw,33px);margin-top:4px}
+h3{font-size:16px}
+section{margin:0 0 26px;background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:23px 26px 24px;scroll-margin:16px}
+.explain{color:var(--muted);margin:8px 0 16px;max-width:895px}
+.toolbar,.row,.legend,.bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.toolbar{justify-content:space-between;gap:12px}
+.bar{padding:3px;background:var(--fog);border-radius:9px;gap:2px}
+button,select{font-family:inherit;font-size:14px;font-weight:600;line-height:1.2;cursor:pointer;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);padding:10px}
+select{min-height:41px;max-width:100%;font-variant-numeric:tabular-nums}
+button:hover,select:hover{border-color:var(--sea)}
+button[aria-pressed]{background:transparent;border-color:transparent;padding:9px}
+button[aria-pressed=true]{background:var(--sea);color:#fff}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #e1a32d;outline-offset:3px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:18px}
+.obs{border-top:1px solid var(--line);padding-top:12px}
+.obs>.row{align-items:baseline;justify-content:space-between}
+.first{color:var(--sky)}.second{color:var(--sea)}
+.obsyear,.meta{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+svg{width:100%;height:auto;display:block;overflow:visible}
+svg text{font-family:system-ui,sans-serif;fill:var(--muted)}
+.window{border-radius:6px;overflow:hidden}
+.legend{font-size:13px;color:var(--muted);margin:10px 0;column-gap:18px}
+.symbol{display:inline-block;margin-right:5px;vertical-align:middle;font-weight:bold}
+.square{width:12px;height:12px;background:#018880;border:1px solid var(--sea)}
+.cross{font-size:17px;line-height:12px;background:#172f46;color:white;padding:3px}
+.gradient{background:linear-gradient(90deg,#0e142d,#522669,#bd436b,#fa893b,#fef2a0);width:82px;height:10px;border-radius:2px}
+.boundary{width:19px;height:13px;border:1px dashed #467eac}
+.readout{display:flex;justify-content:space-between;gap:7px;align-items:center;padding:4px 0 8px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.readout strong{font-size:19px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.box{border-left:4px solid var(--sea);background:var(--fog);padding:12px 16px;margin-top:14px;border-radius:0 7px 7px 0;font-size:15px}
+details{margin-top:14px}
+summary{color:var(--sea);font-weight:650;cursor:pointer}
+details p{font-size:14px;color:var(--muted);margin:7px 0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:17px;border-top:1px solid var(--line);padding:14px 0;border-bottom:1px solid var(--line);gap:15px}
+.stats span{display:block;color:var(--muted);font-size:13px}
+.stats strong{font-weight:600;font-size:25px;font-variant-numeric:tabular-nums}
+#skychart{margin:12px 0 1px}
+#modeltext{margin-top:10px;color:var(--muted)}
+footer{font-size:13px;color:var(--muted);padding-bottom:42px}
+footer p{margin-top:6px}
+@media(max-width:720px){main,nav,footer{padding-left:12px;padding-right:12px}
+nav strong{font-size:11px}nav{gap:9px}nav a{font-size:12px}
+section{padding:17px 14px}.pair{grid-template-columns:1fr;gap:10px}button[aria-pressed]{padding:8px 6px;font-size:13px}.row{gap:6px}select{font-size:13px}.stats{gap:8px}.stats strong{font-size:18px}.stats span{font-size:12px}.explain,header p{font-size:15px}.legend{gap:10px}nav strong{letter-spacing:.06em}}
+@media print{body{background:white;font-size:11pt}section{break-inside:avoid}nav a{display:none}button[aria-pressed=false]{display:none}.bar{background:white}.pair{grid-template-columns:1fr 1fr}section{padding:14px}}
+</style>
+</head>
+<body>
+<nav><strong>Gaia DR4 &nbsp; / &nbsp; τ Ceti</strong><a href="#pixels">Pixels</a><a href="#orbit">Orbit</a><a href="#method">Methods</a></nav>
+<main>
+<header>
+<h1>Can a few pixels mimic an orbit?</h1>
+<p>A persistent error of about three thousandths of a pixel can look like annual motion in Gaia’s scan directions. Two tests show where the error might enter and how much of the published signal it can explain.</p>
+</header>
+<section id="pixels">
+<div class="kicker">01 &nbsp; / &nbsp; Image fitting</div>
+<h2>Change which pixels count</h2>
+<p class="explain">Compare two observations of τ Ceti through different telescopes on the same detector. Expand the estimated mask by one sample and inspect how far the fitted center moves along scan.</p>
+<div class="toolbar">
+<div class="row"><label for="which" class="meta">Pair</label><select id="which" aria-label="Choose a pair of observations"></select></div>
+<div class="bar" role="group" aria-label="Pixel selection">
+<button id="m_raw">Image</button><button id="m_base">Core mask</button><button id="m_al">Wider along scan</button><button id="m_ac">Wider across scan</button>
+</div></div>
+<p id="where" class="meta" style="margin-top:10px"></p>
+<div class="pair">
+<div class="obs">
+<div class="row"><h3 class="first">Preceding field</h3><span id="year1" class="obsyear"></span></div>
+<div id="im1" class="window"></div>
+<div id="read1" class="readout"></div>
+</div>
+<div class="obs">
+<div class="row"><h3 class="second">Following field</h3><span id="year2" class="obsyear"></span></div>
+<div id="im2" class="window"></div>
+<div id="read2" class="readout"></div>
+</div>
+</div>
+<div class="legend">
+<span><i class="symbol gradient"></i>0–270,000 electrons</span>
+<span><i class="symbol boundary"></i>Fit region</span>
+<span><span class="symbol cross">×</span>Above cutoff</span>
+<span><i class="symbol square"></i>Extra exclusion</span>
+</div>
+<p class="meta">The readout direction runs to the right. Hover over a sample for its value. The square-root color scale is the same in both images.</p>
+<p class="box" id="meaning" aria-live="polite"></p>
+<details>
+<summary>How to read the mask experiment</summary>
+<p>The dashed box covers 11 by 7 samples. The initial mask excludes high samples, using one estimated threshold per detector. For a wider mask we drop immediate neighbors on both sides in the chosen direction. The shaded squares indicate newly excluded samples. The across-scan test stops at the box edges. The along-scan test uses the two adjacent columns outside the box for context.</p>
+<p>The numbers under the images give the center with the initial mask minus the center with the wider mask. Both fits use an empirical profile learned from unsaturated stars. The displayed comparisons use converged iterative fits, with the same weights and starting geometry, in windows that pass both directions and a second starting point. Positive differences point toward increasing sample number. A single exposure’s response can be much larger than a star’s average.</p>
+<p>Gaia records a count of at least seven rejected samples for every accepted measurement of τ Ceti. We do not know exactly which pixels the pipeline rejected. Widening this approximate mask changes sensitivity to both the image and the chosen profile. It does not recover the full position error.</p>
+<p id="detail" class="meta"></p>
+</details>
+</section>
+<section id="orbit">
+<div class="kicker">02 &nbsp; / &nbsp; Astrometry</div>
+<h2>Which offset affects the 385.2-day signal?</h2>
+<p class="explain">Toggle predictions learned from 391 other stars. The sky fit is repeated for each choice. The orange marks show the same published orbit at all 59 visits. This test uses measured positions independently of the mask experiment above.</p>
+<div role="group" aria-label="Choose a correction trained on other stars" class="bar">
+<button id="s_raw">No correction</button><button id="s_common">Field mean</button><button id="s_contrast">Field difference</button><button id="s_combined">Both terms</button><button id="s_phase">Pixel phase</button><button id="s_combined_phase">Both + phase</button><button id="s_line">Linear fit</button>
+</div>
+<div id="modeltext" aria-live="polite"></div>
+<div class="stats">
+<div><span>Signed orbit multiple</span><strong id="scale"></strong></div>
+<div><span>Held-out sky rms</span><strong id="rms"></strong></div>
+<div><span>Gain from full orbit</span><strong id="gain"></strong></div>
+</div>
+<div class="legend"><span class="first">● &nbsp;Preceding field</span><span class="second">■ &nbsp;Following field</span><span style="color:var(--red)">━ &nbsp;Published orbit</span></div>
+<div id="skychart"></div>
+<p id="verdict" class="box" aria-live="polite"></p>
+<details>
+<summary>What the orbit numbers measure</summary>
+<p>Each point is the median of the accepted detector measurements of a visit after fitting sky position, proper motion and parallax. The signed multiple is the least-squares coefficient on the published template after projecting out these five terms. A value of 1 reproduces its amplitude with its phase and orientation fixed. It is not a planet mass.</p>
+<p>The prediction test leaves out each of 30 time groups in turn. Gain is the change in root-mean-square prediction error after adding the fixed, full orbit. A negative gain means adding the orbit makes prediction worse. The original orbit was selected with access to these data. The gain is a sensitivity test.</p>
+<p>Subtraction of the two predicted field terms changes the signed multiple from 0.79 to 0.30. Its central 95% resampling interval runs from −0.09 to +0.77. This correction is exploratory and depends on brightness. For many stars at G = 4–5 a zero correction predicts the mean better.</p>
+</details>
+</section>
+</main>
+<footer id="method">
+<strong>Research draft &nbsp; · &nbsp; 28 December 2026</strong>
+<p>ESA / Gaia / DPAC &nbsp;·&nbsp; Source 2452378776434477184 &nbsp;·&nbsp; 522 accepted CCD measurements. All displayed data are embedded. Calculations and sources are described in the accompanying instrument study.</p>
+<p><a href="https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrometry/ssec_dm_epoch_image.html">Epoch images</a> &nbsp;·&nbsp; <a href="https://gea.esac.esa.int/archive/documentation/GDR4/Data_processing/chap_cu3pre/sec_cu3pre_cal/ssec_cu3pre_cal_dipd.html">Image fitting</a> &nbsp;·&nbsp; <a href="https://arxiv.org/html/2612.03619v2#S5.SS1">Kervella et al. (2026)</a></p>
+</footer>
+<script>
+'use strict';
+const data=@@RECORDS@@;
+const el=id=>document.getElementById(id);
+const put=(id,value)=>{el(id).textContent=value;};
+const formats=[0,1,2,3].map(k=>new Intl.NumberFormat('en-US',{minimumFractionDigits:k,maximumFractionDigits:k}));
+const fmt=(x,k=0)=>formats[k].format(Math.abs(x));
+const signed=(x,k=0)=>(x<0?'−':x>0?'+':'')+fmt(x,k);
+const maskKeys=['raw','base','al','ac'];
+const skyKeys=['raw','common','contrast','combined','phase','combined_phase','line'];
+function activate(prefix,keys,chosen){
+  for(const k of keys)el(prefix+k).setAttribute('aria-pressed',String(k===chosen));
+}
+function color(I){
+ const lut=[[14,20,45],[82,38,105],[189,67,107],[250,137,59],[254,242,160]];
+ const t=4*Math.sqrt(Math.max(0,Math.min(1,I/270000))),i=Math.min(3,Math.floor(t)),u=t-i;
+ return 'rgb('+lut[i].map((v,j)=>Math.round(v*(1-u)+lut[i+1][j]*u)).join(',')+')';
+}
+function svgOpen(w,h,label){
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+label+'">';
+}
+function label(x,y,txt,a='middle',s=12){
+ return '<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" font-size="'+s+'">'+txt+'</text>';
+}
+function line(x1,y1,x2,y2,c,l=1){
+ return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+l+'"/>';
+}
+function square(x,y,w,h,c,dec=''){
+ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" '+dec+'/>';
+}
+function showImage(w,mode){
+ const n=w.field,sz=21,x0=39,y0=9;
+ let svg=svgOpen(435,309,'Recorded 18 by 12 sample image in field '+n);
+ let covered=0,extra=0;
+ const high=(i,j)=>w.I[12*i+j]>=w.cut;
+ for(let x=0;x<18;x++)for(let z=0;z<12;z++){
+   const inside=Math.abs(x-w.x)<=5&&Math.abs(z-w.z)<=3;
+   const value=w.I[x*12+z],a=x0+sz*x,b=y0+sz*(11-z);
+   const masked=inside&&mode!=='raw'&&high(x,z);
+   const al=inside&&(high(x-1,z)||high(x+1,z));
+   const ac=inside&&((z>w.z-3&&high(x,z-1))||(z<w.z+3&&high(x,z+1)));
+   const newly=!masked&&((mode==='al'&&al)||(mode==='ac'&&ac));
+   if(masked)covered++;
+   if(newly)extra++;
+   let desc='AL '+x+', AC '+z+' · '+signed(value,1).replace('+','')+' electrons';
+   desc+=masked?' · above cutoff':newly?' · newly omitted':inside?'':' · outside fit';
+   svg+='<g><title>'+desc+'</title>'+square(a,b,sz+.14,sz+.14,color(value));
+   if(!inside&&mode!=='raw')svg+=square(a,b,sz,sz,'#0a1e30','opacity=".38"');
+   if(newly){
+     svg+=square(a+1,b+1,sz-2,sz-2,'#03786f','fill-opacity=".86" stroke="#8cfff1" stroke-width="1.6"');
+   }
+   if(masked){
+     svg+=square(a,b,sz,sz,'#0a182b','opacity=".5"')+line(a+5,b+5,a+16,b+16,'#fff',2)+line(a+16,b+5,a+5,b+16,'#fff',2);
+   }
+   svg+='</g>';
+ }
+ if(mode!=='raw'){
+   svg+=square(x0+(w.x-5)*sz,y0+(11-w.z-3)*sz,11*sz,7*sz,'none','stroke="#a8d3ff" stroke-width="1.7" stroke-dasharray="5 3" pointer-events="none"');
+   if(covered!==w.n)throw Error('Core mask mismatch');
+ }
+ if((mode==='al'&&extra!==w.nal)||(mode==='ac'&&extra!==w.nac))throw Error('Neighbor mask mismatch');
+ for(const i of [0,3,6,9,12,15,17])svg+=label(x0+sz*(i+.5),279,i);
+ for(const j of [0,3,6,9,11])svg+=label(x0-7,y0+sz*(11.5-j)+4,j,'end');
+ svg+=label(x0+9*sz,300,'Along-scan sample  →');
+ svg+='<text text-anchor="middle" font-size="12" transform="translate(12,135) rotate(-90)">Across-scan sample</text></svg>';
+ el('im'+n).innerHTML=svg;
+ put('year'+n,'Julian year '+w.y.toFixed(5));
+ let a='Recorded samples',val='18 × 12';
+ if(mode==='base'){a='Above cutoff in fit region';val=covered+' of 77';}
+ if(mode==='al'||mode==='ac'){a=covered+' high · '+extra+' extra omitted';val=signed(w[mode])+' µas';}
+ el('read'+n).innerHTML='<span>'+a+'</span><strong>'+val+'</strong>';
+}
+let mask='al';
+function pair(mode){
+ mask=mode;
+ activate('m_',maskKeys,mode);
+ const n=Number(el('which').value);
+ const p=data.pairs[n],a=data.windows[p[0]],b=data.windows[p[1]];
+ showImage(a,mode);showImage(b,mode);
+ put('where','CCD row '+a.row+' · AF'+a.af+'   /   '+p[2].toFixed(3)+' hours apart   /   Estimated cutoff '+fmt(a.cut)+' electrons');
+ put('detail','Preceding transit '+a.id+' · Following transit '+b.id+'. Displayed intensities are rounded to 0.01 electron.');
+ let text='';
+ if(mode==='raw'){
+   text='These images are different exposures. Their placement within the window is arbitrary. An astrometric error of a few thousandths of a pixel is invisible at this scale.';
+ }else if(mode==='base'){
+   text='The crosses mark samples above the detector’s estimated cutoff within the fit region. Gaia reports at least seven rejected pixels for each of these images. Its exact mask is unavailable here.';
+ }else{
+   text='Below each image, the shift is the initial center minus the center with the wider mask. Over all 378 converged τ Ceti windows, averaging the two field medians gives '+signed(data.summary[mode])+' µas. The astrometric mean is −177 µas. ';
+   text+=mode==='al'?'The opposite signs rule out using this mask difference as the correction.':'Changing direction changes the sign of the mean response. This experiment measures mask sensitivity.';
+ }
+ put('meaning',text);
+}
+const detail={
+ line:'Allow only linear dependence on magnitude, keeping the color terms. This predicts a mean of −235 µas, more negative than the measured −177 µas.',
+ raw:'Keep the original visit medians and fit only position, proper motion and parallax.',
+ common:'Subtract the predicted mean of −167 µas from every visit in both fields.',
+ contrast:'Subtract the predicted difference term of −90 µas in the preceding field and +90 µas in the following field.',
+ combined:'Subtract −257 µas in the preceding field and −77 µas in the following field. These include the common offset.',
+ phase:'Remove the modeled dependence on position within a pixel before taking visit medians.',
+ combined_phase:'Remove the pixel-phase term first, then subtract both field offsets.'
+};
+let recipe='raw';
+function sky(key){
+ recipe=key;
+ activate('s_',skyKeys,key);
+ const a=data.sky[key];
+ put('modeltext',detail[key]);put('scale',signed(a.scale,3));
+ put('gain',signed(a.gain)+' µas');put('rms',fmt(a.base)+' µas');
+ const w=typeof window!=='undefined'&&window.innerWidth<721?460:960;
+ const h=w<500?256:264,b=h-42,l=54,r=w-14;
+ let svg=svgOpen(w,h,'Along-scan residuals of 59 Tau Ceti visits and the fixed orbit');
+ const X=t=>l+(r-l)*(t-2014.88)/(2020.17-2014.88);
+ const Y=y=>12+(b-12)*(1-y/1100)/2;
+ for(const m of [-800,-400,0,400,800]){
+   svg+=line(l,Y(m),r,Y(m),m?'#dbe3e6':'#849bac',m?1:1.45);
+   svg+=label(l-7,Y(m)+4,(m/1000).toFixed(1).replace('-','−'),'end');
+ }
+ for(let t=2015;t<=2020;t++)svg+=label(X(t),b+17,t);
+ svg+=label((l+r)/2,h-4,'Julian year');
+ svg+='<text transform="translate(13,'+((12+b)/2)+') rotate(-90)" font-size="12" text-anchor="middle">AL residual (mas)</text>';
+ for(const row of a.track){
+   const [t,f,u,model,group,id]=row,x=X(t),y=Y(u);
+   const color=f===1?'#235b9c':'#00746c';
+   svg+='<g><title>Group '+group+' · '+t.toFixed(5)+' · '+signed(u)+' µas · Orbit '+signed(model)+' µas · '+id+'</title>';
+   svg+=f===1?'<circle cx="'+x+'" cy="'+y+'" r="4" fill="'+color+'" stroke="white" stroke-width=".7"/>':square(x-3.85,y-3.85,7.7,7.7,color,'stroke="white" stroke-width=".7"');
+   svg+='</g>';
+ }
+ for(const row of a.track){
+   const x=X(row[0]),y=Y(row[3]);
+   svg+=line(x-5,y,x+5,y,'#c74822',2.2);
+ }
+ el('skychart').innerHTML=svg+'</svg>';
+ let text='Adding the published orbit '+(a.gain>0?'reduces':'increases')+' held-out error from '+fmt(a.base)+' to '+fmt(a.fixed)+' µas. ';
+ text+=key==='raw'?'Try subtracting only the field mean.':key==='line'?'A small remaining orbit multiple can also result from subtracting too much. Compare the held-out sky rms with both field terms.':key==='contrast'?'The field difference by itself leaves the apparent orbit largely intact.':key==='phase'?'Pixel phase improves scatter while leaving much of the annual signal.':'The predicted mean absorbs much of the apparent annual motion. This does not rule out a separate, longer orbit.';
+ put('verdict',text);
+}
+el('which').innerHTML=data.pairs.map((p,n)=>{
+ const w=data.windows[p[0]];
+ return '<option value="'+n+'">'+String(n+1).padStart(2,'0')+' / '+data.pairs.length+' · Row '+w.row+' AF'+w.af+' · '+w.y.toFixed(3)+'</option>';
+}).join('');
+el('which').value='0';
+el('which').onchange=()=>pair(mask);
+for(const k of maskKeys)el('m_'+k).onclick=()=>pair(k);
+for(const k of skyKeys)el('s_'+k).onclick=()=>sky(k);
+pair('al');sky('raw');
+if(typeof window!=='undefined')window.addEventListener('resize',()=>sky(recipe));
+</script>
+</body>
+</html>

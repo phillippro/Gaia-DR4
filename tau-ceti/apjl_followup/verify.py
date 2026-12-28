@@ -410,10 +410,18 @@ def documents():
         assert '??' not in body and '\ufffd' not in body
         assert '385.2' in body and '1,740' in body and len(f)>=6
         links=[x for p in f for x in p.get_links()]
-        assert all(0<=x['page']<len(f) for x in links if x['kind']==fitz.LINK_GOTO)
+        assert all(0<=x['page']<len(f) for x in links if x['kind'] in (fitz.LINK_GOTO,fitz.LINK_NAMED))
+        # pdfLaTeX normally uses named destinations for references and contents.
+        names=f.resolve_names()
+        assert all(names[x['nameddest']]['page']==x['page'] for x in links if x['kind']==fitz.LINK_NAMED)
+        assert all(x['uri'].startswith('https://') for x in links if x['kind']==fitz.LINK_URI)
+        assert all(0<=p[2]-1<len(f) for p in f.get_toc())
         if key=='Evidence':
             toc=f.get_toc()
-            assert len(f)==40 and len(toc)==40
+            assert len(f)==49 and len(toc)==49
+            for p,term in [(40,'13,343'),(41,'correction'),(42,'Repeatability'),
+                           (43,'167,690'),(44,'19,569'),(45,'576'),(46,'parallax'),(47,'field'),(48,'18.858')]:
+                assert term.lower() in f[p].get_text().lower(),(p+1,term)
             assert 'calibration' in f[0].get_text().lower() and '385.2' in f[19].get_text()
             assert '21' in f[37].get_text() and '80816' in f[38].get_text()
             assert [x[2] for x in toc]==list(range(1,len(f)+1))
@@ -429,6 +437,8 @@ def main():
     args=parser.parse_args()
     if not __debug__:raise SystemExit('Use Python without -O')
     plans();census();geometry();velocity();temporal();simulations();exofit();field();harmonic();joint_trials();exports();amplitude()
+    import subprocess,sys
+    subprocess.run([sys.executable,'-B',str(HERE/'magnitude_extension/verify_extension.py')],check=True)
     if args.pdf:documents()
     print('All requested checks passed.')
 if __name__=='__main__':main()

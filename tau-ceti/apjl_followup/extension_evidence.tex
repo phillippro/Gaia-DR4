@@ -1,0 +1,92 @@
+% Continuation of the numerical supplement. The 18 dated pages retain their numbering.
+\setlength{\parskip}{3.9pt}
+\renewcommand{\arraystretch}{1.12}
+\pageid{pairs}{17 \quad TWO FIELDS OF VIEW}{What changes over a few hours?}
+A sky displacement should be nearly unchanged in two closely spaced, nearly parallel scans. A centroid bias tied to a field of view can change even when the sky direction hardly moves. Write an AL residual as $r_j=x_j+b+\delta_{f(j)}+\epsilon_j$, where $x_j$ contains the unmodeled sky motion, $b$ is common to both fields, and $f(j)$ identifies the field. In a pair the constant $b$ cancels. We form $r_2-r_1$ with subscripts denoting fields, regardless of their order in time.
+
+\head{Selecting pairs from the 471 field stars}
+We sort accepted visits to each star by barycentric time. We require consecutive visits in different fields, a positive gap below 5~hr and scan directions less than $1^\circ$ apart. A tie between same-field visits makes the choice of one adjacent pair ambiguous. We exclude tied endpoints. The 13,343 pairs comprise 8,884 in order $1\to2$ and 4,459 in order $2\to1$. The respective median gaps are 1.78 and 4.23~hr. The largest rotation is $0.76^\circ$. We also form 4,419 triplets with both adjacent pairs eligible.
+
+\head{Differences in \uas{} at the bright end}
+For each star we take the median over at least five pairs or five triplets, then the median over stars. The 443 stars with at least five pairs contribute 13,271 of the 13,343 pairs. The first block of columns gives $G<2.81$. The second gives $2.81\le G\le3.81$. M uses median CCDs, W uses weighted means, and the intervals are 95\% order-statistic limits for M under independent sampling of stars.
+\grid{lrrrrrrrr}{Test & Stars & M & 95\% & W & Stars & M & 95\% & W}{ext_pairs}
+\smalltxt{Order-specific rows use the same stars with at least five pairs in each order. Triplets compare the middle visit to linear interpolation of the two outer visits, preserving the sign convention. Refit sky subtracts the sky terms of the joint fit before differencing. The lower rows use full time series.}
+
+\head{Fitting the two fields at once}
+The joint fit uses the five astrometric columns, a constant and $-1/2,+1/2$ for fields 1 and 2. The last coefficient is the contrast. Additional terms allow a shift by CCD row. As a separate check we remove Gate~4 AF9 measurements on row~3, reapply the five-CCD cut and repeat the fit. This tests sensitivity to a documented \weblink{https://arxiv.org/abs/2612.03167}{calibration issue discussed by the astrometry team near Figure~24}.
+
+\note{\ch{What survives}\quad The median contrast reverses across the two brightness ranges in both visit reductions. Sky refitting, the order of the scans and the specified CCD omission make little difference to that conclusion. Few stars at $G<2.81$ have five usable triplets. A single short-period variable can affect its own result. The contrast cannot identify either field's absolute zero point.}
+\run{magnitude_extension/  Pairs.md   detector_pairs.py   holdout.py   data/pair_summary.tsv}
+
+\pageid{apply}{18 \quad PREDICTION}{Can other stars predict the field difference?}
+The visit correction on page~\pageref{cal} uses 58 other stars. Subtracting a correction based only on magnitude and color would leave every pair difference unchanged.
+
+\par\smallskip
+{\centering\includegraphics[width=.93\linewidth]{figures/field_transfer.pdf}\par}
+\smalltxt{Lines join measurements of the same star. Vertical scales differ. The training color interval is $0.545\le G_{\rm BP}-G_{\rm RP}\le1.545$.}
+
+\head{Transfer of the visit correction}
+Used counts stars with at least five pairs. Before, Model and After give median field differences in \uas. Gain is the median decrease in absolute difference per star. $+$ counts improvements.
+\grid{llrrrrrrrr}{CCD & Color & Used & Pairs & Before & Model & After & Gain & $+$ & 95\%}{ext_transfer}
+The in-range residual is $+80$~\uas{} ($+17$ to $+104$). Measured and predicted differences have rank correlation 0.27. Median absolute pair discrepancy falls for 47/58 stars, by a median 81~\uas{} (35 to 101).
+
+\head{Does a free term help on each target?}
+We repeat the CCD fit leaving out each time group. First gives the reduction in held-out rms (\uas) on adding a constant to five sky terms. Second adds a field contrast to these six. W uses weighted CCDs.
+\grid{lrrrrrrrr}{$G$ & Better & First & 95\% & W & Better & Second & 95\% & W}{ext_holdout}
+\smalltxt{A field term improves predictions on only 69/139 stars in the calibration interval. Fitting an extra parameter on one noisy series has a cost even when the ensemble shows a clear shift.}
+\run{magnitude_extension/  transfer.py   holdout.py   data/transfer.tsv   data/held.tsv}
+
+\pageid{repeat}{19 \quad REPEATABILITY}{Does each star retain its offset?}
+Across 139 field stars the middle half of the fitted AL intercepts spans $-352$ to $-13$~\uas. A stable bias specific to each star might let early observations predict its later offset.
+
+\head{Splitting the measurements before fitting}
+Of 139 stars, 128 have ten visits and a full-rank fit on each side of J2017.5. We repeat the initial CCD fit separately on each side, then fit five sky parameters and an intercept before and after the visit correction.
+
+{\centering\includegraphics[width=.891\linewidth]{figures/offset_repeat.pdf}\par}
+\smalltxt{Each point is one star. Inverse hyperbolic sine axes have a transition at 0.12~mas. The dashed line marks equality. We retain all offsets, including outliers.}
+
+\head{What can the early observations predict?}
+The two blocks list sign matches, Spearman $\rho$ and intervals from 5,000 resamples of whole stars, first for raw offsets and then after correction. A group mean alone can increase sign agreement.
+\grid{llrrrrrrrrr}{CCD & Color & $n$ & Same & $\rho$ & 95\% & Same & $\rho$ & 95\% & Help & Gain}{ext_repeat}
+
+Help counts stars on which subtracting the early residual $b_1$ from the later residual $b_2$ reduces its absolute value. Gain is the median of $|b_2|-|b_2-b_1|$ in \uas. For all 128, median CCDs give $-44$~\uas{} (95\% interval $-74$ to $-19$). Weighted means give $-33$~\uas{} ($-60$ to $+2$).
+
+\note{\ch{Interpretation}\quad The residual offset predicts the other half poorly. Noise, variable instrumental terms and intrinsic motion can all limit this test. Intervals condition on the calibration and omit correlations between stars.}
+\run{magnitude_extension/  Repeat.md   repeat.py   data/repeat_halves.tsv   data/repeat_summary.tsv}
+
+\pageid{colour}{20 \quad CENTROID CALIBRATION}{Color errors and saturated images}
+The five sky columns in the Letter describe motion at the color adopted for the \gaia{} centroids. The archive also gives the \weblink{https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrometry/ssec_dm_epoch_astrometry.html}{AL derivative with respect to effective wavenumber} for each CCD. A six-parameter \weblink{https://gea.esac.esa.int/archive/documentation/GDR4/Data_processing/chap_cu3ast/sec_cu3ast_cali/ssec_cu3ast_cali_source_pseudocol.html}{AGIS solution} includes a pseudocolor with a Gaussian prior. We test what the extra degree of freedom could absorb.
+
+\head{Sensitivity of the signed orientation}
+We take the visit median of the color derivative and project it out along with the five sky columns, leaving the color coefficient unconstrained. Both the orbit and the negative constant are projected again. The table reports central OA solutions and the separate K26 fit. The last column gives the largest absolute change within a row.
+\grid{lrrrrrr}{Run and $G$ & Stars & $C>0$ & Median $C$ & $C_{\rm col}>0$ & Median $C_{\rm col}$ & Max $|\Delta C|$}{ext_colour_c}
+All 28 bright signs survive. The smallest resulting cosine is 0.009. This is a check on the fitted templates only. Their formal errors, including covariance among the elements, remain relevant (page~\pageref{det}).
+
+\head{Sensitivity of the field-star offsets}
+The first two count columns after Stars give unflagged and total AF CCDs. The four estimates are median intercepts in \uas. Visit and Free use median CCDs without and with the free color response. The interval is for Free. The last two columns use inverse-variance fits directly to CCDs. Prior allows a color adjustment with the catalog uncertainty on effective wavenumber. The physical CCDs in a visit can share noise.
+\grid{lrrrrrrrr}{$G$ & Stars & Unflagged & Total & Visit & Free & 95\% & CCD & Prior}{ext_colour}
+The correction for color can change an individual fitted offset. At $2.81\le G\le3.81$ the median absolute change is 98~\uas{} in the free visit fit and 22~\uas{} in the CCD fit with a prior. Both retain a negative median. These calculations omit the full attitude and calibration model used in the mission solution.
+
+\head{Comparing saturated and unsaturated CCDs on one star}
+Only 18 of 167,690 AF measurements at $G<4$ lack the saturation flag. For a differential check we require at least ten visits with both states present, and at least 5\% of a star's CCDs in each state. All 44 qualifying stars have $5\le G<6$. We fit the flagged-minus-unflagged shift on each star, controlling for a constant per visit and a separate intercept per field, detector row, strip and gate combination. The median shift is $+1.7$~\uas{} ($-16.0$ to $+17.2$). Adding a sine and cosine of subpixel phase gives $+10.0$~\uas{} ($+0.1$ to $+25.6$).
+
+\note{\ch{Physical implication}\quad The within-visit calculation cancels a common shift exactly. It probes relative centroiding near the onset of saturation. Extrapolating it to the saturated cores at $G\simeq3$ would require an image model or additional calibration data.}
+\run{magnitude_extension/  Colour.md   colour.py   data/colour_field.tsv   data/colour_orbits.tsv}
+
+\pageid{scatter}{21 \quad PARALLAX COMPARISON}{What does the parallax scatter tell us?}
+\weblink{https://gea.esac.esa.int/archive/documentation/GDR4/Data_analysis/chap_cu4nss/sec_cu4nss_astrobin/ssec_cu4nss_astrobin_qa.html\#fig:cu4nss_astrobin_orbplxedr4}{DR4 Figure~11.9} shows normalized parallax differences against magnitude and period separately. We examine both variables together in the 210--510 day OA sample. We match all 19,569 solutions to six-parameter fits in \src{all_source_astrometry}. The adopted parallax in \src{gaia_source} can come from the orbit itself.
+
+We use $D=(\varpi_{\rm OA}-\varpi_{\rm single})/\sqrt{\sigma^2_{\rm OA}+\sigma^2_{\rm single}}$. The shared observations make this a descriptive scale. We take median $|D|$ within each bin. The archive uses running medians and median absolute deviations.
+
+{\centering\includegraphics[width=.913\linewidth]{figures/parallax_scatter.pdf}\par}
+\smalltxt{Main run. Bars show nominal 95\% order-statistic and exact binomial intervals under independence. The dashed line marks equal signs. Page~\pageref{faintoa} defines the sky cosine $S$.}
+
+\head{Disagreement and orientation in the same stars}
+For central (c) and adjacent (a) periods we give positive $S$ counts, median $|D|$ and median absolute differences in \uas. For central periods we correlate $|D|$ with the sky power fraction lost to parallax ($L$) and with $S$ using Spearman ranks.
+\grid{llrrrrrrrr}{Run & $G$ & $S^+_{\rm c}$ & $S^+_{\rm a}$ & $|D|_{\rm c}$ & $|D|_{\rm a}$ & \uas{} c & \uas{} a & $\rho_L$ & $\rho_S$}{ext_parallax}
+\smalltxt{The main $G\ge6$ row combines the five bins above it. One main solution lacks $G$. Another 22 main solutions have $G<6$. No supplementary OA solution in this window has $6\le G<10$.}
+
+\note{\ch{Different questions}\quad At $12\le G<15$, median $|D|$ doubles near a year while 50.3\% of central orbits have positive $S$. At $9\le G<12$, this fraction is 56.1\% (53.5--58.6\%).}
+\run{magnitude_extension/  parallaxes.py   directions.py   data/parallax_full.tsv   data/sky_summary.tsv}
+\input{fainter_evidence.tex}
+\input{velocity_evidence.tex}

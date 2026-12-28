@@ -1,21 +1,27 @@
 # Verification record
 
-26 December 2026 · Internal reproducibility check
+28 December 2026 · Research draft
+
+The current nine-page Letter uses the magnitude comparison in Figure 2. The parent rerun below concerns the earlier numerical analysis and 49-page supplement. For the additional 1,632 sources, see the [packet and visit counts](across_G/results/audit.tsv), [table replay](across_G/README.md) and [case-level amplitude test](across_G/results/scale_check.tsv). The [instrument analysis](mechanism/README.md) has a separate table audit.
 
 ## Scope
 
-This record distinguishes independent arithmetic checks from a replay of the same code. A successful replay checks computational reproducibility on the tested environment. It cannot validate the data-generating assumptions, remove shared Gaia calibration effects or replace scientific review.
+A second run of the same programs tests reproducibility. Alternative numerical implementations test the calculations. Neither can establish the astrophysical nature of a particular orbit or independently validate the Gaia image calibration.
+
+### Checking the public tables
+
+We ran `python3 replay.py --tables --no-tex` from a separate copy of `across_G/` without the large ESA epoch packets. The replay uses the saved fits, visits and withheld prediction errors. Of the 59 files in `results/`, including those used as inputs, 57 retained identical bytes. In [confirmation.tsv](across_G/results/confirmation.tsv) and [forecast_summary.tsv](across_G/results/forecast_summary.tsv), 23 values changed by less than 1.1 × 10⁻¹¹ µas when recomputed from the rounded per-source tables. The reported numbers and sign counts were unchanged. Check the [snapshot hashes](across_G/SHA256SUMS) **before** regenerating products.
+
+We separately checked the archived contents of all 136 DataLink requests against the packet ledgers. A fresh request for `faint_045.csv` also reproduced the archived SHA-256. Availability and exact formatting of future archive responses may change. The [reproduction guide](across_G/README.md) distinguishes the table checks from a full CCD refit.
 
 ### Fresh analysis directory
 
-A separate directory was populated with pinned public data packets, four request ledgers and the required files from the earlier study. It had its own output, temporary and plotting directories. The program rebuilt the inputs to the literature comparisons from the Hekker and Galland originals available locally. It ran the census, epoch reductions, space and ground velocities, common-orbit fits, annual profile and injection experiments. The field, harmonic, optional ExoFit, joint randomization and control calculations were run separately in the same directory. These steps correspond to the stage list in [Reproduce.md](Reproduce.md). Some groups were executed concurrently. The comparison did not assume identical wall-clock times or log files.
+* The original numerical sequence was repeated in an isolated directory containing the 248 audited core inputs and dependencies, four frozen request lists, the three existing ExoFit exports, the literature originals for extraction and the unmodified AASTeX distribution. The 48 steps from literature extraction through the field tests, followed by the annual-orbit inventory, reproduced all 146 original files in `out/` byte for byte.
+* The extension uses 30 new TAP responses and 88 epoch packets containing 1,051 distinct sources. We verified the requested source IDs, unique transits, response sizes and file digests. The [ledger](magnitude_extension/sources.json) stores a second digest over sorted decoded records for each file. The [selection records](magnitude_extension/README.md) distinguish planned comparisons from exploratory checks.
+* The [reduced output inventory](results.sha256) includes the observation summaries, derived tables, query lists, standalone HTML, figure PDFs and LaTeX tables. The comparison covers the separate extension and render runs. Among the 221 products dated 26 December, 217 are unchanged. The earlier census figure includes a field test. Two table labels and the viewer now describe the restricted population within the study.
+* The paper and supporting analysis were compiled in the two directories. We compare pages by text, link positions and rendered appearance, allowing for compilation metadata. The 18 individual fit pages retain their original order and fits.
 
-* The input audit found 248 matching data and dependency files with no mismatch. The three original literature files and the official AASTeX archive also passed their local checks. The full Hipparcos 2007 parent distribution is unnecessary once the 13 selected records are available.
-* Before rendering, all 145 generated or retained numerical and request files compared byte for byte. These include the four frozen request ledgers. The [147-solution table](out/annual_orbits.tsv) is produced in the rendering stage.
-* All 221 files in [results.sha256](results.sha256) agree byte for byte between the two builds. This covers 138 TSV tables, eight query ledgers, 45 generated LaTeX files, 29 vector figures and the self-contained interactive HTML.
-* The two builds of the eight-page Letter and the 40-page evidence companion agree in extracted text and rendered pixels on all 48 pages, including the 18 fitted tracks. The contents trees and link destinations agree. The Letter contains 106 links and the companion 216. All 25 bibliographic entries are cited. Creation timestamps are excluded from the comparison.
-
-The default offline replay retains the published-data extractions and optional ExoFit results. Literature originals and the private package are excluded. [Reproduce.md](Reproduce.md) gives the separate paths for repeating those two steps.
+The full offline archive retains the numerical literature extractions and the optional ExoFit outputs. It omits the original articles and the private package. The numerical replay does not rerun ExoFit. See [Reproduce.md](Reproduce.md).
 
 ### Arithmetic and physical tests
 
@@ -30,11 +36,14 @@ The default offline replay retains the published-data extractions and optional E
 | Prediction on later data | Re-evaluate the nominal phase and the 363.58-day forecast on 113 later ESPRESSO nights, allowing a new constant only. |
 | ExoFit | Compare the astrometric reductions at fixed periods for five stars, three calibrations and two CCD methods. The package shares the input data. |
 | Magnitude extension | Recompute all 11-, 21- and 41-neighbor field predictions with self-exclusion. Use the independent projected sky model to check the six β Herculis reductions at the spectroscopic ephemeris. |
+| Fainter sample | Check 19,569 sky directions on two grids. Solve Kepler’s equation independently by bisection and compare a Cartesian calculation on all 723 entries in the scan comparison. Test the projection of an omitted orbit onto parallax. |
+| Field offsets | Recover individual intercepts and field differences from the visit tables. Use the two fields in chronological order and again in field order. Recompute the period grid directly for a subset of stars in every magnitude interval. |
+| Velocity phase | Check both data products and both offset designs with direct singular-value decompositions on a shifted grid. Verify the interpolation allowance and the reverse triangle inequality. |
 | Viewer | Node's VM exercised 165 projections, 44 selectable common fits, 132 data panels, seven filters, the period and rotation controls, the six field settings and four CSV exports. The maximum difference in C versus Python was below $10^{-12}$. Separate HTML and CSS parsers reported no syntax errors. The charts were rendered directly from their SVG. A native Safari preview timed out, so final live browser behavior remains unverified. |
 
 ### Packaging
 
-* A temporary directory outside the replay tree was populated from the compressed input portion of the kit and a copy of the reduced analysis. It verified the 248 input files and official AASTeX ZIP, rebuilt both small archives byte for byte, compiled the standalone Letter, ran the small example and passed the numerical and PDF checks. No private ExoFit source or original literature files were used for that installation test.
-* The editable Letter export compiles with pdfLaTeX and no external bibliography. The stand-alone example needs Python and NumPy only. Both small ZIP files run checks when created.
+* The editable source packages were compiled in isolated directories. The Letter embeds the numerical table and references. The supplement includes only the figures and TeX files used by the compiler.
+* The portable example is tested after extraction, including its corrected visit output. The self-contained viewer and all four CSV exports are tested separately.
 * The full archive includes a root `SHA256SUMS` file listing all other entries. Check that manifest **before** running any scripts that replace files. A macOS command from the extracted root is `shasum -a 256 -c SHA256SUMS`. The separate [results record](results.sha256) covers reduced outputs and excludes the date-bearing manuscript and evidence PDFs.
 * Verify with `python3 verify.py --pdf` and `node check_inspector.js` from the analysis directory. The scripts check the stated snapshot and deliberately stop on discrepancies. The exact environment and software versions are in [Reproduce.md](Reproduce.md).

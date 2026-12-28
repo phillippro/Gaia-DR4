@@ -1,0 +1,7 @@
+# Independent check of the 6 ≤ G < 7 sign
+
+28 December 2026. Of the 96 stars in this original bin, all 96 pass. The median is −5.32 µas with 64 negatives. The next bin has 48 of 96 negatives. Older 6–7 evidence was just eight stars (median −5.50 µas). Other bins and some new orbit projections are now available. This is a targeted second-stage test motivated by that initial observation.
+
+Choose the next 96 in order from the same frozen ESA random-index frame, starting strictly above rank 120 of the original flag-qualified table (the last star in raw/catalog_06.csv). Require epoch astrometry and exclude all 529,726 census IDs and every earlier selection. No replacements for visit failures. Primary test is the single one-sided exact binomial test of excess negative AL intercepts at level 0.05 in the second set alone. Use the original visit median and rank/coverage requirements. A star exactly at zero is dropped for the sign test. Report median and bootstrap interval, single-source RUWE < 1.4, gate, saturation, two fields, chromatic fit, inverse variance and sky sensitivity. Test generalization of the first-bin median to the held-out stars. Comparisons with 7–9, and any combined result, are descriptive. A sign replication would establish a population effect in this magnitude slice, without establishing a shared instrumental cause or an orbital sign prediction.
+
+This file and its digest are local records. The sources share the Gaia data-processing chain.

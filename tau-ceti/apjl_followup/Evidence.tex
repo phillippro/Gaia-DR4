@@ -14,11 +14,11 @@
 \definecolor{paper}{HTML}{EDF5F4}
 \definecolor{brick}{HTML}{A93E1D}
 \color{ink}
-\hypersetup{colorlinks=true,urlcolor=mint,linkcolor=mint,citecolor=mint,pdftitle={Testing annual orbits in Gaia DR4. Evidence and dated fits},pdfauthor={Research draft}}
+\hypersetup{colorlinks=true,urlcolor=mint,linkcolor=mint,citecolor=mint,pdftitle={Annual orbits of bright stars in Gaia DR4. Evidence and dated fits},pdfauthor={Research draft}}
 \pagestyle{fancy}\fancyhf{}
 \lhead{\small\sffamily\color{steel}\textbf{GAIA DR4}\hspace{9pt} ANNUAL ORBITS}
 \rhead{\small\sffamily\color{steel}Numerical evidence\hspace{8pt}/\hspace{8pt}\hyperlink{home}{Contents}}
-\lfoot{\footnotesize\sffamily\color{steel}Research draft\hspace{7pt}$\cdot$\hspace{7pt}26 December 2026}
+\lfoot{\footnotesize\sffamily\color{steel}Research draft\hspace{7pt}$\cdot$\hspace{7pt}28 December 2026}
 \rfoot{\footnotesize\sffamily\color{steel}Supplement\hspace{12pt}\textbf{\thepage}}
 \renewcommand{\headrulewidth}{0.45pt}
 \renewcommand{\footrulewidth}{0.45pt}
@@ -49,14 +49,14 @@
 \hypertarget{home}{}
 \pdfbookmark[0]{Numerical evidence and dated fits}{opening}
 {\color{mint}\sffamily\bfseries SUPPORTING ANALYSIS \quad / \quad ASTROMETRY AND RADIAL VELOCITY\par}
-\vspace{10pt}
-{\color{ink}\sffamily\bfseries\fontsize{28}{31}\selectfont Testing annual orbits in Gaia DR4\par}
+\vspace{6pt}
+{\color{ink}\sffamily\bfseries\fontsize{26}{29}\selectfont Bright-star orbits in Gaia DR4\par}
 {\sffamily\color{steel}\fontsize{15}{20}\selectfont Scan geometry, external calibration and dated fits for 13 stars\par}
 \vspace{8pt}
-\textbf{Companion to the draft Letter} \emph{An Orientation Asymmetry in Gaia DR4 Orbits near One Year}. The question originated with \tc. The population test concerns the orientation of the apparent orbit of a star's center of light. It does not require that any particular companion be dark or even present.
+Companion to \emph{Why Bright Stars Can Show Spurious Annual Orbits in Gaia DR4}. The 385.2-day signal of \tc{} motivates a test of orientation across stars. Geometry, field measurements and independent velocities address different parts of the orbital interpretation.
 \par\medskip
-\noindent\includegraphics[width=.98\linewidth]{figures/geometry.pdf}
-\smalltxt{The plotted response uses only scan geometry. The 93.3\% fraction at 385.2 days describes how well an unrestricted circular orbit can fit a constant at the scans of \tc. It says nothing directly about the probability of a planet.}
+{\centering\includegraphics[width=.885\linewidth]{figures/geometry.pdf}\par}
+\smalltxt{A 385.2-day circular orbit fits 93.3\% of a synthetic constant's residual power at the scans of \tc. This is a geometric projection. It does not measure the probability of a planet.}
 \vspace{3pt}
 \begin{minipage}[t]{.475\linewidth}\sffamily\small
 \head{Selection and calibration}
@@ -70,6 +70,11 @@
 \go{recover}{Detection and period recovery}
 \go{det}{Detector and covariance checks}
 \go{rv}{Velocity extraction and phases}
+\go{pairs}{Short-interval field differences}
+\go{apply}{Predicting the two fields}
+\go{repeat}{Repeatability on individual stars}
+\go{colour}{Color and saturation}
+\go{floor}{The velocity test at any phase}
 \end{minipage}\hfill
 \begin{minipage}[t]{.475\linewidth}\sffamily\small
 \head{Independent observables}
@@ -84,6 +89,10 @@
 \go{magnitude}{Amplitude from field stars}
 \go{hercules}{The spectroscopic binary $\beta$ Her}
 \go{links}{Data, references and reuse}
+\go{scatter}{Parallax scatter and orientation}
+\go{faintoa}{Orbits of fainter stars}
+\go{leak}{Parallax fitted without the orbit}
+\go{faintfield}{Offsets at fainter magnitudes}
 \end{minipage}
 
 \pageid{counts}{01 \quad CATALOG SELECTION}{What the counts measure}
@@ -103,7 +112,7 @@ We cross-checked the main two-body query against its source identifiers and aggr
 \pageid{sensitivity}{01B \quad CATALOG SELECTION}{How selection affects the central fraction}
 The two middle count columns compare $G<4$ with $4\leq G<6$ in the supplementary sample. OR is the cross-product ratio. Limits invert the conditional distribution with fixed margins. The $p$ values are two-sided Fisher probabilities. The rows overlap and describe sensitivity to selection.
 \grid{lrrrrr}{Selection & Brighter & Fainter & OR & 95\% interval & $p$}{survey}
-Logarithmic shoulders extend to $310^2/410$ and $410^2/310$ days. The $\pm30$ day test changes the center only. Conditioning on color and $|\beta|$ separated at $30^\circ$ and $60^\circ$ gives a common conditional OR of 7.81 (2.77--25.95). Relative to all main-catalog sources, the central OA yields are 31/632 and 32/5963. Neither denominator estimates companion occurrence.
+The eight cases combine the five K26 stars with the three velocity-stable giants of Table~1 in the Letter. Logarithmic shoulders extend to $310^2/410$ and $410^2/310$ days. The $\pm30$ day test changes the center only. Conditioning on color and $|\beta|$ separated at $30^\circ$ and $60^\circ$ gives a common conditional OR of 7.81 (2.77--25.95). Relative to all main-catalog sources, the central OA yields are 31/632 and 32/5963. Neither denominator estimates companion occurrence.
 \head{Changing the denominator}
 Within the supplementary run the central fractions are 31/94 and 32/589 if we include OA solutions at all periods. The table below lists counts by magnitude. The first three columns count \gaia{} sources, sources with proper motion and sources with any supplementary OA solution. The next two count OA solutions in the comparison window and in its center. All 147 objects in the full bright OA comparison are distinct.
 \grid{lrrrrrr}{Magnitude & All & With PM & Any OA & Window & Center & Central (\%)}{magnitude}
@@ -111,7 +120,7 @@ Within the supplementary run the central fractions are 31/94 and 32/589 if we in
 \head{Context at fainter magnitudes}
 The main OA catalog has 369 central periods among 1,109 window solutions at $6\le G<9$ and 5,803 among 18,216 at $G\ge9$. The supplementary catalog has zero window solutions at $6\le G<9$, then 56 central among 96 at $G\ge9$. Its selection changes substantially with brightness. Even at $G<6$ the main and supplementary runs do not represent the same target selection.
 
-\note{\ch{Scope}\quad The apparent central excess weakens at higher orbit signal-to-noise. A test based on orientation has a different null and can remain informative when a period count is selection sensitive. All 28 signs at $G<3.81$ are positive, including all nine in the strict subset. Only three of the 14 external examples are in that subset.}
+\note{\ch{Scope}\quad The apparent central excess weakens at higher orbit signal-to-noise. A test based on orientation has a different null and can remain informative when a period count is selection sensitive. All 28 signs at $G<3.81$ are positive, including all nine in the strict subset. Only three of the 14 restricted cases are in that subset.}
 \run{denominators.tsv   contrasts.tsv   bright_alternatives.tsv   oa_census.tsv   sign_counts.tsv}
 
 \pageid{geom}{02 \quad SKY PROJECTION}{Why the sign carries information}
@@ -127,16 +136,16 @@ With $\bm u$ toward the star and $\bm p$ its parallax displacement, $\bm u\times
 
 The synthetic peak in 226 scan patterns has 10th, 50th and 90th percentiles of 365.16, 365.27 and 365.52 days. All 226 peaks are central. In real solutions the signs can disagree. We compute all 147 OA templates and 18 case templates a second way, using a bisection solution for $E$ and the true anomaly. The maximum change in $C$ is below $10^{-12}$.
 \head{Weight and time sensitivity}
-The entries give positive counts and median $C$ in the central supplementary OA sample. Bright means $G<3.81$. External removes earlier comparison and pilot stars and the five catalog candidates. Fainter means $4\le G<6$. Single-field fits require at least ten scans and five independent nuisance columns.
-\grid{lrrrrrr}{Weights & Bright & $C$ & External & $C$ & Fainter & $C$}{sign}
-For each star the final row uses the lowest $C$ after deleting each group in turn. HIP~80816 has $C=0.085$ and changes sign for one field. Replacing stars by the signs of mean $C$ in four longitude quadrants divided by ecliptic hemisphere gives all eight positive for the external subset. The independent-sector sign probability is 0.0078. A common instrument can correlate even different sectors.
+The entries give positive counts and median $C$ in the central supplementary OA sample. Bright means $G<3.81$. Restricted excludes the 284 calibration and control stars (page~\pageref{cal}), the eight cases (page~\pageref{sensitivity}) and the five bright central exoplanet-catalog entries. Fainter means $4\le G<6$. Single-field fits require at least ten scans and five independent nuisance columns.
+\grid{lrrrrrr}{Weights & Bright & $C$ & Restricted & $C$ & Fainter & $C$}{sign}
+For each star the final row uses the lowest $C$ after deleting each group in turn. HIP~80816 has $C=0.085$ and changes sign for one field. Replacing stars by the signs of mean $C$ in four longitude quadrants divided by ecliptic hemisphere gives all eight positive for the restricted subset. The independent-sector sign probability is 0.0078. A common instrument can correlate even different sectors.
 \note{\ch{Reproduce a case}\quad \src{python3 orbit_check.py --label "Tau Ceti"} gives $C=0.7841$, an equivalent AL offset of $-185.4$~\uas, and a parallax loss of 0.4255. It uses no measured displacement to compute these numbers.}
 \run{scans.tsv   projection_checks.tsv   projection_sensitivity.tsv   aspect.tsv   sky_check.tsv}
 
 
 \input{harmonic_evidence.tex}
 \pageid{cal}{03 \quad EXTERNAL CALIBRATION}{Predicting the offset from other stars}
-We retained the calibration definitions from the earlier study. All reductions start with CCDs used for AL astrometry, excluding the sky mapper and requiring at least five accepted AF measurements per transit. Within each training fold we first solve a five-column CCD model. We subtract its predictions at all CCDs and aggregate the residuals per visit by the median or inverse formal variance. Subsequent visit fits use equal weights. Time groups start at a gap longer than seven days. The detector code extracts field and focal-plane row from the transit identifier.
+The 284 stars comprise 58 calibrators, 25 withheld stars, 99 color controls, 100 magnitude controls (49 and 51) and two individual tests, \tc{} and $\beta$~Pic. We require five AF CCDs used in AL astrometry per transit and exclude the sky mapper. Within each training fold we first solve a five-column CCD model. We subtract its predictions at all CCDs and aggregate the residuals per visit by the median or inverse formal variance. Subsequent visit fits use equal weights. Time groups start at a gap longer than seven days. The detector code extracts field and focal-plane row from the transit identifier.
 \head{Two external models}
 Write $g=G-3.31$ and $c=G_{\rm BP}-G_{\rm RP}-1.045$. In \uas, the full 58-star affine prediction for median CCDs is
 \[
@@ -146,13 +155,13 @@ For the visit model the corresponding part is $-191.71+415.13\,g+56.61\,c$, with
 
 For each calibrator project the visit regressors and observations off the five columns and a constant. Average their residual cross-products per degree of freedom using inverse scatter variance weights with a 300~\uas{} floor. Regularize the average predictor covariance with $0.05 I$. Re-estimate the AL intercepts after removing the visit terms, then fit $1,g,c$ by Huber regression with equal initial weights and clipping at 1.345 times the robust scale. The affine model skips the within-star step. No quadratic magnitude term is active. Each test star is omitted if in training.
 \head{What gets predicted}
-Let $D$ be the rms of held-out residuals for the baseline minus that for the baseline plus orbit, in \uas. The table gives the median $D$ and number of positive gains in the same 17 stars. A signed fit learns one scaling of the entire published sky displacement. The free fit learns four coefficients at fixed period, eccentricity and time of periastron. The last column is the fixed-track positive count in the six external stars.
+Let $D$ be the rms of held-out residuals for the baseline minus that for the baseline plus orbit, in \uas. The table gives the median $D$ and number of positive gains in the same 17 stars. A signed fit learns one scaling of the entire published sky displacement. The free fit learns four coefficients at fixed period, eccentricity and time of periastron. The last column is the fixed-track positive count in the six restricted cases.
 \grid{llrrrrrrr}{CCD & Correction & Fixed & $D>0$ & Signed & $D>0$ & Free & $D>0$ & New}{calibration}
 
 \head{Changing the training set}
 Two training stars (HIP~68895 and HIP~83000) are also test objects. The rows below remove both throughout. Each row shows the median gain, a 95\% resampling interval and the percentage of draws with negative gains on all targets before resampling target identities. The first triplet uses median CCDs, the second weighted means.
 \grid{lrrrrrrr}{Training rule & Stars & Median & 95\% & All (\%) & Weighted & 95\% & All (\%)}{calboot}
-Each of 5,000 draws resamples training-star identities and held-out time groups. The interval also resamples the test stars. Unknown companions can remain in every subset. The screened sample is based on earlier external comparisons and does not establish singleness.
+Each of 5,000 draws resamples training-star identities and held-out time groups. The interval also resamples the test stars. Unknown companions can remain in every subset. Excluding cataloged or suspected companions leaves a screened sample whose multiplicity remains uncertain.
 \run{coefficients.tsv  training_rules.tsv  orientation_scores.tsv  calibrator_summary.tsv  robustness.py}
 \input{field_evidence.tex}
 
@@ -175,7 +184,7 @@ Inject 256 circular signals per star and cell, with uniform phase and node and i
 \head{The tolerance includes nearby frequencies}
 At 385.2 days, the offset from the annual frequency is $0.000142$ cycles per day. A span of about five years gives a tolerance of about $0.00027$ cycles per day. A peak at exactly one year can therefore count as a recovery. For a stricter diagnostic we also require that the selected frequency be closer to the input than to the other member of the 365.25 and 385.2 day pair. We keep the original thresholds. The \hyperref[aligned]{orientation test} reports the difference.
 \head{Separate checks on known hosts}
-As a check on interpretation, we include the earlier fixed-period controls in \src{known_hosts.tsv}. With the original reference model the predicted $\beta$~Pic~c template after subtracting planet b improves held-out rms by 140 and 136~\uas{} in the two reductions. In the earlier capped extrapolation test a four-coefficient fit at the velocity ephemeris of $\upsilon$~And~d improves it by 121 and 133~\uas. The periods are 1,202 and 1,276 days. For $\upsilon$~Leo~b at 385.2 days the median-CCD gain is $-12$~\uas. These tests use different signal sizes, periods and reduction assumptions. They are useful checks of the pipeline but give no near-year completeness guarantee.
+As a check on interpretation, we include the earlier fixed-period controls in \src{known_hosts.tsv}. With the original reference model the predicted $\beta$~Pic~c template after subtracting planet b improves held-out rms by 140 and 136~\uas{} in the two reductions. With extrapolated predictions capped at the calibration limits a four-coefficient fit at the velocity ephemeris of $\upsilon$~And~d improves it by 121 and 133~\uas. The periods are 1,202 and 1,276 days. For $\upsilon$~Leo~b at 385.2 days the median-CCD gain is $-12$~\uas. These tests use different signal sizes, periods and reduction assumptions. They are useful checks of the pipeline but give no near-year completeness guarantee.
 \smalltxt{The 99 validation stars have a different color distribution from both the 58 calibrators and the 17 central OA tests. Gains should be read as comparisons on the specified simulated sample.}
 \run{power_intervals.tsv   matched_intervals.tsv   matched_stars.tsv   simulation.py   matched.py}
 
@@ -281,7 +290,7 @@ We take nightly medians within 1,000~\RVe{} of each product and configuration me
 \head{Forecasts from earlier series}
 For standard E19 nights we hold both input quadratures fixed. Gain is relative to 0.89965~\RVe. The last column omits each of five seasons in turn. Reversing the K26 node gives 20.878~\RVe.
 \grid{lrrrrr}{Source & $P$ (days) & $K$ & RMS & Gain & Omit one season}{transfer}
-The 363.58-day prediction gives no measurable improvement. For the HARPS-only forecast the small gain changes sign when a season is omitted.
+Page~\pageref{floor} tests all circular phases. The 363.58-day prediction gives no gain. The small HARPS-only gain changes sign when a season is omitted.
 
 \smalltxt{\ch{Sensitivity}\quad An E19 drift gives $B=+0.29\pm0.15$~\RVe. A barycentric velocity term instead gives $+0.01\pm0.18$~\RVe. Omitting one season from the offset-only baseline gives $B$ from $-0.12$ to $+0.54$~\RVe.}
 \run{espresso_counts.tsv   espresso_nights.tsv   espresso_fixed.tsv   espresso_transfer.tsv   espresso_points.tsv}
@@ -337,7 +346,7 @@ The Letter includes the bibliography. The links below identify the main data rel
 \textbf{Spectroscopy.} \weblink{https://vizier.cds.unistra.fr/viz-bin/VizieR?-source=J/A+A/636/A74}{HARPS RVBank}, \weblink{https://doi.org/10.1088/0067-0049/210/1/5}{Lick velocities}, \weblink{https://doi.org/10.1051/0004-6361:20064946}{Hekker et al.\ (2006)}, \weblink{https://doi.org/10.1051/0004-6361:200500176}{Galland et al.\ (2005)}, \weblink{https://doi.org/10.1051/0004-6361/201321783}{Borgniet et al.\ (2014)}, \weblink{https://dace.unige.ch/}{DACE}, \weblink{https://doi.org/10.1051/0004-6361/202037745}{ESPRESSO}, \weblink{https://academic.oup.com/mnras/article/483/2/2300/5184501}{Sikora et al.\ on HIP 61199}, \weblink{https://doi.org/10.1051/0004-6361/201526997}{rotation of $\alpha$~Cir} and the prior \weblink{https://skydex.org/alpha-circini-dark-orbit-rv}{SkyDex comparison}.
 
 \head{Files accompanying this draft}
-The root \src{README.md} distinguishes calculations that can start with reduced tables from those needing archive data. The directory \src{out/} contains tab-separated values and query records. Use source identifiers as decimal strings. The planning notes describe which earlier results had already been seen. These notes are local records of decisions. The field and velocity tests followed the first inspection of catalog counts.
+The root \src{README.md} distinguishes calculations that can start with reduced tables from those needing archive data. The directory \src{out/} contains tab-separated values and query records. Use source identifiers as decimal strings. The plans record the order of tests, including which results informed each choice. The field and velocity tests followed inspection of the period counts. The directory \src{magnitude_extension/} holds the analysis on pages~\pageref{pairs}--\pageref{floor}.
 
 \textbf{Reproduce the geometry.} Run \src{python3 orbit_check.py --label "Tau Ceti"} from the analysis directory. The independent projection code reads the archived elements and compressed scan geometry. It can evaluate a different orbit using the same sampling.
 
@@ -348,4 +357,5 @@ This analysis uses data from ESA's \gaia{} mission processed by the \gaia{} Data
 
 \note{\ch{Draft status}\quad OpenAI Codex assisted with design, data acquisition, implementation, numerical checks, figures and writing. The figures were plotted directly from data and equations. Authors must independently review the inputs, reasoning, attribution and interpretations. No journal submission is implied.}
 \run{README.md   Reproduce.md   sources.json   orbit_check.py   verify.py}
+\input{extension_evidence.tex}
 \end{document}

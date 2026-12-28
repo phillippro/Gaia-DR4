@@ -8,3 +8,28 @@ raw/
 !Study.pdf
 # Author discussion stays with the local working draft.
 /Review.md
+
+# Commit the small selection tables, never the bulk epoch packets.
+!/across_G/raw/
+/across_G/raw/*
+!/across_G/raw/catalog_*.csv
+!/across_G/raw/checkframe*.csv
+!/across_G/raw/checksingle*.csv
+!/across_G/raw/flags_07.csv
+!/across_G/raw/lite*.csv
+!/across_G/raw/meta*.csv
+!/across_G/raw/missing.csv
+!/across_G/raw/pool_07.csv
+!/across_G/raw/single_*.csv
+!/across_G/output/pdf/*.pdf
+!/across_G/output/Annual_orbits_TeX.zip
+!/across_G/paper/figures/*.pdf
+!/mechanism/figures/*.pdf
+!/mechanism/paper/figures/*.pdf
+!/mechanism/paper/Origin.pdf
+*.aux
+*.out
+*.log
+*.fls
+*.synctex.gz
+/across_G/paper/*.pdf

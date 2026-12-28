@@ -83,7 +83,7 @@ def survey():
     write('colors',rows)
     c=tab('contrasts').query("run=='supp' and adjust=='none'").set_index('test')
     rows=[]
-    for key,lab in [('primary','Primary'),('strict','Strict sample'),('remove_prior_eight','Exclude pilots'),
+    for key,lab in [('primary','Primary'),('strict','Strict sample'),('remove_prior_eight','Exclude eight cases'),
                     ('colour_interval','In color range'),('axis_snr_ge_5',r'Axis S/N $\ge5$'),('year_pm30',r'$365.25\pm30$ days'),
                     ('equal_log','Logarithmic intervals'),('without_candidates','Exclude candidate hosts')]:
         r=c.loc[key];rows.append(tr(lab,fraction(r.a,r.nlo),fraction(r.c,r.nhi),num(r.OR,2),rng(r.exact_lo,r.exact_hi,2),sig(r.fisher_p)))

@@ -1,0 +1,92 @@
+{
+  "description": "Analysis inputs and coefficients before reading the epoch positions of the 48 reserved stars into the regression or scoring code. The 160-star and 313-star comparisons have already been examined. This local record is not an external registration.",
+  "files": {
+    "Information.md": "8f46a35a093d38c0b5eef00e3fd1bdef21e23c9a15eb2bc2d87d1d997be6f3c5",
+    "reserve.py": "98381ac921dfd8e049399e3e5491104efffe3690f28c8ffb741c8f766cd808dc",
+    "information.py": "a80cded772b70483bcd5ec965132d2198d8b5e1fdd3940132834a737d225bf2e",
+    "test_information.py": "9e1214e3a1a5d6f6daf244abcc29910ce75d95caaf3b74475f61e6cc9fa6b0fb",
+    "data/reserve.json": "9b43e28e9c5b3cc5b1db351323d938460fee8d8ccaccc3017e0fba92034c38cd"
+  },
+  "coefficients": [
+    {
+      "model": "line",
+      "quantity": "common",
+      "n": "391",
+      "intercept": "2.666116834577",
+      "nu": "-180.4601310611",
+      "nu2": "73.59804027591",
+      "g": "331.6898527685",
+      "term": ""
+    },
+    {
+      "model": "line",
+      "quantity": "delta",
+      "n": "391",
+      "intercept": "209.9452091045",
+      "nu": "902.407153147",
+      "nu2": "-806.6546694386",
+      "g": "210.0126768365",
+      "term": ""
+    },
+    {
+      "model": "curve",
+      "quantity": "common",
+      "n": "391",
+      "intercept": "35.98455405669",
+      "nu": "-92.09416395099",
+      "nu2": "-221.8986501171",
+      "g": "189.1416695857",
+      "term": "-138.7988676055"
+    },
+    {
+      "model": "curve",
+      "quantity": "delta",
+      "n": "391",
+      "intercept": "290.9652579575",
+      "nu": "1074.81437729",
+      "nu2": "-1377.525918537",
+      "g": "-49.84191478959",
+      "term": "-364.0723068887"
+    },
+    {
+      "model": "bright",
+      "quantity": "common",
+      "n": "391",
+      "intercept": "19.90907477711",
+      "nu": "-97.9096713759",
+      "nu2": "-159.0539312666",
+      "g": "123.1711798192",
+      "term": "-175.8850792907"
+    },
+    {
+      "model": "bright",
+      "quantity": "delta",
+      "n": "391",
+      "intercept": "253.8372975966",
+      "nu": "1075.492757991",
+      "nu2": "-1191.639350217",
+      "g": "-293.7210037458",
+      "term": "-526.2304896445"
+    },
+    {
+      "model": "information",
+      "quantity": "common",
+      "n": "391",
+      "intercept": "145.0177093065",
+      "nu": "-111.9301635582",
+      "nu2": "-76.06145612756",
+      "g": "32.82873384419",
+      "term": "-655.3337100125"
+    },
+    {
+      "model": "information",
+      "quantity": "delta",
+      "n": "391",
+      "intercept": "691.8419006021",
+      "nu": "1054.509433838",
+      "nu2": "-1025.102534586",
+      "g": "-685.8144049539",
+      "term": "-2235.498565732"
+    }
+  ]
+}

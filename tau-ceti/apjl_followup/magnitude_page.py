@@ -80,7 +80,7 @@ def main():
     control()
     d=tab('magnitude_summary').query("method=='median' and k==21").set_index('sample')
     rows=[]
-    for key,name in [('primary','Bright center'),('external','Outside earlier sets'),('under',r'$G<2.81$'),
+    for key,name in [('primary','Bright center'),('external','Restricted sample'),('under',r'$G<2.81$'),
         ('range',r'$2.81\le G<3.81$'),('strict','Strict'),('shoulder','Bright shoulders'),('edge',r'$3.81\le G<4$'),
         ('faint',r'$4\le G<6$')]:
         r=d.loc[key]

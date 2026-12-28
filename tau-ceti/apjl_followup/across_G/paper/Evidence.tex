@@ -1,0 +1,192 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,graphicx,booktabs,tabularx,array,amsmath,amssymb,bm}
+\usepackage[table]{xcolor}
+\usepackage[letterpaper,top=.88in,bottom=.85in,left=.8in,right=.8in,headheight=16pt,headsep=16pt,footskip=28pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage[bookmarks=true]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\definecolor{ink}{HTML}{162E46}
+\definecolor{mint}{HTML}{00716A}
+\definecolor{steel}{HTML}{46657A}
+\definecolor{light}{HTML}{D1DEDF}
+\definecolor{paper}{HTML}{EDF5F4}
+\definecolor{brick}{HTML}{A93E1D}
+\color{ink}
+\hypersetup{colorlinks=true,urlcolor=mint,linkcolor=mint,citecolor=mint,pdftitle={Annual astrometry across the Gaia DR4 magnitude range},pdfauthor={Research draft}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\color{steel}\textbf{GAIA DR4}\hspace{9pt} ANNUAL ORBITS}
+\rhead{\small\sffamily\color{steel}Reference samples\hspace{8pt}/\hspace{8pt}\hyperlink{home}{Overview}}
+\lfoot{\footnotesize\sffamily\color{steel}Research draft\hspace{7pt}$\cdot$\hspace{7pt}28 December 2026}
+\rfoot{\footnotesize\sffamily\color{steel}Evidence tables\hspace{12pt}\textbf{\thepage}}
+\renewcommand{\headrulewidth}{0.45pt}
+\renewcommand{\footrulewidth}{0.45pt}
+\renewcommand{\arraystretch}{1.105}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\tabcolsep}{4pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\linespread{1.01}
+\raggedbottom
+\newcommand{\RVe}{\ensuremath{\mathrm{m\,s^{-1}}}}
+\newcommand{\uas}{\ensuremath{\mu\mathrm{as}}}
+\newcommand{\gaia}{\textit{Gaia}}
+\newcommand{\hip}{\textit{Hipparcos}}
+\newcommand{\tc}{\ensuremath{\tau} Ceti}
+\newcommand{\src}[1]{{\small\ttfamily\color{steel}\detokenize{#1}}}
+\newcommand{\ch}[1]{{\sffamily\bfseries\color{mint}#1}}
+\newcommand{\head}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{mint}\fontsize{12}{14}\selectfont #1\par}\vspace{-1pt}}
+\newcommand{\smalltxt}[1]{\par{\small\color{steel}#1\par}}
+\newcommand{\run}[1]{\par\vfill{\fontsize{8.3}{10}\selectfont\color{steel}\sffamily\textbf{Files}\hspace{8pt}\normalfont\ttfamily\detokenize{#1}\par}}
+\newcommand{\pageid}[3]{\clearpage\phantomsection\label{#1}\pdfbookmark[1]{#2}{bm-#1}\noindent{\sffamily\bfseries\color{mint}#2\par}\vspace{2pt}{\sffamily\bfseries\color{ink}\fontsize{20}{23}\selectfont #3\par}\vspace{3pt}}
+\newcommand{\note}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\colorbox{paper}{\parbox{\dimexpr\linewidth-16pt\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\qmu}{\ensuremath{\mu{\rm as}\,{\rm mag}^{-2}}}
+\newcommand{\scope}[1]{\par\begingroup\centering\includegraphics[width=\linewidth]{figures/#1.pdf}\par\endgroup}
+\newcommand{\captiontext}[1]{\par\vspace{-3pt}{\small\color{steel}#1\par}}
+\newcommand{\tbl}[2]{\par\begingroup\centering\small\sffamily\arrayrulecolor{light}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule
+\rowcolor{paper}#2\\\midrule}
+\newcommand{\etbl}{\bottomrule\end{tabular*}\par\endgroup}
+\begin{document}
+\hypertarget{home}{}\pdfbookmark[0]{Annual astrometry}{top}
+{\sffamily\bfseries\color{mint}RESEARCH NOTE \quad / \quad REFERENCE SAMPLES\par}
+{\sffamily\bfseries\fontsize{22}{25}\selectfont Which annual orbits are vulnerable\\to an along-scan error?\par}
+\smallskip
+An orbit can resemble an error without that error being present. We use three measurements to distinguish these possibilities in \gaia{} DR4. Field stars measure the offset, scan geometry measures the orbital motion it could mimic, and velocities test individual companion interpretations.
+\note{\textbf{Main finding.} The brightest supplementary solutions share a direction. At $4\le G<5$, the field median is positive ($+27.3$~\uas), yet the orbits split nine to nine. In a broad main-run sample, the annual tracks line up more closely with a constant than nearby periods do, yet their directions divide 123 to 117.}
+\head{What is independent?}
+The earlier study exhausted the eligible bright field below $G=4$. Its initial calibration interval was centered on \tc{} at $G=3.31$ with half-width 0.50. The upper boundary of 3.81 follows from that choice. We do not infer a detector transition at this number.
+\par
+The added observations span 1,632 unique sources outside 2,230 earlier identifiers. New field stars came from the remaining hash ranks in the original frame and from disjoint ranges of the archive random index. They exclude the parent census of 529,726 sources with catalog periods in 210--510 days. Undetected companions and systems outside this interval can remain. The new orbital solutions already had a sky-only analysis. Here we use their actual scans for the first time.
+\head{Coverage of the new samples}
+\tbl{lrrrr}{New selection & Drawn & Used & Visits & Accepted CCDs in visits}
+Field 4--6 & $384$ & $383$ & 29,885 & 261,744\\
+Field 6+ & $576$ & $554$ & 44,239 & 387,797\\
+Broad OA & $360$ & $360$ & 30,331 & 266,805\\
+Targeted OA & $216$ & $216$ & 18,095 & 159,869\\
+Repeat 6--7 & $96$ & $96$ & 7,996 & 70,178\\
+\midrule Total & 1,632 & 1,609 & 130,546 & 1,146,393\\
+\etbl
+\smalltxt{The last two columns count visits and astrometric-field CCD measurements in retained visits of eligible sources. We checked every incoming source count against the underlying single-source solution before the visit cut. No replacement followed a failed cut.}
+\head{How to read the evidence}
+The first 960 fields and 360 broad orbits address the initial design. The $G=6$--7 repeat and $G=9$--12 period comparison were triggered by earlier results. The former uses previously unopened stars. The latter uses previously unopened scans but a known sky-sign excess. All stars share the survey calibration.
+\par
+\hyperref[fields]{Field offsets, p.~\pageref{fields}}\quad
+\hyperref[pred]{Prediction, p.~\pageref{pred}}\quad
+\hyperref[orbit]{Orbital geometry, p.~\pageref{orbit}}\quad
+\hyperref[focus]{Period test, p.~\pageref{focus}}\quad
+\hyperref[methods]{Audit, p.~\pageref{methods}}
+\run{Design.md   Interpretation.md   Focus.md   Confirmation.md   results/audit.tsv}
+
+\pageid{fields}{01 / FIELD STARS}{Where does the measured offset change sign?}
+We first subtract a five-parameter CCD fit. For each star we fit visit medians with two positions, two proper motions, parallax and an intercept $b$. Positive $b$ means a shift along the scan. Each star receives one vote. Intervals below resample stars with 10,000 draws per bin. The last column gives two-sided exact sign-test probabilities adjusted by Holm's method across the original ten bins.
+\head{Original field sample, all exposure gates}
+\tbl{lrrrrrr}{$G$ & Used & $b>0$ & Median & 95\% interval & Middle 50\% & Adjusted $p$}
+4--4.5 & $96$ & $65$ & $26.6$ & $[14.1,56.1]$ & $[-15.2,100.4]$ & $0.0067$\\
+4.5--5 & $95$ & $61$ & $27.5$ & $[5.7,44.2]$ & $[-20.1,85.1]$ & $0.0512$\\
+5--5.5 & $96$ & $42$ & $-7.6$ & $[-18.1,1.6]$ & $[-39.1,50.6]$ & $1.0000$\\
+5.5--6 & $96$ & $34$ & $-16.6$ & $[-24.0,-6.9]$ & $[-34.1,15.0]$ & $0.0446$\\
+6--7 & $96$ & $32$ & $-5.3$ & $[-7.2,-1.9]$ & $[-15.9,6.6]$ & $0.0128$\\
+7--9 & $96$ & $48$ & $0.0$ & $[-2.9,2.2]$ & $[-7.1,6.4]$ & $1.0000$\\
+9--12 & $96$ & $42$ & $-1.0$ & $[-2.4,0.5]$ & $[-4.2,5.9]$ & $1.0000$\\
+12--15 & $96$ & $46$ & $-0.8$ & $[-5.1,1.2]$ & $[-8.9,6.1]$ & $1.0000$\\
+15--18 & $95$ & $41$ & $-8.3$ & $[-18.4,3.2]$ & $[-40.0,15.8]$ & $1.0000$\\
+18+ & $75$ & $28$ & $-47.4$ & $[-78.1,-4.6]$ & $[-178.5,65.8]$ & $0.2217$\\
+\midrule 4--5 & $191$ & $126$ & $27.3$ & $[17.9,36.5]$ & $[-20.1,95.2]$ & ---\\
+5--6 & $192$ & $76$ & $-10.5$ & $[-19.7,-5.2]$ & $[-37.0,27.1]$ & ---\\
+\etbl
+\smalltxt{Offsets, intervals and quartiles are in \uas. The first ten rows define the test family. The last two rows are aggregate comparisons. The 18+ sample starts at magnitude 18. Intervals omit common calibration uncertainty.}
+\head{Testing the predicted positive offset}
+At $4\le G<5$, 126 of 191 offsets are positive (one-sided $p=6.03\times10^{-6}$). Seven of eight ecliptic octants have positive medians. The median difference from $5\le G<6$ is $+37.8$~\uas{} (95\% interval $+25.7$ to $+54.4$). Using inverse-variance CCD means gives medians of $+16.7$ and $-12.3$~\uas{} in these ranges. Restricting to underlying single-source RUWE below 1.4 gives $+25.2$ and $-10.5$~\uas. In the 4--4.5 bin the median difference between the two fields of view reaches $+213$~\uas{} ($+79$ to $+300$), with Holm-adjusted $p=0.00021$ across ten field contrasts.
+\head{Does a population shift predict the next star?}
+At 4--5 the earlier half-magnitude medians reduce the absolute offset error for 96/191 stars. The median absolute error changes from 58.0 to 58.6~\uas. At 5--6 just 62/192 improve and the error rises from 33.2 to 44.8~\uas. At $G\ge6$ the negative median ($-2.59$~\uas) combines 554 stars with very different errors. Its value depends on the bin weights.
+\head{A separate check at magnitudes 6--7}
+The earlier 6--9 sample contained just eight usable stars at 6--7. We specified a second draw after seeing 64 negative signs in the first 96 new stars. We skipped the rest of the first 120-candidate frame and drew another 96 in order. The second sample gave 51 negatives and a median $-1.04$~\uas{} ($-6.50$ to $+3.73$). The one-sided sign probability was 0.305. Inverse-variance CCD means give $-1.58$~\uas. Allowing the color factor gives $+1.80$~\uas.
+\par
+Combining both draws gives $-3.57$~\uas{} ($-6.28$ to $-0.93$). This estimate is descriptive because the first sample prompted the follow-up. The second sample is compatible with both zero and a small negative shift. A common correction of $-5.32$~\uas{} did not improve its withheld prediction (median gain $-0.13$~\uas, $-0.47$ to $+0.17$).
+\run{field_stats.tsv   quality.tsv   octant.tsv   contrasts.tsv   confirmation.tsv   check_octants.tsv}
+
+\pageid{pred}{02 / PREDICTION}{Can other stars predict the error?}
+We fixed the correction for each original bin at the median intercept measured on disjoint earlier field stars. This predictor uses magnitude alone. The Letter evaluates a detailed bright-star calibration which also includes visit properties. Here every evaluation star lies outside its brightness range.
+\scope{test}
+\captiontext{Positive values indicate improvement. Bars show nominal 95\% intervals from 5,000 or 10,000 bootstrap draws. Both vertical axes use an inverse hyperbolic sine transformation of RMS changes in \uas. Horizontal offsets distinguish models.}
+\head{Projection of motion in the same data}
+Let $M$ remove the five astrometric columns, and $Q_P$ be an orthonormal basis for the four residualized sky components of a circular orbit at period $P$. We compare $\|Q_P^{\mathsf T}M y\|/\sqrt{N}$ with the corresponding quantity for $y-b_{\rm pred}\mathbf 1$. The data enter both fits at the same times. The reduction measures a change in fitted motion and cannot determine how many orbits are artificial.
+\head{Prediction on unseen groups}
+We omit each complete group separated by gaps of more than seven days, refit the CCD and visit models and predict the omitted visits. We pool squared errors within star before taking a square root. The comparison uses zero, the earlier field median or a free intercept fitted on that star's training groups.
+\tbl{lrrrr}{$G$ & Stars & Annual & Earlier stars & Free offset}
+4--5 & $191$ & $0.159$ & $-0.190$ & $-0.699$\\
+5--6 & $192$ & $-1.133$ & $-0.513$ & $2.160$\\
+6--9 & $192$ & $0.061$ & $0.024$ & $-0.678$\\
+$\ge6$ & $554$ & $0.126$ & $0.026$ & $-0.966$\\
+9--15 & $192$ & $-0.005$ & $0.004$ & $-0.686$\\
+$\ge15$ & $170$ & $0.756$ & $0.171$ & $-6.148$\\
+\etbl
+\smalltxt{The annual column gives the median change in fitted 365.25-day RMS. The last two columns give paired gains on held-out visits from a field prediction or fitting the individual offset. Units are \uas.}
+For $G\ge6$ the earlier-star prediction gives $+0.026$~\uas{} ($-0.011$ to $+0.078$) on withheld groups. Fitting each star's own intercept instead worsens the median RMS by $0.97$~\uas. At $5\le G<6$ the free fit helps, while the earlier field medians hurt. A single calibration rule does not transfer across these regimes.
+\run{motion_summary.tsv   forecast_summary.tsv   motion.py   forecast.py}
+
+\pageid{orbit}{03 / ORBITAL GEOMETRY}{Why a large alignment can have either sign}
+Let $\mathbf v=M\mathbf v_{\rm pub}$ be the published orbit projected along the actual scan and residualized against the five astrometric terms. Let $\mathbf d=-M\mathbf 1$. Both quantities use equal visit weights. The normalized dot product $C$ of these vectors is positive for a track resembling a negative shift. Reversing the projected track flips $C$ and preserves $|C|$. The fraction of residual track power lost to a free intercept is $C^2$.
+\head{Central periods, 310--410 days}
+\tbl{lrrrrrr}{Run and $G$ & Stars & $C>0$ & Observed & Rotated & Reassigned & Noise}
+S $<3.81$ & $28$ & $28$ & $0.905$ & $0.905$ & $0.554$ & $0.384$\\
+S 4--5 & $18$ & $9$ & $0.585$ & $0.560$ & $0.425$ & $0.355$\\
+S 5--6 & $14$ & $8$ & $0.745$ & $0.712$ & $0.498$ & $0.360$\\
+S $\ge6$ & $56$ & $35$ & $0.885$ & $0.842$ & $0.536$ & $0.361$\\
+M1 $\ge6$ & $320$ & $161$ & $0.498$ & $0.480$ & $0.420$ & $0.323$\\
+M2 $\ge6$ & $240$ & $123$ & $0.411$ & $0.395$ & $0.378$ & $0.298$\\
+\etbl
+\smalltxt{The last four columns are observed or simulated medians of $|C|$. S denotes the supplementary run. M1 and M2 are disjoint, equally stratified main-run samples at $G\ge6$. Each sample gives equal weight to each star. Three S sources at 3.81--4 are outside the listed groups.}
+\head{Three controls ask different questions}
+\ch{Rotate on the same sky.} Rotate the published tangent-plane track by an independent uniform angle. This preserves the inclination, eccentricity, period and phase. In 20,000 draws, a median $|C|$ of 0.905 is typical for the brightest sample. Its unanimous sign is the distinguishing feature. A rotation by $180^\circ$ changes that sign with no change in magnitude.
+\par
+\ch{Reassign to another sky.} Permute the tracks over the available scanning histories within run, period group and magnitude stratum. We evaluate the orbit anew at each assigned set of times. The 9,999 permutations allow self-matches. This breaks the physical or selection-induced connection between the orbit and its location. In the new main sample the median is 0.378 (95\% range 0.326--0.436). The observed 0.411 lies within it.
+\par
+\ch{Fit white noise.} Fix each period, phase and eccentricity. Residualize the four linear Keplerian columns against the sky terms and factor the result as $QR$. Independent unit Gaussian visit errors give a fitted track $Q\mathbf z$ and coefficients $R^{-1}\mathbf z$ for four independent standard normals $\mathbf z$. We use 3,999 realizations per star. This includes linear covariance with parallax but omits the search, catalog selection, physical motion and correlated noise. Its tail areas are not false-alarm probabilities.
+\head{A quantity preserved by rotation}
+With east and north coefficients $(B,A)$ and $(G,F)$, the determinant divided by the squared largest singular value is $(BF-AG)/a^2=-\cos i$. Circular parallax gives $\sin\beta$ for ecliptic latitude $\beta$. In 28 bright supplementary solutions the median absolute difference is 0.094 versus 0.252 for the noise fit and 0.569 for randomly permuted sky latitudes. In 56 fainter supplementary solutions it is 0.199 versus 0.297 for noise. This comparison concerns the linear transformation of the orbital plane. Eccentric motion also depends on the time law and orbital phase.
+\run{earlier_rotations.tsv   new_rotations.tsv   swap_new.tsv   noise_earlier.tsv   shape_stats.tsv}
+
+\pageid{focus}{04 / NARROW PERIOD TEST}{A closer look at magnitudes 9--12}
+We examined 19,569 OA sources with periods of 210--510 days. One lacks a usable magnitude. The broad main-run test spans five magnitude bins and a 100-day central window. It could dilute a narrower association. Among main-run objects at $G\ge6$ the rank correlation of $-\cos i$ with $\sin\beta$ is 0.011 at adjacent periods, 0.040 in the central interval and 0.143 at 350--380 days. The last value reaches 0.296 at $9\le G<12$ (509 sources).
+\head{Why these 216?}
+Removing both broad scan samples leaves 469 main-run orbits in that narrower interval and magnitude range. At 256 equally spaced times over 66 months, 290 of the 469 have a positive sky cosine $S$ with the rotated solar track after fitting five sky terms. This prompted the comparison below. We hashed the source IDs separately to select 144 of the 469 and 72 of the 887 in the rest of the central interval. No cut used the individual sign or inferred parallax difference.
+\tbl{lrrrrrr}{Selection & Stars & $S>0$ & $C>0$ & 95\% for $C>0$ & $|C|$ & $|b_{\rm eq}|$}
+Wings & $72$ & $48$ & $37$ & $[0.393,0.633]$ & 0.329 & 220.6\\
+Inner & $144$ & $79$ & $87$ & $[0.519,0.685]$ & 0.786 & 174.2\\
+Inner, $|D|\le3$ & $82$ & $53$ & $58$ & $[0.596,0.803]$ & 0.897 & 131.7\\
+Inner, $a/\sigma_a\ge5$ & $101$ & $41$ & $47$ & $[0.365,0.567]$ & 0.593 & 285.3\\
+Inner, stable & $123$ & $73$ & $75$ & $[0.518,0.696]$ & 0.874 & 191.3\\
+\etbl
+\smalltxt{Last two columns are medians, with $|b_{\rm eq}|$ in \uas. The inner window covers 350--380 days. The wings cover 310--350 and 380--410 days. The brackets are exact 95\% binomial limits on the positive fraction. Stable means the sign survived deletion of every single time group. $D$ divides the orbital minus single-star parallax by the quadrature sum of their quoted errors. The two share data.}
+The inner positive fraction differs from one half (two-sided sign $p=0.015$). The direct comparison to the wings gives odds ratio 1.44 and Fisher $p=0.243$. The inner median $|C|$ of 0.786 exceeds the rotation median of 0.711 (95\% range 0.639--0.772). At $a/\sigma_a<5$, 40/43 have positive sign compared with 47/101 above or at five. See Figure 2f of the Letter for disjoint comparisons. Outside $G=9$--12 the broad scans give 26/57 and 42/82 at these periods. This precision split is exploratory. Among the 43 less precise fits, 38 of the 41 with stable signs remain positive. The 40/43 versus 47/101 comparison gives a nominal Fisher $p=6.4\times10^{-8}$ before accounting for the search across subgroups.
+\head{Is the field offset large enough?}
+Two projections answer different questions. Express the constant part of an orbit as $b_{\rm eq}=-\mathbf v^{\mathsf T}\mathbf d/(\mathbf d^{\mathsf T}\mathbf d)$. Subtracting a field offset $b$ from the data changes the signed multiple of the fixed published orbit by
+\[
+ \Delta A=b\frac{\mathbf d^{\mathsf T}\mathbf v}{\mathbf v^{\mathsf T}\mathbf v}
+ =-\frac{b C^2}{b_{\rm eq}} .
+\]
+The first form remains valid for $C=0$. Removing a full unit of fitted amplitude would require $b_{\rm eq}/C^2$ for nonzero $C$. These projections do not assume that the raw fit has unit amplitude.
+\par
+At $G=9$--12 the new field median is $-1.05$~\uas{} ($-2.43$ to $+0.52$). In the 144 inner orbits the median signed $b_{\rm eq}$ is $-65.7$~\uas. The median $|\Delta A|$ is 0.00109. In the 43 weaker solutions median $|b_{\rm eq}|$ is 123~\uas{} and median $|\Delta A|$ is 0.00682. An average shift this small cannot reproduce those tracks at full strength.
+\note{In the broad scans at the same magnitudes and periods, 11/12 less precise solutions have $C>0$. Of the remaining 91 less precise orbits outside both scan samples, 78 have $S>0$. This comparison uses a sky-only quantity that helped motivate the follow-up. The origin of the sign preference remains open.}
+\run{focus_checks.tsv   focus_fisher.tsv   focus_rotation.tsv   amplitude.tsv   strength.tsv   scale_check.tsv}
+
+\pageid{methods}{05 / METHODS AND AUDIT}{What the new samples can establish}
+\head{The sampling frame}
+For $G=4$--4.5 and 4.5--5 we start after hash rank 144, and for 5--5.5 and 5.5--6 after rank 40. For the six fainter bins we use separate lower limits on the archive random index beyond earlier samples. We choose the first 96 eligible of 120 candidates with epoch data per bin. Six candidates across the 720 were in the orbital census. All later failures are retained in the audit. The extra 6--7 replicate uses the next independent rank range.
+\par
+For the main orbital analysis we use the next 48 central and 24 adjacent solutions after the initial 64 and 32 in each magnitude stratum. We compare the 310--410 day window with the union of 210--310 and 410--510. Intervals are lower-inclusive and upper-exclusive. Samples are stratified and do not estimate the archive-wide prevalence of spurious solutions.
+\head{Which observations enter the fit?}
+We read public \href{https://gea.esac.esa.int/archive/}{ESA Gaia Archive} epoch astrometry and retain accepted astrometric-field CCDs flagged by the underlying single-source solution. We require five such CCDs in a transit, group observations by gaps over seven days and fit visit medians at barycentric times. Field stars require 20 visits in ten groups and full rank. Orbital geometry requires seven visits and a full-rank five-term plus constant design. We decode fields of view using the transit ID. For the two-field check, the intercept is the mean of the two offsets. The coefficient on field number minus 1.5 is their difference.
+\par
+All 1,149,607 accepted CCDs across 136 packets match the underlying single-source counts when tallied per target. The adopted main-table count differs for 88 of the first 960 field stars. We verified the roster exclusions, per-packet digests, transit identities, counts and QR residual projections. Two Kepler solvers agree on the signed orbit cosines. Repeated reductions of common survey observations do not provide independent measurements.
+\head{What the tests leave open}
+The probability calculations are reference values under independent signs or resampled stars. We adjust the original ten-bin sign family and identify subsequent targeted tests. Numbers from subgroups, correlations, time splits and simulations are exploratory. Repeated global calibrations would be needed to estimate common-mode uncertainty. Good single-star fits need not be companion-free. Faint-star errors also permit small residual offsets below our sensitivity.
+\par
+The direct practical test is whether a predicted shift changes an actual orbit enough to matter. For \tc{} the external field model and the velocity mismatch both point away from the nominal dark companion. This does not settle the longer-period \hip{}--\gaia{} discrepancy. An offset inferred from an ensemble should be checked against new stars and epochs before application to an individual system.
+\head{Reproduction and credit}
+The analysis archive contains the source lists, query records, original compressed packets, parent tables, Python programs and figure sources. The Letter retains earlier image, calibration and velocity analyses. The README distinguishes these inherited results from the new reductions. Data credit goes to ESA/\gaia/DPAC. National institutions, especially the parties to the \gaia{} Multilateral Agreement, support DPAC. OpenAI Codex assisted with analysis and writing. Scientific review remains necessary.
+\run{README.md   replay.py   audit.py   inputs/   raw/   results/}
+\end{document}
