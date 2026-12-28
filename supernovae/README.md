@@ -12,24 +12,26 @@ The Letter is an author-review draft. The earlier [discussion](paper/PAPER1_DISC
 
 ![Main results](output/paper1_results.png)
 
-## Paper 2 · SN 2017hcc and SN 2015da
+## Paper 2 · SN 2015da and SN 2017hcc
 
-[Read the Letter](output/pdf/Type_IIn_Gaia_DR4_ApJL.pdf) · [LaTeX and reproduction guide](paper/iin/) · [Observations and calibration inputs](paper/iin/inputs/) · [Numerical results](paper/iin/results/)
+[Combined Letter (PDF)](paper/iin_combined/output/pdf/Type_IIn_combined_ApJL.pdf) · [Source and data (ZIP)](paper/iin_combined/output/pdf/Type_IIn_combined_ApJL_source.zip) · [Reproduction guide](paper/iin_combined/README.md) · [Matched W1 and G measurements](paper/iin_combined/matched_bands.csv)
 
-*Testing Steady-Wind Interaction in SN 2017hcc and SN 2015da with Gaia DR4* is an author-review draft. Of the G-band flux lost between rest-frame days 245 and 610, SN 2017hcc lost 8.6% after day 430 and SN 2015da lost 33.0%. A ratio of flux differences cancels a constant host. Ground-based g, r and i measurements reproduce the ordering.
+*Where Does the Shock Power Go? Optical Fading and Dust Reprocessing in SN 2015da and SN 2017hcc with Gaia DR4 and NEOWISE* is a six-page draft for author review. Of the G-band flux lost between rest-frame days 245 and 610, SN 2015da lost 33.0% after day 430 and SN 2017hcc lost 8.6%. A constant host cancels in this comparison. In SN 2015da the timing agrees with the tested steady-wind models, yet those models overpredict the remaining optical flux at fixed conversion.
 
-Both events faded faster than the tested steady-wind models predict at fixed optical conversion. The late Hα-region excess is stronger in SN 2015da relative to its observed G flux. Host light could dilute the feature in SN 2017hcc. The [RVS tests](paper/iin/results/rvs_test.csv) use 6 and 11 spectra after quality cuts and give no secure calcium detection. The [model bounds](paper/iin/results/bounds.csv) alone cannot distinguish a drop in shock power from redistribution into the infrared.
+The Gaia red photometer shows a persistent Hα-region excess in SN 2015da. NEOWISE W1 brightened as G faded in both objects. Gaps in the Gaia measurements limit the comparison of W1/G changes. The echo test depends on the assumed onset of local fading and calibration. The fraction of the infrared emission that compact dust can supply depends on the distance and velocity assumptions.
 
-**中文摘要**　扣除恒定宿主背景的影响后，在爆发后静止系第 245 至 610 天的 G 波段总通量降幅中，第 430 天之后的降幅占比在 SN 2017hcc 和 SN 2015da 中分别为 8.6% 和 33.0%。两颗超新星的光学衰减均快于本文检验的光学转换比例恒定的稳态星风模型。RVS 光谱未给出可靠的钙发射线探测。
+**中文摘要**　结合 Gaia DR4 测光、历元光谱与 NEOWISE 红外观测，比较两颗 IIn 型超新星的光学衰减与尘埃辐射。在静止系第 245 至 610 天的 G 波段总通量降幅中，第 430 天之后的部分在 SN 2015da 和 SN 2017hcc 中分别占 33.0% 和 8.6%。SN 2015da 的衰减时序与稳态星风模型相符，但若激波功率转化为光学辐射的比例恒定，模型会高估剩余光通量。红外回声的时间延迟和宿主距离的不确定性限制了对尘埃贡献的判断。
 
-To reproduce Paper 2 offline with its Python dependencies installed, run the following in a fresh checkout from the supernovae directory. The projected responses are included. The full PhotPipe library is needed only to regenerate those responses.
+To verify the combined results offline from the supernovae directory, run the following commands. The numerical checks use only the Python standard library. Rebuilding the PDF also requires pdfLaTeX.
 
 ```sh
-cd paper/iin
+cd paper/iin_combined
 shasum -a 256 -c SHA256SUMS
-python run.py
-python verify.py
+python3 check.py
+python3 build.py
 ```
+
+The combined package includes the reduced infrared tables used in the Letter. The original image cutouts and the full infrared reduction are outside this release. The [earlier optical Letter](output/pdf/Type_IIn_Gaia_DR4_ApJL.pdf), [Gaia inputs](paper/iin/inputs/), [original fits](paper/iin/results/) and [optical analysis guide](paper/iin/README.md) remain available.
 
 ## Reproduce Paper 1
 
@@ -64,4 +66,4 @@ The ground parser reads the V series from [Dong et al. Table S4](https://arxiv.o
 
 The [original README](README_original.md), original [paper outline](paper/PAPER1_DRAFT_OUTLINE.md), `data/gaia_dr4_sn_paper1_constraints.csv`, and the figure under `figures/` document the initial archive. Their early-time and temperature interpretations are superseded. The flag `--legacy-gaia-only` reproduces the older photometric calculation. The dispersion-only mode uses the older, trusted local pickles. The forward analysis uses the Gaia data model in XML, following the [epoch tutorial](https://gaia-dpci.github.io/GaiaXPy-website/tutorials/current/epoch-spectra-tutorial.html).
 
-To verify the release files on macOS run `shasum -a 256 -c SHA256SUMS`. The large library, environment and temporary files stay outside the release manifest. See the [Paper 1 verification record](paper/VERIFICATION.md) and [Paper 2 reproduction guide](paper/iin/README.md).
+To verify the release files on macOS run `shasum -a 256 -c SHA256SUMS`. The large library, environment and temporary files stay outside the release manifest. See the [Paper 1 verification record](paper/VERIFICATION.md) and [Paper 2 reproduction guide](paper/iin_combined/README.md).

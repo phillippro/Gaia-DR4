@@ -1,0 +1,183 @@
+\documentclass[twocolumn]{aastex702}
+\usepackage{amsmath}
+\graphicspath{{figures/}}
+\newcommand{\Gaia}{\textit{Gaia}}
+\newcommand{\Ha}{H$\alpha$}
+\newcommand{\kms}{km\,s$^{-1}$}
+\newcommand{\rate}{\mathrm{e}^{-}\,\mathrm{s}^{-1}}
+\newcommand{\artdoi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\preprintid}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\shortauthors{Draft for author review}
+\shorttitle{Shock power and dust in SN 2015da and SN 2017hcc}
+\begin{document}
+\title{Where Does the Shock Power Go? Optical Fading and Dust Reprocessing in SN~2015da and SN~2017hcc with \Gaia\ DR4 and NEOWISE}
+% Retain the review byline until the authors approve names, affiliations and contact.
+\author{Draft for author review}
+\affiliation{Authors and affiliations pending}
+\email{}
+
+\begin{abstract}
+Can dust account for the optical fading of two long-lived Type IIn supernovae? We combine \Gaia\ DR4 photometry and epoch spectra with NEOWISE imaging. Of the $G$ flux lost between rest-frame days 245 and 610, SN 2015da lost $33.0\pm0.2\%$ after day 430 and SN 2017hcc lost $8.6\pm0.8\%$. Constant host light cancels. The timing in SN 2015da agrees with a steady-wind shock, yet only 16.6\% of its flux remained, against at least 57.7\% for the tested self-similar models at fixed optical conversion. Its \Ha\ blend remained prominent near day 760. From day 351 to 518 the 3.4~$\mu$m flux of SN 2015da rose by a factor of 2.17 while $G$ fell by a factor of 2.47. We bound the rise of echoes from complete spherical shells. The measured rise exceeds the bound if local emission faded from day 150, with significance sensitive to calibration and epoch selection. Extrapolating the day-810 \Ha\ dust velocity to day 518, compact grey dust can supply at most 45\% of the 4.6~$\mu$m flux at 53.2 Mpc or 88\% at 34.8 Mpc. The optical conversion must evolve for the assumed shocks. Infrared delays leave the energy budget open.
+\end{abstract}
+
+\section{What does optical fading measure?}
+When supernova ejecta encounter a dense wind, the optical light curve records both the shock power and the fraction of that power emerging in the observed band. Dust can suppress optical emission while returning energy to the observer at longer wavelengths and later times. How much of the optical decline can we assign to either process?
+
+SN 2015da and SN 2017hcc sustained interaction for years. Both developed infrared excesses and asymmetric hydrogen lines \citep{tartaglia,sa,moran,smith}. Their multicolor evolution has already been compared \citep{moran}. For SN 2015da, \citet{tartaglia} compared the warm blackbody radius with a shock radius and favored an echo from pre-existing dust. \citet{smith} found evidence for post-shock dust, while \citet{chugai} modeled the blueshift of \Ha\ with dust in freely expanding inner ejecta. Several regions could contribute simultaneously.
+
+We compare optical and infrared fluxes at matched dates and track the \Ha\ blend with the \Gaia\ red photometer (RP). We ask how fast a spherical echo can brighten and how much light the dust inferred from \Ha\ could emit.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.96\textwidth]{optical}
+\caption{Optical decline and line emission. (a) Visit means with measurement errors. Vertical lines mark the three comparison dates. Shading and dashes assume fixed optical conversion and zero host. (b) Points give $D$ in each band. Thick and thin bars span the central 68\% of flux perturbations with measurement errors alone and with an additional 0.10 mag per visit. The strip gives the steady-wind prediction in $G$. (c) Median continuum-subtracted RP samples aligned on the projected line peak. We divide by the unit-line peak response and simultaneous $G$ rate in $10^3~\rate$. Curves give median models. (d) Median $Q$ with central 68\% measurement ranges. Pale bars give the range upon omitting one visit.}
+\label{fig:opt}
+\end{figure*}
+
+\section{A timing match with a flux deficit}
+\subsection{Two measures of fading}
+We use \Gaia\ DR4 \citep{mission,dr4} sources 1496996424227576192 and 2421760195100133632 for SN 2015da and SN 2017hcc, respectively. The sources lie $0\farcs72$ and $0\farcs13$ from the adopted positions. We use rest-frame days $t=({\rm MJD}-t_0)/(1+z)$ with $(t_0,z)=(57030.445,0.0067)$ and $(58027.4,0.0168)$ \citep{tartaglia,moran,smith}. We group consecutive transits at most one day apart into visits. The 108 and 33 transits yield 48 and 16 visits. We take the larger of the propagated and empirical standard errors of each mean.
+
+Neither source has a pre-explosion \Gaia\ baseline. We interpolate the total $G$ flux in time at 245, 430 and 610 days, chosen after inspecting coverage. For the three fluxes $F_1,F_2,F_3$, define
+\begin{equation}
+D=\frac{F_2-F_3}{F_1-F_3},\qquad R=\frac{F_3}{F_1}.
+\label{eq:dr}
+\end{equation}
+The fraction $D$ of the decline occurring after day 430 is invariant under $F\mapsto aF+H$ for constant $a>0$ and host $H$. For $H\ge0$, $R$ is an upper bound on the fraction of transient light remaining. A time-dependent background can bias both quantities.
+
+SN 2015da lost a larger share of its light after day 430 in all four bands (Table~\ref{tab:comparison}, Figure~\ref{fig:opt}). The independent $gri$ measurements \citep{tartaglia,moran} matter because the $G$ magnitudes correlate with the corrected BP/RP flux excess in both sources. The quoted $G$ errors propagate visit covariance at fixed interpolation weights. A noisy observation near day 614 dominates the endpoint uncertainty in SN 2017hcc. Omitting one contributing visit at a time gives $D=0.322$--0.331 for SN 2015da and 0.060--0.156 for SN 2017hcc.
+
+Moving the three dates independently in five-day steps over days 245--280, 430--470 and 580--650 gives 1080 correlated comparisons. The difference in $D_G$ spans 0.152--0.284. Even allowing independent shifts of up to 0.10 mag in each of the six fluxes, the smallest difference is 0.062. To minimize $D$ one raises both endpoint fluxes and lowers the middle flux, reversing these choices to maximize it. Equalizing the two values requires shifts as large as 0.225 mag at the adopted dates or at least 0.164 mag anywhere on the grid.
+
+\subsection{Shock power and optical conversion}
+For a wind with density proportional to $r^{-2}$ and outer ejecta density proportional to $v^{-n}$, self-similar shock power follows $P\propto t^{-3/(n-2)}$ \citep{moriya}. We sample each law at the actual visits and interpolate as for the data. For $7\le n\le11$, fixed conversion to $G$ gives $D_G=0.320$--0.348, consistent with SN 2015da. The amplitude provides a second test. Write $F_G=H+\epsilon_G P$ and let $P_j$ denote the sampled powers. For a constant nonnegative host,
+\begin{equation}
+\frac{\epsilon_{G,3}}{\epsilon_{G,1}}=
+\frac{F_3-H}{F_1-H}\frac{P_1}{P_3}
+\le R_G\frac{P_1}{P_3}.
+\label{eq:eff}
+\end{equation}
+Even the steepest self-similar case retains 57.7\% of the day-245 power in SN 2015da. Matching its 16.6\% observed retention at constant conversion would require $H=-3400~\rate$. At $n=7$, the upper limits on the conversion ratio are 0.287 and 0.063 for SN 2015da and SN 2017hcc. Even adopting the faster momentum-conserving decline $P\propto t^{-3/2}$ \citep{snow} gives 0.657 and 0.142 at the central fluxes. These constraints combine radiative efficiency, spectral evolution and attenuation. A different wind density profile would alter the assumed shock power.
+
+\subsection{The persistent \texorpdfstring{\Ha}{H-alpha} blend}
+Does line emission fade with the broadband light? We fit individual transits by weighted least squares. We project a continuum and a unit-area Gaussian centered at $656.46(1+z)$ nm with observed dispersion 4 nm through each RP response using PhotPipe and GaiaXPy 3.0.0 \citep{deangeli,montegriffo,gaiaxpy}. We fit a detector offset and a linear spline with knots at 640, 700, 755, 820, 880, 960 and 1040 nm, tapering to zero at 550 and 1200 nm. We mask flagged sample outliers and require at least 20 valid samples with positive errors. Of 87 and 25 usable spectra, 18 and 21 fall in the three windows in Figure~\ref{fig:opt}.
+
+We define $Q=L/F_G$ with the fitted blend flux $L$ in units of $10^{-17}$ W m$^{-2}$ and the simultaneous $G$ rate in units of $10^3~\rate$. The denominator includes both the blend and any host light. The template measures neither an equivalent width nor a velocity. We use diagonal sample errors, inflate the coefficient covariance by the reduced $\chi^2$ when it exceeds unity, and propagate the line and $G$ errors independently in 40,000 Gaussian perturbations. Only two or three visits contribute to each median. Shared calibration errors remain unmodeled.
+
+\begin{table}[t]
+\centering
+\caption{Optical decline and infrared rise\label{tab:comparison}}
+\small
+\begin{tabular}{@{}lrr@{}}
+\hline\hline
+Quantity & SN 2015da & SN 2017hcc\\
+\hline
+$G$ flux, day 245 & $3493\pm7$ & $7105\pm44$\\
+$G$ flux, day 430 & $1540\pm5$ & $849\pm12$\\
+$G$ flux, day 610 & $579\pm4$ & $257\pm62$\\
+$D_G$ & $0.330\pm0.002$ & $0.086\pm0.008$\\
+$R_G$ & $0.166\pm0.001$ & $0.036\pm0.009$\\
+$D_g,\ D_r,\ D_i$ & .427, .297, .275 & .107, .092, .076\\
+\hline
+W1 dates $a,b$ (days) & 351.2, 517.6 & 255.3, 415.0\\
+$F_G(b)/F_G(a)$ & 0.405 & 0.181\\
+$F_{\rm W1}(b)/F_{\rm W1}(a)$ & $2.170\pm0.056$ & $1.906\pm0.039$\\
+Change in W1/$G$, $C$ & $5.36\pm0.14$ & $10.51\pm0.24$\\
+$C$ from bracketing visits & 4.01--6.27 & 2.35--15.62\\
+Echo ceiling $M(150)$ & 1.827 & 2.515\\
+\hline
+\end{tabular}
+\tablecomments{Total $G$ rates in $\rate$. The upper block uses common phases. The lower block uses the W1 rise of each object. Errors are measurement errors. The bracketing ranges vary the interpolation at fixed measured fluxes. $M$ applies to W1 alone.}
+\end{table}
+
+The median $Q$ values were similar at days 420--480 (11.3 and 10.8) and diverged by days 740--800 (16.3 and 2.6). The late difference ranges from 11.5 to 17.1 when we change the continuum knots, omit the offset, set the dispersion to 2 or 8 nm, or shift the center by $\pm3$ nm, one change at a time. Moving the template by $\pm15$ nm gives differences of $-2.38$ and $+1.55$. The excess in SN 2015da is localized near \Ha. In SN 2017hcc a constant feature strength per unit transient light with a smooth host of $112~\rate$ fits the first and last median fluxes and predicts an intermediate $L=2.44$, close to the measured 2.28. Host dilution can therefore mimic the decline in $Q$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.99\textwidth]{echo}
+\caption{Infrared rise during optical decline. (a,b) Each band is normalized at the first visit of its shaded interval, interpolating the total $G$ flux to the W1 date. Lines join measurements. W1 and W2 bars include an extra 0.05 mag per visit at fixed normalization. (c) The observed W1 rise divided by the maximum for complete shells, as a function of the assumed onset of local fading. Bands span 60 reductions. Symbols mark $d=150$ days. Only values above unity challenge this model.}
+\label{fig:echo}
+\end{figure*}
+
+\section{How fast can the infrared brighten?}
+\subsection{Comparing the same dates}
+We performed forced photometry on NEOWISE-R single-exposure images from IRSA \citep{mainzer} in W1 (3.4~$\mu$m) and W2 (4.6~$\mu$m). Coverage cuts retain 744 of 784 single-band cutouts for SN 2015da and 563 of 606 for SN 2017hcc. We calibrate with the frame zeropoints, register to a $2\farcs75$ grid, average within scans, and reject pixel excursions beyond five scaled median absolute deviations across scans. We subtract pre-explosion templates matched in scan direction and use a three-pixel aperture and a 4.5--6 pixel sky annulus. Retaining signed fluxes gives 19 and 13 post-explosion visits in both bands.
+
+For each rise in Figure~\ref{fig:echo}, compare the change in W1 to that in $G$ at the same two dates,
+\begin{equation}
+ C=\frac{F_{\rm W1}(b)}{F_{\rm W1}(a)}
+   \frac{F_G(a)}{F_G(b)} .
+\end{equation}
+The W1 ratios agree with the published 2.20 and 1.95 \citep{tartaglia,moran}, which share exposures with our reductions. W2 rose by factors of $2.02\pm0.09$ and $1.31\pm0.07$. Linear interpolation in $G$ gives $C=5.36$ and 10.51 (Table~\ref{tab:comparison}). We propagate scan and template noise independently of the $G$ visit errors. Removing a constant positive $G$ background increases $C$ as long as both transient fluxes remain positive.
+
+Sampling limits this comparison. The second W1 date for SN 2017hcc falls between $G$ visits on days 295.3 and 426.6. Allowing each interpolated $G$ flux to range between its neighboring measurements gives $C\ge4.01$ for SN 2015da and $C\ge2.35$ for SN 2017hcc at fixed measured fluxes. Both increases survive this test, but their ordering is uncertain. These ranges assume no excursions outside the brackets. Moreover, the intervals differ between objects and the infrared can carry energy deposited before either interval. A change in W1/$G$ alone cannot measure a reprocessed energy fraction.
+
+\subsection{A limit for complete shells}
+A complete, uniform, optically thin spherical shell at radius $r$ has a uniform light-travel delay from zero to $w=2r/c$ under isotropic illumination. Let $s_r(u)\ge0$ be the prompt emission in one band at source time $u$. Suppose each shell's local emission is nonincreasing from day $d$ onward. For $b>a>d$, any nonnegative mixture of such shells satisfies
+\begin{equation}
+ F_w(t)=w^{-1}\!\int_{t-w}^t s_r(u)\,du,\quad
+ \frac{F(b)}{F(a)}\le M(d)=\frac{b-d}{a-d}.
+ \label{eq:echo}
+\end{equation}
+For $w\le a-d$, sliding the integration window forward can only reduce its integral. For $w>a-d$ the first window contains $[d,a]$. Dropping the light that leaves the window and using monotonicity gives
+\begin{align}
+ w[F_w(b)-F_w(a)]&\le\int_a^b s_r(u)\,du \nonumber\\
+ &\le\frac{b-a}{a-d}\int_d^a s_r(u)\,du \nonumber\\
+ &\le [M(d)-1]wF_w(a).
+\end{align}
+Summing over shells proves the bound. Grain properties and heating histories can vary with radius. An additional fading component preserves the inequality.
+
+Motivated by the bolometric evolution in \citet{tartaglia}, we test $d=150$ days. The local W1 emission need not follow the bolometric light curve. SN 2017hcc satisfies the limit. For SN 2015da the measured rise of 2.170 exceeds 1.827. At the central fluxes a complete-shell explanation requires $d\ge209$ days, or at fixed $d=150$ an additional contribution of at least $1-1.827/2.170=15.8\%$ of the later W1 light. Two stack estimators, five apertures and six template choices give ratios from 2.10 to 2.39.
+
+We selected these dates after inspecting the light curves. Taking the earliest and latest frame times raises the ceiling to 1.850. We simulate $10^5$ Gaussian realizations of the 171 W1 contrasts $F_b-MF_a$ for SN 2015da, conservatively centering all at zero and retaining shared reference covariance, scan errors and a blank-aperture noise floor. With 0.05 mag added per visit, 40\% of realizations reach the observed maximum standardized contrast of 2.28. With 0.03 mag added the exceedance frequency falls to 1.8\%. Thus the timing test alone cannot establish asymmetric dust.
+
+A patch on the far side can evade Equation~(\ref{eq:echo}). As an existence test, we adopt a heating curve rising to $6.2\times10^{43}$ erg s$^{-1}$ on day 30 at 53.2 Mpc, joining the decline of \citet{tartaglia} at day 150 and steepening from $t^{-0.92}$ to $t^{-3.98}$ at day 290. We distribute grey, graphite and silicate grains \citep{laor} over 40 radii and two hemispheres. A linear program limits interception to 30\% in each hemisphere and allows a fading component per band. One far-side solution intercepts 4.85\% of the luminosity and fits all 38 fluxes within one adopted marginal error each. The geometry is underdetermined.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.99\textwidth]{area}
+\caption{Testing compact dust in SN 2015da. (a) Day-518 W2 ceiling for a full disk at 1800 K and for grey emission also constrained by W1. The dashed line denotes the observed W2 flux. (b) Cost of limiting the emitting radius to $2300~\mathrm{km\,s^{-1}}\times t$ at eight later epochs, relative to free areas. Markers show the two distance choices. The visit floor is 0.05 mag. (c) Exponent of the effective radius when a second component supplies either a constant fraction of W2 or a fraction increasing linearly from zero. Points mark a final fraction of 20\%.}
+\label{fig:area}
+\end{figure*}
+
+\section{How much infrared light can the compact dust supply?}
+\subsection{The day-518 area requirement}
+\citet{chugai} fit the day-810 \Ha\ asymmetry in SN 2015da with dust inside $v=2300\pm200$~\kms. We test the additional hypothesis that this region supplies \emph{all} the infrared emission. The line fit constrains the obscuring dust alone. The \Gaia\ Radial Velocity Spectrometer \citep{blomme} sampled only days before 384. We retain 11 and six uncontaminated spectra with normalization method 3. Neither object shows Ca~II emission \citep{recio} above twice the estimated error in a joint fit to the two in-band lines at trial widths of 300, 1000 and 2000~\kms. We take the largest error from pixel noise and 10-, 20- and 40-pixel residual blocks.
+
+First extrapolate the velocity to day 518, near the infrared rise. For thermal dust in local equilibrium, the specific intensity cannot exceed the Planck function at the temperature ceiling $T_{\max}$. For a full projected disk of radius $vt$ at luminosity distance $D_L$, neglecting foreground attenuation,
+\begin{equation}
+ f_{\lambda,\mathrm{obs}}\le
+ \frac{\pi}{1+z}\left(\frac{vt}{D_L}\right)^2
+ B_\lambda\!\left(\frac{\lambda_{\rm obs}}{1+z},T_{\max}\right).
+ \label{eq:area}
+\end{equation}
+We integrate through the WISE responses relative to Vega. For this absolute test we use the published fluxes of \citet{tartaglia}. The calibrated fluxes and our own image measurements share observations. At $T_{\max}=1800$ K and the $53.2\pm13.2$ Mpc distance of \citet{tartaglia}, the central W2 ceiling is 1.113 mJy against 2.474 mJy measured. Brightness alone permits all W2 for $D_L\le35.7$ Mpc.
+
+This threshold lies between two distance estimates for NGC 5337. Cosmicflows-4 \citep{tully} gives 50.7 Mpc from the galaxy's Tully--Fisher modulus and 34.8 Mpc for its assigned group. NGC 5337 lies $0.639^\circ$ from the NGC 5353/4 group center \citep{tt}. Averaging the individual moduli of the other 11 members with inverse-variance weights gives 34.6 Mpc. Membership, depth and common calibration limit this check. We keep the adopted and group distances separate.
+
+For grey emission the observed color tightens the bound. On a 100--1800 K grid the W2 intensity is an increasing concave function of W1 intensity. Consequently a uniform surface maximizes W2 at fixed mean W1. We checked this by optimizing over nonnegative mixtures of temperatures with unused area allowed. The day-518 color gives 1370 K. Supplying both bands requires $D_L\le25.9$ Mpc. Even allowing the compact component all of W1, its W2 ceiling is 45\% at 53.2 Mpc and 88\% at 34.8 Mpc (Figure~\ref{fig:area}). These limits concern the total flux. At 53.2 Mpc the W1 ceiling of 1.36 mJy is close to the measured rise of 1.39 mJy. Newly formed dust could still supply much of that increment.
+
+\subsection{Testing the radius after day 810}
+The velocity inferred on day 810 may not apply to earlier phases. We therefore repeat the size test using only later infrared photometry. Between days 810 and 2300 there are eight W1/W2 pairs in SN 2015da and seven in SN 2017hcc. We scale the aperture fluxes to published photometry using median ratios at six overlapping visits in SN 2015da and the first five in SN 2017hcc. We omit an unmatched published entry at MJD 58225.2. Fits include shared template covariance, a 0.05 mag visit floor and an independent common offset for each band with a 0.05 mag Gaussian prior.
+
+Allowing each visit its own temperature up to 1800 K and any emitting fraction inside $vt$ costs 19.49 in penalized $\chi^2$ relative to free areas for SN 2015da at 53.2 Mpc, but only 2.28 at 34.8 Mpc. Doubling the calibration prior widths gives 6.06 and 0.78. Parameters reach physical boundaries, so these costs measure sensitivity and have no simple significance interpretation.
+
+To test area evolution separately, we fit a grey continuum with $R_{\rm eff}\propto t^q$ and free temperatures. SN 2015da cools from 1023 to 588 K between days 878 and 2166 with $q=0.69$ (0.52--0.86 for $\Delta\chi^2=1$). The fit gives $\chi^2=0.67$ for six nominal degrees of freedom, suggesting conservative errors or correlations. A fixed radius costs 16.97 in $\chi^2$, falling to 5.46 for a 0.10 mag visit floor. SN 2017hcc gives $q=0.12$ ($-0.38$ to 0.62). A shared $q=0.63$ costs only 1.17 relative to separate fits.
+
+In SN 2015da an extra component supplying a constant 20\% of W2 gives $q=0.73$. If its share rises linearly from zero to 20\%, $q$ drops to 0.23 and a constant radius costs only 1.85. Two bands cannot identify CO or establish expansion. Changes in illumination or filling fraction can also alter the effective area.
+
+\section{Where does the shock power go?}
+The timing of the decline in SN 2015da resembles a steady wind. Its amplitude requires the optical output per unit shock power to fall even as the \Ha\ blend remains prominent. SN 2017hcc requires a larger change in optical conversion under the same power laws. The timing difference survives a static host, while host dilution can explain the weaker late blend in SN 2017hcc.
+
+In both objects the infrared gained relative to the optical. Light-travel delays prevent us from assigning that gain to the shock power lost from $G$ at the same epoch. In SN 2015da the larger distance favors additional emitting area or another infrared component. A compact late source remains viable at the group distance. The dust that shapes \Ha\ could therefore supply only part of the infrared light. A direct distance to NGC 5337 and repeated 3--5~$\mu$m spectra separating the continuum from CO would test this interpretation.
+
+\section*{Data availability}
+We used the \href{https://gea.esac.esa.int/archive/}{ESA \Gaia\ Archive}, \href{https://irsa.ipac.caltech.edu/}{IRSA}, the published tables cited above and \artdoi{10.26093/cds/vizier.19440094}{Cosmicflows-4}. The review package includes reduced tables, checks and figure scripts.
+
+\begin{acknowledgments}
+This work uses data from the European Space Agency mission \Gaia, processed by the \Gaia\ Data Processing and Analysis Consortium, including the ESA/\Gaia/DPAC/CU5 PhotPipe calibration. We used NEOWISE, a Jet Propulsion Laboratory/California Institute of Technology project funded by NASA, the NASA/IPAC Infrared Science Archive and the Spanish Virtual Observatory Filter Profile Service. OpenAI Codex assisted with the analysis code, literature searches, numerical checks, figures and manuscript preparation.
+\end{acknowledgments}
+\facilities{Gaia, WISE}
+\software{Astropy, GaiaXPy, Matplotlib, NumPy, pandas, SciPy}
+\input{references}
+\end{document}

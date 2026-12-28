@@ -1,0 +1,3 @@
+# Only needed to regenerate the vector plots. PDF compilation uses the included figures.
+matplotlib==3.10.1
+numpy==2.3.5

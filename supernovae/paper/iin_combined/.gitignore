@@ -1,0 +1,7 @@
+!data/*.csv
+!inventory.csv
+!matched_bands.csv
+!figures/*.pdf
+!output/pdf/Type_IIn_combined_ApJL.pdf
+!output/pdf/Type_IIn_combined_ApJL_source.zip
+tmp/
