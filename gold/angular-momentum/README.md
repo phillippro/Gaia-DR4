@@ -1,3 +1,9 @@
+# Normalized angular momentum deficit of CLS giant pairs
+
+[12-page English report](Solar_angular_momentum.pdf) · [AMD analysis](amd/) · [Selection-corrected ranks](amd/ranks.csv) · [Individual refits](amd/refits.csv)
+
+The estimated share of true pairs with normalized AMD as small as Jupiter and Saturn is 8.1% (95% credible interval 0.7–35.1%) in the 192 solar-mass targets. The 489-target analysis gives 8.2% (1.2–30.6%). The inference is conditional on the observing schedules, prior for orbital poles, and the 0.25–13 Jupiter mass and 1–12 au window. Three detected solar-mass pairs and seven pairs overall constrain the result. Read the HD 141399 and simulation checks on pages 3–4 before interpreting the rank.
+
 # Joint distribution of giant-planet architecture
 
 [Joint analysis and validation](joint/) · [Updated English PDF](Solar_angular_momentum.pdf) · [Posterior summaries](joint/posterior.csv)
