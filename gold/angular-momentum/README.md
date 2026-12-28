@@ -1,4 +1,11 @@
-# Solar System angular momentum in the giant-planet region
+# Joint distribution of giant-planet architecture
+
+[Joint analysis and validation](joint/) · [Updated English PDF](Solar_angular_momentum.pdf) · [Posterior summaries](joint/posterior.csv)
+
+The 1–12 au analysis includes both Jupiter and Saturn. Among modeled giant-planet hosts the corrected median fraction with no larger summed orbital j and no higher maximum eccentricity is 4.7% (95% interval 0.26–17.7%). Three observed pairs provide insufficient information to estimate the fraction aligned within 1.25°. See the 400 simulated surveys and the separate 98,304 Jupiter–Saturn injections before interpreting any four-cut result.
+
+## Original 1–8 au study
+
 
 [English report](Solar_angular_momentum.pdf) · [Population estimates](ranks.csv) · [Eight-planet controls](solar8.csv) · [Mock survey checks](checks.csv)
 

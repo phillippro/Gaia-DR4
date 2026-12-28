@@ -1,0 +1,27 @@
+# Joint architecture around 192 solar-mass CLS targets
+
+[English report](../Solar_angular_momentum.pdf) · [Posterior table](posterior.csv) · [Per-star matrices](joint.npz) · [Observed inputs](fits.csv) · [Mock surveys](mock.csv)
+
+The 1–12 au experiment asks which systems fall at or below Jupiter plus Saturn in summed orbital specific angular momentum and maximum eccentricity, have two planets and have mutual inclination ≤1.25°. The reported fractions condition on hosting one or two 0.25–13 Jupiter mass planets. Upper axis and mass bounds are excluded. They are one-sided joint fractions. No statistically identified four-dimensional rarity follows from these data. Prior changes substantially alter the inferred share of flat pairs. The study uses the same observations as the original 1–8 au study and the results must not be combined as independent measurements.
+
+## Reproduction
+
+Use the [parent environment and data](../README.md) from revision 8f6f6ac1346ae6fc0208a1753a706651abebc243. Run in this directory. The shared scripts are loaded from gold/earth-jupiter. Use Python 3.12 on Linux. Simulation workers use fork. The analysis writes into the current study directory.
+
+    python simulate.py
+    python matrix.py
+    python clones.py
+    python population.py
+    python validate.py
+    cd ..
+    python report.py
+
+Only the last two numerical scripts need to run for posterior and validation replay from the released matrices. The PDF has fixed text for this release. The local trials.parquet is regenerated and omitted from Git. Archive input credits include ESA/Gaia/DPAC, Hipparcos 2, HGCA and Rosenthal et al. (2021), as detailed in the report and shared project.
+
+## How to read the results
+
+* simulate.py changes the catalogue axis limit to 12 au and the frequency search edge to 15 au using checked substitutions in memory. It uses the 192 comparison stars, omitting HD 33636. Screen results are matched to CLS K or C signals. The 15% period criterion uses distinct peaks. fits.csv combines the rerun flags, fixed ephemerides, adopted masses, axes and eccentricities. HD 92788 required one new mass fit. Read name as a string. The angle proxy comes from both projected orbits regressed together at known ephemerides. X and Y are complex coefficients of the two in-plane axes. Their combinations X ± iY estimate 1 ∓ cos i up to scale, and arg X estimates the pole azimuth up to a common convention. The proxy is biased at low signal. Use only through its simulation response. It is not a measured mutual inclination.
+* For each star the injections split into 18 classes with 128 draws each. Cell 0 is noise, 1–4 singles, 5–8 pairs with tilt uniform from 0–1.25°, 9–12 uniform from 1.25–20°, 13–16 isotropic above 20°, 17 a Jupiter–Saturn control at the observed stellar mass. Each four-cell block is low j and low e, low j and higher e, higher j and low e, higher j and higher e. Limits are inclusive at 1.36145550437e13 m²/s (computed without rounding) and 0.0565. The scalar statistic sums two-body orbital magnitudes per pair mass and omits spin. First poles are isotropic. Each four-cell block shares the physical draws across tilt alternatives. The mass and axis proposals are log uniform. Eccentricity proposals mix 45% uniform from zero to 0.0565 with 55% Beta(0.867,3.03), using one mixture indicator for both planets. We reject e ≥ 0.9, crossing or Hill-close pairs and condition on each cell. These choices describe variation inside bins. They do not fix the frequency of each bin.
+* joint.npz contains names, A[star,true,observed], y observed categories and variants. Each nonempty response row combines 128 draws with the equivalent of two pooled draws. Control 17 is excluded. Columns 0–4 denote no matched companion or one, then 5–8 and 9–12 are two with estimated tilt ≤30° and >30°. False catalogue associations are excluded by assumption. The injection categories after recovery assume known j and e. We do not refit full Keplerian posteriors on every simulation. Low-amplitude errors, uncertain eccentricities, the RV catalogue gate and a third companion can change the result. These are conditional search corrections.
+* In posterior.csv all4 is the joint fraction among hosts, pairJE omits inclination, lowJE omits multiplicity and inclination. single0–3 and pair0–3 are conditional shares within multiplicity. state5–16 are joint pair cells among all modeled hosts. The sampler alternates latent classifications proportional to population weight times response and conjugate Beta/Dirichlet updates. Base prior concentrations are (1,1,1) independently per pair cell for tilt. few_flat uses (0.15,2.1,0.75), many_flat (2.1,0.75,0.15). sparse and uniform change orbital bin concentrations from 0.5 to 0.2 and 1. Each main fit retains 1,275 draws per chain after 425 burn-in iterations in eight chains. Rhat is the conventional unsplit variance diagnostic.
+* clones.csv fixes the mass at one solar mass, keeps the real observation schedules and residuals, and inserts two giants with random phases and 1.25° tilt. J and S denote exclusive recovery. sensitivity.csv collapses the inclination statistic for both experiments before substituting the exact template for cell 5. The mock test calibrates with even draws and generates with odd draws. Its two scenarios vary the flat and moderate fractions while holding wide pairs constant. Every survey gets two short chains. A decisive concentration near the prior in both scenarios indicates poor resolving power.
