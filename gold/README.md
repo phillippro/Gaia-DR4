@@ -11,6 +11,8 @@
 
 [联合分析与复现步骤](earth-jupiter/) · [英文报告](earth-jupiter/Gaia_DR4_Earth_Jupiter.pdf) · [28 组统计结果](earth-jupiter/results/estimates.csv)
 
+[太阳系角动量与选择效应](angular-momentum/) · [英文报告](angular-momentum/Solar_angular_momentum.pdf)
+
 对 490 颗恒星的 Gaia DR4 逐历元天测、Hipparcos 扫描数据和 California Legacy Survey 径向速度进行联合分析。多行星注入恢复显示，在 4–8 au 有类木星的系统中，约 47.5% 在 1–4 au 缺少巨行星，95% 可信区间为 10.9%–83.0%。关联强度受少数系统和先验影响，太阳质量子样本仍允许两类行星独立出现。
 
 ## 巨行星的周期峰是否随恒星质量移动？
