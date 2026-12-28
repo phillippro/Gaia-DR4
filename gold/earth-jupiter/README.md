@@ -1,10 +1,29 @@
-# Is the gap inside Jupiter unusual?
+# Outer Jupiters, inner giants and super-Earths
 
-[English PDF](Gaia_DR4_Earth_Jupiter.pdf) · [28 estimates](results/estimates.csv) · [Orbit fits](results/flexible_orbits.csv) · [Per-star recovery matrices](results/responses.csv) · [Hipparcos reduction](data/HIPPARCOS.md)
+[English PDF](Gaia_DR4_Earth_Jupiter.pdf) · [Experiment and reproduction](four/) · [Giant recovery](four/results/performance.csv) · [Super-Earth recovery](four/results/small_equal_performance.csv) · [100 pc power](four/results/expanded.csv)
+
+28 December 2026 · The four data combinations share 490 California Legacy Survey targets. The search uses the observed epoch schedules and residuals. We set both the blank trigger and the single-to-double false-alarm rates to 1% on empirical controls, separately for each comparison. An independent calibration check accompanies the giant results.
+
+| Data | Both giant periods | 1–100 d super-Earth and outer Jupiter | Giant R, centered prior (95%) | Compact R, centered prior (95%) |
+|---|---:|---:|---:|---:|
+| Gaia | 0.254% | 0% | 1.00 [0.16, 4.69] | 1.00 [0.23, 2.76] |
+| Hipparcos + Gaia | 2.743% | 0% | 1.03 [0.15, 4.80] | 1.00 [0.24, 2.73] |
+| Gaia + CLS RV | 18.622% | 5.376% | 2.54 [0.66, 6.34] | 0.88 [0.16, 3.10] |
+| Hipparcos + Gaia + CLS RV | 19.484% | 5.391% | 2.92 [0.79, 6.84] | 0.91 [0.16, 3.15] |
+
+R compares the frequency of an inner class with and without a 0.3–3 Jupiter-mass planet at 4–8 au. The inner giant box covers 0.1–13 Jupiter masses at 1–4 au. For 2–10 Earth masses we also search from 100 days to 1 au and from 1 to 4 au. At 1–4 au the rate of chance matches nearly equals the nominal recovery. With RVs the giant association is sensitive to a few stars and to the prior. Both signs remain plausible for super-Earths. We find no robust evidence that the solar gap is rare. The nearby Hipparcos extrapolation is a survey forecast.
+
+The result above supersedes the initial experiment below. The original search required an RV peak and had different thresholds. Its data products remain available to reproduce that analysis. Run the new [offline checks](four/#reproduction) from this directory.
+
+---
+
+## Archive of the initial RV-gated analysis
+
+[First report](https://github.com/phillippro/Gaia-DR4/blob/a9dba469a1894eb4ff2819ce8ba5788124538b30/gold/earth-jupiter/Gaia_DR4_Earth_Jupiter.pdf) · [28 estimates](results/estimates.csv) · [Orbit fits](results/flexible_orbits.csv) · [Per-star recovery matrices](results/responses.csv) · [Hipparcos reduction](data/HIPPARCOS.md)
 
 28 December 2026 · Exploratory analysis of 490 California Legacy Survey (CLS) stars with Hipparcos 2 intermediate astrometry and Gaia DR4 epoch astrometry. These are CLS-selected systems. The analysis makes no claim of new planet discoveries.
 
-## What is measured
+## First analysis and its original selection
 
 A star is in A if it has at least one planet of 0.1–13 Jupiter masses at 1–4 au. It is in B if it has at least one of 0.3–3 Jupiter masses at 4–8 au. Lower bounds are included and upper bounds excluded. These are masses inferred from the orbit model. The occurrence ratio R is P(A | B) divided by P(A | no B). The Solar System is in B without A. The definition leaves 4–5.2 au outside A and is insensitive to terrestrial planets and ice giants.
 

@@ -16,7 +16,7 @@ for k,options in [('L',['Lato_400Regular.ttf','Lato-Regular.ttf']),('B',['Lato_7
     fm.registerFont(TTFont(k,str(path)))
 W,H=A4; left=43;right=W-43;wd=right-left
 ink='#102D40';muted='#456174';accent='#00756C';rust='#A44423';wash='#E7F5F1';pale='#F1F5F7';line='#CDDBE2'
-pdf=canvas.Canvas('Gaia_DR4_Earth_Jupiter.pdf',pagesize=A4,pageCompression=1,invariant=1)
+pdf=canvas.Canvas('Gaia_DR4_Earth_Jupiter_v1.pdf',pagesize=A4,pageCompression=1,invariant=1)
 pdf.setTitle('Is the gap inside Jupiter unusual? | Gaia DR4, Hipparcos and the California Legacy Survey')
 pdf.setCreator('ReportLab | gold/earth-jupiter/report.py')
 pdf.setSubject('Multi-planet injection and recovery on 490 observed schedules')

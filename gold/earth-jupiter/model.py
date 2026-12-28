@@ -41,7 +41,7 @@ def orth(x):
     return u[:,s>max(s)*1e-10]
 def resid(q,y):return y-q@(q.T@y)
 def robust(x):return np.median(np.abs(x-np.median(x)))*1.4826
-def observations(name,astrofactor=1):
+def observations(name,astrofactor=1,selection=None):
     row=stars.loc[name];sid=int(row.dr4_source_id); M=row.msun;pl=row.hgca_plx_mas
     h=db.loc[name]; d=meta.loc[sid]; g=trans[sid]; hip=absc[sid]
     assert h.source_id==sid and int(row.hip)==h.hip
@@ -94,6 +94,7 @@ def observations(name,astrofactor=1):
             orb=(p,e,w,tp);X,Y,_=orbit(t,*orb);u=orbit(tr,*orb)[2]
             A=np.c_[S*X,C*X,S*Y,C*Y]
             target=signal.status in ('K','C') and 1<=signal.axis_med<8 and signal.mass_med<13
+            if selection is not None:target=selection(signal)
             obj=NS(j=j,status=signal.status,orb=orb,a=signal.axis_med,ms=signal.mass_med,period=signal.per_med/yr,k=z['k'+j],X=X,Y=Y,u=u,A=A,lo=signal.axis_minus,hi=signal.axis_plus)
             if target: planets.append(obj)
             else:

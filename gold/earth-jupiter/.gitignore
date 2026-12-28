@@ -4,3 +4,9 @@ results/*.npz
 results/trials.parquet
 ResRec_JavaTool_2014.zip
 system_props.csv
+four/cache/
+four/refined/
+four/se_cache/
+four/HGCA_vEDR3.fits
+four/hygdata_v40.csv.gz
+Gaia_DR4_Earth_Jupiter_v1.pdf
