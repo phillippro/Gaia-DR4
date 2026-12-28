@@ -4,12 +4,13 @@ Use the [project overview](README.md) to choose a sample. The 22 December catalo
 
 ## Checks available in Git
 
-Run from `gold/snowline/` with Python 3.9 or newer. All three commands run offline without third-party packages.
+Run from `gold/snowline/` with Python 3.9 or newer. The following commands run offline without third-party packages.
 
 ```sh
 python3 -B release_data.py
 python3 -B check_summary.py
 python3 -B postdoc/tools/verify.py
+python3 -B review_20261228/check_release.py
 ```
 
 * [release_data.py](release_data.py) verifies the postdoc ZIP and compares its contents with the checkout. It also checks seven SHA-256 manifests. A compact checkout verifies 408 study files and reports 153 absent numerical inputs. This is the expected result for the Git version.
@@ -19,6 +20,12 @@ python3 -B postdoc/tools/verify.py
 These checks verify the reported calculations and the design of the next experiment. They do not fit the full RV target list or repeat the Gaia search.
 
 For the **original 461-host catalogue analysis**, follow the [original instructions](README.md#reproduce-the-catalogue-diagnostics). Its [separate ZIP](Snowline_OpenOrbit_repro.zip) includes the original tables and uses Python 3.12.
+
+## 28 December 2026 sensitivity analysis
+
+[check_release.py](review_20261228/check_release.py) verifies the December 28 manifest, the overlap with the RV worklists, and the four Zhang comparisons against the original pilot code. The [Chinese research note](review_20261228/Snowline_review_CN.pdf) identifies earlier, unreconstructed project estimates separately.
+
+To regenerate all 26 tables, use Python 3.9 with the versions in [requirements.txt](review_20261228/requirements.txt). Run `python3 -B review_20261228/run.py` from `gold/snowline/`. The calculation uses a temporary output directory and compares the tables with the reference values. To retain the outputs, add `--out` followed by a new directory. The [method notes](review_20261228/METHODS_CN.md) explain how to rebuild the compressed trial records. This replay is independent of the optional large archive.
 
 ## Full selection and orbit calculations
 

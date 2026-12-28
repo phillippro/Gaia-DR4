@@ -11,3 +11,8 @@
 *.npz
 *.parquet
 __pycache__/
+
+# Frozen inputs and results for the 28 December sensitivity analysis.
+!/review_20261228/data/*.csv
+!/review_20261228/results/*.csv
+!/review_20261228/Snowline_review_CN.pdf

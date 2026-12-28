@@ -9,6 +9,10 @@
 
 ## 巨行星的周期峰是否随恒星质量移动？
 
+**2026 年 12 月 28 日更新** · [最新检验](snowline/review_20261228/) · [中文研究简报](snowline/review_20261228/Snowline_review_CN.pdf) · [Zhang 等 70 星交叉表](snowline/review_20261228/zhang/) · [后续任务](snowline/review_20261228/NEXT_STEPS_CN.md)
+
+在 505 颗 CLS 恒星的样本中，计数半宽从 0.100 改为 0.075 dex 时，校正后的中心超额由 +1.44 变为 −0.36，两组区间均跨零。另一套 342 星样本中，低质量端 92 颗搜索星只有一条轨道入选。当前数据仍难区分固定周期与随恒星质量线性移动的轨道峰。
+
 [雪线研究主页](snowline/) · [选择效应报告](snowline/selection/output/pdf/Snowline_selection_EN.pdf) · [宽轨道联合拟合](snowline/outer_orbits/output/pdf/Outer_orbits_EN.pdf) · [博士后研究计划](snowline/postdoc/output/pdf/Snowline_research_plan.pdf) · [交接包](snowline/Snowline_postdoc_2026-12-24.zip)
 
 在 339,385 颗近邻恒星中，448 个无警告的 OpenOrbit 候选体符合质量筛选条件。三个恒星质量组的周期峰均在约 1,400 天。落在参考雪线附近的有 204 个，在相似候选体之间随机交换周期后，期望值约为 207 个。长周期轨道的回收率有限，目前还不能确认雪线附近存在内禀的发生率峰值。

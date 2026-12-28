@@ -2,7 +2,17 @@
 
 [Research plan](postdoc/output/pdf/Snowline_research_plan.pdf) · [Working paper](postdoc/output/pdf/Snowline_paper.pdf) · [Selection report](selection/output/pdf/Snowline_selection_EN.pdf) · [Wide-orbit report](outer_orbits/output/pdf/Outer_orbits_EN.pdf) · [GOLD project](../)
 
-**24 December 2026.** The detected period peak stays close to 1,400 days across stellar masses of 0.6–1.4 solar masses. The data do not yet establish an intrinsic excess at the water snow line.
+## 28 December 2026 · Sensitivity to stellar mass and sample selection
+
+[Updated results](review_20261228/) · [中文研究简报](review_20261228/Snowline_review_CN.pdf) · [Zhang et al. 70-system cross-match](review_20261228/zhang/) · [81 low-mass targets](review_20261228/results/low_mass_81.csv) · [Next tests](review_20261228/NEXT_STEPS_CN.md)
+
+In the 505-star CLS sample, narrowing the log-radius half-width from 0.100 to 0.075 dex changes the completeness-corrected central excess from **+1.44 to −0.36** planets per 100 stars per unit natural log radius. Both [bootstrap intervals](review_20261228/results/widths.csv) include zero. In a second selection of 342 stars, only one orbit comes from the 92 search stars at or below 0.8 solar masses.
+
+Of the 44 detected hosts in this second sample, [18 also appear in Zhang et al.](review_20261228/results/cls_zhang.csv), including all eight hosts with two selected orbits. The available data do not establish whether the broad peak tracks a linear snow line. See the [conditional fits and simulations](review_20261228/README.md) for the effect of removing individual hosts.
+
+## 24 December 2026 · Nearby Gaia sample
+
+The detected period peak stays close to 1,400 days across stellar masses of 0.6–1.4 solar masses. The data do not yet establish an intrinsic excess at the water snow line.
 
 The [nearby survey](selection/README.md) starts with 339,385 stars. It contains 448 unflagged OpenOrbit detections with fitted companion masses from 5 to below 20 Jupiter masses. The [measured period peaks](selection/results/volume_scaling.tsv) are 1,396, 1,426 and 1,348 days in order of increasing stellar mass. The high-to-low ratio is **0.966** (95% host bootstrap interval 0.876–1.063). The reference snow line at 2.7 au per solar mass would give 1.62 before selection.
 
@@ -24,6 +34,7 @@ Run these offline checks with Python 3.9 or newer from `gold/snowline/` in a che
 python3 -B release_data.py
 python3 -B check_summary.py
 python3 -B postdoc/tools/verify.py
+python3 -B review_20261228/check_release.py
 ```
 
 See the [reproduction guide](REPLAY.md) for the scope of each check and the separate archive needed to repeat the full fits.

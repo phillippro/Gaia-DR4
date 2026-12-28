@@ -1,0 +1,16 @@
+host,source_id,Mstar_A1,census_status,in_parent,extra_if_filled,wide15,in_OO448,in_rv_alt,alt_N
+HD114783,3684934540986187776,0.85,missing_plx,0,1,True,False,True,2
+HD12661,105332908999068032,1.2,in_parent,1,0,True,False,True,1
+HD134987,6226694571859532800,1.1,in_parent,1,0,True,False,True,1
+HD145675,1385293808145621504,0.97,in_parent,1,0,True,True,True,1
+HD154857,5917212800626605824,1.96,missing_plx,0,0,True,False,True,2
+HD156279,1631084478574318976,0.94,in_parent,1,0,True,False,True,1
+HD164604,4062446910648807168,0.77,in_parent,1,0,True,False,False,0
+HD169830,4048037707717866880,1.17,brightness,0,0,True,False,True,1
+HD183263,4296208099222829568,1.06,missing_plx,0,1,True,False,True,2
+HD28185,3179384931394690304,0.97,missing_plx,0,1,True,False,True,1
+HD30177,4774301387290235136,0.98,in_parent,1,0,True,False,True,2
+HD66428,3083043390405346432,1.01,in_parent,1,0,True,False,True,1
+HD73267,5638825939745228544,0.93,missing_plx,0,1,True,False,True,1
+HD75898,713135102814770432,1.29,in_parent,1,0,True,False,False,0
+HD92788,3802549437248150656,1.15,missing_plx,0,1,True,False,True,1

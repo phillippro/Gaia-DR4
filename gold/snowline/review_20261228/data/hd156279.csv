@@ -1,0 +1,3 @@
+host,planet,pole_reported,P_days,e,e_minus,e_plus,a_au,a_minus,a_plus,m_jup,m_minus,m_plus
+HD156279,b,1,133.402,0.648,0.001,0.001,0.5,0.02,0.01,10.2,0.4,1.0
+HD156279,c,1,4754.0,0.26,0.006,0.004,5.5,0.2,0.2,10.4,0.8,0.6
