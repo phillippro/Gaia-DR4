@@ -1,0 +1,17 @@
+feature,band,from_survey,to_survey,training_A,profile_gain
+fixed,planet,Gaia,RV,0.06682376583084033,-0.18887882156434443
+fixed,planet,RV,Gaia,0.0,0.0
+small_grains,planet,Gaia,RV,0.0,0.0
+small_grains,planet,RV,Gaia,0.3960774140489932,-0.14277015607058274
+grown_grains,planet,Gaia,RV,0.0,0.0
+grown_grains,planet,RV,Gaia,0.0,0.0
+inward,planet,Gaia,RV,0.0,0.0
+inward,planet,RV,Gaia,0.0,0.0
+delay,planet,Gaia,RV,0.0,0.0
+delay,planet,RV,Gaia,0.0,0.0
+early,planet,Gaia,RV,1.6411566398462427,0.6439882517862543
+early,planet,RV,Gaia,2.517517785905289,0.46704043683257623
+fixed,heavy,Gaia,RV,0.0,0.0
+fixed,heavy,RV,Gaia,0.0,0.0
+radius,planet,Gaia,RV,0.10736536082760391,0.051257223659717965
+radius,planet,RV,Gaia,0.4164964903315578,-0.19120798432641095

@@ -2,6 +2,14 @@
 
 [Research plan](postdoc/output/pdf/Snowline_research_plan.pdf) · [Working paper](postdoc/output/pdf/Snowline_paper.pdf) · [Selection report](selection/output/pdf/Snowline_selection_EN.pdf) · [Wide-orbit report](outer_orbits/output/pdf/Outer_orbits_EN.pdf) · [GOLD project](../)
 
+## 28 December 2026 · Testing an evolving snow line with Gaia, Hipparcos and RV
+
+[Joint population analysis](joint_20261228/) · [Seven-page report](joint_20261228/Snowline_joint_population.pdf) · [中文研究方案](joint_20261228/POSTDOC_CN.md) · [89 follow-up targets](joint_20261228/results/followup.csv) · [Reproduce the fits](REPLAY.md#joint-population-analysis)
+
+**The combined sample does not confirm a narrow pile-up.** After removing 786 overlapping RV targets, the independent Gaia field contains 443 OpenOrbit candidates on 338,599 stars. The RV analysis uses 132 orbits on 117 hosts among 1,157 targets. The surveys use different mass selections. The cold RV list was reconstructed from a published figure and archive records, and its completeness model remains provisional.
+
+A local doubling at the static reference radius lowers the [penalized log likelihood](joint_20261228/results/amplitudes.csv) by 5.91. In simulations, detection power for the same doubling falls from **86.5% for a static line to 10.1–11.8% for two evolving models**. The data still allow a concentration that follows a moving ice front. [Adding a second RV series](joint_20261228/results/second_recovery.csv) to 57 stars increased recovery of injected 4–10 au periods within 5% from 18.5% to 38.2% across the full projected-mass range.
+
 ## 28 December 2026 · Sensitivity to stellar mass and sample selection
 
 [Updated results](review_20261228/) · [中文研究简报](review_20261228/Snowline_review_CN.pdf) · [Zhang et al. 70-system cross-match](review_20261228/zhang/) · [81 low-mass targets](review_20261228/results/low_mass_81.csv) · [Next tests](review_20261228/NEXT_STEPS_CN.md)
@@ -18,11 +26,11 @@ The [nearby survey](selection/README.md) starts with 339,385 stars. It contains 
 
 At fixed period, Kepler’s law already makes orbital radius grow roughly as the cube root of host mass. The measured radius exponent of 0.275 (0.162–0.403) is consistent with this effect. Of the 448 detections, 204 lie within ±0.075 dex of the reference line. [Exchanging periods among similar detections](selection/results/local_shuffle.tsv) predicts 206.83. Poor recovery of longer periods limits the test, particularly for higher-mass stars.
 
-## Start the RV and astrometry investigation
+## 24 December 2026 · Original RV and astrometry pilot
 
 [Download the postdoc package (5.8 MB)](https://raw.githubusercontent.com/phillippro/Gaia-DR4/main/gold/snowline/Snowline_postdoc_2026-12-24.zip) · [SHA-256](Snowline_postdoc_2026-12-24.zip.sha256) · [First tasks](postdoc/START_HERE.md) · [Proposed protocol](postdoc/PROTOCOL.md)
 
-The [California Legacy Survey pilot](rv_feasibility/README.md) begins with 546 RV targets. Of these, 490 have at least 13 retained Gaia transits, contributing 84,612 velocities and 36,502 transits. The [inner](rv_feasibility/results/warm_targets.tsv) and [outer](rv_feasibility/results/cold_targets.tsv) target lists contain published RV companions. The full survey fit and the search for additional companions remain open.
+The [California Legacy Survey pilot](rv_feasibility/README.md) begins with 546 RV targets. Of these, 490 have at least 13 retained Gaia transits, contributing 84,612 velocities and 36,502 transits. The [inner](rv_feasibility/results/warm_targets.tsv) and [outer](rv_feasibility/results/cold_targets.tsv) target lists contain published RV companions. The [joint study](joint_20261228/) extends this pilot to population fits and paired recovery tests. A complete blind search for new companions remains open.
 
 The package includes the [editable plan](postdoc/Research_plan.md), [LaTeX manuscript](postdoc/Snowline_paper.tex), reduced pilot data, worklists and synthetic trials. After extraction, run `python3 -B tools/verify.py` from `Snowline_postdoc/`. Keep the synthetic trial inputs separate from the observed sample.
 
@@ -35,12 +43,14 @@ python3 -B release_data.py
 python3 -B check_summary.py
 python3 -B postdoc/tools/verify.py
 python3 -B review_20261228/check_release.py
+python3 -B joint_20261228/check_release.py
 ```
 
 See the [reproduction guide](REPLAY.md) for the scope of each check and the separate archive needed to repeat the full fits.
 
 | Research question | Evidence and methods |
 |---|---|
+| Can disk evolution hide a narrow excess? | [Ice-front models](joint_20261228/METHODS.md) · [Power simulations](joint_20261228/results/power_window_stress.csv) · [Refit the population](joint_20261228/run.py) |
 | Does the peak move with stellar mass? | [Study summary](UPDATE.md) · [Host-mass tests](host_mass/README.md) · [Nearby sample and selection](selection/README.md) |
 | Could selection conceal a second population? | [Period recovery](recovery/README.md) · [Two-component analysis](selection/mass_mix/README.md) · [Gilbert et al. comparison](selection/gilbert.md) |
 | Which wide companions belong in the sample? | [Joint orbit fits](outer_orbits/README.md) · [Inventory and observing priorities](outer_orbits/inventory/README.md) · [Eccentricity tests](eccentricity/README.md) |

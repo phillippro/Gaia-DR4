@@ -1,0 +1,4 @@
+-r requirements.txt
+matplotlib>=3.5,<3.9
+Pillow>=9
+reportlab>=3.6

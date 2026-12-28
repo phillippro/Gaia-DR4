@@ -1,0 +1,35 @@
+# Index to the joint study
+
+[Summary](README.md) · [Provenance and replay scope](PROVENANCE.md) · [Model definitions](METHODS.md) · [中文后续方案](POSTDOC_CN.md)
+
+The [results directory](results/) contains 55 CSV tables. Periods are in days, lengths in au, companion masses in Jupiter masses and stellar masses in solar masses. The tables use natural log scores and dex for quoted widths. Blank and `nan` entries denote unavailable or unrequested quantities. A row can describe one fit, one orbit, one trial group or one observing target. Counts from overlapping analyses should stay separate.
+
+## Population and predictive tests
+
+| Tables | How to read them |
+|---|---|
+| [Survey inputs](results/fit_inputs.csv) · [RV decisions](results/membership.csv) | The 152 proposed RV orbits include 136 provisional figure matches, 13 archive alternatives and three with derived axes. Use `retained=1` for the 132 selected orbits. The denominator includes targets without a selected orbit. |
+| [Amplitudes](results/amplitudes.csv) · [Profiles](results/profiles.csv) · [Selected counts](results/excess_counts.csv) | `A` maximizes the nonnegative amplitude profile. `delta` is the fit improvement over zero. `doubling` fixes A at one. Profile limits use a 1.92-unit drop where computed. They do not incorporate all selection uncertainty. |
+| [Background families](results/backgrounds.csv) · [Coefficients](results/coefficients.csv) · [Local slopes](results/local_scores.csv) | Compare separate survey descriptions. `slope0` is the derivative with respect to excess amplitude at zero. It is unrelated to the stellar-mass exponent. |
+| [Held-out data](results/held_out.csv) · [Background prediction](results/held_out_background.csv) · [Transfer](results/transfer.csv) | Sum `predicted_gain` across surveys and held-out halves at fixed `feature` and `band`. The transfers recalibrate the destination background. These internal validations share the original model exploration. |
+| [Predicted bins](results/predictive_bins.csv) · [Shape checks](results/predictive_check.csv) | Compare observed and predicted counts after selection. Axes are different summaries of the same stars. |
+| [Group fits](results/host_groups.csv) · [Group counts](results/host_bins.csv) · [Broad maxima](results/broad_peaks.csv) | Host bins split at 0.8 and 1.0. `n` in the counts is the total number of orbits in the host group. `observed` is the number in that radius band. A maximum with `localized=0` has no reliable measured location. |
+| [Failure on one fold](results/unstable_fold.csv) · [Constrained fits](results/constrained.csv) | Under one alternative noise model the unconstrained background predicts over 2,000 events for 96 observed. Compare the constrained alternatives before interpreting the low-mass signal. |
+
+The default extra component covers true masses of 0.3 to below 20. `heavy` is 5–20, `common` is 2–20, `light` is 0.3–5 and `jupiter` is 0.5–2. Upper bounds are exclusive. The Jupiter test uses RV alone. The Gaia field is selected by fitted mass. Astrometry for overlapping RV hosts informs the RV mass likelihood.
+
+## Evolution and simulated power
+
+- [Disk tracks](results/tracks.csv) give deterministic radii versus time. [Release distributions](results/disk_summary.csv) include accretion scatter. `max_contrast` gives the maximum fractional enhancement after averaging a disk-level doubling.
+- [Window-adjusted power](results/power_window_stress.csv) supplies the headline sensitivity estimates. `adjusted_false_rate` uses independent null draws. [Nominal power](results/power.csv) and [null calibration](results/null_calibration.csv) come from a separate experiment with fixed observing windows.
+- [Linearized resampling](results/linearized_bootstrap.csv) groups observations by host and survey window. [Model-family tests](results/model_family.csv) compare the measured slope with the largest simulated score among the eight disk models or all 18 comparisons. [Location scan](results/location_scan.csv) searches 15 radii and nine stellar-mass exponents.
+- [Gaia sensitivity](results/sensitivity_Gaia.csv) and [RV sensitivity](results/sensitivity_RV.csv) vary selection, nuisance terms and fitted mass assumptions. Compare each change with its own numerical baseline. Further tests vary the [noise](results/noise_sensitivity.csv), [use of original series](results/intact_sensitivity.csv), [mass estimates](results/posterior_sensitivity.csv), [Zhang overlap](results/zhang_sensitivity.csv) and [Gilbert eccentricity laws](results/gilbert_checks.csv).
+
+## Orbits and recovery tests
+
+- [Mass examples](results/mass_examples.csv) give the eight comparisons in the figure. [Median checks](results/mass_comparison.csv) divide each accepted nonlinear median by the original angular-grid median. The median absolute fractional change is 0.67%. Only [HD 73526 c](results/hd73526_influence.csv) changes by more than 20%. The 16th to 84th percentile intervals overlap.
+- [Reference recovery](results/reference_summary.csv) compares counts for the 136 previously listed cold orbits to predictions. [Independent](results/calibration.csv) and [correlated](results/correlated_calibration.csv) noise require different thresholds. See the [false-alarm comparison](results/noise_false_alarm.csv).
+- [The 89-star pilot](results/followup.csv) uses stellar properties and survey overlap. The rank uses the simulated ability to distinguish three reference periods under correlated noise. `line_d`, `common_d` and `turnover_d` give the periods at the linear reference, 1,400 days and 2.45 au. `reflex_mas` and `K_mps` refer to a hypothetical one-Jupiter-mass companion on the reference orbit, with circular edge-on RV amplitude. HD 6101 is retained without a rank. These are observing priorities, not discoveries.
+- [Synthetic trials](results/low_recovery.csv) and [injections into measured data](results/intact_lines.csv) use the same orbits in each channel. `central` spans ±0.075 dex, while `line` fixes the radius exactly. [Unmodified controls](results/intact_control_lines.csv) measure background peaks. See the paired outcomes for [the pilot](results/paired_lines.csv) and [the primary survey](results/paired_primary.csv).
+- [Two-survey targets](results/second_hosts.csv) are already in the primary population. [Thresholds](results/second_thresholds.csv) and [paired recovery](results/second_recovery.csv) compare one and two RV series with a single sky record. To reproduce the outer-orbit example, select `noise=intact`, `region=4-10` and `metric=accurate`. [Four extra fits](results/second_orbits.csv) and [substitution tests](results/second_influence.csv) show the effect of the three passing fits. The fourth, HD 83443 c, remains unstable.
+- [CLS replay](results/cls_replay_summary.csv) gives paired counts. `archive_05` requires an archived recovery within 5% in period. [Low-mass matches](results/cls_replay_low.csv) include the alias GJ 4291 = HD 215152. [Replacement fits](results/replacement.csv) replace the entire RV term with CLS. [Eight response masks](results/cls_replay_influence.csv) use the same 59 orbits with different selection assumptions.

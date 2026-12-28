@@ -16,3 +16,15 @@ __pycache__/
 !/review_20261228/data/*.csv
 !/review_20261228/results/*.csv
 !/review_20261228/Snowline_review_CN.pdf
+
+# Derived inputs for the joint population study. Keep full survey arrays out.
+!/joint_20261228/data/luminosities.csv
+!/joint_20261228/data/gaia_events_??.npz
+!/joint_20261228/data/gaia_selection_??.npz
+!/joint_20261228/data/rv_events_??.npz
+!/joint_20261228/data/rv_selection_??.npz
+!/joint_20261228/data/power.npz
+!/joint_20261228/results/*.csv
+!/joint_20261228/Snowline_joint_population.pdf
+/joint-recomputed/
+/joint-rendered/

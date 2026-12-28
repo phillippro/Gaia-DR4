@@ -15,3 +15,6 @@ rv_feasibility/** -text
 
 # Preserve the review manifest across platforms.
 review_20261228/** -text
+
+# Keep bytes stable for the joint population manifest.
+joint_20261228/** -text

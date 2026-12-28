@@ -1,0 +1,34 @@
+# Population experiment design
+
+Working decisions recorded 28 December 2026 before fitting the expanded data. The earlier catalogue histograms, paper and conditional comparisons were already known. This is an exploratory analysis.
+
+## Main question
+
+Does a density enhancement proportional to a physical snow-line template predict additional companions beyond a smooth turnover and a common-period feature? Compare models with the same survey response. A shared empirical maximum in period or radius does not identify the mechanism. Report any difference between tests that condition on detections and tests that include targets without a selected orbit.
+
+## Data roles
+
+1. Start from the 1,167 RV comparison targets used by Naponiello et al. Use the primary instrument label in Bonomo et al. and preserve non-detections and incomplete records. Do not use membership in an acceleration catalogue as a discovery cut. Carry forward the earlier figure reconstruction as provisional identifiers. Use epoch data for orbit characterization. Keep the matched astrometry with its RV host.
+2. Remove RV targets from the independent Gaia parent and its selected OpenOrbit sample. Use the existing 200 pc survey selection and raw-epoch physical likelihood integrations. Include non-selections, leakage from true companion masses outside the fitted range and a luminous-pair alternative.
+3. Use the original California Legacy Survey (CLS) catalogue, target list and published recoveries as a separate cross-check. Keep overlapping stars and shared RV data out of any sum of independent likelihoods.
+4. Use one star per analysis unit. Report grouped or clustered uncertainty where several orbits share a host. Fit the occurrence of companions, which can differ from the fraction of planet-hosting stars.
+
+## Comparison choices
+
+* Concentrate on 1–10 au for the RV field. Report 0.5–2 Jupiter masses separately and pay particular attention to 5–20 Jupiter masses, where both techniques have sensitivity. Gaia trial coverage determines the Gaia integration domain. Include projected-mass selection, finite period coverage, true-mass uncertainty and partial orbits.
+* Use a width of 0.075 dex in log radius, a reference line of 2.7 times stellar mass in solar units, a 1,400 day reference and a free smooth turnover. Compare with release histories inherited from the evolution calculation, allow radial dispersion and test sensitivity to age, grain growth or migration. Positive gains favor the more complex prediction. Evaluate a doubling at the individual disk's ice line before averaging over histories.
+* Use RV and Gaia recovery appropriate to each data set. Inject a common physical orbit into actual RV and along-scan schedules. Include empty controls, distinguish approximate (20%) and accurate (5%) orbital periods, and flag trends and aliases. Keep targets with unusable data separate from successful null searches. Compare simulations with real catalogue recovery.
+* Assess changes under held-out star groups, survey subsets, alternative recovery assumptions and alternative companion populations. Use simulations of a smooth population and known enhancements to assess which effects can be constrained. Report sensitivity to the nuisance model and prior. The 2026 compilation has no verified public per-target orbit-recovery table in this analysis. Any substitute response or incomplete representation of survey entry must be explicit.
+
+The model implementation, amendments and limitations will be recorded with the results. This is a development sample and cannot provide a blind external confirmation.
+
+## Amendments before fitting population amplitudes
+
+The initial mode fits and some injection results were visible by this point. The catalogue and model choices below limit flexibility in interpreting those diagnostics.
+
+* Match the calibrated stellar range 0.6–1.4 solar masses in the primary likelihood. The ten higher-mass targets have no reconstructed cold detections. Retain them in the recovery audit. Use each nominal stellar mass for selecting the parent unconditionally and perturb the implied mass and radius together for parameter uncertainties. Cap outlying metallicities at −1 and +0.5 for the host trend.
+* Use the RV signal screen that includes trends for the main comparison. Test the 20% and 5% recoveries as alternative selection scenarios. An orbit requiring good coverage selects different stars than a compilation containing follow-up detections. The published sample is not equivalent to either reconstruction. Also compare the matched real-data period screen on known targets to injection results.
+* Use an eccentricity density proportional to (1−e)² on [0,0.9) as an illustrative prior. Use a uniform law and a shallower decline as checks. Keep the orbital shape in each RV mode for inclination inference. Use stellar-mass uncertainty of 5% as a working scale. Repeat with isotropic RV-only inclinations, the catalogue proxy, alternative membership and a less restrictive astrometric noise model. Flag the dependence on missing external inclinations.
+* For the field use calibrated residual noise and an illustrative preselection near-twin fraction of 0.001. Vary noise, twins, independent orbit integrations, injection blocks and which sky half is held out. Remove the 12 mock schedules of overlapping RV targets before reconstructing the survey normalization. Compare with the redrawn baseline including them. Model a broad quadratic in log radius separately by survey with companion mass and stellar mass slopes, radial interactions and a shared-period comparison with survey-specific amplitude. Allow signed curvature. Use a smooth companion-mass law with a change of slope. Report uncertainty and the effect of a more flexible radial shape.
+* Model the additional density as 1 + A times the local template in the sense of a multiplier 1 + A G, where G is the Gaussian profile or its expectation under disk histories. A=1 doubles the local value in a single disk. The population amplitude A is constrained to be nonnegative. The reference comparison uses a shared value in the planet band and no enhancement above 20 Jupiter masses. An independent intercept in each survey allows different background rates. Compare mass-restricted alternatives and report a signed local score. Do not infer a universal mass relation from the 0.5–2 Jupiter-mass and 5–20 Jupiter-mass results alone.
+* Use held-out subsets of whole hosts. For Gaia separate the two pre-existing sky partitions. For RV hold out deterministic target groups within each primary survey. Leave-one-survey-out transfer uses only the common amplitude and recalibrates the smooth rates on the receiving survey. Treat heterogeneity and the approximate selection as limits on the scientific interpretation. Simulation-based diagnostics must state the generating model and data compression.

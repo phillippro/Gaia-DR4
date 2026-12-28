@@ -1,0 +1,7 @@
+parent,threshold,channel,n,above,fraction
+lines,independent,rv,89,67,0.7528089887640449
+lines,correlated,rv,89,34,0.38202247191011235
+lines,independent,gaia,88,6,0.06818181818181818
+lines,correlated,gaia,88,6,0.06818181818181818
+lines,independent,joint,88,59,0.6704545454545454
+lines,correlated,joint,88,29,0.32954545454545453

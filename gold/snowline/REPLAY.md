@@ -1,6 +1,6 @@
 # Reproducing the snow-line study
 
-Use the [project overview](README.md) to choose a sample. The 22 December catalogue analysis, 24 December selection analysis and RV feasibility study have different inputs and denominators.
+Use the [project overview](README.md) to choose a sample. The catalogue analysis, selection analysis, RV feasibility study and joint population analysis have different inputs and denominators.
 
 ## Checks available in Git
 
@@ -11,15 +11,28 @@ python3 -B release_data.py
 python3 -B check_summary.py
 python3 -B postdoc/tools/verify.py
 python3 -B review_20261228/check_release.py
+python3 -B joint_20261228/check_release.py
 ```
 
 * [release_data.py](release_data.py) verifies the postdoc ZIP and compares its contents with the checkout. It also checks seven SHA-256 manifests. A compact checkout verifies 408 study files and reports 153 absent numerical inputs. This is the expected result for the Git version.
 * [check_summary.py](check_summary.py) recomputes the peak positions, expected counts and catalogue overlap, checks the held-out comparisons and verifies the conditional eccentricity contrasts against the published tables.
 * [verify.py](postdoc/tools/verify.py) checks the reduced RV study, tables, worklists and synthetic experiment design. The [standalone ZIP](Snowline_postdoc_2026-12-24.zip) contains everything required for this step. After extracting it, change to `Snowline_postdoc/` and run `python3 -B tools/verify.py`.
-
-These checks verify the reported calculations and the design of the next experiment. They do not fit the full RV target list or repeat the Gaia search.
+* The two December 28 checks verify the [sensitivity study](review_20261228/) and [joint analysis](joint_20261228/), respectively. The commands below repeat the numerical calculations.
 
 For the **original 461-host catalogue analysis**, follow the [original instructions](README.md#reproduce-the-catalogue-diagnostics). Its [separate ZIP](Snowline_OpenOrbit_repro.zip) includes the original tables and uses Python 3.12.
+
+## Joint population analysis
+
+The [28 December joint study](joint_20261228/) supplies the derived integration points, disk tracks, power inputs and published tables. Its [integrity check](joint_20261228/check_release.py) uses the standard library. The numerical replay requires NumPy and SciPy. From `gold/snowline/` run the following after installing [the analysis requirements](joint_20261228/requirements.txt).
+
+```sh
+python3 -B joint_20261228/run.py
+python3 -B joint_20261228/run.py --all --out joint-recomputed
+```
+
+The first command refits the six principal comparisons and repeats 22 power simulations. The second includes all 50 survey and joint fit rows and writes to a new directory. Either command can be run alone. With [rendering dependencies](joint_20261228/requirements-render.txt), `python3 -B joint_20261228/render.py joint-rendered` rebuilds the figures and PDF in a new directory.
+
+No additional numerical archive is needed for these steps. The joint replay begins after orbit fitting and injection recovery. The original time series, astrometric scans and per-star chains are excluded from Git. See [public data and verification](joint_20261228/PROVENANCE.md) for the scope of the replay and [the table index](joint_20261228/RESULTS.md) for the observation-level checks.
 
 ## 28 December 2026 sensitivity analysis
 

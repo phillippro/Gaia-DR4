@@ -1,0 +1,5 @@
+https://exoplanetarchive.ipac.caltech.edu/TAP/sync?format=csv&query=
+
+select pl_name,hostname,hd_name,hip_name,gaia_dr3_id,ra,dec,pl_orbper,pl_orbsmax,pl_orbsmaxerr1,pl_orbsmaxerr2,pl_bmassj,pl_bmassjerr1,pl_bmassjerr2,pl_msinij,pl_massj,pl_bmassprov,pl_orbincl,pl_orbeccen,st_mass,st_met,disc_year,disc_pubdate,discoverymethod,rowupdate,pl_pubdate,default_flag,pl_refname from ps where default_flag=1
+
+select pl_name,hostname,hd_name,hip_name,gaia_dr3_id,ra,dec,pl_orbper,pl_orbsmax,pl_orbsmaxerr1,pl_orbsmaxerr2,pl_bmassj,pl_bmassjerr1,pl_bmassjerr2,pl_msinij,pl_massj,pl_bmassprov,pl_orbincl,pl_orbeccen,st_mass,st_met,disc_year,disc_pubdate,discoverymethod,rowupdate,pl_pubdate,default_flag,pl_refname from ps where pl_bmassj>=0.25 and pl_bmassj<=30 and (pl_orbsmax<=12 or pl_orbsmax is null)
