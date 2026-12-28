@@ -1,0 +1,6 @@
+__pycache__/
+*.so
+results/*.npz
+results/trials.parquet
+ResRec_JavaTool_2014.zip
+system_props.csv
