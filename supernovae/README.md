@@ -14,24 +14,23 @@ The Letter is an author-review draft. The earlier [discussion](paper/PAPER1_DISC
 
 ## Paper 2 · SN 2015da and SN 2017hcc
 
-[Combined Letter (PDF)](paper/iin_combined/output/pdf/Type_IIn_combined_ApJL.pdf) · [Source and data (ZIP)](paper/iin_combined/output/pdf/Type_IIn_combined_ApJL_source.zip) · [Reproduction guide](paper/iin_combined/README.md) · [Matched W1 and G measurements](paper/iin_combined/matched_bands.csv)
+**[Read the current Letter · Discussion draft v2](paper/iin_review_v2/output/pdf/SN2015da_SN2017hcc_ApJL_review_v2.pdf)** · [Editable LaTeX project](paper/iin_review_v2/output/pdf/SN2015da_SN2017hcc_v2_source.zip) · [Analysis, data and verification](paper/iin_review_v2/)
 
-*Where Does the Shock Power Go? Optical Fading and Dust Reprocessing in SN 2015da and SN 2017hcc with Gaia DR4 and NEOWISE* is a six-page draft for author review. Of the G-band flux lost between rest-frame days 245 and 610, SN 2015da lost 33.0% after day 430 and SN 2017hcc lost 8.6%. A constant host cancels in this comparison. In SN 2015da the timing agrees with the tested steady-wind models, yet those models overpredict the remaining optical flux at fixed conversion.
+*How Fast Can a Dust Echo Brighten?* uses simultaneous Gaia G and RP measurements to separate the Hα blend from the rest of the optical decline. During the W1 rise in SN 2015da (days 351–518), the blend accounts for 12.2 ± 3.8% of that decline. Both events became bluer. The paper derives a timing limit for complete spherical shells and a color limit for arbitrary geometry under stated grain and heating assumptions.
 
-The Gaia red photometer shows a persistent Hα-region excess in SN 2015da. NEOWISE W1 brightened as G faded in both objects. Gaps in the Gaia measurements limit the comparison of W1/G changes. The echo test depends on the assumed onset of local fading and calibration. The fraction of the infrared emission that compact dust can supply depends on the distance and velocity assumptions.
+An asymmetric echo can reproduce the two infrared bands with or without substantial compact emission. The examples impose the compact fraction. Dust masses depend strongly on the late measurements and their error model.
 
-**中文摘要**　结合 Gaia DR4 测光、历元光谱与 NEOWISE 红外观测，比较两颗 IIn 型超新星的光学衰减与尘埃辐射。在静止系第 245 至 610 天的 G 波段总通量降幅中，第 430 天之后的部分在 SN 2015da 和 SN 2017hcc 中分别占 33.0% 和 8.6%。SN 2015da 的衰减时序与稳态星风模型相符，但若激波功率转化为光学辐射的比例恒定，模型会高估剩余光通量。红外回声的时间延迟和宿主距离的不确定性限制了对尘埃贡献的判断。
+**中文摘要**　新版用 Gaia 同次过境的光谱和测光分离 Hα 混合线与其余光学辐射。SN 2015da 在 W1 增亮期间，Hα 混合线只占 G 波段总降幅的 12.2 ± 3.8%。球壳回声的增亮速率和延迟光的颜色分别约束尘埃几何及其受热。现有双波段红外数据允许多种尘埃分布。
 
-To verify the combined results offline from the supernovae directory, run the following commands. The numerical checks use only the Python standard library. Rebuilding the PDF also requires pdfLaTeX.
+From this directory, check the distributed results with standard Python.
 
 ```sh
-cd paper/iin_combined
-shasum -a 256 -c SHA256SUMS
-python3 check.py
-python3 build.py
+cd paper/iin_review_v2
+python -B check.py
+python -B verify.py
 ```
 
-The combined package includes the reduced infrared tables used in the Letter. The original image cutouts and the full infrared reduction are outside this release. The [earlier optical Letter](output/pdf/Type_IIn_Gaia_DR4_ApJL.pdf), [Gaia inputs](paper/iin/inputs/), [original fits](paper/iin/results/) and [optical analysis guide](paper/iin/README.md) remain available.
+The [previous combined Letter](paper/iin_combined/) and [earlier optical Letter](paper/iin/) remain available for comparison.
 
 ## Reproduce Paper 1
 

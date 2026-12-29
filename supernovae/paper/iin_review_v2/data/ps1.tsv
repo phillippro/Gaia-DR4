@@ -1,0 +1,68 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-29T06:28:26 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-29T06:28:26	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=II/349/ps1&-c=0.96075%20-11.474661&-c.rs=50&-out=objID,RAJ2000,DEJ2000,Nd,rmag,imag,iKmag	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	MaxTuples=50000	
+#INFO	-c=000.960750-11.474661,rs=50.	
+#Constraint -out=objID,RAJ2000,DEJ2000,Nd,rmag,imag,iKmag
+
+#RESOURCE=yCat_2349
+#Name: II/349
+#Title: The Pan-STARRS release 1 (PS1) Survey - DR1 (Chambers+, 2016)
+#INFO	ivoid=ivo://cds.vizier/ii/349	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/ii/349	    IVOID of underlying data collection
+#INFO	creator=Chambers K.C. et al.	    First author or institution
+#INFO	cites=bibcode:2016arXiv161205560C	    Article or Data origin sources
+#INFO	journal=arXi	    Journal name
+#INFO	original_date=2016	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/II/349	    Dataset landing page
+#INFO	publication_date=2024-06-25	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	II_349_ps1:
+#Name: II/349/ps1
+#Title: Pan-STARRS DR1 catalogue, output (on a total of 1,919,106,885 sources)
+#Column	objID	(I18)	Unique object identifier (objID)	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F13.9)	Right ascension (J2000) (weighted mean) at epoch "Epoch" (raMean) (1)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F13.9)	Declination (J2000) (weighted mean) at epoch "Epoch" (decMean) (1)	[ucd=pos.eq.dec;meta.main]
+#Column	Nd	(I3)	[3/369] Number of single epoch detections in all filters (nDetections)	[ucd=meta.number]
+#Column	rmag	(F7.4)	[-6/30]? Mean PSF AB magnitude from r filter (6215{AA}) detections (rMeanPSFMag)	[ucd=phot.mag;em.opt.R]
+#Column	imag	(F7.4)	[-5/30]? Mean PSF AB magnitude from i filter (7545{AA}) detections (iMeanPSFMag)	[ucd=phot.mag;em.opt.I]
+#Column	iKmag	(F7.4)	? Mean Kron (1980) AB magnitude from i filter detections (iMeanKronMag)	[ucd=phot.mag;em.opt.I]
+objID	RAJ2000	DEJ2000	Nd	rmag	imag	iKmag
+ 	deg	deg	 	mag	mag	mag
+------------------	-------------	-------------	---	-------	-------	-------
+ 94220009480508687	000.948033050	-11.476486040	 71	12.9630	12.8640	
+ 94210009561477837	000.956093950	-11.485432260	  6	21.6991	21.9097	22.0592
+ 94220009538672841	000.953862770	-11.481259220	  6	21.8677	22.0851	22.1814
+ 94210009567097042	000.956659170	-11.486276760	 31	21.8079	21.1132	20.9111
+ 94230009598321509	000.959988380	-11.474033640	  3	       	       	
+ 94220009566783215	000.956621500	-11.480980320	  7	       	21.6056	21.2547
+ 94210009647355488	000.964677320	-11.487404230	 15	21.5612	21.7099	21.2960
+ 94230009607487917	000.960742570	-11.468771550	 12	       	21.7377	21.1819
+ 94220009602807945	000.960273320	-11.477097970	  4	21.0564	       	
+ 94230009599001029	000.959908990	-11.474465330	  6	19.7759	       	
+ 94240009604332502	000.960395160	-11.464943090	 12	       	21.7337	21.5369
+ 94220009601997538	000.960228200	-11.477300740	  7	21.4267	20.7730	19.5838
+ 94230009704236668	000.970409800	-11.469772270	 80	19.1410	17.9070	17.9693
+ 94230009673101106	000.967406650	-11.474412550	 17	       	21.6213	21.4115
+ 94230009709577420	000.970961340	-11.469178870	 44	20.6192	19.0584	19.1454
+ 94230009625122116	000.962467610	-11.473526560	  3	21.4947	21.2965	19.8204
+ 94230009593000938	000.959558920	-11.474442000	  8	20.2229	20.7430	18.9898
+ 94230009597933999	000.959801660	-11.472089250	  3	       	21.6528	19.8938
+ 94220009618839249	000.961937650	-11.475846790	  3	       	21.2492	19.9350
+ 94220009645437848	000.964556630	-11.477149450	  6	21.9474	21.7474	21.5375
+ 94230009581159193	000.958112030	-11.467691250	 70	19.9153	19.5142	19.2372
+ 94230009595950929	000.959611960	-11.474495840	 42	20.3319	20.0244	17.7632
+ 94230009505460718	000.950674390	-11.474494760	  4	       	21.8554	21.9574
+ 94220009636281086	000.963575410	-11.482633640	  7	21.6045	21.7943	21.3642
+ 94240009516643146	000.951727650	-11.464318670	 19	21.6372	21.4112	21.1648
+
