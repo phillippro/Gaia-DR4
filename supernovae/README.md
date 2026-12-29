@@ -30,6 +30,14 @@ python -B check.py
 python -B verify.py
 ```
 
+### SN 2015da power sources
+
+[Three-page research note](paper/iin_engines/output/pdf/SN2015da_power_sources.pdf) · [Analysis and model comparison](paper/iin_engines/) · [Run or verify the simulations](paper/iin_engines/REPRODUCE.md)
+
+In 177 fits, interaction with surrounding gas explains more of the light curves than radioactive decay or magnetar heating alone. A continuous wind with changing radiative efficiency fits the optical decline. A smooth change in mass per radius can generate the same heating. The leading model underestimates the early W1 rise and the brightness in a withheld optical interval. These tests are separate from the Letter.
+
+**中文摘要**　SN 2015da 的光变支持持续的星周物质相互作用。激波辐射效率随时间改变，或星周物质的密度分布连续变化，都能产生相同的加热历史。现有拟合无法确定是否存在分离的壳层，也低估了早期 W1 的增亮幅度。
+
 The [previous combined Letter](paper/iin_combined/) and [earlier optical Letter](paper/iin/) remain available for comparison.
 
 ## Reproduce Paper 1
@@ -65,4 +73,4 @@ The ground parser reads the V series from [Dong et al. Table S4](https://arxiv.o
 
 The [original README](README_original.md), original [paper outline](paper/PAPER1_DRAFT_OUTLINE.md), `data/gaia_dr4_sn_paper1_constraints.csv`, and the figure under `figures/` document the initial archive. Their early-time and temperature interpretations are superseded. The flag `--legacy-gaia-only` reproduces the older photometric calculation. The dispersion-only mode uses the older, trusted local pickles. The forward analysis uses the Gaia data model in XML, following the [epoch tutorial](https://gaia-dpci.github.io/GaiaXPy-website/tutorials/current/epoch-spectra-tutorial.html).
 
-To verify the release files on macOS run `shasum -a 256 -c SHA256SUMS`. The large library, environment and temporary files stay outside the release manifest. See the [Paper 1 verification record](paper/VERIFICATION.md) and [Paper 2 reproduction guide](paper/iin_combined/README.md).
+To verify the release files on macOS run `shasum -a 256 -c SHA256SUMS`. The large library, environment and temporary files stay outside the release manifest. See the [Paper 1 verification record](paper/VERIFICATION.md), [Paper 2 reproduction guide](paper/iin_review_v2/README.md), and [SN 2015da simulation instructions](paper/iin_engines/REPRODUCE.md).

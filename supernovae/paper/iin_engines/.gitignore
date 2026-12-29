@@ -1,0 +1,14 @@
+/results/
+/logs/
+/tmp/
+/controls/
+/extra/
+*.tgz
+/smc
+/test_smc
+/tests
+/sampler_check.csv
+__pycache__/
+.DS_Store
+
+/.venv/

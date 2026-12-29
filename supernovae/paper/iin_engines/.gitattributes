@@ -1,0 +1,6 @@
+# Preserve all bytes in this checksum-verified research release.
+* -text
+*.pdf binary
+*.png binary
+*.gz binary
+provenance.csv whitespace=cr-at-eol
