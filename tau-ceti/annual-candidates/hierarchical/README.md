@@ -34,3 +34,7 @@ The switch catalogue was frozen after 1,119 completed candidate packets yielded 
 ### 97-host result
 
 At a common empirical 1% false-positive rate, recovery within 345–385 days was 60.12% (M0), 48.82% (M1), 48.57% (M2) and 59.09% (M3). M3 restored 91.1% of the M0 to M2 loss, but M5 with zero mean gave 59.25%. The gain thus does not demonstrate accurate prediction of individual instrumental offsets. When large offsets were added in the stress experiment, M2 outperformed M3. In the real held-year prediction test, M3 reduced RMS against M2 for 80 of 97 hosts, with no clear median improvement against M0.
+
+### Independent validation
+
+[301 matched controls and paired injections](controls/) include 74 faint stars. At a nominal 1% full-band cut M3 yields eight annual triggers versus six for M2. Check the empirical calibration before interpreting sensitivity.
