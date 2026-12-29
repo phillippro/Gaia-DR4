@@ -1,0 +1,7 @@
+numpy
+scipy
+pandas
+emcee>=3.1
+pyarrow
+requests
+weasyprint
