@@ -1,0 +1,7 @@
+numpy
+scipy
+pandas
+astropy
+requests
+rebound==5.2.5
+matplotlib
