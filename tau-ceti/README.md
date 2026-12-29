@@ -2,6 +2,10 @@
 
 **[Open the direct imaging feasibility calculator](https://phillippro.github.io/Gaia-DR4/tau-ceti/)** · [Roman 575 nm example](https://phillippro.github.io/Gaia-DR4/tau-ceti/?mode=wide575&hours=100&year=2027.5) · [Roman 825 nm example](https://phillippro.github.io/Gaia-DR4/tau-ceti/?mode=wide825&hours=100&year=2027.5)
 
+## 300–450 day planet candidates
+
+[Catalogue comparison, DR4 transit refits and paired recovery tests](annual-candidates/) · 97 hosts, 8,757 transits and 116,400 injected orbits. The 345–385 day subset contains only 13 hosts. Offset sensitivity alone does not establish a false positive.
+
 ## Annual astrometric orbits across the Gaia DR4 magnitude range
 
 **28 December 2026** · [Updated Letter](apjl_followup/Letter.pdf) · [Editable TeX](apjl_followup/across_G/output/Annual_orbits_TeX.zip) · [New reference samples](apjl_followup/across_G/README.md) · [Six-page evidence note](apjl_followup/across_G/output/pdf/Evidence.pdf)
