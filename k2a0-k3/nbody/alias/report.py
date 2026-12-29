@@ -1,0 +1,95 @@
+import numpy as np,pandas as pd,matplotlib as mpl,matplotlib.pyplot as plt
+from matplotlib.backends.backend_pdf import PdfPages
+from matplotlib.font_manager import FontProperties
+import fitz
+font=FontProperties(fname='/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc')
+mpl.rcParams.update({'font.size':8,'axes.spines.top':False,'axes.spines.right':False,'axes.edgecolor':'#a1b2c1','xtick.color':'#456076','ytick.color':'#456076','pdf.fonttype':3})
+navy='#102d46';teal='#007b78';red='#b64b2e';gray='#486175';blue='#376eb5'
+pdf=PdfPages('alias_pages.pdf')
+def txt(x,y,s,fs=10,c=navy):
+ f.text(x,y,s,fontproperties=font,fontsize=fs,color=c,va='top',linespacing=1.55)
+def page(i,title,sub):
+ global f
+ f=plt.figure(figsize=(8.27,11.69));txt(.075,.958,'GAIA  DR4     /     NSS     +     APOGEE     •     2026.12.29',9,teal)
+ txt(.075,.919,title,20);txt(.075,.864,sub,10,gray)
+ txt(.075,.048,'ALIASES   /   1310908754150989824                                  混叠、活动与扫描角检验',8,gray)
+ txt(.865,.048,f'{i:02d}   /   05',8,teal)
+def end():
+ pdf.savefig(f);plt.close(f)
+def table(y,rows,cols,h=.039,fs=9):
+ for i,row in enumerate(rows):
+  f.add_artist(mpl.patches.Rectangle((.075,y-h*(i+1)),.85,h,transform=f.transFigure,color=navy if i==0 else ('#eaf3f5' if i%2 else '#f6f8fa'),lw=0))
+  for x,z in zip(cols,row):txt(x,y-i*h-.008,z,fs,'white' if not i else navy)
+def ax(x,y,w,h):return f.add_axes([x,y,w,h])
+def label(A,x,y):
+ A.set_xlabel(x,fontproperties=font,size=8);A.set_ylabel(y,fontproperties=font,size=8)
+ A.grid(alpha=.16)
+page(1,'两个短周期不是简单的互相混叠','Gaia 1310908754150989824    /    TIC 458517791    /    2MASS J16375183+2831560')
+txt(.075,.812,'目前没有足够证据把 3.896 天或 2.341 天归于第五颗天体。',13,red)
+txt(.075,.762,'双向注入很少把一个周期误选成另一个。更大的不确定性来自既有四体解、扫描角以及相关噪声。\n41 天峰在基础天测模型中重复出现，但加入扫描角项后显著减弱，2+2 仍是候选构型。',9.5)
+table(.693,[['被检验的峰','基础处理¹','加入四、六阶扫描角项','主要限制'],['3.896 天','1.7%–45.1%','4.6%–79.9%','更换四体解，峰值排名改变'],['2.341 天','28.9%–34.7%','42.4%–55.4%','全频段显著性低'],['约 41 天','0.95%–1.40%','63.5%–74.6%','扫描角与周期有简并']],[.088,.246,.44,.658],.04,8.5)
+txt(.075,.509,'¹ 表中为三条局部链各自代表解下的全频段假警报率范围。短周期用 2+2 的天测与 RV 联合残差，\n41 天用三体天测残差。每项以 2,000 次同日分块符号翻转校准。范围不是置信区间。',8.6,gray)
+A=ax(.14,.26,.745,.156)
+for k,c in zip([0,1,2],[red,teal,blue]):
+ q=pd.read_csv('period22_%d.csv'%k);q=q[q.P.between(2,8)].sort_values('P')
+ A.plot(q.P,q.power,lw=.55,color=c,alpha=.8,label='2+2 / '+str(k))
+for x in [2.3414,3.8960474,7.36712]:A.axvline(x,color=navy,lw=.7,ls='--')
+A.legend(frameon=False,ncol=3,fontsize=7,loc='upper center',bbox_to_anchor=(.5,1.23));label(A,'试探周期（天）','拟合改善 Δχ²')
+txt(.075,.193,'虚线从左至右为 2.341、3.896 和 7.367 天。三条链的全频段最强峰分别为 3.896、7.367、\n7.367 天。各链来自同一批数据，不能合并成独立证据。新增五页为本次检验，后附原分析。',9.3)
+txt(.075,.099,'数据来自 ESA Gaia DR4、MAST TESS SPOC / TESScut、SDSS APOGEE DR17。',8.5,gray)
+end()
+page(2,'双向注入能分清两个峰吗？','固定真实观测时间、扫描方向与误差。参考轨道为第 0 条 2+2 链保留段的最高联合密度样本。')
+txt(.075,.81,'频差和频和分别为 0.17042 与 0.68377 次／天。归一化采样窗功率在 AL 中为 0.066、0.040，\n在 Gaia RV 中为 0.042、0.052。扣除已有轨道的局部变化后，两个试探信号空间的最大相关为\n0.75。它们共享部分信息，但可以用实际采样做区分。',9.3)
+table(.706,[['注入周期','振幅','全频段选对','错选对方','仅两峰比较选错','选对且过 1% 阈值'],['3.896 天','100%','83.9%','0.1%','0.4%','80.3%'],['2.341 天','100%','58.0%','0.1%','0.6%','54.5%'],['3.896 天','50%','10.9%','0.3%','13.7%','6.1%'],['2.341 天','50%','3.7%','0.1%','19.7%','1.7%']],[.085,.217,.318,.457,.573,.744],.035,8.1)
+txt(.075,.508,'每行 1,000 次白噪声注入。保留天测与 RV 的拟合相对相位，随机改变共同相位。100% 分别对应\n73.4 微角秒、0.777 km/s 和 59.9 微角秒、0.588 km/s。这是自由正弦实验，不强制物理轨道。',9.1)
+A=ax(.14,.275,.738,.133)
+m=np.load('mc22_0.npz')
+for a,c,lab in [(m['mx'][1:2001],teal,'Gaussian'),(m['mx'][2001:4001],blue,'Day blocks')]:
+ A.hist(a,bins=np.arange(8,49,.8),histtype='step',density=True,lw=1.5,color=c,label=lab)
+for v,c,lab in [(31.364,red,'3.896 d'),(24.889,navy,'2.341 d')]:A.axvline(v,ls='--',color=c,label=lab)
+A.legend(frameon=False,fontsize=7);label(A,'无新增信号时，全频段最大 Δχ²','概率密度')
+txt(.075,.206,'在 2–1,500 天内搜索，频率步幅约为 1/(6T)，最高峰距注入频率小于 1/T 算恢复。图中白噪声\n给出的两个全局假警报率为 2.95% 和 22.05%。若把 RV 抖动全部改为相干时间 4 个周期的\n准周期噪声，分别升至约 8% 和 38%。未校正此前跨目标选样及多种模型选择。',9.2)
+txt(.075,.102,'参考解逐点剔除后，两个固定频率的 Δχ² 分别为 27.9–35.5 和 22.2–27.2。',8.5,gray)
+end()
+page(3,'测光支持自转或活动解释吗？','Gaia 127 次过境  /  TESS 扇区 25、51、52、78、79  /  双孔径、背景和流水线产品对照')
+a=pd.read_csv('phot.csv')
+for j,k in enumerate([25,51,52]):
+ z=a[a.key=='PDCSAP'+str(k)];x=z.time.values;y=z.ppt.values;t=x-x.min();y=y-np.polyval(np.polyfit(t,y,2),t)
+ A=ax(.135,.704-j*.085,.745,.063);A.scatter(t,y,s=2,color=teal);A.set_xlim(0,28);A.set_ylim(-1,1);A.set_ylabel('S'+str(k),fontsize=8)
+ if j!=2:A.set_xticks([])
+ else:A.set_xlabel('Time from sector start (d)',fontsize=7)
+txt(.075,.823,'下图为三个扇区两分钟 PDCSAP 测光的逐小时中位数，去除二次趋势，纵轴单位为千分之一。',8.9)
+table(.471,[['测光检验','3.896 天','2.341 天'],['Gaia G / BP / RP 半振幅（ppm）','168 / 129 / 181','273 / 533 / 85'],['TESS 三扇区共同相位半振幅（ppm）','15','27'],['共同相位固定周期假警报率','74.4%','33.8%'],['允许各扇区相位独立的假警报率','28.1%','53.8%'],['五扇区 2.6 像素孔径共同相位假警报率','57.3%','85.1%']],[.088,.535,.724],.0325,8.5)
+txt(.075,.253,'TESS 采用质量标志为零的数据。每个固定周期的 3,000 次模拟用 0.75 天分块，1% 局部阈值下，\n共同相位正弦达到 90% 恢复率需约 80 ppm。这个结果不能当作演化星斑信号的上限。Gaia 各带\n裁剪后保留 126、119、117 次。CCD 中位数与 G 共用过境。',9.1)
+txt(.075,.15,'3 × 3.896 与 5 × 2.341 都接近 11.7 天。该试探周期在 PDCSAP 上的固定频率检验有迹象，\n但 2–15 天全局假警报率为 33.9%（2.5 天分块）。去掉一个扇区后，最高峰在 6.34–10.70 天间\n变化。无法确认自转周期，也不能由非同期 TESS 测光排除 Gaia 时段的恒星活动。',9.1,gray)
+end()
+page(4,'混合谱线能造成多大的速度偏差？','四份 apVisit 的谱线形状与不同模板的合成谱实验   /   速度单位均为 km/s')
+txt(.075,.805,'对主谱速度校正后，以相同的 4,855 个 H 波段采样点计算互相关函数。BIS 为两段相对峰高的\n平均平分线之差。最后一列是 3 个轨道代表解与 4 个冷星模板在完整 H 波段光比下的模拟中位数。',9.3)
+table(.735,[['访问 MJD','互相关峰偏移','半高全宽','BIS','模拟混合偏差'],['58607','−0.135','28.85','−0.414','−0.982'],['58612','+0.208','27.74','−0.039','+0.530'],['58617','+0.339','28.26','+0.151','+0.831'],['58631','−0.188','28.96','−0.478','−1.138']],[.092,.255,.445,.596,.724],.036,8.9)
+txt(.075,.533,'Br 11、13、15、16 附近相对线深未呈现一致变化，Br 12、14 掩蔽后覆盖不足。混合金属线\n与连续谱会影响线深。四夜不足以建立活动周期或稳定的速度相关关系。Gaia RV 残差与有效\n线宽指标（28 次）、G_RVS（56 次）的 Spearman 相关分别为 0.16 和 −0.12。',9.2)
+A=ax(.15,.272,.72,.132)
+b=pd.read_csv('blend.csv');v=b.groupby(['template','chain','scale']).bias.std().unstack()
+for row in v.values:A.plot(v.columns,row,color='#8dbab7',lw=.75)
+A.plot(v.columns,v.median(),color=teal,marker='o');label(A,'伴星谱线权重相对于 H 光比的倍数','四夜偏差标准差 (km/s)')
+txt(.075,.205,'谱线有效权重取完整光比的 25%、50%、100% 时，四夜偏差标准差的中位数约为 0.27、0.54、\n1.02 km/s。不能用这些模拟值直接改正目录 RV。对 Gaia 用宽度 10–18 km/s 的高斯互相关峰\n近似，在参考解中扣除全权重偏差后，两个短周期 Δχ² 降至 24.4–26.2 和 19.1–20.1。',9.2)
+txt(.075,.099,'这项 Gaia 测试采用 G 光比作为代理，不能代替对逐历元 RVS 光谱进行重新提速。',8.5,red)
+end()
+page(5,'41 天峰可重复，但 2+2 解释依赖扫描角模型','三体基线包含 24 天和约 712 天轨道。独立比较残差频谱、非线性轨道重拟合与扫描角注入。')
+txt(.075,.815,'三组代表解的 AL 最高峰都在 41.08–41.12 天。基础模型按时间对半拆分后，两半的信号方向\n一致。改用四、六阶扫描角项后，三个最高峰均移至约 10.63 天。',9.5)
+q=pd.read_csv('refit.csv')
+rows=[['额外扫描角项','三体评分','2+2 评分','改善量','CD 周期（天）','光心振幅¹']]
+for h,name in [('base','无'),('4','4'),('4_6','4、6'),('2_4_6_7','2、4、6、7')]:
+ x=q[q.harm==h];u=x[x.model==3].chi.min();v=x.loc[x[x.model==22].chi.idxmin()]
+ rows.append([name,f'{u:.1f}',f'{v.chi:.1f}',f'{u-v.chi:.1f}',f'{v.P:.3f}',f'{v.amplitude:.1f}'])
+table(.736,rows,[.086,.285,.417,.541,.652,.82],.035,8.3)
+txt(.075,.538,'¹ 单位为微角秒。评分是天测、RV、SED、压缩光谱与光度先验的加权残差平方和，取三次局部\n优化的最低值。固定额外噪声为 0.07 mas、0.55 和 0.17 km/s，部分拟合达到 160 次评估上限。\n该改善量没有惩罚增加的参数，不是贝叶斯因子。',9.1,gray)
+txt(.075,.422,'扫描角项为什么重要？',12,teal)
+txt(.075,.378,'基础模型已有三阶和五阶谐波。参考三体解的四、六阶模板与拟合的 41.12 天信号共享约 41%\n的投影功率。把从同一目标估计的这两阶项加到白噪声中，4,000 次试验里有 4.2% 在局部窗口\n产生至少同样强的峰。该比例仅描述假设的系统误差幅度，不能当作仪器伪信号的后验概率。',9.3)
+txt(.075,.265,'反过来，向白噪声中注入拟合的 41.12 天信号，全频段选对的比例从基础模型的 49.5% 降至\n扩展模型的 13.1%（另加二、四、六、七阶）。因此，峰变弱本身不能证明它源于仪器。',9.3)
+txt(.075,.178,'建议优先用同视场、相似星等与颜色的参考星标定扫描角项，再固定或约束其振幅。只有在独立\n标定后仍能预测留出历元，才有足够理由进一步把该信号归于 CD 子系统。',9.4,red)
+txt(.075,.094,'复现目录    github.com/phillippro/Gaia-DR4/tree/main/k2a0-k3/nbody/alias',8.5,gray)
+end()
+pdf.close()
+doc=fitz.open('alias_pages.pdf');old=fitz.open('../six/verify/Gaia_K3_CN.pdf');doc.insert_pdf(old)
+doc.set_toc([[1,t,i+1] for i,t in enumerate(['混叠检验结论','双向注入','测光与自转','混合谱线','扫描角与四体解释'])]+[[l,t,p+5] for l,t,p in old.get_toc()])
+doc.save('Gaia_K3_CN.pdf',garbage=4,deflate=True)
