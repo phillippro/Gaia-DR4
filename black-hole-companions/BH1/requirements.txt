@@ -1,0 +1,9 @@
+numpy
+pandas
+scipy
+matplotlib
+astropy
+requests
+emcee>=3.1
+rebound==5.2.5
+weasyprint
