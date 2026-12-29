@@ -18,7 +18,7 @@ def get(k,x):
  Y=np.r_[v,D.rv.values]
  out=dict(plx_mas=B[:,2],pmra=B[:,3],pmdec=B[:,4],AL_jitter_mas=np.exp(q[:,14]),Gaia_jitter_kms=np.exp(q[:,15]),APO_jitter_kms=np.exp(x[:,-1]),Gaia_gamma=gg,APO_gamma=ga,L_AL=l1,L_GaiaRV=l2,L_APO=l3)
  M=rng.normal(.804,.015,len(x))
- out['Mstar']=M
+ out['Mstar']=M.copy()
  for j in ([7,0] if not k else [16,7,0] if k==12 else [7,16,0]):
   P,e,Tp,A,i,w,O=q[:,j:j+7].T
   i0=i<0;w=w+i0*np.pi;O=O+i0*np.pi
