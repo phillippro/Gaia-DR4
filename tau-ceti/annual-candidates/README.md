@@ -2,6 +2,10 @@
 
 This folder extends the τ Ceti geometry study to the substellar crossmatch dated 2026-12-22. It uses real ESA DR4 epoch astrometry for 97 distinct hosts (8,757 transits). A candidate is defined here by a catalogue period of 300–450 days and a nominal dark-companion mass below 13 Jupiter masses. This is a selected colour–magnitude and astrometric-quality sample. It is neither the raw catalogues nor a list of confirmed planets.
 
+## Hierarchical calibration follow-up
+
+[Reference-star calibration, held-year tests and matched injections](hierarchical/) · 16,603 non-target reference intercepts and 1,000 verified gate-switching stars (300 shared). The follow-up separates shrinkage from the predicted offset mean and compares exact 1% empirical false-positive operating points.
+
 ## Reproduction
 
 Use Python 3.12 in this directory. Run `python -m pip install -r requirements.txt`, then `python download.py` to fetch the 97 public ESA DR4 data products and `bash clean.sh` to reduce and fit them. The offline bundle already contains the original raw CSVs. Use `sha256sum -c raw.sha256` to verify those originals. ESA may change serialization. For an offline rerun from the reduced visits use `bash run.sh`. Delete the generated sim/ cache after changing assumptions. All scripts are local except download.py. Keep source_id as int64, never a spreadsheet floating-point number.
