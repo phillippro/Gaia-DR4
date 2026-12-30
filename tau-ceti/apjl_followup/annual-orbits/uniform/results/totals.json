@@ -1,0 +1,67 @@
+{
+  "field": {
+    "n": 1592,
+    "visits": 120394,
+    "ccd": 1055472,
+    "saturated": 414250,
+    "gate4": 491716,
+    "close_pairs": 479
+  },
+  "orbit": {
+    "n": 3123,
+    "visits": 262413,
+    "ccd": 2308303,
+    "saturated": 204655,
+    "gate4": 369057,
+    "close_pairs": 546
+  },
+  "bright_field": {
+    "n": 295,
+    "visits": 17932,
+    "ccd": 157346,
+    "saturated": 157331,
+    "gate4": 157346,
+    "close_pairs": 5
+  },
+  "main": {
+    "n": 2902,
+    "visits": 244417,
+    "ccd": 2150047,
+    "saturated": 109810,
+    "gate4": 280791,
+    "close_pairs": 525
+  },
+  "supp": {
+    "n": 221,
+    "visits": 17996,
+    "ccd": 158256,
+    "saturated": 94845,
+    "gate4": 88266,
+    "close_pairs": 21
+  },
+  "ledger": {
+    "drawn": 4820,
+    "status": {
+      "ok": 4715,
+      "visits": 105
+    },
+    "accepted": 3377082,
+    "before_visit_cut": 3366610,
+    "amended": 123,
+    "new_packets": 2853,
+    "new_used": 2853
+  },
+  "geometry": {
+    "annual": [
+      0.9997362371469043,
+      0.9998353137557212,
+      0.999938408985569
+    ],
+    "at385": [
+      0.8338363865490432,
+      0.9278913082596077,
+      0.9586615780164934
+    ]
+  },
+  "max_identity_error": 3.1086244689504383e-15
+}

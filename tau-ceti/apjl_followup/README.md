@@ -1,4 +1,14 @@
-# When Does an Along-scan Offset Mimic an Annual Orbit in Gaia DR4?
+# Along-scan offsets and apparent one-year orbits of bright stars in Gaia DR4
+
+**30 December 2026 · [Current Letter](annual-orbits/output/pdf/Letter.pdf) · [TeX](annual-orbits/output/Letter_TeX.zip) · [Data and code](annual-orbits/) · [Observer guide](annual-orbits/community/) · [中文摘要](annual-orbits/README.md#中文摘要)**
+
+Revision 3 uses nine common magnitude bins, a disjoint comparison sample and the same visit cuts across all tests. It explains why the parallax fit can leave an annual signal and tests how a fitted offset affects recovery. See [the new analysis](annual-orbits/) for the 29/31 sign result at G < 4, the 385.2-day example and the paired injection tests.
+
+## Earlier study of 28 December 2026
+
+The files in this parent folder reproduce the earlier sample and its figures. The current analysis is self-contained in [annual-orbits/](annual-orbits/).
+
+### When Does an Along-scan Offset Mimic an Annual Orbit in Gaia DR4?
 
 28 December 2026 · Working draft for scientific review
 
@@ -63,9 +73,11 @@ To check the [analysis archive](Reproduce.md#checking-the-revision) with Python 
 
 ## 中文摘要
 
+[12 月 30 日第三版及统一样本的分析](annual-orbits/README.md#中文摘要)。以下保留 12 月 28 日版本的结果。
+
 [修订稿](Letter.pdf) · [新增样本分析](across_G/output/pdf/Evidence.pdf) · [仪器效应研究](mechanism/paper/Origin.pdf)
 
-最新分析把问题扩展到不同星等的恒星。3.81 是以 τ Ceti 星等为中心的定标区间上限，不能据此推断探测器存在物理阈值。新增样本中，4 ≤ G < 5 和 5 ≤ G < 6 两组的偏移中位数分别为 +27.3 和 −10.5 微角秒。在 6 ≤ G < 7 的第一组 96 颗恒星中，64 颗偏移为负，但第二组只有 51/96，未能独立确认第一组的偏移幅度。以下页码指原分析的 49 页补充材料。
+12 月 28 日的分析把问题扩展到不同星等的恒星。3.81 是以 τ Ceti 星等为中心的定标区间上限，不能据此推断探测器存在物理阈值。新增样本中，4 ≤ G < 5 和 5 ≤ G < 6 两组的偏移中位数分别为 +27.3 和 −10.5 微角秒。在 6 ≤ G < 7 的第一组 96 颗恒星中，64 颗偏移为负，但第二组只有 51/96，未能独立确认第一组的偏移幅度。以下页码指原分析的 49 页补充材料。
 
 **τ Ceti 的 385.2 天名义轨道与独立视向速度数据不相符。** 更有普遍意义的结果是，Gaia DR4 补充处理中的 28 个亮星近周年轨道，在扣除位置、自行和视差后，都与负的沿扫描方向偏移同号。依次剔除本研究的定标与对照样本、8 个视向速度检验对象和 5 个近周年系外行星星表条目，去重后依次排除 10、3、1 颗，余下 14 颗仍然全部同号。这里的 28 个解选自 `OrbitalAlternative`，星等 G < 3.81，周期 310 至 410 天，不含上界。这个比例不能直接解释为行星误报率。
 

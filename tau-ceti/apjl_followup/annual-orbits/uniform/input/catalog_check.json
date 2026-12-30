@@ -1,0 +1,21 @@
+{
+  "orbital_sources": {
+    "main": 19348,
+    "supp": 221
+  },
+  "sources_without_G": 1,
+  "compared_field_candidates": 7675,
+  "additional_order_checks": 1080,
+  "veto_count": 234,
+  "veto_catalog_size": 529726,
+  "retained_nearby_examples": [
+    "3288921720025503360",
+    "4683897617110115200",
+    "6427464123776727168"
+  ],
+  "auxiliary_sources": {
+    "magnitude_extension/raw/directions_main.csv": "eb8e6c52a317f3193e9e6f45298884d5a5e4fcec70e5fa46284401633db60356",
+    "magnitude_extension/raw/directions_supp.csv": "e96f43f5b949db17ca1eda84f60bc2734f85e842b9d9ca1302f888d8e18d6b8e"
+  },
+  "query_count": 54
+}

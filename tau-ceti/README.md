@@ -2,13 +2,21 @@
 
 **[Open the direct imaging feasibility calculator](https://phillippro.github.io/Gaia-DR4/tau-ceti/)** · [Roman 575 nm example](https://phillippro.github.io/Gaia-DR4/tau-ceti/?mode=wide575&hours=100&year=2027.5) · [Roman 825 nm example](https://phillippro.github.io/Gaia-DR4/tau-ceti/?mode=wide825&hours=100&year=2027.5)
 
+## Annual orbits in Gaia DR4 · 30 December 2026
+
+**[Revision 3 of the Letter](apjl_followup/annual-orbits/output/pdf/Letter.pdf)** · [Editable TeX](apjl_followup/annual-orbits/output/Letter_TeX.zip) · [Analysis and data](apjl_followup/annual-orbits/) · [Test an orbit](apjl_followup/annual-orbits/community/) · [中文摘要](apjl_followup/annual-orbits/README.md#中文摘要)
+
+A constant error along Gaia’s changing scan direction can look like a one-year orbit even after fitting parallax. Among 31 published orbits with G < 4 and periods of 310–410 days, 29 have the sign predicted from comparison stars. At 4 ≤ G < 5 the comparison median changes sign and the orbits split 9–9. The sign alone cannot tell us how much to subtract from one star.
+
+The revision uses the same selection rules across nine magnitude bins, with 1,592 comparison stars and 3,123 orbit stars. It includes 2,445,312 injected orbits, a weighted test of signal loss, and joint Gaia, Hipparcos and radial velocity fits for τ Ceti and HD 33564. The reported 385.2-day orbit of τ Ceti is separate from the long-period imaging hypothesis.
+
 ## 300–450 day planet candidates
 
 [Catalogue comparison, DR4 transit refits and paired recovery tests](annual-candidates/) · 97 hosts, 8,757 transits and 116,400 injected orbits. The 345–385 day subset contains only 13 hosts. Offset sensitivity alone does not establish a false positive.
 
 ## Annual astrometric orbits across the Gaia DR4 magnitude range
 
-**28 December 2026** · [Updated Letter](apjl_followup/Letter.pdf) · [Editable TeX](apjl_followup/across_G/output/Annual_orbits_TeX.zip) · [New reference samples](apjl_followup/across_G/README.md) · [Six-page evidence note](apjl_followup/across_G/output/pdf/Evidence.pdf)
+**28 December 2026 · Earlier sample** · [Earlier Letter](apjl_followup/Letter.pdf) · [Editable TeX](apjl_followup/across_G/output/Annual_orbits_TeX.zip) · [New reference samples](apjl_followup/across_G/README.md) · [Six-page evidence note](apjl_followup/across_G/output/pdf/Evidence.pdf)
 
 **A near-year orbit can be sensitive to an along-scan error even when that error is too small to explain the orbit.** We checked 1,632 previously unused sources. Of these, 1,033 field stars and 576 published orbital solutions passed the cuts. The orbital solutions were already known from the catalog. The new test uses their actual Gaia scans.
 
@@ -41,6 +49,10 @@ The calculator runs entirely in the browser. For offline use, download [the stan
 **[打开直接成像可行性计算器](https://phillippro.github.io/Gaia-DR4/tau-ceti/)** · [Roman 望远镜示例](https://phillippro.github.io/Gaia-DR4/tau-ceti/?mode=wide575&hours=100&year=2027.5)
 
 Hipparcos、Gaia 和视向速度的联合搜索在约 16 年处出现一个弱峰。10,000 次无伴星模拟中有 2,871 次达到或超过这一水平。计算器假设这颗行星存在，分别给出进入视场和同时满足亮度要求的轨道比例。即使观测几何条件最有利，假设行星大小和反射光谱与海王星相同，Roman 在 100 小时内的最高模拟信噪比也只有 1.38。宽视场模式的实际表现仍待在轨验证。
+
+**2026 年 12 月 30 日 · [第三版论文](apjl_followup/annual-orbits/output/pdf/Letter.pdf) · [中文摘要与复现步骤](apjl_followup/annual-orbits/README.md#中文摘要) · [逐星检验程序](apjl_followup/annual-orbits/community/)**
+
+第三版统一了九个星等区间的筛选规则。G < 4 的 31 个近周年轨道中，29 个轨道的位移符号符合参照星给出的预期，但单颗恒星的偏移量仍很难准确预测。新分析同时检验了沿扫描零点对轨道信号的影响和 244.5 万次注入的周期恢复情况。
 
 **2026 年 12 月 28 日 · [论文修订稿](apjl_followup/Letter.pdf) · [新增样本和证据](apjl_followup/across_G/output/pdf/Evidence.pdf) · [联合拟合与补充检验](apjl_followup/Evidence.pdf) · [沿扫描方向偏差的成因](apjl_followup/mechanism/paper/Origin.pdf) · [中文摘要](apjl_followup/README.md#中文摘要)**
 

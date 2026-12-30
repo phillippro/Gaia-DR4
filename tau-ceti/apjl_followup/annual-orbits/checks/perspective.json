@@ -1,0 +1,39 @@
+{
+  "design": "Replace the Gaia source parallax in the perspective and observer factor by the all_source_astrometry parallax. Refit the same samples.",
+  "n": 4715,
+  "orbits": 3123,
+  "comparison": 1592,
+  "different_parallaxes": 2388,
+  "different_in_orbits": 2266,
+  "different_in_comparison": 122,
+  "field_medians_original_uas": {
+    "<3": -526.5348892796455,
+    "3-4": -88.30496021452157,
+    "4-5": 15.229279852768911,
+    "5-6": -2.6229959078414926,
+    "6-9": -0.39204536009466495,
+    "9-12": 0.4087114294222289,
+    "12-15": -0.6072525984068722,
+    "15-18": 0.5097518806879879,
+    "18+": -31.791557816722918
+  },
+  "field_medians_alternate_uas": {
+    "<3": -526.5348892796455,
+    "3-4": -88.30496021452157,
+    "4-5": 15.229279852768911,
+    "5-6": -2.6229959078414926,
+    "6-9": -0.39204536009466495,
+    "9-12": 0.4087114294222289,
+    "12-15": -0.6072525984068722,
+    "15-18": 0.5097518806879879,
+    "18+": -31.791557816722918
+  },
+  "max_median_change_uas": 0.0,
+  "max_individual_comparison_change_uas": 1.0998548343145416,
+  "max_orbit_cosine_change": 5.502865219331188e-07,
+  "changed_orbit_signs": 0,
+  "max_response_change": 9.714267350593997e-10,
+  "bright_positive": 29,
+  "bright_total": 31,
+  "bright_median_absolute_percent": 38.24621029249889
+}

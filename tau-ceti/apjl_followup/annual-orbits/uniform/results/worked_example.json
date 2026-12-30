@@ -1,0 +1,43 @@
+{
+  "case": "Tau Ceti, K26, 385.2 d",
+  "gates": [
+    4
+  ],
+  "visits": 59,
+  "cosine": 0.7592893143909302,
+  "centered_correlation": 0.4449466663508131,
+  "fixed_scale_se_factor": 1.5366808622658414,
+  "offsets_uas": {
+    "nominal_track": -175.92879246526033,
+    "observations_sky_only": -168.20914850304135,
+    "observations_with_orbit": -33.682199399557135
+  },
+  "delta_s_subtracting_nominal_equivalent": -0.5765202629482489,
+  "power_removed": 0.5765202629482488,
+  "nested_fit_power_removed": 0.5765202629482491,
+  "rho_half_cosine": 0.7443383024496675,
+  "field_sources": 188,
+  "bin_offset_uas": -88.30496021452157,
+  "s_0": 0.8750439163526396,
+  "s_intercept": 0.764667040672427,
+  "s_fixed_subtraction": 0.585667753593133,
+  "delta_s": -0.2893761627595066,
+  "matched_gain_without_offset": 36.798023781783016,
+  "matched_gain_with_offset": 11.899868808390067,
+  "idealized_one_track_null": {
+    "noise_multiplier": 1.3325636720700413,
+    "no_shift": {
+      "mean_standard_score": 0.0,
+      "two_sided_tail": 0.05000000000000004
+    },
+    "subtract_b_when_true_offset_zero": {
+      "mean_standard_score": -1.5054182687658404,
+      "two_sided_tail": 0.32498278703833433
+    },
+    "subtract_b_when_true_offset_b": {
+      "mean_standard_score": 0.0,
+      "two_sided_tail": 0.05000000000000004
+    },
+    "interpretation": "Illustration under assumed Gaussian errors for one prespecified track. No estimate of survey contamination."
+  }
+}

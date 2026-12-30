@@ -1,0 +1,68 @@
+{
+  "source_sha256": "01f27dadedabf1af989531f7c4f3d5725635ba36a9eacee566e93903b673ea6f",
+  "engine": "TeXcount version 3.1, 2017 Sep 16.",
+  "guidelines": "https://journals.aas.org/the-astrophysical-journal-letters/",
+  "abstract_plain_whitespace": 205,
+  "abstract_texcount": 193,
+  "body_texcount_text": 2686,
+  "body_inclusive": 3451,
+  "body_inclusive_plus_title": 3463,
+  "subsections_included": [
+    "A second annual ellipse",
+    "Two different measures of overlap",
+    "Sensitivity of an orbit to subtraction",
+    "Two predictions for bright stars",
+    "The limits of a common correction",
+    "Clues to the origin of the offset"
+  ],
+  "figures": 4,
+  "tables": 1,
+  "method": "Main text from Section 1 through Data and software. Inclusive adds section titles, captions, footnotes, the table note and one per inline or displayed expression. Named macros and units expanded. Numerical table cells, bibliography, acknowledgments, keywords, byline, abstract and separate evidence notes are excluded. The title is counted separately. Counts are local estimates.",
+  "details": {
+    "title": {
+      "text": 12,
+      "headings": 0,
+      "captions_and_footnotes": 0,
+      "n_headings": 0,
+      "n_floats": 0,
+      "inline_math": 0,
+      "display_math": 0
+    },
+    "abstract": {
+      "text": 193,
+      "headings": 0,
+      "captions_and_footnotes": 0,
+      "n_headings": 0,
+      "n_floats": 0,
+      "inline_math": 4,
+      "display_math": 0
+    },
+    "main": {
+      "text": 2686,
+      "headings": 71,
+      "captions_and_footnotes": 362,
+      "n_headings": 14,
+      "n_floats": 5,
+      "inline_math": 180,
+      "display_math": 7
+    },
+    "expanded": {
+      "text": 2742,
+      "headings": 71,
+      "captions_and_footnotes": 369,
+      "n_headings": 14,
+      "n_floats": 5,
+      "inline_math": 180,
+      "display_math": 7
+    },
+    "table_note": {
+      "text": 76,
+      "headings": 0,
+      "captions_and_footnotes": 0,
+      "n_headings": 0,
+      "n_floats": 0,
+      "inline_math": 6,
+      "display_math": 0
+    }
+  }
+}

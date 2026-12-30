@@ -1,0 +1,9 @@
+# Preserve the byte counts and hashes of archival inputs on all platforms.
+uniform/input/** -text
+uniform/input/*.csv whitespace=-trailing-space
+uniform/input/*.d whitespace=-trailing-space
+*.tsv whitespace=-blank-at-eol
+*.gz binary
+*.pdf binary
+*.cls binary
+*.zip binary

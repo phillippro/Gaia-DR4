@@ -1,0 +1,15 @@
+{
+  "below4_median": {
+    "median_percent": 38.24621029249889,
+    "same_direction": 29,
+    "negative_coefficient": 7
+  },
+  "below4_line": {
+    "median_percent": 75.43702896895833,
+    "same_direction": 29,
+    "negative_coefficient": 2
+  },
+  "tau_G": 3.3090527,
+  "tau_line_b": -208.0015098800959,
+  "tau_line_s": 0.19342106491753397
+}

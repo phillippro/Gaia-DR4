@@ -1,0 +1,31 @@
+{
+  "orbit_G": [
+    2.3634908,
+    9.509947,
+    12.946635,
+    16.580371999999997,
+    20.780754
+  ],
+  "field_G": [
+    1.963054,
+    4.635488125,
+    8.57979,
+    14.51316975,
+    21.060072
+  ],
+  "field_contrasts_finite": 1592,
+  "below4_without_K26": [
+    26,
+    28
+  ],
+  "below4_regions": 12,
+  "blueprints": {
+    "time_units": "TCB days from J2017.5",
+    "al_unit": "microarcseconds",
+    "year": "310 <= P < 410",
+    "precision": "a divided by its formal error"
+  },
+  "two_parameter_drawn": 33,
+  "two_parameter_passed": 0,
+  "field_gate4_all": 708
+}

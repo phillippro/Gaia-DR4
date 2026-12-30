@@ -1,0 +1,13 @@
+__pycache__/
+.venv/
+fresh_epochs/
+requests.tsv
+*.aux
+*.fls
+*.log
+*.out
+*.synctex.gz
+!uniform/input/*.csv
+!source/figures/*.pdf
+!output/pdf/Letter.pdf
+!output/Letter_TeX.zip

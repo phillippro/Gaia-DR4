@@ -1,0 +1,12 @@
+{
+  "field": 1592,
+  "injected_orbits": 2445312,
+  "bright_injected_year": 151040,
+  "designs_checked": 18,
+  "cutoffs_checked": 9552,
+  "dense_gls_comparisons": 9072,
+  "max_RSS_fraction_error": 1.5293322164211531e-12,
+  "max_prior_error": 8.479951766823812e-16,
+  "max_track_error_in_scatter_units": 1.663408451444294e-14,
+  "orbit_cadences": 3123
+}

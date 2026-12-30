@@ -1,0 +1,7 @@
+# Follow-up on the scatter of comparison-star offsets
+
+This check was added after seeing the seven original recovery tests. On the 295 stars below G = 4, 228 fitted offsets are within 1.96 working widths of the held-out prediction. Gaussian tails at the median absolute deviation scale are a poor description of the observed offsets. A comparison star can have real orbital motion and a measurement error, so this test cannot separate physical offset scatter from other sources of spread.
+
+Keep the original bins, sky folds, period grid, amplitudes, random draws and thresholds. Reuse the 512 central injections per star. In each training set replace the width with the absolute residual from the training median at ascending rank ceil[0.95(n + 1)], divided by 1.96. Also test the same width with zero mean. Recompute all score thresholds, excluding each test region and additionally excluding each calibration star's own region when scoring the training set. Compare every per-star free-fit count with the original analysis. Report the fraction of measured offsets inside 1.96 widths, the observed triggers and the recovery at 5%, 1% and 10% tails. Check sensitivity by holding each test region out of the summary at fixed fits. Do not change the primary analysis in light of this result.
+
+The alternative width describes a central empirical range. It is a diagnostic of sensitivity to tails. It is neither a validated Gaussian distribution for the latent detector offset nor a correction to the actual visits.

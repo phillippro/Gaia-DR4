@@ -1,0 +1,46 @@
+{
+  "magnitude_extension/raw/group_6.csv": {
+    "query": "SELECT TOP 96 g.source_id,g.random_index,g.phot_g_mean_mag,g.bp_rp,g.ecl_lat,g.ecl_lon,g.parallax,g.parallax_error,g.radial_velocity,g.ruwe,g.astrometric_n_good_obs_al,f.has_epoch_astrometry FROM gaiadr4.gaia_source AS g JOIN gaiadr4.all_source_flags AS f ON g.source_id=f.source_id WHERE g.random_index<40000000 AND g.phot_g_mean_mag>=6 AND g.phot_g_mean_mag<9 AND f.has_epoch_astrometry='true' ORDER BY g.random_index",
+    "sha256": "1b3ede2a5bdd182860ebf1583e9d0fa8ea8a44443a5692ee3f5de309902cb75a"
+  },
+  "across_G/raw/catalog_06.csv": {
+    "query": "SELECT TOP 120 g.source_id,g.random_index,g.phot_g_mean_mag,g.bp_rp,g.ecl_lat,g.ecl_lon,g.parallax,g.radial_velocity,g.ruwe,g.astrometric_n_good_obs_al,f.has_epoch_astrometry FROM gaiadr4.gaia_source AS g JOIN gaiadr4.all_source_flags AS f ON g.source_id=f.source_id WHERE g.random_index>1139766 AND g.random_index<70000000 AND g.phot_g_mean_mag>=6 AND g.phot_g_mean_mag<7 AND f.has_epoch_astrometry='true' ORDER BY g.random_index",
+    "sha256": "37ae5f6377afd4bbd44a447af631eeb9dcdfea95bb99741f0bf8d8bca40e0d1f"
+  },
+  "across_G/raw/catalog_07.csv": {
+    "query": "SELECT TOP 120 g.source_id,g.random_index,g.phot_g_mean_mag,g.bp_rp,g.ecl_lat,g.ecl_lon,g.parallax,g.radial_velocity,g.ruwe,g.astrometric_n_good_obs_al,f.has_epoch_astrometry FROM gaiadr4.gaia_source AS g JOIN gaiadr4.all_source_flags AS f ON g.source_id=f.source_id WHERE g.random_index>1139766 AND g.random_index<15000000 AND g.phot_g_mean_mag>=7 AND g.phot_g_mean_mag<9 AND f.has_epoch_astrometry='true' ORDER BY g.random_index",
+    "sha256": "b9eb4a91587b266dd098ac39a0118b63dc4d572e1b13dc9a5609c9b1179b4b71"
+  },
+  "magnitude_extension/raw/group_9.csv": {
+    "query": "SELECT TOP 96 g.source_id,g.random_index,g.phot_g_mean_mag,g.bp_rp,g.ecl_lat,g.ecl_lon,g.parallax,g.parallax_error,g.radial_velocity,g.ruwe,g.astrometric_n_good_obs_al,f.has_epoch_astrometry FROM gaiadr4.gaia_source AS g JOIN gaiadr4.all_source_flags AS f ON g.source_id=f.source_id WHERE g.random_index<5000000 AND g.phot_g_mean_mag>=9 AND g.phot_g_mean_mag<12 AND f.has_epoch_astrometry='true' ORDER BY g.random_index",
+    "sha256": "cb1e1915607cfb579601355def85f5c315d723f5842d04ddaef666a3196f44d8"
+  },
+  "across_G/raw/catalog_09.csv": {
+    "query": "SELECT TOP 120 g.source_id,g.random_index,g.phot_g_mean_mag,g.bp_rp,g.ecl_lat,g.ecl_lon,g.parallax,g.radial_velocity,g.ruwe,g.astrometric_n_good_obs_al,f.has_epoch_astrometry FROM gaiadr4.gaia_source AS g JOIN gaiadr4.all_source_flags AS f ON g.source_id=f.source_id WHERE g.random_index>59575 AND g.random_index<5000000 AND g.phot_g_mean_mag>=9 AND g.phot_g_mean_mag<12 AND f.has_epoch_astrometry='true' ORDER BY g.random_index",
+    "sha256": "2da5b4263c3da0d0089248a7935bf42baf30211b7c7f0014b494f57ce00b631c"
+  },
+  "magnitude_extension/raw/group_12.csv": {
+    "query": "SELECT TOP 96 g.source_id,g.random_index,g.phot_g_mean_mag,g.bp_rp,g.ecl_lat,g.ecl_lon,g.parallax,g.parallax_error,g.radial_velocity,g.ruwe,g.astrometric_n_good_obs_al,f.has_epoch_astrometry FROM gaiadr4.gaia_source AS g JOIN gaiadr4.all_source_flags AS f ON g.source_id=f.source_id WHERE g.random_index<1000000 AND g.phot_g_mean_mag>=12 AND g.phot_g_mean_mag<15 AND f.has_epoch_astrometry='true' ORDER BY g.random_index",
+    "sha256": "3704317f704e6c176c83ad1f48377d5d71583e1bfc485b002cecf7d6d9b19e50"
+  },
+  "across_G/raw/catalog_12.csv": {
+    "query": "SELECT TOP 120 g.source_id,g.random_index,g.phot_g_mean_mag,g.bp_rp,g.ecl_lat,g.ecl_lon,g.parallax,g.radial_velocity,g.ruwe,g.astrometric_n_good_obs_al,f.has_epoch_astrometry FROM gaiadr4.gaia_source AS g JOIN gaiadr4.all_source_flags AS f ON g.source_id=f.source_id WHERE g.random_index>5851 AND g.random_index<1000000 AND g.phot_g_mean_mag>=12 AND g.phot_g_mean_mag<15 AND f.has_epoch_astrometry='true' ORDER BY g.random_index",
+    "sha256": "ad5939f487f476d03546dc8e13c3c546ae80d438ffbc64967ef7d47e34470cc7"
+  },
+  "magnitude_extension/raw/group_15.csv": {
+    "query": "SELECT TOP 96 g.source_id,g.random_index,g.phot_g_mean_mag,g.bp_rp,g.ecl_lat,g.ecl_lon,g.parallax,g.parallax_error,g.radial_velocity,g.ruwe,g.astrometric_n_good_obs_al,f.has_epoch_astrometry FROM gaiadr4.gaia_source AS g JOIN gaiadr4.all_source_flags AS f ON g.source_id=f.source_id WHERE g.random_index<500000 AND g.phot_g_mean_mag>=15 AND g.phot_g_mean_mag<18 AND f.has_epoch_astrometry='true' ORDER BY g.random_index",
+    "sha256": "fe461f143a7a7e469f36027c031c9a94f0b3308d0cea92f655548bcb8c6e9489"
+  },
+  "across_G/raw/catalog_15.csv": {
+    "query": "SELECT TOP 120 g.source_id,g.random_index,g.phot_g_mean_mag,g.bp_rp,g.ecl_lat,g.ecl_lon,g.parallax,g.radial_velocity,g.ruwe,g.astrometric_n_good_obs_al,f.has_epoch_astrometry FROM gaiadr4.gaia_source AS g JOIN gaiadr4.all_source_flags AS f ON g.source_id=f.source_id WHERE g.random_index>685 AND g.random_index<500000 AND g.phot_g_mean_mag>=15 AND g.phot_g_mean_mag<18 AND f.has_epoch_astrometry='true' ORDER BY g.random_index",
+    "sha256": "3971bc1b78943a3dd0c4efe7d2803c6d58ab5116188706681647ae2add087a90"
+  },
+  "magnitude_extension/raw/group_18.csv": {
+    "query": "SELECT TOP 96 g.source_id,g.random_index,g.phot_g_mean_mag,g.bp_rp,g.ecl_lat,g.ecl_lon,g.parallax,g.parallax_error,g.radial_velocity,g.ruwe,g.astrometric_n_good_obs_al,f.has_epoch_astrometry FROM gaiadr4.gaia_source AS g JOIN gaiadr4.all_source_flags AS f ON g.source_id=f.source_id WHERE g.random_index<500000 AND g.phot_g_mean_mag>=18 AND f.has_epoch_astrometry='true' ORDER BY g.random_index",
+    "sha256": "9cc25ad05b5639845058b5d141de5e8a61d288371e56026422129421ed0df011"
+  },
+  "across_G/raw/catalog_18.csv": {
+    "query": "SELECT TOP 120 g.source_id,g.random_index,g.phot_g_mean_mag,g.bp_rp,g.ecl_lat,g.ecl_lon,g.parallax,g.radial_velocity,g.ruwe,g.astrometric_n_good_obs_al,f.has_epoch_astrometry FROM gaiadr4.gaia_source AS g JOIN gaiadr4.all_source_flags AS f ON g.source_id=f.source_id WHERE g.random_index>114 AND g.random_index<500000 AND g.phot_g_mean_mag>=18 AND g.phot_g_mean_mag<25 AND f.has_epoch_astrometry='true' ORDER BY g.random_index",
+    "sha256": "d3a5fc2ba6b3386fb83eb8ea3d84679071c87eb1f039a35ea989a36b01f67043"
+  }
+}

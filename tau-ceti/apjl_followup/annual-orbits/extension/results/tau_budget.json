@@ -1,0 +1,51 @@
+{
+  "visits": 59,
+  "tcb_span_days": 1800.7899724288595,
+  "pericentre_jd_tcb": 2457758.096401967,
+  "e": 0.01671,
+  "reference_longitude_deg": 284.1906641245016,
+  "separation_au": [
+    0.009250798000289356,
+    0.010931439488890967
+  ],
+  "angle_deg": [
+    44.8775022590071,
+    45.11997737257918
+  ],
+  "max_abs_zeta_deg": 0.4034011,
+  "max_closure": 1.6219664500383146e-15,
+  "residual_ppm": 47.77675113797256,
+  "components": {
+    "uniform": {
+      "standalone_ppm": 1.667458946270908e-24,
+      "allocated_ppm": -1.2124606391035033e-13,
+      "omission_ppm": 47.77675113797284
+    },
+    "earth_eccentricity": {
+      "standalone_ppm": 37.78227639023887,
+      "allocated_ppm": 38.75242827623741,
+      "omission_ppm": 8.05417097573663
+    },
+    "earth_ephemeris": {
+      "standalone_ppm": 0.021886823824571328,
+      "allocated_ppm": -0.07010440403554612,
+      "omission_ppm": 47.93884676986824
+    },
+    "observer_direction": {
+      "standalone_ppm": 0.7101754812766076,
+      "allocated_ppm": 0.374902051205982,
+      "omission_ppm": 47.73712251683723
+    },
+    "field_angle": {
+      "standalone_ppm": 7.89908705369941,
+      "allocated_ppm": 8.848684465181158,
+      "omission_ppm": 37.97846926130968
+    },
+    "aspect_and_reconstruction": {
+      "standalone_ppm": 0.7223222003079846,
+      "allocated_ppm": -0.12915925061637976,
+      "omission_ppm": 48.75739183951334
+    }
+  },
+  "erfa": "2.0.1.5"
+}

@@ -1,0 +1,8 @@
+{
+  "prefix_6.csv": "SELECT source_id,random_index,phot_g_mean_mag FROM gaiadr4.gaia_source WHERE random_index<=2502914 AND phot_g_mean_mag>=6 AND phot_g_mean_mag<9",
+  "prefix_9.csv": "SELECT source_id,random_index,phot_g_mean_mag FROM gaiadr4.gaia_source WHERE random_index<=145610 AND phot_g_mean_mag>=9 AND phot_g_mean_mag<12",
+  "prefix_12.csv": "SELECT source_id,random_index,phot_g_mean_mag FROM gaiadr4.gaia_source WHERE random_index<=12277 AND phot_g_mean_mag>=12 AND phot_g_mean_mag<15",
+  "prefix_15.csv": "SELECT source_id,random_index,phot_g_mean_mag FROM gaiadr4.gaia_source WHERE random_index<=1488 AND phot_g_mean_mag>=15 AND phot_g_mean_mag<18",
+  "extra_flags_15.csv": "SELECT source_id,has_epoch_astrometry FROM gaiadr4.all_source_flags WHERE source_id IN (1138493614246136451)",
+  "extra_flags_12.csv": "SELECT source_id,has_epoch_astrometry FROM gaiadr4.all_source_flags WHERE source_id=4194964450014358659"
+}

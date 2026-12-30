@@ -1,0 +1,134 @@
+{
+  "selection": "recomputed from parent tables and checked against row-level files",
+  "drawn": 4820,
+  "kept": 4715,
+  "raw_packets": 431,
+  "stored_perspective_test_sha256": "95e0bed535c3d40948b917baa3aad18b562cdbeae58378af20d1dca04415536c",
+  "stars_by_status": {
+    "ok": 4715,
+    "visits": 105
+  },
+  "checksums": {
+    "coverage": "ddbb0ea6c1954491886e29d02570f4f45dc7cd9544c656bf64cfa908f7442240",
+    "visits": "8494552c64e5edac1617a5bffd9e8eb0653afb633e616a4736aec11cc70cfc06",
+    "roster": "52abc0f9ebcbb7fdb8ff1e95e355a5366d9d76253d8d7e27bb52c7b0222fa50a",
+    "plan": "a10061e71a3406130fbb4fb1911d0c4434356855c685ad69eed26c075bea5b3a"
+  },
+  "calibrators": 1592,
+  "orbits": 3123,
+  "visits": 382807,
+  "max_power_identity_error": 3.1086244689504383e-15,
+  "max_secondary_cosine_error": 2.5979218776228663e-14,
+  "max_direct_subtraction_error": 1.8848884025178493e-12,
+  "published_fit_checks": {
+    "bright_central": 31,
+    "positive_at_rho_0.5": 29,
+    "additional_HD33564": true,
+    "maximum_differences": {
+      "C": 6.661338147750939e-16,
+      "scale": 1.5543122344752192e-15,
+      "free_scale": 7.912559496503491e-13,
+      "slope": 1.951563910473908e-18,
+      "rho50_C": 4.440892098500626e-16,
+      "rho50_scale": 6.439293542825908e-15,
+      "rho50_free_scale": 8.329170686494081e-13,
+      "rho50_slope": 1.734723475976807e-18
+    }
+  },
+  "bright_absolute_change_percent": {
+    "primary": 38.24621029249887,
+    "colour": 18.877121690427373,
+    "field_contrast": 25.046412517666926,
+    "both": 24.695499183057855
+  },
+  "case_studies": {
+    "tau_C_W": 0.7592893143909303,
+    "tau_power_removed": 0.5765202629482488,
+    "tau_noise_only_fixed_track": {
+      "signed_shift_standard_errors": -1.50541826876584,
+      "nominal_two_sided_size": 0.05,
+      "rejection_probability_after_fixed_subtraction": 0.3249827870383343
+    },
+    "tau_RV_min_rms": 20.62912720877197,
+    "tau_RV_observed_rms": 0.8996476404851113,
+    "HD33564_C_W": 0.6817245206966343
+  },
+  "extension": {
+    "primary_annual_injections": 151040,
+    "recovered": [
+      16162,
+      17490,
+      22374,
+      22095
+    ],
+    "gain_pp_by_tail_05_01_10_and_quiet": [
+      3.233580508474578,
+      0.016551906779661008,
+      2.4417372881355917,
+      3.3210385687732327
+    ],
+    "leave_region_out": [
+      2.8882575757575757,
+      3.536144212062257
+    ],
+    "signed_inclination_agree": [
+      27,
+      31
+    ],
+    "paired_predictions": {
+      "310-410": {
+        "n": 31,
+        "positive": 29,
+        "both": 25
+      },
+      "adjacent": {
+        "n": 8,
+        "positive": 6,
+        "both": 2
+      }
+    },
+    "independent_gls": {
+      "field": 1592,
+      "injected_orbits": 2445312,
+      "bright_injected_year": 151040,
+      "designs_checked": 18,
+      "cutoffs_checked": 9552,
+      "dense_gls_comparisons": 9072,
+      "max_RSS_fraction_error": 1.5293322164211531e-12,
+      "max_prior_error": 8.479951766823812e-16,
+      "max_track_error_in_scatter_units": 1.663408451444294e-14,
+      "orbit_cadences": 3123
+    },
+    "protocol_sha256": "52b4457fb64615acc3edf82647e02719c9d9881c0cfdb48aeba6abbf35101e43",
+    "wider_prior_test": {
+      "coverage": [
+        228,
+        282,
+        295
+      ],
+      "bin_median_pct": 13.356726694915256,
+      "zero_mean_pct": 13.435513771186441,
+      "protocol_sha256": "176a93b11ddefa0d11c64bcded8221d3f92dc84be2ce35682028a532247a432c"
+    }
+  },
+  "manuscript": {
+    "Letter.pdf": {
+      "pages": 8,
+      "sha256": "0d60f22bff395f0f06e7616cc0b67641040cb1606834f5252a316ced1786b85e"
+    },
+    "TeX_sha256": "c07b0d9bc82840d9e928b682c6d8df71fc573608eba4e209d136f7d163473a88",
+    "cited_references": 17,
+    "black_panel_labels": 15,
+    "abstract_words": 205,
+    "body_text": 2686,
+    "inclusive": 3463
+  },
+  "versions": {
+    "python": "3.9.0",
+    "numpy": "1.24.4",
+    "scipy": "1.8.0",
+    "matplotlib": "3.5.1",
+    "PyMuPDF": "1.26.4",
+    "pyerfa": "2.0.1.5"
+  }
+}

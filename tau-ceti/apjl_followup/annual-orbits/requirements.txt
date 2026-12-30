@@ -1,0 +1,6 @@
+# Tested analysis environment on Python 3.9. See checks/verification.json.
+numpy==1.24.4
+scipy==1.8.0
+matplotlib==3.5.1
+pyerfa==2.0.1.5
+PyMuPDF==1.26.4

@@ -1,0 +1,82 @@
+{
+  "regions_positive_majority": 12,
+  "region_counts": [
+    [
+      3,
+      3
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      3,
+      4
+    ]
+  ],
+  "method": "Refit each calibration without a sky region. Apply to all 31 fixed tracks. Report extrema only.",
+  "n": [
+    1,
+    5
+  ],
+  "bin_reductions": [
+    29,
+    29
+  ],
+  "line_reductions": [
+    29,
+    29
+  ],
+  "bin_percent": [
+    35.58096500346601,
+    41.37095892174498
+  ],
+  "line_percent": [
+    75.2109829593353,
+    77.32928820953438
+  ],
+  "bin_cross_zero": [
+    5,
+    9
+  ],
+  "line_cross_zero": [
+    2,
+    4
+  ]
+}
