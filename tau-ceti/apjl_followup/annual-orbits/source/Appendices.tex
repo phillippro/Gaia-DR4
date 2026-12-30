@@ -1,0 +1,100 @@
+% AASTeX appends these sections to the same manuscript, before the references.
+\section{The second annual ellipse and the two projections}\label{app:geometry}
+
+\textit{A relation at one visit.} Let $\bb n$, $\bb z$ and $\bb s$ point toward the star, along the spin axis and toward the Sun. Let $\zeta$ be the signed across-scan angle, so $\bb z\cdot\bb n=\sin\zeta$. With the convention in Figure~\ref{fig:geo}, $\bb l=(\bb z\times\bb n)/\cos\zeta$ and $\bb q=\bb n\times\bb s$. The scalar product of the two cross products gives
+\begin{equation}
+ \bb l\cdot\bb q
+ =\frac{(\bb z\cdot\bb n)(\bb n\cdot\bb s)-\bb z\cdot\bb s}{\cos\zeta}
+ =\frac{\sin\zeta\,(\bb n\cdot\bb s)-\cos\xi}{\cos\zeta}.
+ \label{eq:field}
+\end{equation}
+At field center the only surviving term is $-\cos\xi$. This identity needs no assumption about the observing times. The annual time dependence enters through the Sun direction $\bb s$. Replacing the unit direction with the measured parallax factors also introduces the actual barycentric position of the spacecraft. For \tauCet{}, the 59 accepted visits span 1801 days. The rotated parallax factor spans only 0.028 along the scan, even as the ordinary factor changes sign.
+
+\textit{A relation over one year.} Let $\theta$ be the solar longitude relative to the star and assume it increases uniformly. In ecliptic east and north coordinates $\bb p=(\sin\theta,-\sin\beta\cos\theta)$ and $\bb q=(\sin\beta\cos\theta,\sin\theta)$. A mixture with coefficients $u,v$ obeys
+\begin{equation}
+ u\bb p+v\bb q=
+ \begin{pmatrix}v\sin\beta&u\\-u\sin\beta&v\end{pmatrix}
+ \begin{pmatrix}\cos\theta\\ \sin\theta\end{pmatrix}.
+ \label{eq:mixture}
+\end{equation}
+The determinant is $(u^2+v^2)\sin\beta$ and the squared semimajor axis is $u^2+v^2$. In the same coordinate order, the \textit{Gaia} Thiele--Innes matrix has rows $(B,G)$ and $(A,F)$ and determinant $BF-AG=-\alpha^2\cos i$ \citep{sahlmann}. Hence $\cos i=-\sin\beta$ for any nonzero mixture. At the ecliptic equator the ellipse collapses to a line and the circulation test loses its sign. Elsewhere a half turn preserves the determinant while reversing each displacement.
+
+\textit{Two fits on the same visits.} Let $X$ contain the five sky columns, $W$ the inverse visit covariance and $\bb o$ the projected orbit. Define $\langle a,b\rangle_W=a^{\mathsf T}Wb$, $\|a\|_W^2=\langle a,a\rangle_W$ and $M_W=I-X(X^{\mathsf T}WX)^{-1}X^{\mathsf T}W$. Then $\bb r=M_W\bb o$ and $\bb d=-M_W\bb1$. The five sky terms give $X^{\mathsf T}W\bb r=0$, which need not imply $\bb1^{\mathsf T}W\bb r=0$. Centering the two tracks for \tauCet{} would give 0.445 instead of 0.759. Only the uncentered value gives the fractional improvement from adding the constant. Minimization over its coefficient $a$ gives
+\begin{equation}
+ \min_a \|\bb r-a\bb d\|_W^2
+ =\|\bb r\|_W^2-\frac{\langle\bb r,\bb d\rangle_W^2}{\|\bb d\|_W^2}
+ =(1-C_W^2)\|\bb r\|_W^2.
+ \label{eq:power}
+\end{equation}
+Here $a$ multiplies a \emph{negative} shift. A positive $C_W$ favors a negative physical AL offset. Subtracting a signed $\tilde b$ from the visits adds $\tilde b\bb d$ to the sky residuals, yielding Equation~\ref{eq:scale}. A zero residual norm makes the cosine undefined.
+
+For the reverse experiment let $H_P$ contain sine and cosine in both sky coordinates projected along the scans. With $\Pi_P$ the weighted projector onto the columns of $M_WH_P$, $f_W(P)=\|\Pi_P\bb d\|_W^2/\|\bb d\|_W^2$. This maximizes squared overlap over the four circular coefficients. A particular circular track can have much smaller overlap. For \tauCet{} the K26 track retains 42.3\% of its power after the offset fit, even though the best circular orbit fits 93.3\% of the offset power at that period.
+
+\textit{Which orbital motions survive?} Whiten the measurements, project out position and proper motion, and orthonormalize the four circular columns. Project out parallax and a constant from this basis. Two singular values remain unity because the two extra terms can affect at most two independent directions. The other two give the smallest surviving rms fractions for orthogonal combinations of the orbital coefficients. Their medians over 3,123 stars are 0.72\% and 1.37\% at 365.25 days, rising to 26.17\% and 47.32\% at 385.2 days. Even at one year, the loss depends on orientation and phase.
+
+\section{Sample coverage and robustness to the astrometric model}\label{app:sample}
+
+\textit{The two lists.} We combined the source identifiers from \texttt{nss\_two\_body\_orbit} and \texttt{nss\_two\_body\_orbit\_supp} for $210\le P<510$ days. One of the 19,569 distinct \oa{} sources lacks $G$. The main pipeline applied a Gate~4 acceptance rule to Gate~0. This removed almost all observations at $G<5.7$ and admitted some in error at $11\lesssim G\lesssim12$ \citep[Sections~2.2.3 and 4.4]{sahlmann}. The corrected supplementary solutions have a different selection function. We exclude a comparison star if either run reports a period in this range, including either period of a multiple-orbit solution. We retain stars with other or unknown companions.
+
+Below $G=6$ we check all 6,595 entries in the comparison frame. At $G\ge6$ we check the first 216 public candidates by archive index in each bin, enough to select 192 eligible stars after exclusions. We verified all 1,080 identifiers and indices independently. The three period intervals, in increasing order, contain 1,036, 1,084 and 1,003 selected orbit stars. The draw is retrospective. A cap in each bin gives well-populated comparisons across a broad magnitude range but changes the relative frequencies of stars. The sample cannot yield an occurrence rate.
+
+\textit{From CCDs to visits.} The supplementary solutions lack orbital observation masks (\href{https://www.cosmos.esa.int/web/gaia/dr4-known-issues\#MissingNSSBright}{DR4 release notes}). We use the single-source flag \texttt{used\_by\_agis\_al} for both lists. The counts agree with \texttt{all\_source\_astrometry} for every source. The orbit pipeline can use a different set of measurements \citep[Section~2.2.1]{sahlmann}. In transit $i$, let $\sigma_{ij}$ be the centroid uncertainty on CCD $j$ and $\epsilon$ the source excess noise \citep{astro}. We average the AL measurements and design rows with weights $w_{ij}=(\sigma_{ij}^2+\epsilon^2)^{-1}$, set $W_{ii}=\sum_j w_{ij}$, and keep the weights fixed. The 4,715 retained stars supply 382,807 visits from 3,363,775 accepted CCD measurements.
+
+\textit{Missing visits and sky coverage.} Of the 105 comparison stars lost, 54, 4, 1, 1, and 45 fall in the bins below 3, 3--4, 4--5, 15--18, and 18 or fainter. Assigning all missing offsets first below and then above the measured values bounds the median of the initial draw. Below $G=3$ the median of all 161 must lie between $-689$ and $-405$~\uas{}. At $3\le G<4$ the bounds are $-90$ and $-87$~\uas{}. These bounds apply only to drawn stars.
+
+We use the 12 base pixels of HEALPix \citep{healpix} as sky regions. Each contains one to five bright central orbits. Omitting any region leaves both bright comparison medians negative. Predicting each comparison star from the other regions reduces median absolute error from 530 to 130~\uas{} below $G=3$ and from 117 to 85~\uas{} at $3\le G<4$. Pointwise bootstrap intervals resample stars within a bin. Shared calibration errors can persist across regions.
+
+\textit{Sensitivity of the fitted scale.} At $3\le G<4$ the orbit stars are brighter than the comparison stars (median $G=3.32$ versus 3.68). A within-bin median pairwise slope \citep{sen} and median residual intercept reduce the latter prediction error to 58~\uas{}. Across the 31 bright central orbits the median $|\Delta s|$ rises to 0.75. Recomputing both the offsets and the orbital projections with an AL color coefficient, a difference between fields of view, or both gives 0.19, 0.25, and 0.25, respectively. All 31 signs survive these changes, equal visit weights and a trial within-group correlation of 0.5.
+
+At $G\ge6$, 499 of 960 central main-run orbits have $C_W>0$ (median $|\Delta s|=0.05\%$), as do 35 of 56 supplementary orbits, all at $9\le G<15$. At $9\le G<12$ the main-run count is 121 of 192. The 95\% interval for the comparison median spans zero. A sign imbalance by itself gives no reliable prescription for subtraction.
+
+\section{Selection effects and displacement sign}\label{app:selection}
+
+\textit{Observed signs.} The 31 bright central orbits have median $|C_W|=0.900$, compared with 0.188 for their eight neighbors. Rotating each central orbit in steps of $1^\circ$ through 180 orientations gives 0.908 after taking medians over angles and then stars. A large absolute overlap is common even for other orientations. The median $|\cos i+\sin\beta|$ is 0.100 for central orbits and 0.724 for neighbors. These comparisons use the original stars and the full catalog orbit shapes. We knew the observed signs and the split at $Q=5$ before running the following simulations.
+
+\textit{Paired simulations.} We condition on the 31 scan patterns, visit errors and catalog parallaxes. We fit five sky terms, an intercept and a scale for the published orbit to each measured series. We multiply its residuals by $\sqrt{N/(N-7)}$ for $N$ visits. In 4,096 trials per star we independently multiply each time group by a random sign, preserving the relative values within the group. A second background uses Gaussian errors with the measured relative uncertainties, fitted residual scale and correlation 0.5 within groups. A third adds randomly oriented Keplerian orbits to the resampled groups, with periods uniform over 210--510 days and eccentricities uniform over $[0,0.6)$. The four amplitude multipliers of Appendix~\ref{app:recovery} apply here to the rescaled weighted rms of the seven-parameter residuals.
+
+We search each realization three times, adding zero, the comparison median from outside the target's sky region, or its negative. We keep the definition of $C_W>0$ fixed. Each scenario starts with 126,976 trials. We count signs only among surviving peaks whose \emph{fitted} periods lie in the central interval.
+
+\textit{Approximate selection.} We fit the five sky terms and four circular coefficients on the grid in Appendix~\ref{app:recovery}, without an AL constant. We count the searched period as a tenth parameter. For weighted residual sum $R$ and $k$ parameters we compare $N\ln(R/N)+k\ln N$ across models. The best orbital fit must beat sky-only, acceleration and acceleration-plus-jerk fits, each tried with and without third harmonics of scan angle. Including those harmonics in the orbit search must change the peak frequency by less than $0.0015$~day$^{-1}$.
+
+Following \citet[Section~4.2]{sahlmann} approximately, we require at least 21 visibility periods separated by at least four days, $Q>0.5$, parallax significance above two and $(365.25~{\rm days}/P)^2(\alpha/\varpi)^3<0.5$. Here $\alpha$ is the fitted semimajor axis. We add the fitted parallax increment to the catalog parallax. Formal errors include a linearized period column and use $R/(N-10)$ for the variance scale. The parallax and mass cuts need not preserve sign symmetry.
+
+\textit{Denominators.} With zero offset, resampling gives 32 of 66 positive signs. Six stars contribute and one supplies 52 peaks. Gaussian errors give 4,934 of 9,915, with all 31 stars represented. With injected orbits the counts for zero, predicted and reversed offsets are 10,892 of 21,774, 53,252 of 56,228 and 2,936 of 56,166. Averaging the fractions equally by star gives 49.9\%, 89.2\% and 10.7\%. The pooled values in Section~\ref{sec:results} give more weight to scan patterns that often pass selection. Both noise models impose symmetry. Neither reproduces missing masks, shared calibration errors, catalog source selection or the full eccentric search. The simulations do not yield a catalog $p$-value for 29 of 31.
+
+\section{Calibration uncertainty and recovery of injected orbits}\label{app:recovery}
+\setcounter{equation}{0}
+
+\textit{Information in a fixed orbit.} After fitting $X$, the design for a scale $s$ and a physical AL constant $b$ has columns $\bb r,-\bb d$. For an independent Gaussian constraint of width $w>0$, eliminating $b$ gives
+\begin{equation}
+ \mathcal I_s(w)=\langle\bb r,\bb r\rangle_W-
+ \frac{\langle\bb r,\bb d\rangle_W^2}{D+w^{-2}},
+ \qquad D=\langle\bb d,\bb d\rangle_W .
+ \label{eq:schur}
+\end{equation}
+Dividing by $\mathcal I_s(0)=\langle\bb r,\bb r\rangle_W$ gives Equation~\ref{eq:loss}. For several gates, integrating their joint Gaussian prediction gives Equation~\ref{eq:gates}. This formula assumes that prediction errors are independent of the target noise. Shared errors require their cross-covariances. A free constant and a full set of unconstrained gate levels would be redundant.
+
+For \tauCet{}, the full $3\le G<4$ bin gives $-88.3$~\uas{}. Withholding its sky region leaves 173 stars, $m=-95.52$~\uas{} and $w=127.41$~\uas{}. The latter prediction gives $s=0.562$ if exact and $s=0.736$ with uncertainty. Centering the same width on zero gives $s=0.780$. Both constraints remove 53.9\% of the fixed-track information. In a separate Gaussian test with the joint fit's noise scale, no orbit and no offset, subtracting the full-bin median shifts the standardized amplitude by $-1.51$. For standard normal $Z$, the two-sided probability is $\Pr(|Z-1.5054|>1.96)\simeq0.325$. This calculation concerns one specified template.
+
+\textit{Testing a period search.} We inject 512 Keplerians per star in each 100-day interval. Periods are uniform within the interval, eccentricities uniform in $[0,0.6)$, poles isotropic, and mean anomalies and arguments of periastron uniform over a cycle. In each interval 128 orbits have each of four semimajor axes, 0.5, 1, 1.5 and 2 times the weighted rms after fitting $X$ and a constant, multiplied by $\sqrt{N/(N-6)}$. We reuse the same draws in every model.
+
+We sample periods from 210 to 509 days in one-day steps and include 365.25 days. At each period we add four circular coefficients to the nuisance model used in the null fit. We rank maxima by $N\ln(R_{\rm null}/R_{\rm orbit})$. With one test region excluded throughout, each training star's calibration also excludes its own region. For upper-tail fraction $p$ we take rank $\lceil(1-p)(n+1)\rceil$ among $n$ ascending unmodified training maxima, capped at $n$. We recalculate this threshold for each model, bin and test region.
+
+The four fits in Figure~\ref{fig:recovery} flag 12, 13, 14, and 14 of 295 unmodified bright stars in the order given in Section~\ref{sec:search}. At $p=0.05$ the median constraint recovers 5,646 central injections missed by the free fit and misses 762 found by it. The difference is 3.23 percentage points, or 2.9--3.5 when deleting one region at a time with thresholds fixed. At $p=0.01$ the difference is 0.02 percentage point. As a follow-up we set $1.96w$ to the absolute deviation from the training median at rank $\lceil0.95(n+1)\rceil$. Recovery becomes 13.36\% with the median and 13.44\% with zero. These are comparisons on measured backgrounds, which can include companions.
+
+\section{Joint fits to epoch astrometry and radial velocities}\label{app:rv}
+\setcounter{equation}{0}
+
+\textit{Velocity data and phase coverage.} We take 2,078 ESPRESSO19 exposures of \tauCet{} from \href{https://dace.unige.ch/}{DACE} \citep{pepe}. One differs from the sample median by more than $1$~km~s$^{-1}$. Grouping the remaining exposures by integer Julian day gives 113 medians of time and velocity. Restoring the excluded exposure changes the rms by less than 0.001~\msunit. For HD~33564 we use 15 digitized ELODIE velocities \citep{galland}. We assign equal weights within each RV series.
+
+Let $F(P)$ contain $\cos(2\pi t/P)$ and $\sin(2\pi t/P)$ at the RV dates, and let $M_L$ project out the columns of a mean model $L$. At fixed semiamplitude $K$ every circular phase corresponds to a unit vector $\bb h$ in this plane. The smallest possible predicted rms over all phases is
+\begin{equation}
+ \min_{\|\bb h\|=1}\frac{K}{\sqrt{N_{\rm RV}}}\,\|M_L F(P)\bb h\|
+ =\frac{K}{\sqrt{N_{\rm RV}}}\,\sigma_{\min}\!\left[M_L F(P)\right].
+ \label{eq:floor}
+\end{equation}
+For \tauCet{}, the floor at 385.2 days is 20.63~\msunit{} after removing one mean. With five seasonal means it is 19.51~\msunit{}, compared with 0.71~\msunit{} measured. We define seasons by 365.25-day intervals from JD~2451649.5. Holding angular size, inclination and parallax fixed gives $K\propto P^{-1}$. Scanning 501 periods over 373.6--396.8 days and refining local minima gives a floor of 18.21~\msunit{} with seasonal means. At the published phase we find $K_{\rm signed}=0.20\pm0.18$~\msunit{}. Grouping residuals by season raises the estimated standard error to 0.36~\msunit{}, with only five groups. These checks test the specified circular interpretation.
+
+\textit{A common spatial orbit.} We retain 71 and 153 \textit{Hipparcos} scans with positive errors for \tauCet{} and HD~33564, respectively \citep{hip,hipnew}, and 59 and 94 \textit{Gaia} visits. For a circular orbit the spatial vectors multiplying cosine and sine must be orthogonal and have equal length. We project the first two coordinates along each astrometric scan. We differentiate the third and convert it to velocity using the reported parallax. We test both node choices and optimize orientation, scale and phase from multiple initial orbital poles.
+
+We remove a separate five-parameter sky solution per mission and a single RV mean. We retain the \textit{Hipparcos} errors and rescale the \textit{Gaia} and RV errors once from separate circular fits, including the AL constant in the \textit{Gaia} fit. Both offset choices use those same errors. Freeing the offset reduces the fitted semimajor axis of \tauCet{} from 0.263 to 0.211~mas. The corresponding conditional improvement in $\chi^2$ over the matched no-orbit fit falls from 20.33 to 6.55. For HD~33564 the axis changes from 0.440 to 0.466~mas and the RV semiamplitude from 232 to 238~\msunit. The corresponding $\chi^2$ gains are 393.32 and 332.82. All gains depend on the selected period and noise scales. They do not assign a detection probability or constrain a separate long-period orbit.

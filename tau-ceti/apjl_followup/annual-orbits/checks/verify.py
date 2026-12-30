@@ -14,6 +14,8 @@ import math
 from pathlib import Path
 import re
 import statistics
+import subprocess
+import tempfile
 import sys
 import zipfile
 
@@ -752,9 +754,12 @@ def guide_links(pdf, tex):
     guide = root+"main"+folder+"README.md"
     code = root+"d5b198484a9f91e3e66389aba5374dd37648b3ef"+folder+"gaia_al.py"
     anchors = ("allow-uncertainty-in-a-predicted-al-constant", "prepare-another-target")
-    expected = {code, guide, *(guide+"#"+s for s in anchors)}
+    repo = "https://github.com/phillippro/Gaia-DR4/"
+    path = "main/tau-ceti/apjl_followup/annual-orbits"
+    expected = {code, guide, repo+"tree/"+path, root+path+"/output/Supporting_data.zip",
+                *(guide+"#"+s for s in anchors)}
     with fitz.open(pdf) as doc:
-        urls = {l["uri"] for p in doc for l in p.get_links() if l.get("uri", "").startswith(root)}
+        urls = {l["uri"] for p in doc for l in p.get_links() if l.get("uri", "").startswith(repo)}
         assert urls == expected, urls
         title = re.search(r"^\\title\{(.+?)\}",tex,re.M).group(1)
         assert doc.metadata["title"] == title
@@ -793,12 +798,84 @@ def pdf_test(pdf, pages=None):
     return result
 
 
+def check_support(proof):
+    """Compare each table to the analysis and run the small standalone check offline."""
+    archive = proof / "output/Supporting_data.zip"
+    subprocess.run([sys.executable, "-B", str(proof / "support/package.py"), "--check"],
+                   cwd=proof, check=True)
+    with tempfile.TemporaryDirectory() as work, zipfile.ZipFile(archive) as z:
+        tables = {Path(name).name: z.read(name).count(b"\n") - 1
+                  for name in z.namelist() if name.endswith(".tsv")}
+        assert len(tables) == 11
+        z.extractall(work)
+        folder = Path(work) / "Gaia_AL_support"
+        # Execute the local, reviewed checker on the unpacked copy after byte comparison.
+        assert (folder / "check_data.py").read_bytes() == (proof / "support/check_data.py").read_bytes()
+        subprocess.run([sys.executable, "-B", "check_data.py", "--projection"],
+                       cwd=folder, check=True)
+    return dict(sha256=digest(archive), tables=tables)
+
+
+def check_extract(article, extract):
+    """The reading copy must retain every printed mark and route links correctly."""
+    report = pdf_test(extract)
+    prefix = ("https://github.com/phillippro/Gaia-DR4/blob/main/tau-ceti/"
+              "apjl_followup/annual-orbits/output/pdf/Letter.pdf#page=")
+    with fitz.open(article) as doc, fitz.open(extract) as copy:
+        first = len(doc) - len(copy)
+        assert first > 0 and doc[first].search_for("APPENDIX")
+        assert copy.metadata["title"] == "Appendices A–E | " + doc.metadata["title"]
+        assert len(copy.get_toc()) == 6
+        assert [row[1][:2] for row in copy.get_toc()[:-1]] == ["A.", "B.", "C.", "D.", "E."]
+        assert copy.get_toc()[-1][1] == "References"
+        links = 0
+        for i, page in enumerate(copy):
+            srcpage = doc[first + i]
+            assert page.get_label() == str(first + i + 1)
+            assert page.get_text() == srcpage.get_text()
+            assert page.get_pixmap(dpi=110).samples == srcpage.get_pixmap(dpi=110).samples
+            old = srcpage.get_links()
+            new = page.get_links()
+            assert len(old) == len(new)
+            for before, after in zip(old, new):
+                assert max(abs(a-b) for a, b in zip(before["from"], after["from"])) < 0.01
+                if "uri" in before:
+                    assert after["uri"] == before["uri"]
+                elif before["page"] < first:
+                    assert after["uri"] == prefix + str(before["page"]+1)
+                else:
+                    assert after["page"] == before["page"] - first
+                    assert 0 <= after["page"] < len(copy)
+                links += 1
+        report.update(first_page=first+1, last_page=len(doc), links=links,
+                      identical_rendering_dpi=110)
+    return report
+
+
 def manuscript_test(proof, path, total, check):
     src = proof / "source"
-    tex = (src / "Letter.tex").read_text(encoding="utf8")
+    body = (src / "Letter.tex").read_text(encoding="utf8")
+    app = (src / "Appendices.tex").read_text(encoding="utf8")
+    assert body.index(r"\end{acknowledgments}") < body.index(r"\appendix") < body.index(
+        r"\input{Appendices.tex}") < body.index(r"\begin{thebibliography}")
+    assert body.count(r"\input{Appendices.tex}") == 1
+    sections = re.findall(r"\\section\{[^}]+\}\\label\{app:([^}]+)\}", app)
+    assert sections == ["geometry", "sample", "selection", "recovery", "rv"]
+    assert not re.search(r"\\begin\{(?:figure|table|deluxetable)\*?\}", app)
+    for name in sections:
+        assert r"\ref{app:" + name + "}" in body
+    for eq in ("field", "mixture", "power", "schur", "floor"):
+        assert app.count(r"\label{eq:" + eq + "}") == 1
+    for token in ("0.72", "1.37", "26.17", "47.32", "10,892 of 21,774",
+                  "53,252 of 56,228", "2,936 of 56,166", "5,646", "762",
+                  "18.21", "20.33", "6.55", "393.32", "332.82"):
+        assert token in app, token
+    tex = body.replace(r"\input{Appendices.tex}", app)
     tmp = proof / "output/Letter_TeX.zip"
     counts = json_data(proof / "checks/word_counts.json")
     assert counts["source_sha256"] == digest(src / "Letter.tex")
+    assert counts["appendix_sha256"] == digest(src / "Appendices.tex")
+    assert counts["appendix_sections"] == 5 and counts["appendix_text"] > 0
     assert (
         counts["abstract_plain_whitespace"]
         == len((proof / "output/Abstract.txt").read_text().split())
@@ -890,7 +967,7 @@ def manuscript_test(proof, path, total, check):
         for k in match.split(",")
     }
     assert used == refs, (used - refs, refs - used)
-    files = {"Letter.tex", "authors.tex", "aastex702.cls"}
+    files = {"Letter.tex", "Appendices.tex", "authors.tex", "aastex702.cls"}
     for name, letters in (
         ("geometry", "abcd"),
         ("sample", "abcd"),
@@ -932,6 +1009,10 @@ def manuscript_test(proof, path, total, check):
     pdf = proof / "output/pdf/Letter.pdf"
     result = {
         "Letter.pdf": pdf_test(pdf),
+        "Appendices.pdf": check_extract(pdf, proof / "output/pdf/Appendices.pdf"),
+        "Supporting_data.zip": check_support(proof),
+        "appendix_sections": sections,
+        "appendix_text": counts["appendix_text"],
         "reader_links": guide_links(pdf, tex),
         "TeX_sha256": digest(tmp),
         "cited_references": len(refs),

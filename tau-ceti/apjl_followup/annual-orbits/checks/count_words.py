@@ -71,6 +71,10 @@ def counts(pieces):
 
 def count():
     src = ARTICLE.read_text(encoding="utf-8")
+    appfile = ARTICLE.with_name("Appendices.tex")
+    appendix = appfile.read_text(encoding="utf-8")
+    if src.count(r"\input{Appendices.tex}") != 1:
+        raise ValueError("Check appendix placement")
     abstract = src.split(r"\begin{abstract}")[1].split(r"\end{abstract}")[0].strip()
     plain = readable(abstract)
     title = re.search(r"^\\title\{([^}]+)\}", src, re.M).group(1)
@@ -88,6 +92,7 @@ def count():
             main=body,
             expanded=expand(body_without_note),
             table_note=expand(note),
+            appendices=expand(appendix),
         )
     )
     subtotal = sum(
@@ -102,6 +107,9 @@ def count():
         raise ValueError("Review the changed manuscript structure and counting scope")
     r = dict(
         source_sha256=hashlib.sha256(ARTICLE.read_bytes()).hexdigest(),
+        appendix_sha256=hashlib.sha256(appfile.read_bytes()).hexdigest(),
+        appendix_text=parts["appendices"]["text"],
+        appendix_sections=parts["appendices"]["n_headings"],
         engine=subprocess.check_output(["texcount", "-version"], text=True).splitlines()[0],
         guidelines="https://journals.aas.org/the-astrophysical-journal-letters/",
         abstract_plain_whitespace=len(plain.split()),
@@ -116,7 +124,7 @@ def count():
             "Main text from Section 1 through Data and software. Inclusive adds section titles, "
             "captions, footnotes, the table note and one per inline or displayed expression. "
             "Named macros and units expanded. Numerical table cells, bibliography, acknowledgments, "
-            "keywords, byline, abstract and separate evidence notes are excluded. "
+            "keywords, byline, abstract and Appendices A–E are excluded. The appendices are counted separately. "
             "The title is counted separately. Counts are local estimates."
         ),
         details=parts,
@@ -129,6 +137,9 @@ def count():
         "Main", r["body_texcount_text"], "TeXcount /", subtotal, "inclusive /", total, "with title"
     )
     print("Figures", nf, "tables", nt)
+    print("Appendices", r["appendix_sections"], "sections", r["appendix_text"], "TeXcount")
+    if r["appendix_sections"] != 5 or parts["appendices"]["n_floats"]:
+        raise SystemExit("Review appendix structure.")
     if max(len(plain.split()), r["abstract_texcount"]) > 250 or total > 3500 or nf + nt > 5:
         raise SystemExit("Review the ApJL length recommendations.")
 

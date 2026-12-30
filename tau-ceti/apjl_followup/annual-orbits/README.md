@@ -1,12 +1,28 @@
 # Along-scan Offsets Predict the Sign of Annual Orbital Displacements in Bright Gaia DR4 Stars
 
-ApJL working draft · Revision 4 · 30 December 2026 · [中文摘要](#中文摘要)
+ApJL working draft · Revision 5 · 30 December 2026 · [中文摘要](#中文摘要)
 
-**[Read the Letter](output/pdf/Letter.pdf)** · [Download the starter ZIP](https://raw.githubusercontent.com/phillippro/Gaia-DR4/main/tau-ceti/apjl_followup/annual-orbits/output/Gaia_AL_quickstart.zip) · [Use your own data](community/README.md#prepare-another-target) · [Inspect the selection test](extension/Selection.md)
+**[Read the Letter and Appendices A–E](output/pdf/Letter.pdf)** · [Appendices only](output/pdf/Appendices.pdf) · [Download supporting data](https://raw.githubusercontent.com/phillippro/Gaia-DR4/main/tau-ceti/apjl_followup/annual-orbits/output/Supporting_data.zip)
+
+[Download the starter ZIP](https://raw.githubusercontent.com/phillippro/Gaia-DR4/main/tau-ceti/apjl_followup/annual-orbits/output/Gaia_AL_quickstart.zip) · [Use your own data](community/README.md#prepare-another-target) · [Inspect the selection test](extension/Selection.md)
 
 A constant along-scan offset can imitate an annual orbit even after parallax is fitted. A half turn leaves the period and shape unchanged but reverses every displacement. For 29 of 31 orbits with G < 4 and periods of 310–410 days, offsets measured in other stars predict the observed sign. How much to subtract from one star remains uncertain.
 
 The sample contains 1,592 comparison stars and 3,123 orbital solutions selected using nine common magnitude bins and the same coverage cuts. The [earlier magnitude study](../across_G/) and [97-host study](../../annual-candidates/) use different samples.
+
+## Check the evidence
+
+The [complete Letter](output/pdf/Letter.pdf) contains all five appendices before the references. The [reading extract](output/pdf/Appendices.pdf) preserves the manuscript page numbers and references. Use the complete manuscript for journal review. The separate PDF is for readers of this repository. See the [AAS Style Guide](https://journals.aas.org/aas-style-guide/) and [ApJL length guidance](https://journals.aas.org/the-astrophysical-journal-letters/).
+
+| Appendix | Question | Data in the [download](https://raw.githubusercontent.com/phillippro/Gaia-DR4/main/tau-ceti/apjl_followup/annual-orbits/output/Supporting_data.zip) |
+| --- | --- | --- |
+| A | How can an AL offset survive parallax fitting? | `A_geometry.tsv` and `A_tau.tsv` give the two projections and τ Ceti’s 59 visits. |
+| B | Which stars pass and how much could missing stars change the median? | `B_coverage.tsv` and `B_offsets.tsv` include all 4,820 drawn stars and the nine magnitude bins. |
+| C | Could the selection cuts favor one displacement sign? | `C_bright.tsv`, `C_selection.tsv` and `C_trials.tsv` separate the observed signs from the paired simulations. |
+| D | How much sensitivity does a calibration preserve? | `D_recovery.tsv` and `D_width.tsv` compare matched searches and predictive widths. |
+| E | Do the other observations support the reported orbits? | `E_fits.tsv` and `E_series.tsv` give the joint fits and each projected measurement for τ Ceti and HD 33564. |
+
+For a short independent check, unzip [Supporting_data.zip](https://raw.githubusercontent.com/phillippro/Gaia-DR4/main/tau-ceti/apjl_followup/annual-orbits/output/Supporting_data.zip), enter `Gaia_AL_support` and run `python3 check_data.py`. Add `--projection` with NumPy installed to recompute the two projections, the held-out calibration and the circular velocity bounds. The [table guide](support/README.md) gives units, denominators and source products.
 
 ## Try the method
 
@@ -23,9 +39,9 @@ The first command fits the 59 observed visits of τ Ceti. The second also writes
 
 | File | What to look for |
 |---|---|
-| [Letter](output/pdf/Letter.pdf) | Line-numbered manuscript with four figures and one table |
-| [Source](source/Letter.tex) | AASTeX manuscript, with the figures in [vector format](source/figures/) |
-| [TeX package](output/Letter_TeX.zip) | The seven files used in the three-pass PDF build |
+| [Letter](output/pdf/Letter.pdf) | Line-numbered manuscript with four figures, one table and Appendices A–E |
+| [Source](source/Letter.tex) | AASTeX manuscript including [Appendices.tex](source/Appendices.tex) and [vector figures](source/figures/) |
+| [TeX package](output/Letter_TeX.zip) | The eight files used in the three-pass PDF build |
 | [Abstract](output/Abstract.txt) | Plain Unicode text |
 | [Observer guide](community/README.md) | Runnable τ Ceti example, weighted cosine, six matched models and propagation of prediction errors |
 | [Selection control](extension/Selection.md) | Precision split, observing schedules, simulated peaks and limits of the experiment |
@@ -36,7 +52,7 @@ The first command fits the 59 observed visits of τ Ceti. The second also writes
 | [Verification](checks/verification.json) | Source counts, numerical checks, PDF digests and tested software versions |
 | [Offline replay](checks/offline_replay.json) | Comparison with a separate reconstruction from the supplied inputs |
 
-This working draft has no byline. The manuscript includes acknowledgments and a disclosure of AI assistance.
+This working draft has no byline. The author list and affiliations can be entered in [authors.tex](source/authors.tex). The manuscript includes acknowledgments and a disclosure of AI assistance.
 
 ## Results to check
 
@@ -90,6 +106,7 @@ python3 -B reproduce.py --verify-only
 For a specific rebuild, choose one of these commands.
 
 ```bash
+python3 -B support/package.py --check
 python3 -B build.py
 python3 -B reproduce.py --paper-only
 python3 -B reproduce.py --analysis-only --jobs 3
@@ -98,10 +115,10 @@ python3 -B reproduce.py --jobs 3
 
 The final command runs the full analysis, typesetting and checks.
 
-- `build.py` writes the TeX package, unpacks it in a temporary directory, and compiles it three times with shell escape disabled. The TeX ZIP also builds independently by running `pdflatex Letter.tex` three times.
-- `--verify-only` runs the community tests and both starter examples, then checks the samples, measurements, inclination, projections, fitted amplitudes, search accounting, reported numbers, figures, the Letter PDF and TeX archive against existing results. It does not run TeX.
-- `--paper-only` first recounts words and rebuilds the Letter PDF. It then runs the same verification. The checks refer to this text and these scientific results. Review the matching checks if you change the findings or prose.
-- `--analysis-only` regenerates the selection, measurements, alternative fits, projections, recovery experiments, selection simulations, cases and vector figures. The prose stays in `source/Letter.tex`.
+- `build.py` writes the TeX package, unpacks it in a temporary directory, compiles it three times with shell escape disabled and extracts the appendix pages with PyMuPDF. The TeX ZIP also builds independently by running `pdflatex Letter.tex` three times.
+- `--verify-only` runs the community tests and both starter examples, then checks the samples, measurements, inclination, projections, fitted amplitudes, search accounting, reported numbers, figures, both PDFs and the TeX archive against existing results. It also compares all 11 downloadable tables to the analysis products and runs the standalone checker on an unpacked copy. It does not run TeX.
+- `--paper-only` builds the data ZIP, recounts the main text and appendices separately, and rebuilds both PDFs and the TeX archive. It then runs the same verification. The checks refer to this text and these scientific results. Review the matching checks if you change the findings or prose.
+- `--analysis-only` regenerates the selection, measurements, alternative fits, projections, recovery experiments, selection simulations, cases and vector figures. It then updates the data ZIP. The prose stays in `source/Letter.tex` and `source/Appendices.tex`.
 - The `--jobs` option controls only the injection runs. The default uses two processes. Use `--jobs 1` for serial execution. BLAS threads are limited to one per process by the driver.
 
 We used Python 3.9, NumPy, SciPy, Matplotlib, PyERFA and PyMuPDF. The versions are in [verification.json](checks/verification.json). The Letter needs pdfLaTeX with the AASTeX dependencies, `booktabs` and `bm`. The class is included. TeXcount supplies the [local word estimates](checks/word_counts.json). The local ExoFit cross-check is optional.
@@ -186,6 +203,12 @@ python3 -B uniform/perspective.py --cache fresh_epochs
 The two source tables give different input parallaxes for 2,388 of the 4,715 retained stars. For those stars we repeated the CCD reduction with `all_source_astrometry` parallaxes in the perspective and observer terms. We kept the other stars and all selection rules fixed. The comparison medians are unchanged, all 3,123 orbital signs are preserved, and the maximum absolute change in the cosine is below 0.000001. This tests the choice of expansion point. It is separate from fitting the parallax ellipse itself.
 
 ## 中文摘要
+
+**第五版 · [论文与附录全文](output/pdf/Letter.pdf) · [附录 A–E 单独阅读版](output/pdf/Appendices.pdf) · [下载配套数据](https://raw.githubusercontent.com/phillippro/Gaia-DR4/main/tau-ceti/apjl_followup/annual-orbits/output/Supporting_data.zip) · [数据表说明](support/README.md)**
+
+附录 A 推导第二个周年椭圆和加权投影，B 说明样本选择及缺失观测的影响，C 检验选择效应，D 比较不同零点处理下的注入恢复率，E 给出鲸鱼座 τ 星和 HD 33564 的 Gaia、Hipparcos 与视向速度联合拟合。附录已编入论文。单独阅读版保留原文页码及参考文献。
+
+配套压缩包含 11 张数据表、字段说明和独立核验脚本。解压后进入 `Gaia_AL_support`，运行 `python3 check_data.py` 即可复核 29/31、模拟分母、注入恢复率和联合拟合结果。安装 NumPy 后加上 `--projection`，还可从 59 次观测重算加权余弦、考虑定标不确定度的轨道振幅和视向速度散布下限。
 
 这项研究用统一的九个星等分箱和观测覆盖条件，比较了 1,592 颗参照星与 3,123 个已公布的 Gaia DR4 轨道解。对于 G < 4 且周期在 310 至 410 天的 31 个轨道，29 个轨道的位移符号与参照星的负沿扫描偏移一致，27 个轨道的绕行方向符合几何预期，25 个同时满足这两个条件。
 

@@ -220,21 +220,55 @@
   },
   "manuscript": {
     "Letter.pdf": {
-      "pages": 8,
-      "sha256": "0b150297a5770124f7243aa3f73deea016e78f8284fb7090aba8448aa628c60f"
+      "pages": 11,
+      "sha256": "6473a1788145f8efceeb8cecd7fb313014ff9dd41725f20c11d94e48f6807c9c"
     },
+    "Appendices.pdf": {
+      "pages": 4,
+      "sha256": "1bd62b50598d1db4f7a724db19b254af3c8a17b87aaeffd4811464aff9e0471f",
+      "first_page": 8,
+      "last_page": 11,
+      "links": 60,
+      "identical_rendering_dpi": 110
+    },
+    "Supporting_data.zip": {
+      "sha256": "16e900a73152a4a0c1a9e6703bdc8bf1dbac27a8204ab41089909f6b5886cc61",
+      "tables": {
+        "A_geometry.tsv": 3123,
+        "A_tau.tsv": 59,
+        "B_coverage.tsv": 4820,
+        "B_offsets.tsv": 9,
+        "C_bright.tsv": 39,
+        "C_selection.tsv": 9,
+        "C_trials.tsv": 279,
+        "D_recovery.tsv": 84,
+        "D_width.tsv": 24,
+        "E_fits.tsv": 4,
+        "E_series.tsv": 1010
+      }
+    },
+    "appendix_sections": [
+      "geometry",
+      "sample",
+      "selection",
+      "recovery",
+      "rv"
+    ],
+    "appendix_text": 2365,
     "reader_links": [
       "https://github.com/phillippro/Gaia-DR4/blob/d5b198484a9f91e3e66389aba5374dd37648b3ef/tau-ceti/apjl_followup/annual-orbits/community/gaia_al.py",
       "https://github.com/phillippro/Gaia-DR4/blob/main/tau-ceti/apjl_followup/annual-orbits/community/README.md",
       "https://github.com/phillippro/Gaia-DR4/blob/main/tau-ceti/apjl_followup/annual-orbits/community/README.md#allow-uncertainty-in-a-predicted-al-constant",
-      "https://github.com/phillippro/Gaia-DR4/blob/main/tau-ceti/apjl_followup/annual-orbits/community/README.md#prepare-another-target"
+      "https://github.com/phillippro/Gaia-DR4/blob/main/tau-ceti/apjl_followup/annual-orbits/community/README.md#prepare-another-target",
+      "https://github.com/phillippro/Gaia-DR4/blob/main/tau-ceti/apjl_followup/annual-orbits/output/Supporting_data.zip",
+      "https://github.com/phillippro/Gaia-DR4/tree/main/tau-ceti/apjl_followup/annual-orbits"
     ],
-    "TeX_sha256": "9eef7035f6b69d9c93eddf93a44acd40fcdc07328e6221f7bc518600d2927edf",
+    "TeX_sha256": "e94924066b827442613b7589c5183faf780a6e338ae21e0c72baa75844110176",
     "cited_references": 17,
     "black_panel_labels": 16,
-    "abstract_words": 209,
-    "body_text": 2674,
-    "inclusive": 3443
+    "abstract_words": 215,
+    "body_text": 2173,
+    "inclusive": 2868
   },
   "versions": {
     "python": "3.9.0",

@@ -81,6 +81,8 @@ def main():
         run("extension/check_width.py", "--jobs", str(opts.jobs))
         run("extension/sign_selection.py")
         run("uniform/figures.py")
+    if not opts.verify_only:
+        run("support/package.py")
     if opts.analysis_only:
         return
     if not opts.verify_only:
