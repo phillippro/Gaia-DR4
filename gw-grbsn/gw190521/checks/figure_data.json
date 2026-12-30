@@ -1,0 +1,24 @@
+{
+  "colour": {
+    "byte_match_pdf": true,
+    "ellipses": 2,
+    "pairs": 24
+  },
+  "flux": {
+    "byte_match_pdf": true,
+    "photometry": 121,
+    "points_per_curve": 180
+  },
+  "gap": {
+    "byte_match_pdf": true,
+    "epoch_markers": 40,
+    "model_samples": 4642,
+    "source_pairs": 3
+  },
+  "rise": {
+    "byte_match_pdf": true,
+    "densities": 868,
+    "samples": 27
+  },
+  "table_rows": 8
+}

@@ -43,7 +43,7 @@
 | [CD−35 2722 B](cd-35-2722/) | 检验 Gaia 能否独立确认褐矮星周围的 171 天视向速度信号。联合分析 23 次视向速度观测与 16 次 Gaia 过境，估计伴星质量及轨道倾角的条件限制。 | [研究报告](cd-35-2722/results/CD35_2722_DR4_Epoch_Report.pdf) · [限制图](cd-35-2722/results/limits.pdf) |
 | [行星系统互倾角 · Mutual inclinations](mutual-inclinations/) | 统一比较三篇 DR4 论文的 [44 颗宿主星](mutual-inclinations/overlap.csv)。用 8 组实测时序模拟 5–100 pc 的太阳系，木土 1.25° 互倾角与完全共面难以区分。另保留 [49 系统质量依赖分析](mutual-inclinations/Mass_Study.pdf)。 | [英文报告](mutual-inclinations/Gaia_DR4_Mutual_Inclinations.pdf) · [太阳系共面性审计与三层级研究方案](mutual-inclinations/solar-system-coplanarity/) · [极冷族群逐星预测检验](mutual-inclinations/solar-system-coplanarity/analysis/REPORT_CN.md) |
 | [超新星 · Supernovae](supernovae/) | 用 Gaia DR4 研究 ASASSN-15lh 的发现前增亮，结合 NEOWISE 检验 SN 2015da 和 SN 2017hcc 的光学衰减、激波供能与尘埃回声。 | [ASASSN-15lh 初稿](supernovae/output/pdf/ASASSN-15lh_ApJL_v2.pdf) · [IIn 型超新星论文 v3](supernovae/paper/iin_review_v3/output/pdf/SN2015da_SN2017hcc_ApJL_review_v3.pdf) · [数据与复验](supernovae/paper/iin_review_v3/) |
-| [引力波与伽马暴光学对应体 · GW & GRB-SNe](gw-grbsn/) | 将 963 次 Gaia 过境合并为 515 次访视，分析活动星系核在耀发峰值附近的光变和 SN 2017iuk 匹配位置的亮度衰减。用模拟耀发检验观测采样对检出率的影响。 | [分析报告](gw-grbsn/ANALYSIS.md) · [访视测光](gw-grbsn/results/visits.csv) · [诊断图](gw-grbsn/results/visit_diagnostics.png) |
+| [引力波与伽马暴光学对应体 · GW & GRB-SNe](gw-grbsn/) | 将 963 次 Gaia 过境合并为 515 次访视，分析活动星系核在耀发峰值附近的光变和 SN 2017iuk 匹配位置的亮度衰减。用模拟耀发检验观测采样对检出率的影响。 | [分析报告](gw-grbsn/ANALYSIS.md) · [访视测光](gw-grbsn/results/visits.csv) · [诊断图](gw-grbsn/results/visit_diagnostics.png) · [GW190521 微透镜检验](gw-grbsn/gw190521/) · [Letter 工作稿](gw-grbsn/gw190521/output/pdf/Gaia_GW190521.pdf) · [LaTeX](gw-grbsn/gw190521/manuscript/) |
 
 
 ## 行星与多星系统

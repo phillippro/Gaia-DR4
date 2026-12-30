@@ -1,0 +1,8 @@
+# Keep the per-file SHA-256 manifest usable on systems with core.autocrlf.
+* -text
+*.zip binary
+*.npz binary
+*.pdf binary
+*.png binary
+*.csv -text
+*.cls -text

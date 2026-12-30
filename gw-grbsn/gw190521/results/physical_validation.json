@@ -1,0 +1,8 @@
+{
+  "luminosity_SI_to_cgs": 2.1839477583201094e+51,
+  "re_SI_to_cm": 60374754831337.3,
+  "luminosity_cgs": 2.1839477582490778e+51,
+  "relative_error": 3.252442759560381e-11,
+  "n_band_crosschecks": 482,
+  "max_delta_response": 2.777687857502542e-09
+}

@@ -1,0 +1,4 @@
+-r requirements.txt
+VBMicrolensing==5.7
+# Only needed to refit the optional importance mixture with --fit.
+scikit-learn==1.1.1

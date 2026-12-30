@@ -1,0 +1,37 @@
+key,role,link,year,volume,page_or_article,source,check_url,date_checked,notes
+Abb20,GW190521 discovery and interpretation,https://doi.org/10.1103/PhysRevLett.125.101102,2020,125,101102,Crossref,https://api.crossref.org/works/10.1103/PhysRevLett.125.101102,2026-12-30,
+Ago03,Large uniform sources and the excess area of an isolated lens,https://doi.org/10.1086/376833,2003,594,449,Crossref,https://api.crossref.org/works/10.1086/376833,2026-12-30,
+Alm23,Sloan DR18 spectrum,https://doi.org/10.3847/1538-4365/acda98,2023,267,44,Crossref,https://api.crossref.org/works/10.3847/1538-4365/acda98,2026-12-30,
+Ash21,Uncertainty in the claimed association,https://doi.org/10.1088/1361-6382/ac33bb,2021,38,235004,Crossref,https://api.crossref.org/works/10.1088/1361-6382/ac33bb,2026-12-30,
+Bel19,ZTF survey and observatory,https://doi.org/10.1088/1538-3873/aaecbe,2019,131,018002,Crossref,https://api.crossref.org/works/10.1088/1538-3873/aaecbe,2026-12-30,January 2019 issue. Online in 2018.
+Boz10,Finite-source contour integration,https://doi.org/10.1111/j.1365-2966.2010.17265.x,2010,408,2188,Crossref,https://api.crossref.org/works/10.1111/j.1365-2966.2010.17265.x,2026-12-30,
+Boz18,Binary microlensing algorithm,https://doi.org/10.1093/mnras/sty1791,2018,479,5157,Crossref,https://api.crossref.org/works/10.1093/mnras/sty1791,2026-12-30,
+Boz25,VBMicrolensing implementation,https://doi.org/10.1051/0004-6361/202452648,2025,694,A219,Crossref,https://api.crossref.org/works/10.1051/0004-6361/202452648,2026-12-30,
+Cab26,Population constraints on mergers and AGN,https://doi.org/10.3847/1538-4357/ae4d37,2026,1000,234,Crossref,https://api.crossref.org/works/10.3847/1538-4357/ae4d37,2026-12-30,
+Car89,Galactic extinction prescription,https://doi.org/10.1086/167900,1989,345,245,Crossref,https://api.crossref.org/works/10.1086/167900,2026-12-30,
+Caz26,"Reported lens parameters, including Tables 2 through 4",https://doi.org/10.3390/universe12020030,2026,12,30,Crossref,https://api.crossref.org/works/10.3390/universe12020030,2026-12-30,The authors favor the single star and disfavor their wide-binary alternative.
+Cha16,Pan-STARRS1 reference photometry,https://arxiv.org/abs/1612.05560,2016,,,arXiv,https://arxiv.org/abs/1612.05560,2026-12-30,Survey description.
+Dan15,Image-plane shear and changes of critical-curve topology,https://doi.org/10.1088/0004-637X/806/1/63,2015,806,63,Crossref,https://api.crossref.org/works/10.1088/0004-637X/806/1/63,2026-12-30,
+Del06,Tempered sequential Monte Carlo,https://doi.org/10.1111/j.1467-9868.2006.00553.x,2006,68,411,Crossref,https://api.crossref.org/works/10.1111/j.1467-9868.2006.00553.x,2026-12-30,
+DeP20,Earlier lensing interpretation of J1249,https://doi.org/10.1093/mnrasl/slaa140,2020,499,L87,Crossref,https://api.crossref.org/works/10.1093/mnrasl/slaa140,2026-12-30,
+Gai16,Gaia mission,https://doi.org/10.1051/0004-6361/201629272,2016,595,A1,Crossref,https://api.crossref.org/works/10.1051/0004-6361/201629272,2026-12-30,
+Gai26,Gaia DR4 content and properties,https://arxiv.org/abs/2612.06191,2026,,,arXiv,https://arxiv.org/abs/2612.06191,2026-12-30,Content paper for DR4.
+CU526,Epoch photometry error tables,https://www.cosmos.esa.int/web/gaia/dr4-coefficients-for-photometric-error-renormalization,2026,,,ESA and CU5 data README,https://www.cosmos.esa.int/web/gaia/dr4-papers,2026-12-30,The data are released. ESA lists the Evans et al. processing paper as expected in 2027.
+Gal04,Cross-convolution of measured point-spread functions,https://doi.org/10.1086/422841,2004,609,L59,Crossref,https://api.crossref.org/works/10.1086/422841,2026-12-30,"See Section 2.2, footnote 2, for the common-PSF method."
+Gra20,"Optical counterpart proposal, flare dates, source and recoil estimates",https://doi.org/10.1103/PhysRevLett.124.251102,2020,124,251102,Crossref,https://api.crossref.org/works/10.1103/PhysRevLett.124.251102,2026-12-30,
+LVC22,GWTC-2.1 posterior samples,https://doi.org/10.5281/zenodo.6513631,2022,,,DataCite,https://api.datacite.org/dois/10.5281/zenodo.6513631,2026-12-30,Version 2 of the parameter estimation release.
+Mac10,Context for the quasar continuum model,https://doi.org/10.1088/0004-637X/721/2/1014,2010,721,1014,Crossref,https://api.crossref.org/works/10.1088/0004-637X/721/2/1014,2026-12-30,
+Mas19,ZTF data processing,https://doi.org/10.1088/1538-3873/aae8ac,2019,131,018003,Crossref,https://api.crossref.org/works/10.1088/1538-3873/aae8ac,2026-12-30,January 2019 issue. Online in 2018.
+McK19,Recoiling remnant in a gas disk,https://doi.org/10.3847/2041-8213/ab4886,2019,884,L50,Crossref,https://api.crossref.org/works/10.3847/2041-8213/ab4886,2026-12-30,
+Men96,Bridge sampling,https://www3.stat.sinica.edu.tw/statistica/j6n4/j6n43/j6n43.htm,1996,6,831,Statistica Sinica,https://www3.stat.sinica.edu.tw/statistica/j6n4/j6n43/j6n43.htm,2026-12-30,"Journal record gives 6, 831–860 (1996)."
+Mon26,Gaia DR4 response calibration,https://arxiv.org/abs/2612.03817,2026,,,arXiv,https://arxiv.org/abs/2612.03817,2026-12-30,BP/RP external calibration. Use the ESA files for the response tables.
+Mor10,Quasar disk size scale,https://doi.org/10.1088/0004-637X/712/2/1129,2010,712,1129,Crossref,https://api.crossref.org/works/10.1088/0004-637X/712/2/1129,2026-12-30,
+Pac86,Single point-mass magnification,https://doi.org/10.1086/164140,1986,304,1,Crossref,https://api.crossref.org/works/10.1086/164140,2026-12-30,"The Galactic halo paper in ApJ 304, 1. The article in ApJ 301, 503 deals with high optical depth."
+Pla16,Distance convention,https://doi.org/10.1051/0004-6361/201525830,2016,594,A13,Crossref,https://api.crossref.org/works/10.1051/0004-6361/201525830,2026-12-30,
+Rod12,SVO filter profiles,https://ui.adsabs.harvard.edu/abs/2012ivoa.rept.1015R/abstract,2012,,,SVO citation guide,https://svo2.cab.inta-csic.es/theory/fps/,2026-12-30,IVOA note identified by SVO.
+Rod24,SVO filter profiles,https://doi.org/10.1051/0004-6361/202449998,2024,689,A93,Crossref,https://svo2.cab.inta-csic.es/theory/fps/,2026-12-30,The SVO service requests this paper together with the 2012 and 2020 citations.
+Rod20,SVO filter profiles,https://ui.adsabs.harvard.edu/abs/2020sea..confE.182R/abstract,2020,,,SVO citation guide,https://svo2.cab.inta-csic.es/theory/fps/,2026-12-30,Conference contribution identified by SVO.
+Sch86,Multiplicity of binary-lens images,https://ui.adsabs.harvard.edu/abs/1986A%26A...164..237S/abstract,1986,164,237,ADS article scan,https://articles.adsabs.harvard.edu/pdf/1986A%26A...164..237S,2026-12-30,"Title page gives A&A 164, 237–259 (1986)."
+She11,Continuum windows and bolometric corrections,https://doi.org/10.1088/0067-0049/194/2/45,2011,194,45,Crossref,https://api.crossref.org/works/10.1088/0067-0049/194/2/45,2026-12-30,
+Sko12,Polynomial root solver,https://arxiv.org/abs/1203.1034,2012,,,arXiv,https://arxiv.org/abs/1203.1034,2026-12-30,Solver used in microlensing.
+Ver25,Population study of merger and AGN flare positions,https://doi.org/10.1093/mnras/stae2787,2025,536,3112,Crossref,https://academic.oup.com/mnras/issue/536/3,2026-12-30,"MNRAS 536, issue 3, January 2025. The Crossref date falls in December 2024. Issue year checked against the journal."

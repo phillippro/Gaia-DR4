@@ -8,6 +8,14 @@
 
 ![Gaia visits around optical peaks, GRB-SN photometry, AGN brightening and simulated recovery at the observed cadence](results/visit_diagnostics.png)
 
+### GW190521 and the J1249 flare · 专题工作稿
+
+[Working draft PDF](gw190521/output/pdf/Gaia_GW190521.pdf) · [LaTeX ZIP](gw190521/output/Gaia_GW190521_LaTeX.zip) · [Source](gw190521/manuscript/) · [Data, code and reproduction guide](gw190521/)
+
+The survey found one Gaia visit near the optical peak of ZTF19abanrhr. A follow-up withholds that visit to test predictions for the rise and uses ZTF images to measure the r-band increase of **37.87 ± 4.40 μJy**. At an assumed unlensed isotropic-equivalent thermal luminosity of 10⁴⁸ erg s⁻¹, the proposed 0.10 solar-mass star 20 kpc in front of the quasar can add at most **5.54 μJy**. This unrefereed study places a conditional limit on host-galaxy microlensing. It does not establish a GW association.
+
+专题分析利用 Gaia 在耀发上升阶段的一次访视检验光变预测，并用 ZTF 图像约束宿主星系内的恒星微透镜模型。该工作稿未经同行评议，结果不能确认耀发与 GW190521 存在物理关联。
+
 ### What the data support
 
 - **SN 2017iuk / GRB 171205A** has two visits. Their total G magnitudes are 18.632 ± 0.010 and 19.615 ± 0.013. The other two GRB-SN candidates have just one visit each. All three lack an off-event Gaia baseline.

@@ -1,0 +1,138 @@
+\appendix
+\section{A uniform bound for a binary lens}\label{app:binary}
+
+We show that $J_{4/3}<33.45$ even at separations where critical curves touch. The key is to bound the area of strongly magnified images. We first relate the moment to this area and then bound it using the binary shear.
+
+Use the Einstein radius of the total mass in each plane. Put masses $a^3$ and $b^3$ at $0$ and $s>0$ in the complex image plane, with $a,b>0$ and $a^3+b^3=1$. Coincident masses reduce to a single lens. Write the shear and Jacobian determinant as \citep{Dan15}
+\begin{equation}
+ S(z)=\frac{a^3}{z^2}+\frac{b^3}{(z-s)^2},\qquad D=1-|S|^2 .
+\end{equation}
+Let $A_t$ be the image area of $E_t=\{z:|D(z)|<t\}$, $0<t<1$.
+
+For almost every source position there are at most five images \citep{Sch86}. Subtract one from the absolute magnification of a minimum and leave the others unchanged. These nonnegative numbers $x_i$ sum to $K$ and obey $x_i\le\mu_i=|D_i|^{-1}$. By convexity $K^{4/3}\le5^{1/3}\sum_i x_i^{4/3}$. For $0<h<1$,
+\begin{equation}
+ x_i^{4/3}\le h^{-1/3}x_i+\mu_i\left(\mu_i^{1/3}-h^{-1/3}\right)_+ ,
+\end{equation}
+where the subscript denotes the positive part. The first terms integrate to $2\pi h^{-1/3}$. In the other terms $\mu_i$ converts source area to image area. Integrating the positive part over its level sets gives
+\begin{equation}
+ J_{4/3}\le 5^{1/3}\left[2\pi h^{-1/3}+\frac13\int_0^h A_t t^{-4/3}\,dt\right].
+ \label{eq:layer}
+\end{equation}
+
+\subsection{Area near the critical curves}
+
+Define $F=|S|^{3/2}/|S'|$. The map $z\mapsto S(z)$ covers the annulus $1-t<|S|^2<1+t$ four times, counting multiplicity, with area Jacobian $|S'|^2$. Hence
+\begin{equation}
+ I_t=\int_{E_t} F^{-2}\,d^2z
+ =8\pi\left[(1-t)^{-1/2}-(1+t)^{-1/2}\right].
+\end{equation}
+Large values of $F$ occur near the three zeros of $S'$. For each cube root $\omega$ of unity set $B=\omega b$, $z_\omega=sa/(a+B)$ and $R_\omega=ab|a+B|/6$. We show below that at every regular point of $E_t$ one can choose a single $\omega$ such that
+\begin{equation}
+ F\le\frac34+\frac{R_\omega}{\sqrt{|S|}\,|z-z_\omega|}.
+ \label{eq:pole}
+\end{equation}
+Thus for $\lambda>0$ the set $F>3/4+\lambda$ lies in the union of three disks of radii $R_\omega/[\lambda(1-t)^{1/4}]$. Since $\sum_\omega R_\omega^2=a^2b^2(a^2+b^2)/12\le1/24$, the area is at most $V_t^2/\lambda^2$, where $V_t=\sqrt{\pi/24}\,(1-t)^{-1/4}$.
+
+Ordering $F$ from largest to smallest over $E_t$, its value at cumulative area $l$ is at most $3/4+V_t/\sqrt{l}$. Therefore
+\begin{equation}
+ I_t\ge \int_0^{A_t}\frac{l\,dl}{(V_t+3\sqrt{l}/4)^2}
+ \ge\frac{A_t^2}{2(V_t+3\sqrt{A_t}/5)^2}.
+\end{equation}
+The last step uses Jensen's inequality with weight $2l/A_t^2$. Solving for $\sqrt{A_t}$ gives
+\begin{equation}
+\begin{aligned}
+ A_t/\sqrt t &\le U(t)=\left(k_t+\sqrt{k_t^2+c_tV_t}\right)^2 ,\\
+ c_t&=\sqrt{2I_t/t},\qquad k_t=3c_t t^{1/4}/10 .
+\end{aligned}
+\end{equation}
+All three factors $V_t,c_t,k_t$ increase with $t$ (expand $I_t$ at zero). Put $t=hu^6$ in Equation~(\ref{eq:layer}). The integral including its prefactor becomes at most $2h^{1/6}\int_0^1 U(hu^6)\,du$. With $h=1/5$, a right-endpoint sum on 256 equal intervals gives $J_{4/3}<33.45$.
+
+\subsection{Local estimate near the zeros of the shear derivative}
+
+To prove Equation~(\ref{eq:pole}) it suffices to consider $F>3/4$. Choose $\omega$ so that $w=-Bz/[a(z-s)]$ has $|\arg w|\le\pi/3$. Define
+\[
+\begin{aligned}
+ x&=|w|+|w|^{-1}-2,\qquad y=2-2\cos(\arg w),\\
+ v&=\sqrt{x+y},\qquad P=|1+w+1/w|,\\
+ M&=|a/w+Bw|,\qquad C=|a+B|.
+\end{aligned}
+\]
+Then $v=|\sqrt w-1/\sqrt w|$ and $P^2=(3+x-y)^2+xy$. Factoring $S'=-2(a/z)^3(1-w^3)$ gives
+\begin{equation}
+ F=\frac{M^{3/2}}{2vP},\qquad
+ Q=\frac{R_\omega}{\sqrt{|S|}\,|z-z_\omega|}
+   =\frac{C^2}{6v\sqrt M}.
+\end{equation}
+H\"older's inequality gives $M^3\le(|w|^{3/2}+|w|^{-3/2})^2=4+x(3+x)^2$. Since $v^2P^2=x(3+x)^2+y(3-y)^2$, $F>3/4$ requires
+\begin{equation}
+ 5x(3+x)^2+9y(3-y)^2<16 .
+\end{equation}
+As $0\le y\le1$, this implies $x<0.30$, $y<0.233$, and $v<0.60$. If $P<3$, then $x<y$ and the same inequality gives $x<0.142$.
+
+Put $X=|a/\sqrt w-B\sqrt w|$ and $Y=|a/\sqrt w+B\sqrt w|$. By subtraction $|M-C|\le vX$. Using $C^{3/2}\le2$ and $3-P\le y$ gives
+\begin{equation}
+ P(F-Q)=\frac{M^2-PC^2/3}{2v\sqrt M}
+ \le\sqrt M X+\frac{(3-P)_+}{3v}.
+\end{equation}
+Indeed, for $M\ge C$ split off $M^2-C^2\le2MvX$. For $M<C$ replace $C$ in the numerator by $M$.
+
+Finally $M\le Y\sqrt{1+x/4}+vX/2$ by expanding $a/w+Bw$ in the sum and difference defining $Y$ and $X$. Using $L=X^2+Y^2=2(a^2/|w|+b^2|w|)$, H\"older gives $L\le2[2+x(3+x)^2]^{1/3}$. With $X^2Y\le2L^{3/2}/(3\sqrt 3)$,
+\begin{equation}
+ M X^2\le L^{3/2}\left(\frac{2\sqrt{1+x/4}}{3\sqrt3}+\frac v2\right).
+\end{equation}
+For $P\ge3$, $\sqrt M X<2.14<3P/4$. For $P<3$, use $x<0.142$ to obtain $\sqrt M X<1.91$. Then $P(F-Q)<1.91+\sqrt{0.233}/3<3(3-0.233)/4\le3P/4$. This proves Equation~(\ref{eq:pole}).
+
+\section{A two-band bound and the time between exposures}\label{app:color}
+
+Include a common transmission $P_\nu$ in $C_b$ by using $\langle P_\nu\nu^2\rangle_b$ in place of $\langle\nu^2\rangle_b$. Let $\mathrm{E}_b$ average observer frequencies with the band weights multiplied by $P_\nu\nu^2$ and renormalized. For a local spectrum $fB_\nu(T_c)$, $0\le f\le1$,
+\begin{equation}
+ I_b=f C_b T_c\,\mathrm{E}_b q(x),\quad
+ q(x)=\frac{x}{e^x-1},\quad x=\frac{h_{\rm P}(1+z_s)\nu}{k_{\rm B}T_c}.
+\end{equation}
+Here $h_{\rm P}$ is Planck's constant. Since $q$ decreases and is convex ($\tanh(x/2)\le x/2$), $-1/2\le q'(x)\le0$. At every quantile the weighted $g$ frequency exceeds the $r$ frequency. The passbands overlap, but the two fractions of weight in the overlap sum to less than 0.005 for the adopted foreground screen. This ensures the ordering of their cumulative distributions.
+
+Pair equal quantiles and use $\eta=C_r/C_g$. Then $0\le I_r-\eta I_g\le B_{rg}$, where $B_{rg}=C_r h_{\rm P}(1+z_s)(\mathrm{E}_g\nu-\mathrm{E}_r\nu)/(2k_{\rm B})$. Equation~(\ref{eq:area}) bounds the corresponding excess at every epoch. Thus for the difference of any two normalized, positive means of simultaneous pairs,
+\begin{equation}
+ |\Delta F_r-\eta\Delta F_g|\le 2\pi(\rse/D_s)^2 B_{rg}.
+\end{equation}
+This step holds for any finite isolated set of point masses in one plane.
+
+For observations separated by $\Delta t_i$, add at most $\eta\sum_i |w_i|\,|\delta F_g(t_{r,i})-\delta F_g(t_{g,i})|$, with signed pair weights $w_i$. To bound this term for a point lens and a source fixed within each pair, put $d=|\Delta t_i|/t_{\rm E}$. The derivative of the point-lens kernel satisfies $|K'(u)|=8/[u^2(u^2+4)^{3/2}]\le u^{-2}$. At a point at distance $u$ from the first lens position the positive part of the decrease is at most $1/u-1/(u+d)$. The corresponding $4/3$ moment is bounded by
+\begin{equation}
+ 2\pi\int_0^\infty\!\left[\frac{d}{u(u+d)}\right]^{4/3}u\,du
+ =2\pi{\rm B}(2/3,2/3)d^{2/3}.
+\end{equation}
+Interchanging the epochs bounds an increase. Apply Equation~(\ref{eq:limit}) to the positive part with this moment in place of $J_{4/3}$. For the 24 pairs $\sum_i |w_i|\sqrt{|\Delta t_i|}=0.296$~day$^{1/2}$. With the adopted foreground screen, $t_{\rm E}=23.9$ days and $\ltot\le10^{48}$~\lumunit, the extra allowance in the color contrast is $0.53$~\uj. It would be $0.44$~\uj\ at 33.5 days. This time correction assumes uniform rectilinear motion and does not apply to a binary caustic.
+
+\section{A compact source behind the proposed wide binary}\label{app:wide}
+
+For a source supported in any disk $\mathcal B$ of radius $\rho$, Equation~(\ref{eq:limit}) uses only $J(\mathcal B)=\int_{\mathcal B}K^{4/3}d^2y$. We give a tighter bound for the mass ratios and separations in Section~\ref{sec:wide} and $\rho\le0.003$. Here $q$ is the smaller mass divided by the larger, and $s$ is the separation in total-mass Einstein units. Both mass fractions lie between 0.484 and 0.516. Retain the notation of Appendix~\ref{app:binary}. With $t=0.05$, the images outside $E_t$ have absolute magnifications at most $1/t$. Inside $E_t$ we constrain the length of each radial interval mapping into $\mathcal B$.
+
+Place the nearer mass $m$ at the origin and the other, $n$, at $s$. For $z=r e^{i\theta}$ and $d=|z-s|$, the source is $y=z-m/\bar z-n/(\bar z-s)$. On $E_t$,
+\begin{equation}
+ 0.974<|S|<1.025,\qquad |S|\le m/r^2+n/d^2\le1/r^2 .
+\end{equation}
+Thus $r<1.014$. Substituting $d\ge2.45-r$ into the middle bound first gives $r<0.85$, then $r<R=0.82$. Now $n/d^2<0.195$, so $m/r^2<1.220$ and $r>0.62$. Also $|y|\le r(0.026+0.195)+n/d<0.5$. A single source disk therefore receives images in $E_t$ from the vicinity of only one mass.
+
+At fixed $\theta$ the radial projection of $y$ has derivative at least $1+m/r^2-n/d^2>\alpha=1.52$ throughout $0<r<R$. The radial length mapping into the disk is at most $2\rho/\alpha$. On $E_t$ the projection of $m/z^2$ along the complex shear $S$ is at least $|S|-n/d^2$. Differentiating $D=1-|S|^2$ then gives
+\begin{equation}
+ \partial_r D\ge4|S|\left(\frac{|S|-n/d^2}{r}-\frac{n}{d^3}\right)>\beta=3.2.
+\end{equation}
+Hence a ray crosses this determinant range at most once. Over any radial subset of length $\ell$ the integral of $|D|^{-1/3}$ in $E_t$ is at most $(3/2)(2/\beta)^{1/3}\ell^{2/3}$, since $|D|<v$ occupies length at most $2v/\beta$ there.
+
+To bound the angular measure of these images, pair opposite rays. For $r e^{i\theta}$ and $-r'e^{i\theta}$ in $E_t$, the source positions differ perpendicular to the rays by
+\begin{equation}
+ \frac{ns|\sin\theta|(r+r')|2s\cos\theta+r'-r|}
+ {|s-r e^{i\theta}|^2 |s+r'e^{i\theta}|^2}.
+\end{equation}
+The denominator is at most $[s^2+R^2+0.20s]^2<61$. When both $|\sin\theta|$ and $|\cos\theta|$ exceed 0.1, their product exceeds 0.099 and the difference exceeds 0.006, the largest disk diameter. At most one ray in each such pair intersects the images of $\mathcal B$ in $E_t$. Allowing both rays in the remaining directions gives angular measure at most $\pi+4\arcsin(0.1)<\Omega=1.13\pi$.
+
+\begin{samepage}
+Use $K^{4/3}\le5^{1/3}\sum_i\mu_i^{4/3}$ and convert the terms in $E_t$ to image area, integrating $|D|^{-1/3} r\,dr\,d\theta$. For the other images use $\mu_i\le1/t$ over source area $\pi\rho^2$. Combining both regions gives
+\begin{equation}
+ J(\mathcal B)\le5^{1/3}\left[5\pi\rho^2 t^{-4/3}
+ +\frac{3\Omega R}{2}\left(\frac{2}{\beta}\right)^{1/3}
+ \left(\frac{2\rho}{\alpha}\right)^{2/3}\right].
+\end{equation}
+This upper bound increases with $\rho$ and is 0.03133 and 0.13030 (rounded up) at the central and upper radii, respectively.
+\end{samepage}

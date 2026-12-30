@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Thermal lensing limits for J1249+3449</title>
+<style>
+:root { color-scheme:light dark; --bg:#f7f8f7; --paper:#fff; --text:#162d3e; --muted:#485e6b; --grid:#d8e0e3; --cool:#00679b; --tint:#e2f0f5; --warm:#ab4219; --point:#be4b1d; --focus:#774ab3 }
+@media (prefers-color-scheme:dark) { :root{--bg:#0f1b23;--paper:#152531;--text:#ecf3f7;--muted:#aec1cc;--grid:#354c5d;--cool:#89d6fc;--tint:#1a4056;--warm:#ffb28a;--point:#ff9e67;--focus:#e2b2ff} }
+* {box-sizing:border-box}
+body { margin:0;color:var(--text);background:var(--bg);font:15px/1.5 system-ui,-apple-system,sans-serif }
+main { max-width:1120px;margin:auto;padding:clamp(15px,3vw,40px) }
+header { padding-bottom:23px }
+.kicker { margin:0 0 10px;color:var(--cool);font-weight:650;font-size:12px;letter-spacing:.1em;text-transform:uppercase }
+h1 { font:normal clamp(29px,4vw,46px)/1.12 Georgia,serif;letter-spacing:-.025em;margin:0 0 11px }
+h2 { font-size:18px;line-height:1.3;margin:0 }
+p { margin:0 }
+small, .muted {color:var(--muted);font-size:13px}
+small {display:block}
+fieldset { border:0;padding:0;min-width:0;margin:0 }
+legend { font-weight:600;padding:0 0 8px }
+select,input,button { font:inherit;max-width:100%;color:inherit;accent-color:var(--cool) }
+select,input[type=number],button {background:var(--paper);border:1px solid var(--grid);border-radius:6px;min-height:40px;padding:6px 10px}
+select { width:100%;text-overflow:ellipsis }
+button { cursor:pointer }
+button:hover {border-color:var(--cool);color:var(--cool)}
+input[type=range] {width:100%;margin:6px 0 0;height:26px;cursor:ew-resize}
+label[for],legend {font-size:14px;font-weight:600}
+.sides {display:grid;grid-template-columns:minmax(255px,30%) minmax(0,1fr);align-items:start;gap:clamp(18px,3.1vw,42px)}
+.control {display:grid;gap:7px;margin-bottom:18px}
+.line {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.control .line input {width:88px;padding:5px;text-align:center;font-variant-numeric:tabular-nums}
+#model {font-weight:550}
+#inputs {padding-top:6px}
+#inputs .sliders {border-top:1px solid var(--grid);padding-top:18px}
+.panel {background:var(--paper);border-radius:12px;padding:clamp(12px,2.3vw,27px);border:1px solid var(--grid);min-width:0}
+.metrics { display:grid;grid-template-columns:1fr 1fr;gap:16px;font-variant-numeric:tabular-nums}
+.eyebrow {font-size:14px;color:var(--muted);margin-bottom:3px}
+.large {font:normal clamp(25px,3vw,37px)/1.13 Georgia,serif;overflow-wrap:anywhere}
+.unit {font-size:.68em}
+#cap {color:var(--warm)}
+#verdict {margin:16px 0 0;padding:12px 0 15px;border-top:1px solid var(--grid);font-weight:500}
+#plot {display:block;width:100%;height:auto;overflow:visible}
+svg text {font-size:12px;fill:var(--muted);font-family:system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+svg .axis {fill:var(--text);font-weight:550}
+.key {display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--muted);font-size:12px}
+.key span {display:inline-flex;align-items:center;gap:7px}
+.key i {display:inline-block;width:17px;height:11px;background:var(--tint)}
+.key .limit {height:3px;background:var(--cool)}
+.key .mark {width:10px;height:10px;border-radius:50%;background:var(--point)}
+.key .sigma {background:var(--cool);opacity:.28}
+#targets {margin-top:15px;padding-top:15px;border-top:1px solid var(--grid);font-size:14px;font-variant-numeric:tabular-nums}
+#targets strong {font-weight:650}
+#boundnote {margin-top:8px}
+footer {margin-top:23px;border-top:1px solid var(--grid);padding-top:15px}
+details {margin-top:13px}
+summary {cursor:pointer;font-weight:600}
+details p { margin:10px 0;max-width:91ch }
+[hidden] { display:none !important }
+:focus-visible {outline:3px solid var(--focus);outline-offset:3px}
+.error {color:var(--warm);margin:8px 0}
+@media(max-width:780px) {
+  main {max-width:670px}
+  .sides {grid-template-columns:minmax(0,1fr);gap:15px}
+  #inputs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}
+  .sliders {grid-column:1 / -1}
+  .sliders {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}
+  .control {margin:0}
+  .control .line {gap:6px}
+  .control .line input {width:76px}
+  select,input[type=number],button {font-size:16px}
+  input[type=range] {height:36px;margin-top:0}
+}
+@media(max-width:490px) {
+  #inputs,.sliders {display:block}
+  .control {margin-bottom:12px;gap:3px}
+  .sliders .control {margin-bottom:6px}
+  label[for] {font-size:13px}
+  .metrics{gap:7px}
+  .eyebrow{font-size:12px}
+  .panel{padding:12px}
+  .large{font-size:24px}
+  #verdict{font-size:14px}
+}
+@media(pointer:coarse){input[type=range],select,input[type=number],button{min-height:44px}}
+@media print {
+ :root {color-scheme:light;--bg:white;--text:#162d3e;--muted:#485e6b;--paper:white;--grid:#ccd6db;--cool:#00679b;--tint:#e2f0f5;--warm:#ab4219;--point:#be4b1d}
+ body{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ main{padding:0}
+ input[type=range],button{display:none}
+ .sides{display:grid;grid-template-columns:31% minmax(0,1fr)}
+ #inputs,.sliders{display:block}
+ .control{margin-bottom:12px}
+ .control .line{flex-wrap:wrap}
+ .panel{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="kicker">GW190521 &nbsp; / &nbsp; J1249+3449 &nbsp; / &nbsp; ZTF r band</p>
+<h1>Can a host lens supply the flare?</h1>
+<p>Compare the measured increase with the most extra light a thermal source could supply under each lens model.</p>
+</header>
+
+<noscript>Enable JavaScript locally to calculate the limits. The Python version in the research package gives the same results.</noscript>
+<div class="sides">
+<form id="inputs" autocomplete="off">
+  <div class="control">
+    <label for="model">Lens configuration</label>
+    <select id="model">
+      <option value="point">Single star</option>
+      <option value="binary">Binary, any geometry</option>
+      <option value="wide">Wide binary, compact source</option>
+    </select>
+    <small id="geometry"></small>
+  </div>
+  <div class="control">
+    <label for="contrast">Brightness increase</label>
+    <select id="contrast">
+      <option value="primary">Main PSF fit</option>
+      <option value="matched">Matched observing conditions</option>
+      <option value="empirical">Common-PSF subtraction</option>
+      <option value="control">Comparison star subtracted</option>
+      <option value="manual">Custom increase</option>
+    </select>
+    <small id="sample"></small>
+    <div class="line" id="customField" hidden><label for="custom">Increase (μJy)</label><input id="custom" type="number" min="0.1" max="500" step="any" value="37.87" required></div>
+  </div>
+  <div class="sliders">
+    <div class="control">
+      <div class="line"><label for="mass">Total mass (M☉)</label><input type="number" min="0.01" max="1000" step="any" id="mass" value="0.1" required></div>
+      <input type="range" id="massSlide" min="-2" max="3" step="0.001" value="-1" aria-label="Logarithm of mass in solar masses">
+    </div>
+    <div class="control">
+      <div class="line"><label for="distance">Lens to source (kpc)</label><input type="number" min="1" max="100" step="any" id="distance" value="20" required></div>
+      <input type="range" id="distanceSlide" min="1" max="100" step=".1" value="20" aria-label="Lens to source separation in kiloparsecs">
+    </div>
+    <div class="control">
+      <div class="line"><label for="lum">log₁₀ luminosity (erg/s)</label><input type="number" min="44" max="54" step="any" id="lum" value="48" required></div>
+      <input type="range" id="lumSlide" min="44" max="54" step="0.01" value="48" aria-label="Logarithm of the unlensed isotropic-equivalent luminosity ceiling in erg per second">
+      <small>Assumed upper limit on unlensed isotropic-equivalent thermal luminosity.</small>
+    </div>
+    <div id="radiusField" class="control" hidden>
+      <div class="line"><label for="rho">Source radius (ρ)</label><input type="number" min=".00002" max=".00206" step="any" id="rho" value=".00026" required></div>
+      <input type="range" id="rhoSlide" min=".00002" max=".00206" step=".00001" value=".00026" aria-label="Disk radius in Einstein radii">
+      <small>Radius in total-mass Einstein units. The upper endpoint is 0.00206.</small>
+    </div>
+    <div><button type="button" id="restore">Restore paper values</button></div>
+  </div>
+</form>
+
+<section class="panel" aria-label="Thermal lensing results">
+<div id="error" role="alert" hidden class="error"></div>
+<div id="results">
+<div class="metrics">
+<div><p class="eyebrow">Thermal upper limit</p><p id="cap" class="large"></p></div>
+<div><p class="eyebrow" id="riseLabel">Measured rise</p><p id="rise" class="large"></p></div>
+</div>
+<div id="verdict" aria-live="polite"></div>
+<h2>Mass and luminosity needed for the full rise</h2>
+<svg id="plot" role="img" aria-labelledby="chartTitle chartDesc" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="key">
+  <span><i class="mark"></i>Selected values</span>
+  <span><i class="limit"></i>Minimum luminosity</span>
+  <span><i></i>Insufficient light</span>
+  <span id="sigmaLegend"><i class="sigma"></i>Rise varied by ±1σ</span>
+</div>
+<p id="targets"></p>
+<small id="boundnote">The shaded side falls short. Passing this test is necessary for lensing to supply the full rise. It does not establish that a suitable trajectory or physical source exists.</small>
+</div>
+</section>
+</div>
+<footer>
+<p class="muted">Private research calculation &nbsp; · &nbsp; ZTF19abanrhr &nbsp; · &nbsp; 30 December 2026</p>
+<details>
+<summary>Physics, assumptions and data</summary>
+<p>The cap applies to an arbitrary map of thermal or diluted blackbody emission behind an isolated lens in one plane, with no external convergence or shear. It ignores extinction to maximize the signal. Strong lines and nonthermal sources require a separate test.</p>
+<p>For this quasar, z = 0.4384858 and D<sub>s</sub> = 1206.1005 Mpc. The host approximation takes D<sub>l</sub> = D<sub>s</sub>. At fixed geometry the cap scales as (M D<sub>ls</sub>)<sup>3/4</sup> L<sup>1/4</sup>. The calculator uses the ZTF r response, the Einstein area in the source plane, the Rayleigh–Jeans inequality and the 4/3 moment of excess magnification. The single lens uses Equation (7), the unrestricted binary uses Appendix A and the compact source uses Appendix C of the accompanying Letter.</p>
+<p>The mass is free here. The plot imposes no crossing time or velocity. The wide binary assumes 0.94 ≤ q ≤ 1 and 2.45 ≤ s ≤ 2.57, with all of the magnified thermal source inside the selected disk. Increasing the total mass also increases the physical size represented by a fixed ρ.</p>
+<p>The main estimate compares four peak images on days 40–52 with 59 reference images on days −40 to +15, using half-open intervals and balancing fields. The error includes noise and a model for quasar variability. Alternative measurements share those images. The ribbon propagates only the indicated error on the rise. No statistical uncertainty is assigned to the thermal ceiling. The comparison luminosity of 10⁴⁸ erg/s is illustrative. No merger association is inferred.</p>
+<p>See the review archive for the individual exposures, spectrum, Gaia predictions, citations, and details of the observing-condition and comparison-star checks. The standalone Python program <code>src/limit.py</code> also permits other passbands and distances.</p>
+</details>
+</footer>
+</main>
+<script id="thermal-model">
+"use strict";
+const measurements = {
+  primary:   [37.87380523860523, 4.403445896060597, "Main fit, matched by field"],
+  matched:   [37.9260301527, 4.74213548509, "Matched mean seeing and airmass in each field"],
+  empirical: [33.4332219771, null, "Two observed star kernels. No separate error assigned."],
+  control:   [31.2111480614, 5.27515417603, "Subtract the comparison star’s entire additive change"]
+};
+const scope = {
+  point: "One star at any impact parameter. The proposed mass is 0.10 M☉.",
+  binary: "Any positive mass ratio and separation. The starting total mass is 0.10 M☉.",
+  wide: "The published alternative starts at 26.6 M☉ with q = 0.94–1 and s = 2.45–2.57."
+};
+function moment(model,rho) {
+  if(model==="point") return 6.826793498073149;
+  if(model==="binary") return 33.44387491898542;
+  if(model!=="wide" || !(rho>=.00002 && rho<=.00206)) throw new Error("Unsupported lens parameters");
+  const radial=1.5*1.13*Math.PI*.82*Math.cbrt(2/3.2)*Math.pow(2*rho/1.52,2/3);
+  const off=5*Math.PI*rho*rho*Math.pow(20,4/3);
+  return Math.cbrt(5)*(radial+off);
+}
+function physical(model,mass,distance,lum,rho,delta) {
+  if(![mass,distance,lum,delta].every(Number.isFinite) ||
+      mass<.01 || mass>1000 || distance<1 || distance>100 || lum<44 || lum>54 ||
+      delta<.1 || delta>500) throw new Error("Invalid physical parameter");
+  const pc=3.085677581491367e16, ds=1206.1005241191408e6*pc, z=.4384858;
+  const re2=4*1.3271244e20*mass*distance*1000*pc/299792458**2;
+  const response=2.4760594669325337e12; // normalized mean 1/lambda^2 (m^-2)
+  const coeff=2*1.380649e-23*response/(1+z);
+  const cap=coeff*(re2*moment(model,rho))**.75*(10**(lum-7)/(4*5.670374419e-8))**.25/ds**2/1e-32;
+  const ratio=cap/delta;
+  return {cap,ratio,logRequired:lum-4*Math.log10(ratio),minMass:mass/ratio**(4/3),radius:100*Math.sqrt(re2)};
+}
+</script>
+<script id="thermal-view">
+"use strict";
+const el=id=>document.getElementById(id);
+const superscript=val=>String(val).split("").map(c=>c==="-"?"⁻":"⁰¹²³⁴⁵⁶⁷⁸⁹"[Number(c)]).join("");
+function sci(log) {
+  let e=Math.floor(log), m=Number((10**(log-e)).toPrecision(3));
+  if(m>=10) {e++;m=1;}
+  return m+" × 10"+superscript(e);
+}
+function fmt(x) {
+  if (x>=10000 || x<.001) return sci(Math.log10(x));
+  if(x<1) return String(Number(x.toPrecision(3)));
+  if(x>=100) return Number(x.toPrecision(4)).toLocaleString("en-US");
+  return x.toFixed(2);
+}
+function draw(cfg,result) {
+  const graph=el("plot");
+  const W=Math.max(205,Math.floor(graph.getBoundingClientRect().width));
+  const H=W<395?264:314, left=W<395?34:44, right=15, top=35, bottom=52;
+  const x=n=>left+(n+2)/5*(W-left-right);
+  const y=n=>top+(54-n)*(H-top-bottom)/10;
+  const x0=x(-2),x1=x(3),y0=y(44),y1=y(54);
+  graph.setAttribute("viewBox","0 0 "+W+" "+H);
+  graph.setAttribute("height",H);
+  const parts=[];
+  function line(a,b,c,d,stroke,thick=1,pattern="") {
+    parts.push('<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+stroke+'" stroke-width="'+thick+'" '+(pattern?'stroke-dasharray="'+pattern+'"':'')+'/>');
+  }
+  function label(a,b,t,position="middle",cls="") {
+    parts.push('<text x="'+a+'" y="'+b+'" text-anchor="'+position+'" class="'+cls+'">'+t+'</text>');
+  }
+  const intercept=result.logRequired+3*Math.log10(cfg.mass);
+  // Clip the analytic straight line explicitly. This also works for
+  // standalone SVG renderers that ignore a clip path during export.
+  const clamp=m=>Math.max(-2,Math.min(3,m));
+  const visible=e=>[-2,clamp((e-54)/3),clamp((e-44)/3),3].map(
+    m=>x(m)+","+y(Math.min(54,Math.max(44,e-3*m))));
+  const estimate=intercept;
+  const low=cfg.err?estimate+4*Math.log10(1-cfg.err/cfg.delta):estimate;
+  const high=cfg.err?estimate+4*Math.log10(1+cfg.err/cfg.delta):estimate;
+  parts.push('<title id="chartTitle">Thermal requirement for the flare</title>');
+  parts.push('<desc id="chartDesc">Mass in solar masses on a log scale. The vertical axis is log base ten of the unlensed luminosity in erg per second. At '+cfg.mass+' solar masses the minimum required luminosity is '+sci(result.logRequired)+' erg per second. The selected log luminosity is '+cfg.lum+'.</desc>');
+  parts.push('<polygon fill="var(--tint)" points="'+visible(estimate).join(" ")+' '+x1+','+y0+' '+x0+','+y0+'"/>');
+  for(let n=44;n<=54;n+=2) {
+    line(x0,y(n),x1,y(n),"var(--grid)");
+    label(x0-8,y(n)+4,n,"end");
+  }
+  const ticks = W<342?[-2,0,2,3]:[-2,-1,0,1,2,3];
+  for(const m of ticks) {
+    line(x(m),y1,x(m),y0,"var(--grid)");
+    label(x(m),y0+19,"10"+superscript(m));
+  }
+  label(x0-22,18,"log₁₀ luminosity  (erg/s)","start","axis");
+  label((x0+x1)/2,H-7,"Total lens mass  (M☉)","middle","axis");
+  if(cfg.err) parts.push('<polygon fill="var(--cool)" fill-opacity=".23" points="'+visible(low).concat(visible(high).reverse()).join(" ")+'"/>');
+  const start=clamp((estimate-54)/3), stop=clamp((estimate-44)/3);
+  if(stop>start) line(x(start),y(estimate-3*start),x(stop),y(estimate-3*stop),"var(--cool)",2.5);
+  const mx=x(Math.log10(cfg.mass)),my=y(cfg.lum);
+  line(x0,my,mx,my,"var(--point)",1.2,"4 4");
+  line(mx,my,mx,y0,"var(--point)",1.2,"4 4");
+
+  parts.push('<circle cx="'+mx+'" cy="'+my+'" r="7" fill="var(--paper)"/><circle cx="'+mx+'" cy="'+my+'" r="5" fill="var(--point)"/>');
+  graph.innerHTML=parts.join("");
+}
+function refresh() {
+  const model=el("model").value, sample=el("contrast").value;
+  const custom=sample==="manual", wide=model==="wide";
+  el("geometry").textContent=scope[model];
+  el("customField").hidden=!custom;
+  el("custom").disabled=!custom;
+  el("radiusField").hidden=!wide;
+  el("rho").disabled=!wide;
+  el("rhoSlide").disabled=!wide;
+  const [delta,err,note]=custom?[el("custom").valueAsNumber,null,"Use a positive r-band increase between 0.1 and 500 μJy."]:measurements[sample];
+  el("sample").textContent=custom?note:(fmt(delta)+(err?" ± "+fmt(err):"")+" μJy. "+note);
+  const fields=["mass","distance","lum","rho","custom"];
+  const invalid=fields.map(el).find(n=>!n.disabled && !n.validity.valid);
+  el("results").hidden=Boolean(invalid);
+  el("error").hidden=!invalid;
+  if(invalid) {
+    el("error").textContent="Enter "+el("inputs").querySelector('label[for="'+invalid.id+'"]').textContent+" between "+invalid.min+" and "+invalid.max+".";
+    return;
+  }
+  const vals=fields.map(id=>el(id).valueAsNumber);
+  const [mass,distance,lum,rho]=vals;
+  const p=physical(model,mass,distance,lum,rho,delta);
+  el("cap").innerHTML=fmt(p.cap)+' <span class="unit">μJy</span>';
+  el("rise").innerHTML=fmt(delta)+' <span class="unit">μJy</span>';
+  el("riseLabel").textContent=custom?"Selected rise":"Measured rise";
+  el("sigmaLegend").hidden=!err;
+  const percentage=p.ratio<.001?fmt(p.ratio*100):(p.ratio*100).toFixed(1);
+  el("verdict").textContent=p.ratio<1?
+    "The lens can supply at most "+(p.ratio>=.9995?"just under 100":percentage)+"% of this increase at the selected luminosity.":
+    "The thermal bound allows the full increase at these settings. The lens still needs a viable trajectory and source.";
+  el("targets").innerHTML="At this mass the required luminosity is at least <strong>"+sci(p.logRequired)+" erg/s</strong>. Holding luminosity fixed instead gives a minimum mass of <strong>"+fmt(p.minMass)+" M☉</strong>.";
+  const intercept=p.logRequired+3*Math.log10(mass);
+  const region=intercept+6<=44?"The entire plot passes this condition. ":intercept-9>=54?"The whole plot falls short. ":"The shaded region falls short. ";
+  el("boundnote").textContent=region+"An allowed combination does not establish a lensing origin.";
+  for(const id of ["mass","distance","lum","rho"]) {
+    if(el(id).disabled) continue;
+    const val=el(id).valueAsNumber;
+    el(id+"Slide").value=id==="mass"?Math.log10(val):val;
+    el(id+"Slide").setAttribute("aria-valuetext",id==="lum"?sci(val)+" erg per second":String(val)+({mass:" solar masses",distance:" kiloparsecs",rho:" Einstein radii"}[id]||""));
+  }
+  draw({mass,distance,lum,rho,delta,err},p);
+}
+for(const id of ["mass","distance","lum","rho"]) {
+  el(id+"Slide").addEventListener("input",e=>{
+    const v=e.target.valueAsNumber;
+    el(id).value=id==="mass"?Number((10**v).toPrecision(5)):v;
+    refresh();
+  });
+  el(id).addEventListener("input",refresh);
+}
+el("inputs").addEventListener("submit",e=>e.preventDefault());
+el("model").addEventListener("change",()=>{
+  el("mass").value=el("model").value==="wide"?26.6:.1;
+  el("rho").value=.00026;
+  refresh();
+});
+el("contrast").addEventListener("change",refresh);
+el("custom").addEventListener("input",refresh);
+el("restore").addEventListener("click",()=>{
+  const selected=el("model").value;
+  el("inputs").reset();
+  el("model").value=selected;
+  el("mass").value=selected==="wide"?26.6:.1;
+  refresh();
+});
+window.addEventListener("resize",refresh);
+window.addEventListener("beforeprint",refresh);
+window.addEventListener("afterprint",refresh);
+refresh();
+</script>
+</body>
+</html>

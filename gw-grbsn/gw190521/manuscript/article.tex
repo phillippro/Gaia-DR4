@@ -1,0 +1,249 @@
+% Public working draft. No author list has been supplied.
+\usepackage{amsmath}
+\shorttitle{A Thermal Limit on Lensing after GW190521}
+\shortauthors{Unrefereed working draft}
+\renewcommand{\today}{December 30, 2026}
+\graphicspath{{../figures/}}
+\newcommand{\uj}{\ensuremath{\mu{\rm Jy}}}
+\newcommand{\lumunit}{\ensuremath{{\rm erg\,s}^{-1}}}
+\newcommand{\mdprod}{\ensuremath{M D_{\rm ls}}}
+\newcommand{\ltot}{\ensuremath{L_{\rm iso}}}
+\newcommand{\rse}{\ensuremath{R_{\rm E,s}}}
+\newcommand{\ztfname}{ZTF19abanrhr}
+\newcommand{\agnname}{J124942.30$+$344928.9}
+\hypersetup{pdftitle={A Thermal Flux Limit on the Microlensing Interpretation of the Flare after GW190521},pdfauthor={Unrefereed working draft},pdfsubject={ZTF19abanrhr and the candidate counterpart of GW190521},pdfkeywords={gravitational microlensing, quasars, Gaia, ZTF}}
+\begin{document}
+\title{A Thermal Flux Limit on the Microlensing Interpretation of the Flare after GW190521}
+\begin{abstract}
+Could a star in the host galaxy of quasar J1249$+$3449 lens enough light to explain \ztfname, the optical flare after the black hole merger GW190521? At fixed bolometric luminosity we bound the excess flux for any temperature map of a thermal source and any trajectory of an isolated point lens. Zwicky Transient Facility images give an $r$-band increase of $37.9\pm4.4$~\uj. Explaining it with the proposed $0.10\,M_\odot$ star 20~kpc in front of the quasar requires an unlensed isotropic-equivalent luminosity of at least $2.2\times10^{51}$~\lumunit. A pre-flare spectrum suggests a few $10^{45}$~\lumunit. Even at $10^{48}$~\lumunit, the star could supply at most $5.54$~\uj. Dividing the same mass between two lenses gives an upper bound of $18.3$~\uj\ for any separation and mass ratio. At this luminosity an alternative $26.6\,M_\odot$ binary at 20~kpc could add less than $18.8$~\uj\ over the reported ranges of source radius, separation, and mass ratio. Gaia Data Release 4 gives $89.19\pm1.27$~\uj\ in $G$ on the rise. Withholding this visit, we predict median fluxes of $98.2$~\uj\ for a refitted point lens and $93.9$~\uj\ for a freely timed flare. Both overpredict the rise. Allowing faster quasar variability weakens the preference for the flare. A foreground lens, compact nonthermal emission, and intrinsic nuclear activity remain possible. The data do not establish an association with GW190521.
+\end{abstract}
+
+\section{A test of the source behind the lens}\label{sec:intro}
+
+Several weeks after the gravitational-wave event GW190521 \citep{Abb20}, the Zwicky Transient Facility (ZTF) recorded a flare in the quasar \agnname\ (hereafter J1249) at $z_s=0.4385$. \citet{Gra20} proposed that the recoiling merger remnant heated gas in the accretion disk of the active galactic nucleus \citep[AGN, see also][]{McK19}. The association remains disputed \citep{Ash21,Ver25,Cab26}. Although \citet{Gra20} argued against microlensing from the duration, \citet{DeP20} reproduced the time scale with a stellar lens. Comparing single and binary lenses, \citet{Caz26} favored a $0.10\,M_\odot$ star in the host at a lens--source separation of 20~kpc and a transverse speed of $300$~km~s$^{-1}$.
+
+Point-source magnifications are unbounded. How much optical flux can a lens add to an extended quasar? The size relation of \citet{Mor10} gives radii of $10^{15}$--$6\times10^{15}$~cm at 2500~\AA\ for black holes of $10^8$--$10^9\,M_\odot$, yet a hot patch could be much smaller. At fixed luminosity, a hot patch emits little of its power in the optical, while a cooler patch spreads the light over a larger area. This tradeoff bounds the signal. We then use Gaia Data Release 4 (DR4) to test the predicted rise with the compact flux free. Both tests use ZTF data.
+
+\section{How much light must be magnified?}\label{sec:data}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{flux.pdf}
+\caption{Can the proposed lens supply the observed flux? (a) ZTF $r$ photometry. Colored points and bars show the selected exposures and field-matched means. The vertical line marks GW190521. (b) Thermal bounds from Equation~(\ref{eq:limit}) and the measured increase ($1\sigma$ band). The dot marks the proposed lens at $10^{48}$~\lumunit.}
+\label{fig:flux}
+\end{figure*}
+
+We measure J1249 at $(192.42621868^\circ,+34.82472618^\circ)$ in public ZTF images \citep{Bel19,Mas19}. Times are barycentric days from GW190521 along this sight line. We fit the fixed-position quasar and a background plane using an elliptical Moffat point-spread function (PSF) from two to four stars per frame. We calibrate against Pan-STARRS1 \citep{Cha16}, reserving one comparison star. Of 615 indexed exposures, 11 were unavailable, 88 failed image flag cuts, 23 failed seeing cuts, and two lacked sufficient calibrators. Selection is independent of quasar flux. We retain 229, 230, and 32 exposures in $g,r,i$, respectively, from day $-176.64$ to $+180.43$. Fluxes are band-averaged AB flux densities.
+
+We compare days $[40,52)$ around the published maximum with days $[-40,15)$ before the rapid rise (Figure~\ref{fig:flux}). We average four peak $r$ exposures by inverse variance and weight 59 reference exposures to match the peak field fractions, canceling constant field offsets. The means are 140.34 and 102.46~\uj, giving
+\begin{equation}
+\Delta F_r=37.87\pm4.40~\uj .
+\label{eq:contrast}
+\end{equation}
+Measurement and nightly errors contribute $3.00$~\uj\ and the stochastic continuum in Section~\ref{sec:predict} contributes $3.22$~\uj\ in quadrature. The analogous $g$ increase is $37.94\pm4.02$~\uj. The errors refer to these intervals, chosen after discovery.
+
+In $r$ the two fields give $37.1$ and $39.0$~\uj. Difference images give $37.5$~\uj, matched catalog photometry $35.8$~\uj, and apertures of 3--6 pixels $31.7$--$33.7$~\uj. Freeing the centroids gives $35.3$~\uj. Omitting one peak exposure at a time gives $36.4$--$38.9$~\uj. Using days $[100,182)$ for reference gives $31.9\pm6.4$~\uj. These checks share exposures.
+
+The color-corrected comparison star brightens by $6.7\pm2.9$~\uj. Subtracting this shift leaves $31.2\pm5.3$~\uj. Seven more point sources show no common brightening. Additive and fractional corrections from all eight give $37.6$ and $36.0$~\uj, respectively. The scatter exceeds formal errors.
+
+Mean airmass is 1.40 at peak and 1.06 in the reference. Extending the reference to $[-180,15)$ allows nonnegative minimum-variance weights matching mean airmass and seeing within each field. With 5.5 effective reference exposures, J1249 brightens by $37.9\pm4.7$~\uj\ and the comparison star by $3.8\pm3.5$~\uj.
+
+To test sensitivity to the assumed PSF and steady host light we also cross-convolve each peak and reference image in a given field with a star from the other image \citep[cf.][]{Gal04}. Using each of two stars in turn and averaging gives $33.4$~\uj\ with a Gaussian weight of width 1.6 pixels. The fields give $36.9$ and $28.5$~\uj. At 88 blank positions the median change is $0.2$~\uj\ with robust scatter $2.3$~\uj. Transferring one star's profile to the quasar position and measuring with the other recovers an injected $37.9$~\uj\ increase to within $1.5$~\uj\ for the steady host profiles tested.
+
+\section{A luminosity bound for a thermal source}\label{sec:bound}
+
+Let $D_l$, $D_s$, and $D_{\rm ls}$ be angular-diameter distances. For an isolated transparent point lens of mass $M$, the source-plane Einstein radius is
+\begin{equation}
+\rse^2=\frac{4GM}{c^2}\frac{D_{\rm ls}D_s}{D_l}.
+\label{eq:radius}
+\end{equation}
+For a host lens, $D_l\simeq D_s$. At the adopted redshift the Planck 2015 cosmology \citep{Pla16} gives $D_s=1.206$~Gpc. The proposed lens has $\rse=6.04\times10^{13}$~cm, or 0.0233 light-days.
+
+In units of $\rse$, the excess magnification at separation $u$ is \citep{Pac86}
+\begin{equation}
+K(u)=\frac{u^2+2}{u\sqrt{u^2+4}}-1\ \geq\ 0.
+\end{equation}
+The relevant moments over the entire source plane are
+\begin{equation}
+\begin{aligned}
+J_p&=\int K^p\,d^2u\\
+   &=2^{p-1}\pi\,{\rm B}(p-\tfrac12,2-p),\qquad \tfrac12<p<2,
+\end{aligned}
+\label{eq:moment}
+\end{equation}
+where $\mathrm{B}$ is the beta function. Setting $u=2\sinh x$ gives $K=2/(e^{4x}-1)$, after which $y=e^{-4x}$ gives Equation~(\ref{eq:moment}). The area $J_1=2\pi$ recovers the familiar large-source limit \citep{Ago03}. The finite moment $J_{4/3}=6.82679$ controls the maximum signal at fixed luminosity.
+
+Let $T(\boldsymbol R)$ be the apparent rest-frame temperature across the projected source and define its unlensed isotropic-equivalent bolometric luminosity by
+\begin{equation}
+\ltot=4\sigma_{\rm SB}\int T^4\,d^2R .
+\label{eq:lum}
+\end{equation}
+The factor four follows from the bolometric radiance $\sigma_{\rm SB}T^4/\pi$ and the isotropic-equivalent convention. Locally Planckian emission, conservation of $I_\nu/\nu^3$, and the Rayleigh--Jeans inequality give an observed band intensity
+\begin{equation}
+ I_b\le C_b T,\qquad
+ C_b=\frac{2 k_{\rm B}\langle\nu_{\rm obs}^2\rangle_b}{c^2(1+z_s)} .
+\end{equation}
+The average uses the normalized photon-counting AB response \citep{Rod12,Rod20,Rod24}. This inequality holds at all temperatures. For a local diluted blackbody $f B_\nu(T_c)$ with $0\le f\le1$, the same argument uses $T=f^{1/4}T_c$ because $fT_c\le T$. We ignore extinction to maximize the observed flux.
+
+The lens adds $\delta F_b=D_s^{-2}\int K I_b\,d^2R$. H\"older's inequality with exponents $4/3$ and 4 gives
+\begin{equation}
+\boxed{\displaystyle
+\delta F_b \le \frac{C_b}{D_s^2}
+       (\rse^2 J_{4/3})^{3/4}
+       \left(\frac{\ltot}{4\sigma_{\rm SB}}\right)^{1/4}.}
+\label{eq:limit}
+\end{equation}
+Translation leaves the kernel norm unchanged, so the bound holds for any impact parameter, even for an off-center hot patch. Since $K\ge0$, reference magnification only reduces the contrast. The luminosity ceiling need hold only at peak. Intrinsic changes in unlensed light enter separately.
+
+For $r$, $C_r=4.753\times10^{-8}$ in cgs specific-intensity units per kelvin. At the distance of J1249, Equation~(\ref{eq:limit}) becomes
+\begin{align}
+\delta F_r &\le 5.54~\uj
+\left(\frac{\ltot}{10^{48}~\lumunit}\right)^{1/4}
+\nonumber\\[-2pt]
+&\quad \times
+\left(\frac{\mdprod}{2\,M_\odot\,{\rm kpc}}\right)^{3/4}
+\qquad (D_l\simeq D_s).
+\label{eq:scaled}
+\end{align}
+Producing the entire measured contrast with the proposed star requires $\ltot\ge2.18\times10^{51}$~\lumunit. At $31.7$~\uj\ the requirement is still $1.07\times10^{51}$~\lumunit. A direct numerical integral using the full Planck function and $T\propto K^{1/3}$, the profile saturating the Rayleigh--Jeans bound, gives $37.75$~\uj\ at the first luminosity. This limiting profile illustrates the scale of the inequality. A realistic disk need not attain it.
+
+For a stationary map, averaging the translated kernels over the four peak exposures along a straight trajectory at $t_{\rm E}=23.9$ days gives $J_{4/3}=6.355$ and a tighter limit of $5.25$~\uj\ at $10^{48}$~\lumunit. We retain the instantaneous bound.
+
+\citet{Gra20} estimated a central mass of $10^8$--$10^9\,M_\odot$ and a pre-flare Eddington ratio of 0.02--0.23. As a check, we use the 2006 Sloan Digital Sky Survey spectrum (plate 1987, MJD 53765, fiber 452) from DR18 \citep{Alm23}. Applying the bolometric corrections of \citet{She11} to median $\lambda L_\lambda$ in 50~\AA\ rest-frame windows at 3000 and 5100~\AA\ gives $2.4\times10^{45}$ and $2.8\times10^{45}$~\lumunit, respectively, after foreground correction. These are scale estimates. We have not separated host light or line emission, and the spectrum predates the flare by 13 years.
+
+The required luminosity exceeds the Eddington luminosity of a $10^9\,M_\odot$ black hole by a factor of $1.7\times10^4$. We adopt $10^{48}$~\lumunit\ as a generous comparison. The proposed star could then supply at most 15\% of the central contrast. If only a fraction $f_{\rm lens}$ is attributed to lensing, the required luminosity falls as $f_{\rm lens}^4$. More generally, if local intensities can exceed the thermal envelope $C_r T$ by a factor $b$, the flux limit scales linearly with $b$. Explaining the entire increase at $10^{48}$~\lumunit\ requires $b\ge6.84$, with $T$ defined by the local bolometric radiance.
+
+The finite-source fit of \citet{Caz26} gives a stronger test. At an assumed separation of 20~kpc they infer a $0.12\,M_\odot$ lens. Their source has radius $\rho\,\rse$, with $\rho=0.03\pm0.02$. Since $K$ decreases radially, centering the source disk on the lens maximizes its kernel integral. For any thermal map confined to this disk, replace $J_{4/3}$ in Equation~(\ref{eq:limit}) by $2\pi\int_0^\rho uK(u)^{4/3}du$. At $10^{48}$~\lumunit\ the excess is below $1.39$~\uj\ at the central radius and $1.78$~\uj\ throughout the quoted interval.
+
+\subsection{Which lens locations remain possible?}
+
+At the same comparison luminosity, the measured contrast requires $\rse\ge2.17\times10^{14}$~cm, or $\mdprod\ge25.9\,M_\odot\,{\rm kpc}$ within the host. The observer-frame Einstein time for effective lens-plane speed $v_\perp$ is
+\begin{equation}
+ t_{\rm E}=(1+z_l)\frac{D_l}{D_s}\frac{\rse}{v_\perp}.
+\end{equation}
+Taking the reported $t_{\rm E}=23.9^{+10.0}_{-4.3}$ days \citep{Caz26} as a separate constraint requires a host speed of at least $1515$~km~s$^{-1}$ at its central value, or $1068$~km~s$^{-1}$ at 33.9 days. Alternatively, at 300~km~s$^{-1}$ and 23.9 days the lens must have $(1+z_l)D_l\lesssim344$~Mpc, or $z_l\lesssim0.079$. The tabulated mass and distance give 33.5 days with time dilation at 300~km~s$^{-1}$.
+
+Changing the host separation while adjusting the mass to keep $t_{\rm E}$ fixed hardly affects the bound. In flat geometry $(1+z_l)D_l=(1+z_s)(D_s-D_{\rm ls})$. Across the 5--100~kpc range of \citet{Caz26}, at 300~km~s$^{-1}$ even 33.9 days permits only $5.64$~\uj. Using their approximation $\rse=v_\perp t_{\rm E}$ gives $9.73$~\uj.
+
+\subsection{A brightness requirement for multiple lenses}
+
+There is also a test that does not use a bolometric luminosity. For any finite isolated set of transparent point masses in one plane, $K$ is nonnegative and $J_1=2\pi$ in units of the total-mass Einstein radius \citep[cf.][]{Ago03}. Indeed, the arrival-time minimum has inverse magnification $1-|\gamma|^2$, where $\gamma$ denotes the shear, so at least one image has magnification $\ge1$. A source circle of large radius $u$ maps to an outer boundary of radius $u+1/u+O(u^{-2})$ with holes of vanishing area around the masses. The excess image area therefore tends to $2\pi$. It follows that
+\begin{equation}
+\delta F_r\le 2\pi(\rse/D_s)^2\sup I_r .
+\label{eq:area}
+\end{equation}
+Inverting the redshifted, band-integrated Planck function at the proposed mass and distance gives a minimum peak brightness temperature of $4.84\times10^6$~K in the source frame. A nonthermal source can reach this brightness without the bolometric cost in Equation~(\ref{eq:lum}).
+
+Splitting the proposed mass between two lenses introduces caustics where point-source magnification diverges. Yet the $4/3$ moment remains below 33.45 for \emph{any} separation and mass ratio (Appendix~\ref{app:binary}). From Equation~(\ref{eq:limit}), two lenses sharing $0.10\,M_\odot$ at 20~kpc could add less than $18.3$~\uj\ at $10^{48}$~\lumunit, or $10.9$~\uj\ at the Eddington luminosity of a $10^9\,M_\odot$ black hole. The first bound is just below half the central contrast. Calibration and intrinsic variability affect that comparison. The published binary has a different total mass.
+
+\subsection{A color check with paired observations}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{colour.pdf}
+\caption{Color of the increase. (a) Same-field pairs with measurement errors and weighted means. (b) Nominal 68\% and 95\% Gaussian error ellipses for the paired contrasts. Lines give Rayleigh--Jeans colors for two extinction assumptions. The blue strip shows the point-lens color limit including the time offsets, before imposing the flux limit in Figure~\ref{fig:flux}.}
+\label{fig:colour}
+\end{figure*}
+
+A hot source behind a small lens should be very blue. Canceling the Rayleigh--Jeans signal between $g$ and $r$ leaves a thermal residual bounded independently of temperature at simultaneous epochs (Appendix~\ref{app:color}).
+
+We match exposures of the same field within one hour, taking the closest pairs first without reuse. We obtain 21 reference pairs and three peak pairs. The peak exposures in each pair are 24--28 minutes apart. We adopt a Galactic screen with $E(B-V)=0.0115$ and $R_V=3.1$ \citep{Car89}. With $\eta=C_r/C_g=0.559$, we use inverse measurement variances of $F_r-\eta F_g$ and balance fields as before. We find
+\begin{equation}
+ \Delta F_r-\eta\Delta F_g=16.6\pm4.0~\uj .
+\end{equation}
+With simultaneous observations, any isolated collection of point masses in one plane at the proposed total mass and distance could give at most $0.044$~\uj. For the point lens at $10^{48}$~\lumunit, allowing for the actual time differences raises this bound to $0.57$~\uj\ if the source is fixed within each pair.
+
+The aperture, difference, and catalog residuals are 16.6, 14.8, and 13.2~\uj, respectively. Using all eight comparison objects to correct each band gives 14.0--16.2~\uj. Assigning a fractional calibration shift based on the reserved star alone gives $9.4\pm5.8$~\uj. Additional host reddening of $E(B-V)=0.4$ reduces the nominal residual to $6.1\pm4.2$~\uj\ (Figure~\ref{fig:colour}). The color check shares images with Equation~(\ref{eq:contrast}) and is more sensitive to extinction.
+
+\section{What does Gaia add?}\label{sec:predict}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{rise.pdf}
+\caption{Gaia on the rise. (a) The visit (diamond) falls between the bracketed ZTF $g$ exposures. For display we subtract each ZTF band's reference mean and the preceding Gaia visit from $G$. Measurement errors include both Gaia visits for the difference. (b) Predictions use absolute fluxes and include noise. The dashed lines mark the Gaia time and flux.}
+\label{fig:rise}
+\end{figure*}
+
+\subsection{Withholding a complete visit}
+
+Gaia DR4 \citep{Gai16,Gai26} source 1516661563350890752 has 12 useful $G$ transits in eight visits over days $[-180,182]$. Two transits, at $+31.611$ and $+31.685$ days, fall between ZTF $g$ exposures at $+30.110$ and $+33.067$ days. We combine them by inverse variance after applying the DR4 photometric error correction \citep{CU526}. We add a $1.00$~\uj\ calibration uncertainty in quadrature per visit. This gives $89.19\pm1.27$~\uj\ at day $+31.661$, compared with $85.68\pm1.28$~\uj\ at day $-5.586$ (Figure~\ref{fig:rise}). Correcting the rise visit for the median offset of 111 field stars increases it by $0.20$~\uj.
+
+We withhold both transits, train on 491 ZTF exposures and seven Gaia visits ($D$), and average predictions at the transit times. The predictive density $p(G_\ast\mid D,H)$ under hypothesis $H$ includes no event rates. The test is retrospective. The held value was known during model development.
+
+An additive Gaussian process describes the continuum. A shared exponential covariance \citep[cf.][]{Mac10} has a 278-day time constant and rms proportional to $\lambda^{-0.23}$, reaching $6.03$~\uj\ in $r$. Independent band terms have rms $0.63$~\uj\ and time constant 73 days. We estimate these parameters from 686 four-day bins grouped by survey and band, using Gaia, ZTF, Palomar Transient Factory, and Pan-STARRS data more than 190 days from the event. We start at the archival posterior mode and later propagate its uncertainty. We marginalize over band means, field offsets, and correlated nightly errors.
+
+\subsection{Comparing shapes with free flux normalizations}
+
+Here we relax the luminosity and speed constraints. Lenses add $F_{s,b}(A_b-1)$, allowing a constant blend. The compact $r$ flux is uniform from 0 to 100.3~\uj. The source spectrum $F_\nu\propto\nu^\alpha$ has a normal prior on $\alpha$ centered at $-0.2$ with dispersion 0.5, truncated to $[-2,1]$. We integrate each spectrum through the instrument responses, including the Gaia DR4 passband \citep{Mon26}. For a single lens the time of closest approach is uniform within 180 days of GW190521. The impact parameter and Einstein time have log-uniform priors of 0.02--1.5 and 3--400 days. We test a point source, a uniform disk, and a disk with half-light radius proportional to $\lambda^{4/3}$ including observer parallax. The uniform radius or $r$ half-light radius is log-uniform from 0.002 to 2 Einstein radii. The parallax amplitude is log-uniform from 0.001 to 3, with isotropic direction. We also fix the geometry at the rounded values of \citet{Caz26}, $u_0=0.17$, $t_0={\rm MJD}~58670.64$, and $t_{\rm E}=23.9$ days, and refit the fluxes.
+
+For a nuclear flare we convolve exponentially declining heating with a Maxwell distribution of photon escape times. The e-folding time and mean escape time have log-uniform ranges of 1--90 and 2--80 days. We use a static thermal spectrum with a log-uniform temperature of 6000--80,000~K and a half-normal peak $r$ flux of scale $45.6$~\uj. The onset is uniform within 180 days of the merger. A second model replaces this onset prior by a recoil delay $(1+z_s)GM_{\rm rem}/v_k^3$ \citep{Gra20}, using the GWTC-2.1 remnant masses weighted by Gaussian kernels of $5^\circ$ and 250~Mpc about the quasar position and distance \citep{LVC22}, and a log-uniform kick speed of 120--950~km~s$^{-1}$. The two models share an emission law. The comparison isolates the information in the onset time.
+
+We integrate the amplitude analytically. For other smooth-model parameters we draw independent scrambled Sobol sequences from pilot distributions, weighting by the prior divided by the sampling density. The log score is the joint log marginal likelihood minus its training counterpart.
+
+\begin{deluxetable*}{lrrrrrr}[t]
+\tabletypesize{\footnotesize}
+\tablewidth{0pt}
+\tablecaption{Predictions for the withheld Gaia visit\label{tab:visit}}
+\tablehead{\colhead{Model} & \colhead{Median} & \colhead{16th--84th} & \colhead{Lower tail} & \colhead{$\Delta\ln p$} & \colhead{Student $t_4$} & \colhead{Free $G$ response}}
+\startdata
+\input{forecasts}
+\enddata
+\tablecomments{The first two numerical columns give $G$ flux density in \uj. The lower tail is the model probability of measuring $G\le89.19$~\uj. Positive $\Delta\ln p$ favors the freely timed flare over the row model at the measured flux. The last two columns repeat this difference for a Student conditional error and a $G$ signal scaled by a factor uniform on $[0.5,1.5]$, respectively. Binary rows use independent importance samples. Their density estimates vary more across runs than their median fluxes.}
+\end{deluxetable*}
+
+The refitted point lens predicts $98.2$~\uj\ (Table~\ref{tab:visit}), with medians of $96.8$--$99.5$~\uj\ across PSF, catalog, and difference photometry. Withholding each Gaia visit in turn gives the largest point-lens discrepancy at day 31.66. The free-onset flare improves the log predictive density by 7.47, yet its lower tail is only 0.022. Scoring either transit separately with both still withheld gives improvements of 5.1 and 7.3 using the same training data. Including the visit shifts the median onset from day 26.4 to 28.2. The recoil prior costs just 0.06 log units.
+
+Giving both shapes the same half-normal peak prior and matching their spectral priors gives a difference of 7.1 for blackbodies and 7.8 for power laws. Integrating over uncertainty in the five archival covariance parameters gives 7.0, with a range of 6.9--7.2 in four independent runs. Here we treat archive and event as separate realizations conditional on those parameters.
+
+The size of the preference depends more strongly on the continuum model and passbands. Replacing the last conditional Gaussian error by a Student distribution with four degrees of freedom and the same scale reduces the point-lens difference to 2.64. Allowing an independent factor of 0.5--1.5 on the transient $G$ amplitude reduces it to 1.96. A rapid continuum (60 days, $10.0$~\uj\ rms in $r$) with stronger color fluctuations reduces it to 0.76 and increases the uncertainty in Equation~(\ref{eq:contrast}) to $9.88$~\uj. If we also ascribe the entire comparison-star change to a fractional calibration error, a first-order correction gives $29.1\pm10.4$~\uj. Subtracting twice this uncertainty leaves $8.3$~\uj, of which $5.54$~\uj\ would be two-thirds. This combined stress test is illustrative, since we selected the time windows after discovery.
+
+For ordinary continuum variations, nominal 95\% intervals cover 91.8\% of 602 omitted visits to 55 spectroscopic quasars and 96.1\% of 1343 visits to 203 quasar candidates in 12 other fields, weighting objects equally. This check cannot calibrate extreme flare tails. We avoid interpreting the tail areas in Table~\ref{tab:visit} as detection significances.
+
+\subsection{Could a binary lens evade the timing test?}\label{sec:wide}
+
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{gap.pdf}
+\caption{A possible missed peak. (a) Modeled $r$ excess for a full-data binary fit. Circles sample the model at ZTF epochs regardless of filter. The shaded gap contains no measurements. (b) Unlensed compact fluxes and thermal limits (Equation~\ref{eq:support}) at $10^{48}$~\lumunit. The first row assumes a host speed of 300~km~s$^{-1}$. The others use our training medians at the rounded geometries and masses of \citet{Caz26} for a 20~kpc separation.}
+\label{fig:gap}
+\end{figure*}
+
+We fit a uniform circular source of radius $\rho\,\rse$ behind a static binary using \texttt{VBMicrolensing} \citep{Boz10,Sko12,Boz18,Boz25}. Log-uniform priors span mass ratios $q=0.002$--1, projected separations $s=0.25$--3.5 in Einstein units, $\rho=0.001$--0.24, and $t_{\rm E}=6$--160 days. Direction is isotropic, impact parameter is uniform from 0 to 1.3, and closest approach to the barycenter is uniform within $1.4t_{\rm E}$ of day 44. Wider priors allow impact parameters to 1.5, $\rho=10^{-4}$--2, and $t_{\rm E}=3$--500 days. We constrain these long events only over the observed year.
+
+We use tempered sequential Monte Carlo \citep{Del06} with four runs of 2048 particles and three wider runs of 1024. We repeat both sets including Gaia's rise visit and compare by bridge sampling \citep{Men96}. A single trajectory family can dominate a joint run. For Table~\ref{tab:visit} we therefore draw 12 independent samples of 8192 trajectories from a mixture of fitted distributions and the broad prior. We evaluate a subset at every exposure and transit, correcting for selection probability and integrating spectral slope and compact flux. Both priors predict $97.7$~\uj. With narrower priors the free-onset advantage ranges from 5.45 to 6.01 log units across samples, versus 3.09--5.89 for the bridge estimates.
+
+A trajectory optimized \emph{including} Gaia illustrates a remaining ambiguity. For mass ratio 0.0020, separation 0.874, and $\rho=0.00193$, its excess in $r$ peaks at $60.6$~\uj\ on day 34.31, inside a gap from day 34.07 to 36.09 (Figure~\ref{fig:gap}). At the ZTF epochs the largest modeled excess is $38.6$~\uj. Averaging over the 30~s ZTF exposures changes the sampled excess by less than $0.001$~\uj. For trajectories with a gap peak at least 1.5 times the largest sampled excess, the effective sample size after including Gaia is only about 14 for either prior. We cannot reliably estimate the probability of such a missed peak.
+
+A further constraint comes from the unlensed compact flux $F_{s,r}$. For any thermal map confined to a radius $R_s$, replacing $K$ in the flux integral by the indicator of this disk gives
+\begin{equation}
+ F_{s,r}\le\frac{C_r}{D_s^2}(\pi R_s^2)^{3/4}
+       \left(\frac{\ltot}{4\sigma_{\rm SB}}\right)^{1/4}.
+\label{eq:support}
+\end{equation}
+The gap example requires $5.51$~\uj, yet its source crossing time $\rho t_{\rm E}=0.117$ days allows only $0.00064$~\uj\ at 300~km~s$^{-1}$ in the host and $10^{48}$~\lumunit. \citet{Caz26} disfavor their binary fit on other grounds. Their Tables~2 and 4 give $26.6\,M_\odot$ in total and a central $\rho=0.00026$. At 20~kpc this implies $R_s=2.56\times10^{11}$~cm and a maximum $0.00085$~\uj. Fitting its rounded parameters with the compact amplitude free gives a training median of $3.58$~\uj.
+
+Given the radius uncertainty, we bound the magnified flux for \emph{every} trajectory past this binary and any thermal map inside the source disk (Appendix~\ref{app:wide}). We hold the total mass and distance fixed and span the quoted ranges $0.94\le q\le1$, $2.45\le s\le2.57$, and $0.00002\le\rho\le0.00206$ \citep{Caz26}. These marginal intervals define a test region with no assigned joint probability. At $10^{48}$~\lumunit\ the maximum excess is below $6.44$~\uj\ for the central radius and $18.8$~\uj\ throughout the region. Inferring $\rse$ from the upper crossing time of 389.1 days and 300~km~s$^{-1}$ instead gives less than $11.3$~\uj\ across 5--100~kpc with time dilation. A larger emitting region or a different binary can evade this test.
+
+\section{Implications for counterpart searches}
+
+Even at several times the Eddington luminosity of J1249, the proposed host star cannot account for most of the observed increase in a thermal continuum. Dividing that mass between two lenses still leaves a finite, trajectory-independent limit. A larger mass--distance product, a foreground lens, or a bright nonthermal region could change this inference. Strong lines lie outside the assumed spectrum. External shear or convergence requires a different lens kernel.
+
+Gaia measured a smaller rise than the smooth lenses predict. The freely timed flare also overshoots it, and a merger-specific onset prior adds no predictive advantage. The association with GW190521 remains open. For future candidates, an absolute flux increase, a distance, and a plausible luminosity ceiling suffice to test a proposed lens. Simultaneous colors early in the rise would test the source spectrum, and dense sampling through maximum could resolve short peaks.
+
+\begin{acknowledgments}
+We used data from the ESA mission Gaia, processed by the Gaia Data Processing and Analysis Consortium (DPAC), funded by national institutions including those in the Gaia Multilateral Agreement. This product makes use of public data provided by ESA/Gaia/DPAC/CU5 and prepared by Saad Ahmed and Dafydd Wyn Evans. For the derivation of the error coefficients see D. W. Evans et al., \textit{Gaia Data Release 4: Photometric calibrations and catalogue} (in preparation). The DR4 passbands are credited to ESA/Gaia DPAC, P. Montegriffo, F. De Angeli, M. Riello, M. Bellazzini, E. Pancino, D. W. Evans, and CU5/PhotPipe.
+
+We used ZTF images from the Samuel Oschin 48-inch telescope at Palomar Observatory. The ZTF program also uses the Palomar 60-inch telescope. Support comes from NSF awards AST-1440341 and AST-2034437 and the ZTF partners. These include Caltech, IPAC, Stockholm University's Oskar Klein Center, UC Berkeley, the University of Maryland, the University of Wisconsin--Milwaukee, the University of Warwick, Ruhr University, Cornell, Northwestern, and Drexel. We thank the ZTF operations teams at COO, IPAC, and UW.
+
+We acknowledge the NASA/IPAC Infrared Science Archive (IRSA), Pan-STARRS1, the Palomar Transient Factory, the Sloan Digital Sky Survey, and the Gravitational Wave Open Science Center. The SVO Filter Profile Service \textit{Carlos Rodrigo} is supported by MCIN/AEI/10.13039/501100011033 through PID2023-146210NB-I00.
+
+\textit{Data and code.} The \href{https://github.com/phillippro/Gaia-DR4/tree/main/gw-grbsn/gw190521}{project repository} provides the reduced photometry, analysis code, model inputs, figure data, and instructions for retrieving the archival observations.
+
+\textit{Draft disclosure.} OpenAI Codex developed the analysis and derivations, processed archival data, wrote and ran the software and tests, reviewed literature, and prepared the figures and draft. Independent review and verification by the authors are pending.
+\end{acknowledgments}
+\facilities{Gaia, P48 (ZTF), IRSA, Sloan}
+\software{\href{https://www.astropy.org/}{Astropy}, \href{https://matplotlib.org/}{Matplotlib}, \href{https://numpy.org/}{NumPy}, \href{https://scipy.org/}{SciPy}, \href{https://github.com/valboz/VBMicrolensing}{VBMicrolensing}}
+\par
+\input{limits}
+\ifdefined\LineProof\clearpage\fi
+\input{references}
+\end{document}

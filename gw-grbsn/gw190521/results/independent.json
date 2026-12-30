@@ -1,0 +1,27 @@
+{
+  "ZTF": {
+    "peak_n": 4,
+    "reference_n": 59,
+    "peak_ujy": 140.33518262653132,
+    "reference_ujy": 102.46137738792609,
+    "contrast_ujy": 37.87380523860523,
+    "sd_ujy": 4.403445896060597
+  },
+  "point_lens": {
+    "band": "r",
+    "flux_increase_ujy": 37.87380523860523,
+    "lens_solar": 0.1,
+    "Dls_kpc": 20.0,
+    "Dl_over_Ds": 1.0,
+    "Ds_Mpc": 1206.1005241191408,
+    "z": 0.4384858,
+    "J_4_3": 6.826793498073149,
+    "Einstein_source_cm": 60374754831337.29,
+    "thermal_ceiling_erg_s": 1e+48,
+    "flux_bound_ujy": 5.540237469580594,
+    "bound_over_observed": 0.14628151131572498,
+    "required_Liso_erg_s": 2.18394775825029e+51,
+    "required_M_Dls_Ds_over_Dl_solar_kpc": 25.948409566386818,
+    "required_Einstein_source_cm": 217468197314466.56
+  }
+}

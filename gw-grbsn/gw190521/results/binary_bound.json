@@ -1,0 +1,15 @@
+{
+  "total_mass_solar": 0.1,
+  "host_separation_kpc": 20.0,
+  "cutoff": 0.2,
+  "upper_sum_bins": 256,
+  "residue_only_bound": 57.58496024990873,
+  "max_sector_residue_square_sum": 0.041666666666666664,
+  "upper_sum_outward": 33.44388939983756,
+  "binary_J43_upper": 33.44387491898542,
+  "point_J43": 6.826793498073152,
+  "flux_ceiling_ratio": 3.2928721441626836,
+  "max_r_1e48": 18.243293635628305,
+  "max_r_eddington_1e9": 10.862822860828215,
+  "required_Liso": 1.8575596664724282e+49
+}

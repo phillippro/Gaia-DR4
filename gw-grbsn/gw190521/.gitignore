@@ -1,0 +1,30 @@
+# Keep the distributed tables, plots and saved model draws visible to Git.
+!/data/*.csv
+!/data/*.npz
+!/data/particles/*.npz
+!/data/proposals/*.npz
+!/checks/*.csv
+!/results/*.csv
+!/figures/*.pdf
+!/figure_data/fig[1-4].zip
+!/output/Gaia_GW190521_LaTeX.zip
+!/output/pdf/Gaia_GW190521*.pdf
+
+# Fetched products, reconstructed stamps and large curve caches.
+/data/dr4_coefficients.zip
+/data/images_*.zip
+/data/filters/
+/data/sdss.fits
+/data/stamps.npz
+/results/*.npz
+/tmp/
+/logs/
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+/manuscript/*.aux
+/manuscript/*.log
+/manuscript/*.out
+/manuscript/*.pdf
+/manuscript/*.synctex.gz

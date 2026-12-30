@@ -1,0 +1,32 @@
+{
+  "files": {
+    "images_g.zip": 24,
+    "images_other.zip": 517,
+    "images_r.zip": 63
+  },
+  "max_absolute_differences": {
+    "earlier_err_ujy": 4.9254822442890145e-11,
+    "earlier_time_s": 4.315534170018509e-05,
+    "earlier_ujy": 4.993268021280528e-10,
+    "err_ujy": 4.227729277772596e-12,
+    "fit_ujy": 4.5346837396209594e-11,
+    "time_s": 4.267894837539643e-06
+  },
+  "quality": {
+    "few_stars": 2,
+    "infobits": 88,
+    "missing_file": 11,
+    "ok": 491,
+    "seeing": 23
+  },
+  "r_contrast_ujy": 37.87380523851918,
+  "received": 604,
+  "requests": 615,
+  "retained_by_band": {
+    "g": 229,
+    "i": 32,
+    "r": 230
+  },
+  "unavailable": 11,
+  "uncompressed_bytes": 227404800
+}
