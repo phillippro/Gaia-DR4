@@ -1,0 +1,2 @@
+job,task,version,tsec,status,event,wide_yr,planned_yr,integrated_yr,partial_span,inner_cycles,wide_cycles,max_change,min_peri,de,visits,epsilon
+13,2,4.4.10,210.51862969901413,retained,,32.0946838365746,100000.0,100000.0,False,189901.0429524988,3115.7808099683334,0.015512621546256433,0.0058363448925207685,8.765407611625086e-14,100001,1e-09

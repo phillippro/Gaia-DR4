@@ -1,0 +1,1 @@
+PASS dense contrasts, arbitrary group offsets, order, singleton, duplicate, date and error checks. Max absolute error 1.3216094885137863e-12

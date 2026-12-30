@@ -1,0 +1,4 @@
+gmp/6.2.1-gcc-8.5.0
+gcc/12.3.0
+readline/8.2-gcc-8.5.0
+python/3.11.7-gcc-12.3.0

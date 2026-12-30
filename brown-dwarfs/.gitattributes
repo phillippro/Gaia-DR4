@@ -1,0 +1,12 @@
+# Keep the bytes used by the joint survey's SHA-256 manifests on every platform.
+MANIFEST.sha256 text eol=lf
+target-selection/additional_targets.csv text eol=lf
+host-test-gaia/** -text
+evidence-survey/** -text
+host-test-gaia/**/*.csv whitespace=cr-at-eol
+evidence-survey/**/*.csv whitespace=cr-at-eol
+evidence-survey/**/*.npz binary
+evidence-survey/**/*.pdf binary
+evidence-survey/**/*.gz binary
+host-test-gaia/**/*.pdf binary
+host-test-gaia/**/*.png binary

@@ -1,0 +1,37 @@
+%------------------------------------------------------------------------------
+% SIMPLE TEMPLATE FOR P1 SCIENTIFIC JUSTIFICATION
+%
+% Version: December 2026
+%
+% Use this template to generate the "scientific justification"
+% for an ESO proposal for observing time, to be uploaded at
+% https://www.eso.org/p1
+%
+% This LaTeX2e template is to be compiled with pdflatex.
+% Import the resulting pdf file in the P1 interface.
+% This file can be uploaded in a collaborative edition system like 
+% OverLeaf.
+%
+% Do not tamper with any of the settings; changing the font size,
+% margins, etc... will result in the proposal being disqualified.
+% 
+\documentclass[a4paper,10pt]{article}
+\renewcommand{\thesection}{}
+\renewcommand{\thesubsection}{}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[
+    left=15mm,
+    right=15mm,
+    top=25mm,
+    bottom=15mm
+]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5bp}
+\usepackage{graphicx}
+\pagestyle{empty}
+
+\begin{document}
+%------------------------------------------------------------------------------
+\section{DESCRIPTION OF THE PROPOSED PROGRAMME}
+\subsection{A- Scientific Rationale}

@@ -1,0 +1,1 @@
+SELECT koaid,ofname,filehand,mjd,ra,dec,koaimtyp,targname,object,progid,specres,slitname,elaptime,filter,echlpos,disppos,airmass FROM koa_nirspec WHERE ((mjd BETWEEN 60567.0 AND 60568.0) OR (mjd BETWEEN 60637.0 AND 60638.0) OR (mjd BETWEEN 60744.0 AND 60745.0)) AND filter='Kband-new'

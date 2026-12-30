@@ -1,0 +1,5 @@
+id,original,updated,reason
+52150603,afterok:52150601,afterok:52177117,"35 tasks finished. The final slot on cas204 had no CPU time and was replaced by 52177117_35."
+52171549,afterok:52170978:52171541:52171542,afterok:52171541:52178929:52171542_26:52171542_28:52171542_29:52171542_30:52171542_31:52171542_32:52171542_33,"Map peak and two bootstrap tasks complete. The remaining tasks and the replacement of the stalled slot on cas204 must finish successfully."
+52303997,afterok:52303987,afterok:52303987_20:52303987_23,"The downstream tests use only successful variants 0 1 4 5 6 11 and the remaining 20 and 23. The independent red control 16 is rerun separately."
+52303998,afterok:52303987,afterok:52303987_20:52303987_23,"The downstream tests use only successful variants 0 1 4 5 6 11 and the remaining 20 and 23. The independent red control 16 is rerun separately."

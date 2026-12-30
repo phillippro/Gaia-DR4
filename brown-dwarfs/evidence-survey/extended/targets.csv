@@ -1,0 +1,15 @@
+key,name,a_id,b_id,sep,group,fiducial_A_solar,fiducial_B_jupiter,note,reference
+j0429,2MASS J0429−3123 B,4872659471264137472,4872659471264137344,0.4923479268,close,0.1,60,L0 candidate with a nearby primary. Test scan-dependent blending.,https://doi.org/10.1093/mnras/stae2005
+g239,G 239−25 B,1669449084967071872,1669449084967779584,2.22895305,close,0.4,75,L0 boundary object. The discovery paper allows a stellar mass.,https://arxiv.org/abs/astro-ph/0409112
+lsr,LSR J0124+6819 B,531859307943635328,531859307943635200,0.5324717513,close,0.1,60,Faint Gaia source. Substellar classification unconfirmed.,https://gea.esac.esa.int/archive/
+j0719,2MASS J0719−5051 B,5504230976167700224,5504230937511573504,58.67920661,wide,0.25,60,L0 classification. Mass remains uncertain.,https://doi.org/10.1093/mnras/stae2005
+lhs,LHS 5166 B,5458784415381054464,5458784415382931200,12.24601645,wide,0.2,50,L4 candidate. Gaia and the component identification set the frames.,https://doi.org/10.1093/mnras/stae2005
+hd107692,HD 107692 outer source,6150200345317455232,6150200345317455872,17.78240984,wide,1.25,60,Unconfirmed mass. Check other resolved companions of this primary.,https://gea.esac.esa.int/archive/
+bcir,β Cir B,5877059048308526720,5877057330286155648,217.6229645,wide,2,58.65,L1. Cooling-track estimate 0.056 ± 0.007 solar masses. Test the effect of perspective motion.,https://arxiv.org/abs/1509.09226
+lp465,LP 465−70 B,2776324279552999296,2776324485710775296,23.05259676,wide,0.25,60,L0 candidate.,https://doi.org/10.1093/mnras/stae2005
+lp216,LP 216−41 B,1537249785437526784,1537202850034988288,7.661935575,wide,0.12,60,L0 candidate.,https://doi.org/10.1093/mnras/stae2005
+v478,V478 Lyr B,2042389925739687808,2042389925732130816,17.0460105,wide,1,60,A is a short-period stellar binary. Condition on its orbit.,https://doi.org/10.1093/mnras/staa1007
+j1743,J1743+8526,1724494760222303872,1724495516135399936,29.73764654,wide,0.48,50,L5 candidate. A has its own Gaia astrometric and spectroscopic orbit.,https://doi.org/10.1093/mnras/stae2005
+hd37216,HD 37216 candidate,263696736979837312,263696736978069120,26.92767695,wide,1,50,Faint object catalogued as an L dwarf. Confirm the identification.,https://doi.org/10.1093/mnras/stae2005
+j0428,2MASS J0428−2253 pair,4898159649876292096,4898159654173165824,0.37001366,close,0.08,60,B designates the tested Gaia record. The pair has near equal brightness.,https://gea.esac.esa.int/archive/
+den2200,DENIS J2200−3038 B,6616442994033876480,6616442994033876352,0.9835276827,close,0.09,65,L dwarf. A has a Gaia orbital alternative.,https://arxiv.org/abs/astro-ph/0510579

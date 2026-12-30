@@ -1,0 +1,5 @@
+source,sha256,size
+gdr4/Gaia-DR4/brown-dwarfs/multi-host/input/source/72946_table8.tsv,d9197c9594977bd04b6b63bfb49fe7ea17401278dff7440e87c9115c6e354f14,4471
+dwarfs/data/combined/HD19467/HD19467_hipgaia.hg3,1920cbd6b9351b17178fdc73d23e60aad22f5d5a543130c20d25c01b924f2772,1127
+dwarfs/data/combined/HD19467/HD19467_hip2.abs,d4b357be1830b35dca69dde7b71c58b8e9246647e3d5fd3fb8b423eb9875a3c2,6419
+dwarfs/data/combined/HD19467/HD19467_KECK.vels,d6799a0f446d171d2941b58c5da68c5a2cfb67ad800ad8a91a00ea837532bf62,2833

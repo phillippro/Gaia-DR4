@@ -1,0 +1,5 @@
+key,plan,frame,n,width,wins,total,smallest,warning
+w13,spaced,nohip_accel,62,0.025,5,46.8138433526,7.23426137538,0
+w13,spaced,nohip_wideacc,62,0.08,5,49.7155017586,6.78340062511,0
+w13,block,nohip_accel,62,0.025,5,76.3186279451,7.01462687824,0
+w13,block,nohip_wideacc,62,0.08,5,84.9588778401,6.71533851431,0

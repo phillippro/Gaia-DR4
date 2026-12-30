@@ -1,0 +1,79 @@
+%------------------------------------------------------------------------------
+% SIMPLE TEMPLATE FOR P1 SCIENTIFIC JUSTIFICATION
+%
+% Version: December 2026
+%
+% Use this template to generate the "scientific justification"
+% for an ESO proposal for observing time, to be uploaded at
+% https://www.eso.org/p1
+%
+% This LaTeX2e template is to be compiled with pdflatex.
+% Import the resulting pdf file in the P1 interface.
+% This file can be uploaded in a collaborative edition system like 
+% OverLeaf.
+%
+% Do not tamper with any of the settings; changing the font size,
+% margins, etc... will result in the proposal being disqualified.
+% 
+\documentclass[a4paper,10pt]{article}
+\renewcommand{\thesection}{}
+\renewcommand{\thesubsection}{}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[
+    left=15mm,
+    right=15mm,
+    top=25mm,
+    bottom=15mm
+]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5bp}
+\usepackage{graphicx}
+\pagestyle{empty}
+
+\begin{document}
+%------------------------------------------------------------------------------
+\section{DESCRIPTION OF THE PROPOSED PROGRAMME}
+\subsection{A- Scientific Rationale}
+
+\textbf{Does the entire spectrum of CD$-$35 2722 B move?}
+A roughly 170-day radial-velocity signal in this directly imaged L dwarf has been attributed to a satellite with a minimum mass near $0.9\,M_{\rm J}$ [1,2]. Such an object would put a few per cent of the system's substellar mass in a secondary. Its identification would make this nearby system a benchmark for the formation of massive satellites. A simple observation can challenge the interpretation. If the lines follow the centre of mass of B, a new set of molecular lines must move in the same direction, at the predicted times, with a consistent amplitude.
+
+\textbf{Why the original data leave room for doubt.}
+A planet orbiting the primary A can change the separation of B from A. It cannot directly translate the spectrum of B by hundreds of metres per second on this timescale. The more serious alternative is a change in the spectrum of B itself. On a rotating brown dwarf, a change in the brightness of one limb can alter one wing of a line and shift its apparent centroid. Changes in atmospheric absorption on Earth and residual light from A can compound this effect.
+
+We reanalysed 22 public CRIRES+ H-band epochs. Fitting a free velocity on each date reveals an asymmetry peak near 165.5 d, close to the 168.4 d peak of the rigid shifts. At the one-orbit waveform archived with [2], a rigid spectrum gives a signed semiamplitude of $222\pm24$ m/s. Allowing symmetric and asymmetric changes in the lines gives $120\pm70$ m/s. An independent model template applied to the same photons gives $303\pm48$ m/s. These conditional errors reflect the adopted line model. The results share data, including 21 dates in the original series, and cannot be averaged as independent measurements. The sensitivity to line modelling motivates a prediction in a different band.
+
+\textbf{A new test using CO.}
+K2166 samples the CO overtone lines near $2.34\,\mu$m, with different line formation, detector pixels and telluric blends from H1567. Each visit pairs the two settings. On 6 March and 12 April 2028 the nominal barycentric corrections differ by only 0.10 km/s, yet the single-orbit prediction changes by 275 m/s. These visits provide a check against residuals tied to the location of the spectrum on the detector. The February minimum and the subsequent recovery set the amplitude. An independent offset for each band absorbs constant wavelength shifts.
+
+\textbf{Why this cadence matters.}
+The public H spectra and the single archival K spectrum of B provide no repeated comparison of the two bands on the same nights. The K exposure used a wider slit. Its extracted flux is predominantly negative in the available pipeline product. A nearly contemporaneous two-band time series would separate orbit predictions from long-term changes in the spectral template. The proposed visits cover 98 d of the orbit, including a predicted 627 m/s excursion. The individual observing blocks keep the band separation below one hour.
+
+\subsection{B- Immediate Objective}
+
+Obtain eight visits with VLT/CRIRES+ between January and April 2028. Guide the adaptive optics on A and centre the $0.2$ arcsec slit on B, approximately $2.67$ arcsec away. In each setting take four 300 s integrations in two nod pairs. Alternate the band order between visits. Total requested time is 8 h, including acquisition, metrology, sky subtraction and readout.
+
+Before examining the new velocities, freeze the mask, line model, and the 171.112 d reference prediction [2]. Fit the K data alone for a signed amplitude and offset. With independently calibrated visit errors, the one-sided test at a 1\% false-alarm probability has 98\% power for a 222 m/s signal at 100 m/s precision and 71\% at 150 m/s. If the scatter must be estimated from the eight visits, the corresponding Student tests have 83\% and 46\% power. We will measure the actual error using split orders, individual nods and injected shifts. A separate test will allow ephemeris uncertainty with its search penalty calibrated on null trials.
+
+Fit telluric absorption [3], instrumental broadening, contamination by A and variations of the line wings together. Compare the H and K amplitudes and the CO and water line groups with their covariance. At independent errors of 100 m/s in both bands, the amplitude difference has a 73 m/s uncertainty. Agreement at this level cannot exclude smaller chromatic shifts. Blind injections of translations and asymmetric changes will test whether the reduction can distinguish them. Persistence across line groups would support orbital motion. Significant chromatic or shape-dependent shifts would challenge it. An uncertain phase or a common atmospheric shift can still leave the origin unresolved.
+
+\newpage
+\subsection{Figures}
+\includegraphics[width=\linewidth]{cd-fig.pdf}
+
+\textbf{Figure 1. The proposed test.}
+(a) Shaded intervals are scheduling windows. Dots are predictions at representative times, with an arbitrary constant removed. The second curve uses both periodic terms of the archived alternative [2]. The new velocities have yet to be measured.
+(b) The published series contains 23 dates. The other three estimates use the same 22 available H-band nights. Error bars are conditional $1\sigma$ uncertainties. The external template uses a model atmosphere [4].
+(c) With the archived unit-amplitude velocity $g_i$ and a free offset, the uncertainty on the K semiamplitude is $\sigma_{\rm visit}/\sqrt{\sum_i(g_i-\bar g)^2}=\sigma_{\rm visit}/1.94$. Curves assume independent Gaussian errors, a fixed phase and the eight nominal dates. The three curves correspond to the published, rigid and line-shape amplitudes. A 120 m/s signal has only 50\% power at 100 m/s precision.
+
+\textbf{Feasibility and a misleading null.}
+At $H=12.78$ and $K=12.01$ [1], the ESO ETC gives approximately 16 and 18 per pixel at 1.610 and 2.345 $\mu$m per 300 s integration. A broadened model at an effective S/N of 18 per pixel gives a formal K-band velocity precision near 30 m/s before calibration and astrophysical errors. A period 2 d longer, held at the historical mean phase epoch, lowers fixed-template power for 222 m/s to 70\%. A predeclared set of 17 templates spanning $\pm4$ d recovers 86\% in that case after calibrating the maximum statistic at 1\%. This secondary diagnostic cannot independently confirm the primary test.
+
+\subsection{References}
+{\footnotesize
+[1] Wahhaj et al. (2011), ApJ 729, 139.
+[2] Hoy et al. (2026), Nature, doi:10.1038/s41586-026-10751-w. Updated fits in the public archive \texttt{kevinmhoy/Nature\_Hoy-2026}, revision \texttt{fd648c9}.
+[3] Smette et al. (2015), A\&A 576, A77.
+[4] Allard et al. (2012), Phil. Trans. R. Soc. A 370, 2765. BT-Settl CIFIST model via the Spanish Virtual Observatory.}
+\end{document}

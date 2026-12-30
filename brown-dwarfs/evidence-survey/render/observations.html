@@ -1,0 +1,36 @@
+<section id="sum">
+<div class="kicker"><b>12</b> Simultaneous astrometry · prospective</div>
+<div class="pairtitle"><h2>Which body moves?</h2><a href="HOST_SUM.md">Test a new data set ↗</a></div>
+<p class="intro">Measure A in an absolute reference frame and B relative to A at the same time. Add them in a common tangent plane. The stellar reflex cancels, even if the orbit is unknown. The sum retains any displacement of B’s light.</p>
+<div class="two explain">
+<article class="soft"><h3>A + (B − A) = B</h3>
+<p>Keep the measurement covariance. One Gaia scan measures one projection. The original 164 imaging measurements had no matching Gaia A visit within a day. The existing fits model the actual times instead. <a href="results/image_epoch_summary.csv">Audit of visit times ↗</a></p></article>
+<div><h3>How to read the forecasts</h3><p>A detection here means the simulated track shows excess motion after removing the frame, parallax and wide orbit. The test has a nominal 1% false-alarm rate per prespecified comparison. Determining a period, ruling out variable light and establishing a discovery would require further data.</p></div></div>
+<h3 class="sub">CD−35 2722 · what if a night is lost?</h3>
+<div class="panel">
+<div class="filters">
+<label>2027 Paranal calendar<select id="sumDates"></select></label>
+<label>Known weather loss<select id="sumLoss"></select></label>
+<label>Precision in each channel<select id="sumError"></select></label>
+</div>
+<p id="sumWindow" class="rule"></p>
+<div class="two"><div><h3>Probability of detecting excess motion</h3><div id="sumCD" class="plot"></div>
+<p class="minor">The target satellite has a period of 150–200 days and a mass fraction of at least 1.5%. The broad case allows a wider orbit prior. Both permit spectral shape changes. The stellar copy gives the same relative motion as the target with a planet of at most 13 Jupiter masses on A.</p></div>
+<aside class="soft" id="sumDetail" aria-live="polite"></aside></div>
+<p class="rule">The seven dates chosen to allow a loss also optimize a separate joint spectral and relative astrometric criterion. With formal B velocities of 50 m/s, measured line shapes and 100 µas relative positions, that experiment recovers 51.7% of the target family. Two unidentified bad positions can sharply increase false alarms. <a href="results/cd_risk_summary.csv">Spectral comparison</a> · <a href="results/cd_precision_summary.csv">Calibration</a></p>
+<p class="minor">The chart uses held-out resampled orbit solutions. Timing matters. In the all-state analysis at 30 µas, observing A seven days late raises the stellar-copy rate from 1.00% to 6.76%. Observing A seven days either side gives 1.10% at equal effective precision. <a href="results/cd_sum_weights_summary.csv">Timing results</a> · <a href="results/cd_sum_conditional.csv">All weather losses</a> · <a href="results/cd_sum_visits.csv">Visibility</a></p>
+</div>
+<h3 class="sub">Compare 14 imaging systems</h3>
+<div class="panel"><div class="filters">
+<label>System<select id="eachName"></select></label>
+<label>Visits and reference frame<select id="eachDesign"></select></label>
+<label>A and relative errors<select id="eachError"></select></label>
+<label>Satellite period<select id="eachPeriod"></select></label>
+<label>Satellite mass<select id="eachMass"></select></label>
+</div>
+<div class="two"><div><h3 id="eachTitle"></h3><div id="eachPlot" class="plot"></div><p id="eachNote" class="minor"></p></div>
+<aside class="soft" id="eachDetails" aria-live="polite"></aside></div>
+<p id="eachText" class="rule" aria-live="polite"></p>
+<p class="minor">“Eligible” requires a satellite mass at most 1/11 of subsystem B and apocentre within 40% of its Hill radius at wide pericentre. This approximation cannot prove stability. A matched copy additionally requires a planet of at most 13 Jupiter masses on A. Select a mass or period to check how these cuts affect the forecasts.</p>
+<p class="minor">Both channels assume independent two-dimensional positions with the specified errors per coordinate. Dates meet geometric visibility requirements. Instrument performance is hypothetical. The threshold for each wide orbit is checked against held-out integrations of the original data. <a href="results/sum14_modes_summary.csv">All combinations</a> · <a href="results/sum14_modes_nulls.csv">Null tests</a> · <a href="inputs/sum_dates.csv">Calendars</a> · <a href="METHODS.md">Methods 110–116</a></p>
+</div></section>

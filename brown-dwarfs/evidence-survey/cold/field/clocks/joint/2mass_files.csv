@@ -1,0 +1,4 @@
+path,sha256,service,query
+w23tm.csv,f0dde389003e8731f87773171c938843ee8aaa8778a63a1b1fd465c66e3e9a78,https://irsa.ipac.caltech.edu/TAP/sync,w23tm.adql
+w30tm.csv,b7b75c2eba9244af6db57f9240124f71b246dfa8945fc1d2af98217dd6cf2b08,https://irsa.ipac.caltech.edu/TAP/sync,w30tm.adql
+w33tm.csv,5e39510d52f6f7dbf7e9e3013b6fd1e4d8edfc4798073bd7761db505a8104acf,https://irsa.ipac.caltech.edu/TAP/sync,w33tm.adql

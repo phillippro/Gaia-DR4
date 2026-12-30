@@ -1,0 +1,4 @@
+stage,machine,calculations,worst
+cross,pi,352,1.81024688573e-08
+cross,mac,352,1.81687411782e-08
+posterior,pi,1056,5.20003595739e-10

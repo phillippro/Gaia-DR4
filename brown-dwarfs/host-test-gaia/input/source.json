@@ -1,0 +1,45 @@
+{
+  "snapshot": "90359cd1e0169e15730e90cedb4ce2149b37d736",
+  "source_id": "6843672087120107264",
+  "files": {
+    "acc_full.parquet": {
+      "sha256": "4e037ba5b166335e409ac6bc44b5b99608648e065c5ee3c1a4529f79e8012fc2",
+      "rows": 1
+    },
+    "al/a102.parquet": {
+      "sha256": "38c3c19e6fd88dfb8077ba7f6c7727af4848c40ace2c671d691b5673ac206ce1",
+      "rows": 56
+    },
+    "vel/rv.parquet/part-01.parquet": {
+      "sha256": "00c3ddba4e093d728d0e7129a8a3d679c5e4f1f01c2e28375af99c3f2bc34b33",
+      "rows": 51
+    }
+  },
+  "hd": "206893",
+  "hip": "107412",
+  "ra": "326.341741167",
+  "dec": "-12.7833524298",
+  "pmra": "94.6740296541",
+  "pmdec": "-0.485869636892",
+  "rv_used_in_astrometry": "-11.798612",
+  "astrometric_jitter": "0.08730409",
+  "solution_type": "JerkColour",
+  "ruwe": "1.1304014",
+  "acceleration_ra": "0.521730209451",
+  "acceleration_dec": "0.107417693444",
+  "derivative_acceleration_ra": "0.177909832309",
+  "derivative_acceleration_dec": "0.437519729263",
+  "parallax": "24.6181363839",
+  "acceleration_ra_error": "0.010522575",
+  "acceleration_dec_error": "0.0083413385",
+  "derivative_acceleration_ra_error": "0.021429708",
+  "derivative_acceleration_dec_error": "0.017046101",
+  "parallax_error": "0.012932226",
+  "nr": "51",
+  "ng": "56",
+  "al_span": "5.12601064204",
+  "compression_norm": "0.409472552082",
+  "sig_median_mas": 0.04810406431849215,
+  "min_mjd": 56956.08441093135,
+  "max_mjd": 58828.35979793475
+}

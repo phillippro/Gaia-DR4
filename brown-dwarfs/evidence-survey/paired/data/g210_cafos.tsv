@@ -1,0 +1,77 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-26T13:44:30 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-26T13:44:30	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FA%2BA%2F577%2FA128%2FMstars&-c=308.31584%20%2B28.39566&-c.rs=10&-out.all=1	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	MaxTuples=50000	
+#INFO	-c=308.315840+28.395660,rs=10.	
+#Constraint -out.all=1
+
+#RESOURCE=yCat_35770128
+#Name: J/A+A/577/A128
+#Title: CARMENES input catalogue of M dwarfs. I (Alonso-Floriano+, 2015)
+#INFO	ivoid=ivo://cds.vizier/j/a+a/577/a128	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/a+a/577/a128	    IVOID of underlying data collection
+#INFO	creator=Alonso-Floriano F.J.	    First author or institution
+#INFO	cites=bibcode:2015A&A...577A.128A	    Article or Data origin sources
+#INFO	journal=A&A	    Journal name
+#INFO	original_date=2015	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/577/A128	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.35770128	    Dataset identifier that can be used for citation
+#INFO	publication_date=2019-02-01	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_A_A_577_A128_Mstars:
+#Name: J/A+A/577/A128/Mstars
+#Title: M stars observed: basic data, observing date and exposures (table A1), spectral and {zeta} indices, pEW(H{alpha}) (table A2), spectral classes from literature and our work (table A3)
+#Column	_r	(F5.2)	Distance from center (20 33 15.80+28 23 44.4)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	No	(I3)	[1/753] Our star number	[ucd=meta.id]
+#Column	Karmn	(a13)	Our CARMENES star identification (JHHMMm+DDdAAA)	[ucd=meta.id;meta.main]
+#Column	Name	(a23)	Discovery or most common name	[ucd=meta.id]
+#Column	Gl/GJ	(a8)	Gliese or Gliese & Jahreiss star number	[ucd=meta.id]
+#Column	RAJ2000	(A11)	Right ascension (J2000.0)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A11)	Declination (J2000.0)	[ucd=pos.eq.dec;meta.main]
+#Column	Jmag	(F5.2)	? J-band magnitude	[ucd=phot.mag;em.IR.J]
+#Column	Date	(A10)	Date of CAFOS observation	[ucd=time.epoch]
+#Column	Nexp	(I1)	Number of exposure	[ucd=meta.number]
+#Column	texp	(F6.1)	Exposure time	[ucd=time.duration;obs.exposure]
+#Column	Nexp2	(I1)	? Second number of exposure	[ucd=meta.number]
+#Column	texp2	(I4)	? Second exposure time	[ucd=time.duration;obs.exposure]
+#Column	PC1	(F6.3)	PC1 spectral index [7030-7050/6525-6550] (Martin et al. 1996ApJ...469..706M)	[ucd=spect.index]
+#Column	TiO2	(F6.3)	TiO2 spectral index [7058-7061/7043-7046] (Reid et al. 1995AJ....110.1838R, Cat. III/198)	[ucd=spect.index]
+#Column	TiO5	(F6.3)	TiO5 spectral index [7126-7135/7042-7046] (Reid et al. 1995AJ....110.1838R, Cat. III/198)	[ucd=spect.index]
+#Column	VO	(F6.3)	VO-7912 spectral index [7430-7470/7550-7570] (Martin et al. 1999AJ....118.2466M)	[ucd=spect.index]
+#Column	Col-M	(F6.3)	Color-M spectral index [8105-8155/6510-6560] (Lepine et al. 2003, Cat. J/AJ/125/1598)	[ucd=spect.index]
+#Column	CaH2	(F6.3)	CaH2 spectral index [6814-6846/7042-7046] (Reid et al. 1995AJ....110.1838R, Cat. III/198)	[ucd=spect.index]
+#Column	CaH3	(F6.3)	CaH3 spectral index [6960-6990/7042-7046] (Reid et al. 1995AJ....110.1838R, Cat. III/198)	[ucd=spect.index]
+#Column	zeta	(F6.3)	[0.1/7.3] {zeta} metallicity spectral index (Lepine et al. 2007ApJ...669.1235L) (1)	[ucd=spect.index]
+#Column	pEWa	(F5.1)	[-26/3] Pseudo-equivalent width of H{alpha} line	[ucd=spect.line.eqWidth]
+#Column	e_pEWa	(F4.1)	[0.1/2] Error in pEW(Ha) (lower value)	[ucd=stat.error]
+#Column	E_pEWa	(F4.1)	[0.1/6] Error in pEW(Ha) (upper value)	[ucd=stat.error;stat.max]
+#Column	SpTl	(a15)	Spectral type from bibliography	[ucd=src.spType]
+#Column	r_SpTl	(a16)	Comma-separated references for SpT from bibliography, in refs.dat file	[ucd=meta.ref;pos.frame]
+#Column	l_SpTb	(A2)	[<= ] Limit flag on SpTb	[ucd=meta.code.error]
+#Column	SpTb	(F4.1)	? Spectral type from best-fit match	[ucd=src.spType]
+#Column	l_SpTc	(A2)	[<=> ] Limit flag on SpTc	[ucd=meta.code.error]
+#Column	SpTc	(F4.1)	? Spectral type from {chi}^2^ match	[ucd=src.spType]
+#Column	SpT2	(F4.1)	? Spectral type from TiO2 index	[ucd=src.spType]
+#Column	SpT5	(F4.1)	? Spectral type from TiO5 index	[ucd=src.spType]
+#Column	SpTP	(F4.1)	? Spectral type from PC1 index	[ucd=src.spType]
+#Column	SpTR	(F4.1)	? Spectral type from VO-7912 index	[ucd=src.spType]
+#Column	SpTC	(F4.1)	? Spectral type from Color-M index	[ucd=src.spType]
+#Column	l_SpT	(A1)	Limit flag on SpT	[ucd=meta.code.error]
+#Column	SpT	(a7)	Adopted spectral type	[ucd=src.spType]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+_r	recno	No	Karmn	Name	Gl/GJ	RAJ2000	DEJ2000	Jmag	Date	Nexp	texp	Nexp2	texp2	PC1	TiO2	TiO5	VO	Col-M	CaH2	CaH3	zeta	pEWa	e_pEWa	E_pEWa	SpTl	r_SpTl	l_SpTb	SpTb	l_SpTc	SpTc	SpT2	SpT5	SpTP	SpTR	SpTC	l_SpT	SpT	Simbad
+arcsec	 	 	 	 	 	"h:m:s"	"d:m:s"	mag	"Y:M:D"	 	s	 	s	 	 	 	 	 	 	 	 	0.1nm	0.1nm	0.1nm	 	 	 	 	 	 	 	 	 	 	 	 	 	
+-----	--------	---	-------------	-----------------------	--------	-----------	-----------	-----	----------	-	------	-	----	------	------	------	------	------	------	------	------	-----	----	----	---------------	----------------	--	----	--	----	----	----	----	----	----	-	-------	------
+ 0.13	     667	667	J20332+283   	G 210-026              	        	20 33 15.80	+28 23 44.5	 9.96	2012-08-04	1	1000.0	 	    	 1.287	 0.574	 0.363	 1.117	 1.637	 0.465	 0.739	 1.069	 -0.8	 0.4	 0.3	               	                	  	 4.0	  	 4.0	 4.0	 4.0	 4.5	 4.5	 4.0	 	M4.0V  	Simbad
+

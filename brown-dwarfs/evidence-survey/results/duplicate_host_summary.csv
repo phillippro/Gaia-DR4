@@ -1,0 +1,4 @@
+group,n,n_rows,median_sec,max_sec,nearest_20s,near_ids,astro,phot,agis,sm,af1,af29,rectangular,af19_equal,sm_equal,full,compared,accepted,max_diff
+shared,249,249,0.0,0.0,249,249,249,5,1838,246,244,1917,249,249,249,1907,1907,243,0.0
+shared_image_only,6,6,0.0,0.0,6,6,0,0,0,0,0,0,6,6,6,0,0,0,
+second_only,57,57,0.0039312,0.004914,57,57,57,57,0,55,27,0,0,0,0,0,0,0,

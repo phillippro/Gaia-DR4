@@ -1,0 +1,1 @@
+select pl_name,hostname,pl_orbper,pl_orbpererr1,pl_orbpererr2,pl_orbeccen,pl_bmassj,pl_rvamp,pl_refname from ps where hostname in ('HD 13724','HD 206893','HD 72946','HD 4747','HD 984','Gl 758','HR 7672','HD 182488','HD 190406')

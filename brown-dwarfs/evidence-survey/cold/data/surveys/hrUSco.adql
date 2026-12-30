@@ -1,0 +1,1 @@
+SELECT TOP 2 * FROM koa_hires WHERE koaid IN ('HI.20110424.49369.fits','HI.20110628.28472.fits')

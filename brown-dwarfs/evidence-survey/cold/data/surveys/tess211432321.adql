@@ -1,0 +1,1 @@
+SELECT TOP 300 obs_collection,obs_id,instrument_name,dataproduct_type,calib_level,target_name,s_ra,s_dec,t_min,t_max,access_url FROM ivoa.obscore WHERE obs_collection IN ('TESS','K2') AND target_name='211432321'

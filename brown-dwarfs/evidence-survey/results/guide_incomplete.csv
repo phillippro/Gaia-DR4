@@ -1,0 +1,7 @@
+tag,code,form,kind,vis,nrv,law,matched,method,region,pilot,present,required,reason
+pixelAlt,h23,common,w21,all,70,high,1,joint,three_0.25,0,2,6,Fewer than ten samples in at least one integration
+pixelAlt,h23,common,w21,all,70,high,1,rv,three_0.25,0,2,6,Fewer than ten samples in at least one integration
+pixelAlt,h23,common,w21,all,70,high,1,sky,three_0.25,0,2,6,Fewer than ten samples in at least one integration
+pixelAlt,h23,common,w21,clean,57,high,1,joint,three_0.25,0,3,6,Fewer than ten samples in at least one integration
+pixelAlt,h23,common,w21,clean,57,high,1,rv,three_0.25,0,3,6,Fewer than ten samples in at least one integration
+pixelAlt,h23,common,w21,clean,57,high,1,sky,three_0.25,0,3,6,Fewer than ten samples in at least one integration

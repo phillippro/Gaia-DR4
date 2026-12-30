@@ -1,0 +1,9 @@
+data,query,nrow,sha256,request
+provenance/catalogue/releases2.csv,provenance/catalogue/releases2.adql,19,983423fa48cbe4ef3bd7a879c6e19316e679881e0bf29322d6e54519a5f756a5,https://gea.esac.esa.int/tap-server/tap/sync
+provenance/catalogue/releases2fix.csv,provenance/catalogue/releases2fix.adql,2,55a685bbec842be837324ea863d4381b154c88195418b01099e0ef3b782601ae,https://gea.esac.esa.int/tap-server/tap/sync
+provenance/catalogue/dr3_dr2_match.csv,provenance/catalogue/dr3_dr2_match.adql,21,dc2c3cd939c853852f4c6546f584d3d52b361e430df2bbb7315c4289d22ea6d8,https://gea.esac.esa.int/tap-server/tap/sync
+provenance/catalogue/releases3.csv,provenance/catalogue/releases3.adql,21,b00acafe19056a0b285116bddabb6408d296973d1dc8da20bef7f304fee63a79,https://gea.esac.esa.int/tap-server/tap/sync
+provenance/catalogue/releases4.csv,provenance/catalogue/releases4.adql,21,79080d36e2cefb10c21b715068aa4278b8fafd586a2f0d29067cb7b6b244c79e,https://gea.esac.esa.int/tap-server/tap/sync
+provenance/catalogue/dr4all.csv,provenance/catalogue/dr4all.adql,21,ab7f9d202eb33e811ec0b74c546e939f9235ae961e6edb76957e4ef37261118b,https://gea.esac.esa.int/tap-server/tap/sync
+provenance/catalogue/dr4accel.csv,provenance/catalogue/dr4accel.adql,14,74626f8b5a1d3ae820e1c5ea4da00c7ee499c2da83583183247969c19e0118fa,https://gea.esac.esa.int/tap-server/tap/sync
+provenance/catalogue/dr4orb.csv,provenance/catalogue/dr4orb.adql,2,c1f0f5842c1e54a79e46bbbf6b261b9cf4a8995bc903ee4e8f982ac4dd92632b,https://gea.esac.esa.int/tap-server/tap/sync

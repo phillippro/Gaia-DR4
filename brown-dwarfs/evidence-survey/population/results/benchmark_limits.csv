@@ -1,0 +1,3 @@
+law,n_target,trials,total_above,expected,all_miss,lower_sum,upper95,upper95_mc,first_half,drop_three
+analog,22,90112,945,0.230712890625,0.7929730859435463,0.12772887286866672,,,,
+null,22,90112,912,0.22265625,0.7994595621240573,0.1217541370059749,,,,

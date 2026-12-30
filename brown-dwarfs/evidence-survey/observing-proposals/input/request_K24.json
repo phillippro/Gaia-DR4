@@ -1,0 +1,59 @@
+{
+  "target": {
+    "morphology": {
+      "morphologytype": "point"
+    },
+    "sed": {
+      "sedtype": "spectrum",
+      "spectrum": {
+        "spectrumtype": "blackbody",
+        "params": {
+          "temperature": 1800
+        }
+      },
+      "extinctionav": 0,
+      "redshift": {
+        "redshift": 0,
+        "baryvelcor": false
+      }
+    },
+    "brightness": {
+      "brightnesstype": "mag",
+      "magband": "K",
+      "mag": 12.01,
+      "magsys": "vega"
+    }
+  },
+  "sky": {
+    "airmass": 1.5,
+    "fli": 1,
+    "waterVapour": 5,
+    "moonDistance": 30,
+    "airglowEnabled": true
+  },
+  "seeing": {
+    "turbulence_category": 50,
+    "aperturepix": 9,
+    "SEQ.NGS.MAG": 10.68
+  },
+  "instrument": {
+    "INS.WLEN.CWLEN": 2166.016,
+    "INS.SLIT1.NAME": "w_0.2",
+    "ins_configuration": "spec_ngs",
+    "orders_list": [
+      24
+    ]
+  },
+  "timesnr": {
+    "DET1.DIT": 300,
+    "DET1.NDIT": 1
+  },
+  "output": {
+    "snr": {
+      "snr": true
+    },
+    "dispersion": {
+      "dispersion": true
+    }
+  }
+}

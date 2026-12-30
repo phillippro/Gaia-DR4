@@ -1,0 +1,12 @@
+file,bytes,sha256,url
+data/surveys/dalal21.tsv,47001,5c0ca61a314dac97d180cc7c86b68782ee5417341a05e4f4a9b7d7e3692de719,https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/A+A/651/A11
+HD8291/HD8291_SOPHIEPRE.dat,439,933fc9d80ca46a2bdf9ba2fd2564e671b4174282cd7ca03a7fee073b050838bc,
+HD8291/HD8291_SOPHIEPOST.dat,244,66bfebcc071a54144cf34439836964ed77be63e52c1ec38c832cd2344f7d6073,
+data/surveys/rvstd0.tsv,3573,33b4bad73ecf917fe2f08d0591f8645d62418a6a373a1fa303e24bfeae378ecf,https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/A+A/616/A7/rvstdmes&ID=HIP065121&-out.max=200
+HIP65121/HIP65121_SOPHIE.dat,903,5b03a3e93294270ecdac696b46f3f5bff575c9b53559fb99327c5f49d3f9acce,
+data/surveys/rvstd1.tsv,2414,8c923787f55374a25433f20e7f738cec4ef7405ccedfbe1337133a582995750c,https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/A+A/616/A7/rvstdmes&ID=HIP088217&-out.max=200
+HIP88217/HIP88217_SOPHIE.dat,87,817b0e42b8e8a8ecf8fff32bdf50d4e30d410e503317fdea1cfcf91b2699f63d,
+HIP88217/HIP88217_KECK.vels,3282,f6c792625c60cb3f092c2bcedcb47ba4e27dec35f7b1320dd32a8cb324591eb0,
+HIP88217/HIP88217_activity_HIRES_Teklu2025.tsv,13247,4cc963d5749b6a5366863bc22b446e933780917154a0618c67ba9aa20e065d53,
+HD8291/HD8291_HARPSpre.dat,1239,241ff58c90a22547e44f44fdc0f3ab33823b7a0e13eb64a4156012acdbe3f2b9,
+GJ618.1/GJ618.1_HARPSpre.dat,3995,a3019a96f6a924666a010eb7a74c0feedd4ff01b1d4fda875b0b713700f288e1,

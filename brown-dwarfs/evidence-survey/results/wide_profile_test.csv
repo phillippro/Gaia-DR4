@@ -1,0 +1,5 @@
+test,machine,n,error
+profile_test,mac,800,5.67239233362e-09
+profile_test,pi,1600,5.70376990083e-09
+direct_test,mac,144,6.18456397206e-10
+direct_test,pi,144,7.44933004171e-10

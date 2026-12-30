@@ -1,0 +1,81 @@
+%------------------------------------------------------------------------------
+% SIMPLE TEMPLATE FOR P1 SCIENTIFIC JUSTIFICATION
+%
+% Version: December 2026
+%
+% Use this template to generate the "scientific justification"
+% for an ESO proposal for observing time, to be uploaded at
+% https://www.eso.org/p1
+%
+% This LaTeX2e template is to be compiled with pdflatex.
+% Import the resulting pdf file in the P1 interface.
+% This file can be uploaded in a collaborative edition system like 
+% OverLeaf.
+%
+% Do not tamper with any of the settings; changing the font size,
+% margins, etc... will result in the proposal being disqualified.
+% 
+\documentclass[a4paper,10pt]{article}
+\renewcommand{\thesection}{}
+\renewcommand{\thesubsection}{}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[
+    left=15mm,
+    right=15mm,
+    top=25mm,
+    bottom=15mm
+]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5bp}
+\usepackage{graphicx}
+\pagestyle{empty}
+
+\begin{document}
+%------------------------------------------------------------------------------
+\section{DESCRIPTION OF THE PROPOSED PROGRAMME}
+\subsection{A- Scientific Rationale}
+
+\textbf{Where would a periodic displacement in HD 206893 originate?}
+The directly imaged brown dwarf B and the inner planet c orbit the same star [1]. GRAVITY astrometry of B has suggested a satellite of order $0.4$--$0.5\,M_{\rm J}$ at a period near 0.76 yr [2]. Such a system would allow a dynamical test of how mass is partitioned between a brown dwarf and a bound companion. Three explanations remain viable. The residual may be a displacement of B, a motion of the stellar reference A or an error in the fitted orbits of the two known companions.
+
+\textbf{The same relative displacement has different physical consequences.}
+Adopt a total B subsystem mass of $15.99\,M_{\rm J}$, a stellar mass of $1.29\,M_\odot$ and a parallax of 24.61 mas. A dark $0.4\,M_{\rm J}$ satellite at 0.76 yr implies a separation of 0.207 au and a reflex semimajor axis of $127\,\mu$as. To put that same angular displacement on A requires a planet of about $7.7\,M_{\rm J}$. The two orbits can produce identical B relative to A astrometry if the sky displacement is reversed. Only the stellar hypothesis puts this reflex directly into the absolute astrometry and velocities of A. It also moves the origin of the c measurements.
+
+We jointly modelled relative positions, the known planet c, Hipparcos, 56 Gaia epoch positions of A and stellar velocities. Under broad physical priors, adding a satellite gives a Bayes factor of 0.96 against the known system and 0.99 when also allowing another stellar planet. These ratios supply no compelling evidence for a new body. The stellar data disfavor some forced planetary explanations, but a positive test still needs a new measurement of B.
+
+\textbf{Two positions per visit.}
+At a common time the difference $(\mathrm{B}-\mathrm{A})-(\mathrm{c}-\mathrm{A})$ removes the stellar position. It retains the orbital motions of B and c, which we will fit simultaneously. Thus a residual seen in B relative to A has a second, physically motivated test. The c measurements are noisier. If the difference is inconclusive, the stellar epoch astrometry and velocities remain independent constraints on the host.
+
+\textbf{What would change the inference?}
+Our matched-orbit tests put the same sky trace on each host in turn. At the proposed period, imposing a substantial reflex can strongly favour B over A while giving virtually no gain over the known system. This is why the first comparison must test for a new signal. As a separate check, recover the predicted B signal after subtracting the independently measured motion of c. In mock visits with a wobble entirely on A, this differential test gives a spurious detection in about 1\% of trials, consistent with its calibration.
+
+\subsection{B- Immediate Objective}
+
+Request twelve one-hour VLTI/GRAVITY visits, six per season in two consecutive observing periods. Space the visits roughly five weeks apart between May and November each year. The 18-month baseline spans nearly two candidate cycles. With one season, a smooth correction to the wide orbit absorbs nearly all of the putative signal. A second season separates repeatable orbital phase from curvature.
+
+Use four UTs in dual-field on-axis mode. Keep A on the fringe tracker. Observe B and c for 720 s each, bracket the fields with A and apply Dark Hole suppression for c [3,4]. Fit complex coherent flux with separate leakage terms, preserving the full two-dimensional likelihood for each companion. Use the actual exposure midpoints and propagate shared phase errors. Split by baseline and epoch to identify calibration shifts.
+
+The expected separations from A are 243--256 mas for B and 75--109 mas for c. At $R\simeq500$, a rectangular-channel calculation retains at least 96\% of the monochromatic fringe amplitude for the nominal baselines at $2.2\,\mu$m. At separations below 80 mas, offset the fibre outward along the position angle of c [3,4]. Contrast and phase repeatability, especially for c, set the precision.
+
+Freeze the primary test at the published approximate period, converted to 277.59 d. Test both quadratures in both coordinates on the new B data. Calibrate the null on mock visits through the same orbital fit. Use archival data once, then compare the known system, an extra planet around A, a satellite around B, and both. Include light from the secondary and test dynamical stability before interpreting any mass. A signal about B must persist under changes to the wide orbit, improve on the known system and survive the stellar and c controls. Otherwise report the recovered fraction versus mass and period from injected satellites, alongside any unresolved host ambiguity. At 60 $\mu$as the twelve visits would recover an edge-on $0.8\,M_{\rm J}$ orbit at the trial period in 97\% of phase-averaged trials. This larger mass scale remains testable even if the nominal signal is marginal.
+
+\newpage
+\subsection{Figures}
+\includegraphics[width=\linewidth]{monitor-fig.pdf}
+
+\textbf{Figure 1. Testing the candidate on new data.}
+(a) The dashed curve illustrates a circular, edge-on orbit at one arbitrary phase. Teal points show the part left after subtracting a quadratic at the twelve proposed dates in 2028 and 2029. No candidate phase is assumed in the search.
+(b) Published formal uncertainties [2], plotted as the root mean square of the two coordinate errors. Horizontal lines mark the 60 and 100 $\mu$as precision goals for B and c.
+(c) Recovery of a dark $0.4\,M_{\rm J}$ satellite averaged over edge-on orbital phases with a fixed period, independent Gaussian errors and a free quadratic per axis. The lower curve includes 100 $\mu$as of c noise. The tests share B and cannot be multiplied.
+
+\textbf{What the data can decide.}
+For a four-coefficient sinusoidal test at a 1\% false-alarm probability, the expected B recovery at 60 $\mu$as is 52\% for an edge-on orbit and 68\% for isotropic orientations. It reaches 85\% for an edge-on orbit at 40 $\mu$as. The corresponding edge-on recovery in B relative to c at the precision goals is only 10\%. If the errors instead reach 100 and 225 $\mu$as, as suggested by simple exposure-time scaling of [2], the two edge-on probabilities fall to 15\% and 2\%. The main measurement is a test of the displacement on B relative to A. A null result at modest precision leaves the nominal candidate viable. A wider period search will be reported separately with a trials correction.
+
+\subsection{References}
+{\footnotesize
+[1] Hinkley et al. (2023), A\&A 671, L5.
+[2] Kral et al. (2026), A\&A 705, A217.
+[3] Pourr\'e et al. (2024), A\&A 686, A258.
+[4] ESO, GRAVITY User Manual, P118, Sects. 5.1.7--5.1.8.}
+\end{document}

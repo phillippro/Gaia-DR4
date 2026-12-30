@@ -1,0 +1,6 @@
+original,indices,rerun,reason
+52440432,"5-9",52440663,Parse strip selections as whole tokens to separate width flexibility from the sample cut.
+52440433,"1",52440665,Parse strip selections as whole tokens to separate width flexibility from the sample cut.
+52439623,"4-5",52440669,Parse strip selections as whole tokens to separate width flexibility from the sample cut.
+52439096,"3,22",52440672,Parse strip selections as whole tokens to separate width flexibility from the sample cut.
+52439095,"1-67:2",52440674,Parse strip selections as whole tokens to separate width flexibility from the sample cut.

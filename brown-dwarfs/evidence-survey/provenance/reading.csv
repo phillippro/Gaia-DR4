@@ -1,0 +1,144 @@
+document,section,citation,url
+METHODS.md,6. Reconstructing GRAVITY astrometry,Lambert's theorem,https://people.unipi.it/tommei/wp-content/uploads/sites/124/2019/04/spacemechanics.pdf#page=127
+METHODS.md,9. Gliese 229 has two bodies inside B,Xuan et al. deposit,https://doi.org/10.5281/zenodo.13851639
+METHODS.md,11. Additional systems with two Gaia time series,AL 189 B,https://pmc.ncbi.nlm.nih.gov/articles/PMC6294308/
+METHODS.md,12. Two wide pairs with a known astrometric orbit around A,"Messina et al., Table 2",https://arxiv.org/pdf/2408.16328#page=5
+METHODS.md,12. Two wide pairs with a known astrometric orbit around A,SDSS STARFLAG,https://www.sdss4.org/dr17/irspec/apogee-bitmasks/
+METHODS.md,12. Two wide pairs with a known astrometric orbit around A,ESA spectrum time and flags,https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_spectroscopy/ssec_dm_rvs_epoch_spectrum.html
+METHODS.md,14. Luhman 16 as a test with absolute astrometry of both brown dwarfs,"Bedin et al. (2017), Tables 1 and 7",https://arxiv.org/pdf/1706.00657#page=11
+METHODS.md,14. Luhman 16 as a test with absolute astrometry of both brown dwarfs,Bedin et al. (2024),https://arxiv.org/pdf/2403.08865#page=4
+METHODS.md,14. Luhman 16 as a test with absolute astrometry of both brown dwarfs,WFC3/UVIS library,https://www.stsci.edu/~jayander/HST1PASS/LIB/PSFs/STDPSFs/WFC3UV/
+METHODS.md,15. Additional measurements and calibration checks,Sappey et al.,https://arxiv.org/abs/2501.13917
+METHODS.md,16. Fourteen more systems with two Gaia tracks,J1520 discussion,https://doi.org/10.1088/0004-6256/148/6/129
+METHODS.md,16. Fourteen more systems with two Gaia tracks,original orientation,https://arxiv.org/abs/astro-ph/0611697
+METHODS.md,16. Fourteen more systems with two Gaia tracks,J1707 measurements,https://arxiv.org/abs/astro-ph/0608143
+METHODS.md,16. Fourteen more systems with two Gaia tracks,published NICMOS measurement,https://doi.org/10.1088/0004-637X/767/2/110
+METHODS.md,16. Fourteen more systems with two Gaia tracks,HD 89744,https://exoplanetarchive.ipac.caltech.edu/overview/HD%2089744
+METHODS.md,16. Fourteen more systems with two Gaia tracks,Gaia spurious-signal table,https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_main_source_catalogue/ssec_dm_spurious_signal.html
+METHODS.md,16. Fourteen more systems with two Gaia tracks,Gaia validation discussion,https://gea.esac.esa.int/archive/documentation/GDR4/Data_analysis/chap_cu7var/sec_cu7var_spursig/ssec_cu7var_spursig_qa.html
+METHODS.md,17. What can be excluded around G 210-26 B?,ESP-UCD,https://gea.esac.esa.int/archive/documentation/GDR4/Data_analysis/chap_cu8par/sec_cu8par_apsis/ssec_cu8par_apsis_espucd.html
+METHODS.md,17. What can be excluded around G 210-26 B?,BHAC15 isochrones,https://perso.ens-lyon.fr/isabelle.baraffe/BHAC15dir/BHAC15_iso.2mass
+METHODS.md,17. What can be excluded around G 210-26 B?,ATMO 2020 tracks,https://perso.ens-lyon.fr/isabelle.baraffe/ATMO2020/
+METHODS.md,17. What can be excluded around G 210-26 B?,Phillips et al.,https://arxiv.org/abs/2003.13717
+METHODS.md,17. What can be excluded around G 210-26 B?,Gaia's rotational modulation processing,https://gea.esac.esa.int/archive/documentation/GDR4/Data_analysis/chap_cu7var/sec_cu7var_rotmod/ssec_cu7var_rotmod_processing.html
+METHODS.md,17. What can be excluded around G 210-26 B?,IRSA light curve service,https://irsa.ipac.caltech.edu/docs/program_interface/ztf_lightcurve_api.html
+METHODS.md,17. What can be excluded around G 210-26 B?,published catalogue,https://vizier.cfa.harvard.edu/viz-bin/VizieR-3?-source=J%2FA%2BA%2F577%2FA128
+METHODS.md,17. What can be excluded around G 210-26 B?,TESS product definitions,https://heasarc.gsfc.nasa.gov/docs/tess/data-products.html
+METHODS.md,17. What can be excluded around G 210-26 B?,Gaia eclipsing binaries,https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_variability/ssec_dm_vari_eclipsing_binary.html
+METHODS.md,17. What can be excluded around G 210-26 B?,TESSCut,https://mast.stsci.edu/tesscut/docs/getting_started.html
+METHODS.md,18. Separating a line shift from a change in line shape in CD−35 2722 B,discovery paper,https://doi.org/10.1038/s41586-026-10751-w
+METHODS.md,18. Separating a line shift from a change in line shape in CD−35 2722 B,discussion of spectral variability,https://arxiv.org/pdf/2607.05193#page=15
+METHODS.md,18. Separating a line shift from a change in line shape in CD−35 2722 B,Fourier analyses of line distortions,https://arxiv.org/abs/2201.03780
+METHODS.md,"19. Joint astrometry, velocities and spectral response",original discussion,https://arxiv.org/pdf/2607.05193#page=15
+METHODS.md,"19. Joint astrometry, velocities and spectral response","Wang et al., Section 8.4",https://arxiv.org/pdf/2511.19588#page=13
+METHODS.md,"19. Joint astrometry, velocities and spectral response",observed absolute H magnitude,https://iopscience.iop.org/article/10.1088/0004-637X/729/2/139
+METHODS.md,"19. Joint astrometry, velocities and spectral response",ATMO 2020,https://perso.ens-lyon.fr/isabelle.baraffe/ATMO2020/
+METHODS.md,20. One or two satellites in CD−35 2722 B,preprint parameters,https://arxiv.org/pdf/2607.05193#page=7
+METHODS.md,20. One or two satellites in CD−35 2722 B,authors’ updated 88-day directory,https://github.com/kevinmhoy/Nature_Hoy-2026/tree/fd648c9d06069b0d3f45415f27a15a39435c8e8c/Keplerian_Fitting/datalogs/CD352722/Updated_88_day_K2/k2
+METHODS.md,20. One or two satellites in CD−35 2722 B,REBOUND IAS15,https://rebound.readthedocs.io/en/latest/integrators/
+METHODS.md,22. HD 89744 with stellar planets in the reference model,Wittenmyer et al. (2019),https://arxiv.org/pdf/1901.08471#page=5
+METHODS.md,22. HD 89744 with stellar planets in the reference model,discovery article,https://arxiv.org/pdf/astro-ph/0003045#page=4
+METHODS.md,23. Does the spectral model distinguish a real translation?,data paper,https://doi.org/10.1038/s41586-026-10751-w
+METHODS.md,23. Does the spectral model distinguish a real translation?,public repository,https://github.com/kevinmhoy/Nature_Hoy-2026
+METHODS.md,25. A test with two orbiting brown dwarfs in ε Indi,"Chen et al. (2022), Table 3",https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/AJ/163/288/table3
+METHODS.md,27. Replacing the individual HD 206893 positions,"Kral et al., Tables 1 and D.2",https://arxiv.org/pdf/2511.20091#page=19
+METHODS.md,31. Checking the catalogue behind the epoch measurements,Gaia epoch table,https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrometry/ssec_dm_epoch_astrometry.html
+METHODS.md,31. Checking the catalogue behind the epoch measurements,ESA catalogue consolidation notes,https://gea.esac.esa.int/archive/documentation/GDR4/Catalogue_consolidation/chap_cu9cva/sec_cu9cva_coin/ssec_cu9cva_coin_issues.html
+METHODS.md,31. Checking the catalogue behind the epoch measurements,Gaia acceleration convention,https://gea.esac.esa.int/archive/documentation/GDR4/Data_analysis/chap_cu4nss/sec_cu4nss_astrobin/ssec_cu4nss_astrobin_models.html
+METHODS.md,32. What is retained by a Gaia summary?,DR2,https://arxiv.org/pdf/1804.09365#page=3
+METHODS.md,32. What is retained by a Gaia summary?,EDR3,https://arxiv.org/pdf/2012.01533#page=3
+METHODS.md,34. Measuring the published CD−35 2722 B orbits in different reductions,published report,https://doi.org/10.1038/s41586-026-10751-w
+METHODS.md,34. Measuring the published CD−35 2722 B orbits in different reductions,authors’ archived parameters,https://github.com/kevinmhoy/Nature_Hoy-2026/tree/fd648c9d06069b0d3f45415f27a15a39435c8e8c/Keplerian_Fitting/datalogs/CD352722/Updated_Open_K2_Priors
+METHODS.md,36. Could unresolved rotation account for the slow signal in CD−35 2722 B?,Hoy et al.,https://arxiv.org/pdf/2607.05193#page=8
+METHODS.md,38. A Hipparcos record mismatch and an imaging prediction,Hipparcos re-reduction,https://www.cosmos.esa.int/web/hipparcos/hipparcos-2
+METHODS.md,38. A Hipparcos record mismatch and an imaging prediction,HTOF discussion and Appendix A,https://arxiv.org/pdf/2109.06761#page=8
+METHODS.md,42. Older astrometry and independent instruments on the primary,California Legacy Survey,https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/ApJS/255/8
+METHODS.md,42. Older astrometry and independent instruments on the primary,public standards table,https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/A%2BA/616/A7
+METHODS.md,44. A resolved calibrator for the brown dwarf searches,Keck wide-field distortion maps,https://www2.keck.hawaii.edu/inst/nirc2/dewarp.html
+METHODS.md,44. A resolved calibrator for the brown dwarf searches,HST study of G 124-62,https://arxiv.org/abs/astro-ph/0505350
+METHODS.md,45. Does Gaia follow B or the combined light?,environment entries,https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_source_environment/ssec_dm_gaia_source_environment.html
+METHODS.md,45. Does Gaia follow B or the combined light?,Holl et al. on the scan-angle dependence of Gaia measurements,https://arxiv.org/abs/2212.11971
+METHODS.md,46. Does motion of USco 1610−1913 Aa mimic an orbit around B?,Petrus et al. (2020),https://www.aanda.org/articles/aa/pdf/2020/01/aa35732-19.pdf
+METHODS.md,46. Does motion of USco 1610−1913 Aa mimic an orbit around B?,Kraus et al. (2008),https://doi.org/10.1086/587435
+METHODS.md,46. Does motion of USco 1610−1913 Aa mimic an orbit around B?,the Keck narrow-camera plate calibration,https://www2.keck.hawaii.edu/inst/nirc2/dewarp.html
+METHODS.md,46. Does motion of USco 1610−1913 Aa mimic an orbit around B?,the authors' distortion maps,https://github.com/jluastro/nirc2_distortion/wiki
+METHODS.md,46. Does motion of USco 1610−1913 Aa mimic an orbit around B?,published primary estimates,https://doi.org/10.1088/0004-637X/773/1/63
+METHODS.md,"48. Which source varies in the Kepler, TESS and Gaia images?",K2 Handbook,https://archive.stsci.edu/k2/manuals/k2_handbook.pdf
+METHODS.md,"48. Which source varies in the Kepler, TESS and Gaia images?",archive manual,https://archive.stsci.edu/kepler/manuals/archive_manual.pdf
+METHODS.md,"48. Which source varies in the Kepler, TESS and Gaia images?",module 19 output 4 Kepler PRF,https://archive.stsci.edu/missions/kepler/fpc/prf/kplr19.4_2011265_prf.fits
+METHODS.md,"48. Which source varies in the Kepler, TESS and Gaia images?","Stauffer et al. (2018), table 1",https://doi.org/10.3847/1538-3881/aae9ec
+METHODS.md,50. Are the large velocities of USco 1610 A real Doppler shifts?,Gaia's documentation,https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_spectroscopy/ssec_dm_rvs_epoch_spectrum.html
+METHODS.md,50. Are the large velocities of USco 1610 A real Doppler shifts?,VLT FLAMES/GIRAFFE,https://dataportal.eso.org/dataPortal/file/ADP.2019-05-16T08:45:36.185
+METHODS.md,50. Are the large velocities of USco 1610 A real Doppler shifts?,ESO HARPS catalog,https://www.eso.org/qi/catalog/show/416
+METHODS.md,50. Are the large velocities of USco 1610 A real Doppler shifts?,"Petrus et al., section on USco 1610",https://arxiv.org/abs/1910.00347
+METHODS.md,51. Does the short transit signal in the HIP 54597 field repeat?,NASA Exoplanet Archive target query,https://exoplanetarchive.ipac.caltech.edu/TAP/sync?format=csv&query=SELECT%20*%20FROM%20toi%20WHERE%20pl_pnum%3D1%20AND%20toi%20LIKE%20%276709.%25%27
+METHODS.md,51. Does the short transit signal in the HIP 54597 field repeat?,known giant planet,https://exoplanetarchive.ipac.caltech.edu/overview/HIP%2054597
+METHODS.md,52. Which object loses light?,STScI grid convention,https://spacetelescope.github.io/mast_notebooks/notebooks/TESS/interm_tess_prf_retrieve/interm_tess_prf_retrieve.html
+METHODS.md,52. Which object loses light?,pipeline motion terms,https://archive.stsci.edu/files/live/sites/mast/files/home/missions-and-data/active-missions/tess/_documents/EXP-TESS-ARC-ICD-TM-0014-Rev-F.pdf#page=83
+METHODS.md,53. Which velocities measure the primary?,ESO HARPS catalogue,https://www.eso.org/qi/catalog/show/416
+METHODS.md,53. Which velocities measure the primary?,IERS Earth orientation,https://datacenter.iers.org/data/9/finals2000A.all
+METHODS.md,53. Which velocities measure the primary?,fibre change and warm-up history,https://www.eso.org/sci/facilities/lasilla/instruments/harps/news.html
+METHODS.md,53. Which velocities measure the primary?,Dalal et al. measurements,https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/A%2BA/651/A11
+METHODS.md,53. Which velocities measure the primary?,2021 analysis,https://arxiv.org/pdf/2105.09741#page=11
+METHODS.md,53. Which velocities measure the primary?,earlier spectroscopic solution,https://academic.oup.com/mnras/article-pdf/472/3/3425/20179509/stx2199.pdf#page=5
+METHODS.md,53. Which velocities measure the primary?,Soubiran et al.,https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/A%2BA/616/A7/rvstdmes
+METHODS.md,"55. Activity, long cycles and the apparent orbit","Boulkaboul et al., Table 2",https://arxiv.org/pdf/2604.23694#page=14
+METHODS.md,60. Extending the sample to 89 systems,Ultracool dwarf catalogue,https://arxiv.org/abs/2408.07024
+METHODS.md,60. Extending the sample to 89 systems,Gaia epoch astrometry,https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrometry/ssec_dm_epoch_astrometry.html
+METHODS.md,66. Choosing a host can be easy even when detecting the orbit is hard,spurious-signal table,https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_main_source_catalogue/ssec_dm_spurious_signal.html
+METHODS.md,67. What could move HD 164507 B by two milliarcseconds?,benchmark study,https://arxiv.org/pdf/2004.04132#page=12
+METHODS.md,67. What could move HD 164507 B by two milliarcseconds?,literature range,https://www.research.herts.ac.uk/ws/files/15601638/1407.2938v3.pdf#page=72
+METHODS.md,68. Does the 19.357-day peak occur elsewhere on the detector?,epoch images,https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrometry/ssec_dm_epoch_image.html
+METHODS.md,68. Does the 19.357-day peak occur elsewhere on the detector?,epoch photometry,https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_photometry/ssec_dm_epoch_photometry.html
+METHODS.md,68. Does the 19.357-day peak occur elsewhere on the detector?,XP crowding information,https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_spectroscopy/ssec_dm_xp_epoch_crowding.html
+METHODS.md,71. Older Gemini images as a check on the primary orbit,Gemini archive,https://archive.gemini.edu/help/api.html
+METHODS.md,71. Older Gemini images as a check on the primary orbit,NIRI camera description,https://www2.gemini.edu/instrumentation/niri/capability
+METHODS.md,71. Older Gemini images as a check on the primary orbit,"astrometric calibration, Table 7",https://arxiv.org/pdf/2008.00064#page=46
+METHODS.md,72. What information survives in a partially resolved Gaia image?,Gaia image documentation,https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrometry/ssec_dm_epoch_image.html
+METHODS.md,72. What information survives in a partially resolved Gaia image?,published indication of possible multiplicity,https://arxiv.org/pdf/2408.07024#page=14
+METHODS.md,86. Predicting the older optical positions of three companions,Pan-STARRS1 DR2 detections,https://catalogs.mast.stsci.edu/panstarrs/
+METHODS.md,88. Earlier astrometry of both sources and the integrated infrared light,individual 2MASS positions,https://irsa.ipac.caltech.edu/Missions/2mass.html
+METHODS.md,88. Earlier astrometry of both sources and the integrated infrared light,"fifth-order relation from Mann et al., Table 6",https://arxiv.org/pdf/1811.06938#page=23
+METHODS.md,90. Checking how Gaia positions affect the RVS wavelengths,ESA's description of STAMTA,https://gea.esac.esa.int/archive/documentation/GDR4/Data_processing/chap_cu6spe/sec_cu6spe_procsteps/ssec_cu6spe_stamta.html
+METHODS.md,90. Checking how Gaia positions affect the RVS wavelengths,bit 38 of each valid CCD,https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_spectroscopy/ssec_dm_rvs_transit_description.html
+METHODS.md,90. Checking how Gaia positions affect the RVS wavelengths,"Holl et al. (2023), Section 3.3.1",https://www.aanda.org/articles/aa/pdf/2023/06/aa45353-22.pdf
+METHODS.md,93. A search for transits in three of the wide systems,TESSCut images,https://mast.stsci.edu/tesscut/
+METHODS.md,93. A search for transits in three of the wide systems,JPL Horizons,https://ssd.jpl.nasa.gov/horizons/
+METHODS.md,102. Which properties of a rotating CD−35 2722 B could mimic the velocity?,published velocities and waveform,https://github.com/kevinmhoy/Nature_Hoy-2026
+METHODS.md,105. A separate velocity experiment on the stellar hosts,SDSS DR17 archive,https://www.sdss4.org/dr17/data_access/
+METHODS.md,105. A separate velocity experiment on the stellar hosts,visit radial velocity,https://www.sdss4.org/dr17/irspec/use-radial-velocities/
+METHODS.md,108. Velocities on B from the optical archive,optical wavelength convention,https://www.sdss4.org/dr17/spectro/spectro_basics/
+METHODS.md,120. Allowing an additional displacement on either component of ε Indi B,pinned ε Indi work,https://github.com/phillippro/Gaia-DR4/tree/770f1ab16a9a784b001313a66a3a7505d5ae119f/brown-dwarfs/epsilon-indi-checks
+REPORT.md,Findings,the discovery data,https://doi.org/10.1038/s41586-026-10751-w
+REPORT.md,Findings,public repository,https://github.com/phillippro/Gaia-DR4/tree/main/brown-dwarfs
+REPORT.md,1. What the absolute astrometry adds,batch a102.parquet,https://github.com/phillippro/Gaia-DR4/blob/90359cd1e0169e15730e90cedb4ce2149b37d736/rv-accelerations/HipDR4/al/a102.parquet
+REPORT.md,1. What the absolute astrometry adds,the epoch data,https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrometry/ssec_dm_epoch_astrometry.html
+REPORT.md,2. CD−35 2722 B,Keck/KPIC observation,https://arxiv.org/pdf/2511.19588#page=13
+REPORT.md,2. CD−35 2722 B,published waveform,https://github.com/kevinmhoy/Nature_Hoy-2026/blob/fd648c9d06069b0d3f45415f27a15a39435c8e8c/Keplerian_Fitting/datalogs/CD352722/Updated_Open_K2_Priors/k1/tables/param_minimal.dat
+REPORT.md,2. CD−35 2722 B,preprint,https://arxiv.org/pdf/2607.05193#page=7
+REPORT.md,2. CD−35 2722 B,updated two-orbit solution,https://github.com/kevinmhoy/Nature_Hoy-2026/blob/fd648c9d06069b0d3f45415f27a15a39435c8e8c/Keplerian_Fitting/datalogs/CD352722/Updated_88_day_K2/k2/tables/param_minimal.dat
+REPORT.md,4. The full comparison,Gl 229 B is a close binary,https://www.nature.com/articles/s41586-024-08064-x
+REPORT.md,6. Independent velocity information on both sides,SDSS DR17,https://www.sdss4.org/dr17/
+REPORT.md,10. How much motion can the stellar planet hide?,earlier ε Indi analysis,https://github.com/phillippro/Gaia-DR4/tree/770f1ab16a9a784b001313a66a3a7505d5ae119f/brown-dwarfs/epsilon-indi-checks
+SOURCES.md,Repositories,"phillippro/Gaia-DR4, brown-dwarfs",https://github.com/phillippro/Gaia-DR4/tree/main/brown-dwarfs
+SOURCES.md,Repositories,phillippro/CD-35-2722,https://github.com/phillippro/CD-35-2722
+SOURCES.md,Repositories,kevinmhoy/Nature_Hoy-2026,https://github.com/kevinmhoy/Nature_Hoy-2026/tree/fd648c9d06069b0d3f45415f27a15a39435c8e8c
+SOURCES.md,Repositories,Hoy et al.,https://doi.org/10.1038/s41586-026-10751-w
+SOURCES.md,Repositories,ε Indi checks at commit 770f1ab,https://github.com/phillippro/Gaia-DR4/tree/770f1ab16a9a784b001313a66a3a7505d5ae119f/brown-dwarfs/epsilon-indi-checks
+SOURCES.md,Repositories,Original HD 206893 A reduction,https://github.com/phillippro/Gaia-DR4/tree/90359cd1e0169e15730e90cedb4ce2149b37d736/rv-accelerations/HipDR4
+SOURCES.md,Repositories,checksum list,https://github.com/phillippro/Gaia-DR4/blob/90359cd1e0169e15730e90cedb4ce2149b37d736/rv-accelerations/HipDR4/SHA256SUMS
+SOURCES.md,Why Gaia epoch astrometry of HD 206893 A was initially missing,upstream batch,https://github.com/phillippro/Gaia-DR4/blob/90359cd1e0169e15730e90cedb4ce2149b37d736/rv-accelerations/HipDR4/al/a102.parquet
+SOURCES.md,Why Gaia epoch astrometry of HD 206893 A was initially missing,epoch astrometry data model,https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrometry/ssec_dm_epoch_astrometry.html
+SOURCES.md,Why Gaia epoch astrometry of HD 206893 A was initially missing,ESO archive,https://archive.eso.org/
+SOURCES.md,Why Gaia epoch astrometry of HD 206893 A was initially missing,Hoy et al.,https://doi.org/10.1038/s41586-026-10751-w
+SOURCES.md,Why Gaia epoch astrometry of HD 206893 A was initially missing,Kral et al.,https://arxiv.org/abs/2511.20091
+SOURCES.md,Why Gaia epoch astrometry of HD 206893 A was initially missing,the orbit and mass study,https://arxiv.org/abs/2612.00740
+SOURCES.md,Why Gaia epoch astrometry of HD 206893 A was initially missing,Xuan et al.,https://www.nature.com/articles/s41586-024-08064-x
+SOURCES.md,Why Gaia epoch astrometry of HD 206893 A was initially missing,public interferometry and velocities,https://doi.org/10.5281/zenodo.13851639
+SOURCES.md,Why Gaia epoch astrometry of HD 206893 A was initially missing,Thompson et al.,https://arxiv.org/abs/2502.05359
+SOURCES.md,Why Gaia epoch astrometry of HD 206893 A was initially missing,MAST,https://mast.stsci.edu/
+SOURCES.md,Why Gaia epoch astrometry of HD 206893 A was initially missing,Bedin et al.,https://arxiv.org/abs/2403.08865
+SOURCES.md,Why Gaia epoch astrometry of HD 206893 A was initially missing,SDSS DR17 archive,https://www.sdss4.org/dr17/
+SOURCES.md,Why Gaia epoch astrometry of HD 206893 A was initially missing,TESS,https://heasarc.gsfc.nasa.gov/docs/tess/data-products.html
+SOURCES.md,Why Gaia epoch astrometry of HD 206893 A was initially missing,TESSCut,https://mast.stsci.edu/tesscut/docs/getting_started.html
+SOURCES.md,Why Gaia epoch astrometry of HD 206893 A was initially missing,ZTF,https://irsa.ipac.caltech.edu/docs/program_interface/ztf_lightcurve_api.html

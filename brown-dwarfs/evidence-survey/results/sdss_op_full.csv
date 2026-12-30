@@ -1,0 +1,12 @@
+file,url,bytes,sha256,checks,rows,nexp
+full/spec-1448-53120-0235.fits,https://data.sdss.org/sas/dr17/sdss/spectro/redux/26/spectra/1448/spec-1448-53120-0235.fits,604800,a0af182908577fb6c99454ffb30a7ad42491cd5aa1c46e40a014c337f26b8069,9,3830,6
+full/spec-8382-57513-0728.fits,https://data.sdss.org/sas/dr17/eboss/spectro/redux/v5_13_2/spectra/full/8382/spec-8382-57513-0728.fits,1080000,b375d8d05fbf1eb9697173cf917bf650d6bd6d4cb587b9f82c3f9da6299b43df,11,4583,8
+full/spec-1934-53357-0128.fits,https://data.sdss.org/sas/dr17/sdss/spectro/redux/26/spectra/1934/spec-1934-53357-0128.fits,604800,f6aeeaf4598c2f992e428ff4539cb2db9cb656d07851d6beb1847c6598f43d9c,9,3848,6
+full/spec-5780-56274-0606.fits,https://data.sdss.org/sas/dr17/eboss/spectro/redux/v5_13_2/spectra/full/5780/spec-5780-56274-0606.fits,1082880,3bffdc0f2fa8b7ae193542aa8b69c24c29076f01873a08d409f12a53f67d8432,11,4593,8
+full/spec-2428-53801-0164.fits,https://data.sdss.org/sas/dr17/sdss/spectro/redux/26/spectra/2428/spec-2428-53801-0164.fits,748800,de22b7dbe01d3a0db975fe13b639c49e2bb13b2f498c6ce4488087db87e9a0c8,11,3833,8
+full/spec-5288-55865-0334.fits,https://data.sdss.org/sas/dr17/eboss/spectro/redux/v5_13_2/spectra/full/5288/spec-5288-55865-0334.fits,2111040,fbb6b0215c6067998291d1f810bbd72d0f3c52ee0cda3ba1906bada71912b5d8,21,4641,18
+full/spec-5287-55952-0782.fits,https://data.sdss.org/sas/dr17/eboss/spectro/redux/v5_13_2/spectra/full/5287/spec-5287-55952-0782.fits,1946880,97e2d4a71fae0e53df3ee22cfce8e3f7ab10e2b4a0f72494e3ae9afb720dba09,19,4612,16
+full/spec-5188-55803-0621.fits,https://data.sdss.org/sas/dr17/eboss/spectro/redux/v5_13_2/spectra/full/5188/spec-5188-55803-0621.fits,1082880,3e98dcd89b1d1394a4a6c7a32e513f3c6072af8798686da64e716937b472c82f,11,4615,8
+full/spec-5195-56048-0244.fits,https://data.sdss.org/sas/dr17/eboss/spectro/redux/v5_13_2/spectra/full/5195/spec-5195-56048-0244.fits,866880,3dbbb4751d6da4102e070571772445fe4297ef98d5abffb31a82cba07796c335,9,4630,6
+full/spec-1319-52791-0524.fits,https://data.sdss.org/sas/dr17/sdss/spectro/redux/26/spectra/1319/spec-1319-52791-0524.fits,604800,2fa43cd46f851065086570cdbc1cfbf548cfa12093acec96917b86458dfb33d8,9,3840,6
+full/spec-8200-58174-0098.fits,https://data.sdss.org/sas/dr17/eboss/spectro/redux/v5_13_2/spectra/full/8200/spec-8200-58174-0098.fits,1080000,9f731c8f2be56fd2815ad23815b6b50b3944bcb03a61bf1009af9e3e42e7464b,11,4586,8

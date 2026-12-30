@@ -1,0 +1,1 @@
+SELECT * FROM toi WHERE toi LIKE '6709.%'

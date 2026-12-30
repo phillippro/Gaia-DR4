@@ -1,0 +1,87 @@
+%------------------------------------------------------------------------------
+% SIMPLE TEMPLATE FOR P1 SCIENTIFIC JUSTIFICATION
+%
+% Version: December 2026
+%
+% Use this template to generate the "scientific justification"
+% for an ESO proposal for observing time, to be uploaded at
+% https://www.eso.org/p1
+%
+% This LaTeX2e template is to be compiled with pdflatex.
+% Import the resulting pdf file in the P1 interface.
+% This file can be uploaded in a collaborative edition system like 
+% OverLeaf.
+%
+% Do not tamper with any of the settings; changing the font size,
+% margins, etc... will result in the proposal being disqualified.
+% 
+\documentclass[a4paper,10pt]{article}
+\renewcommand{\thesection}{}
+\renewcommand{\thesubsection}{}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[
+    left=15mm,
+    right=15mm,
+    top=25mm,
+    bottom=15mm
+]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5bp}
+\usepackage{graphicx}
+\pagestyle{empty}
+
+\begin{document}
+%------------------------------------------------------------------------------
+\section{DESCRIPTION OF THE PROPOSED PROGRAMME}
+\subsection{A- Scientific Rationale}
+
+\textbf{Can the motion of two directly imaged companions be isolated from the motion of their star?}
+HD 206893 hosts the brown dwarf B and the inner giant planet c [1]. Sparse interferometry has revealed a tentative residual in the position of B at a period near 0.76 yr [2]. An unseen body orbiting the primary A could displace the origin of this measurement. A large improvement over one particular stellar-planet model would still be consistent with a system containing only the two known companions. A direct measurement of how B and c move relative to one another provides a physical check on this interpretation.
+
+\textbf{A moving reference with a measurable orbit.}
+At common time $t$, the two GRAVITY separation vectors obey
+\[
+ {\mathbf d}(t)=[{\mathbf r}_{\rm B}(t)-{\mathbf r}_{\rm A}(t)]
+                    -[{\mathbf r}_{\rm c}(t)-{\mathbf r}_{\rm A}(t)]
+                    ={\mathbf r}_{\rm B}(t)-{\mathbf r}_{\rm c}(t).
+\]
+The direct stellar reflex cancels. A signal originating on B survives. Planet c has its own substantial motion and may respond dynamically to any extra planet. Its trajectory must be fitted. The published precision series has 13 positions of B, but just four positions of c, all from 2021--22 [2]. An updated arc of c would address this imbalance and help distinguish the planet's orbital curvature from apparent motion of B.
+
+A fit to existing stellar and relative data predicts that from May to August 2027 B will move by 14.5 mas and c by 15.8 mas relative to A. The change in their difference is nearly westward, $(-11.48,+0.79)$ mas in east and north. A set of acceptable alternative stellar-orbit fits spans about 3.3 mas/yr in the eastward slope of that difference. Their spread provides a measurable scale for testing the extrapolation. A four-visit sequence yields a projected velocity even if every short-period residual disappears in a revised fit.
+
+\textbf{Why observe in this window?}
+The projected separation of c is expected to be 114--115 mas, well suited to the new GRAVITY Dark Hole mode [3,4]. It is forecast to fall towards 75 mas during 2029. Measuring c at wider separation gives a better opportunity to quantify stellar leakage. The 2027 arc would extend the published c time series by approximately five years and sample a distinct orbital phase of B.
+
+\textbf{Why four epochs?}
+Two end points give a displacement but leave no internal test of an astrometric bias. The June and July visits test the trajectory between those end points. We will forecast each epoch from the others and compare the errors with the fitted covariance. A discrepant night will retain its uncertainty in the fit. The time series will distinguish a persistent orbital discrepancy from a position that depends on one field or baseline.
+
+\subsection{B- Immediate Objective}
+
+Obtain four one-hour UT observations, one per month from May to August 2027. Use GRAVITY dual-field on-axis at medium resolution. Track fringes and guide on A throughout. Measure B and c sequentially with the science fibre, bracketing the fields with observations of A. Each visit includes 720 s on B, 720 s on c, skies and a Dark Hole calibration immediately before c. The positions are independently specified for each visit. The observing sequence requires no decision during execution.
+
+The measured K-band flux ratios are $1.6\times10^{-4}$ for B and $8.2\times10^{-5}$ for c [1]. Comparable observations have reached $3\times10^{-5}$ at 100 mas in 30 minutes on bright stars [3,4]. The square-root-of-time extrapolation to 12 minutes is $4.7\times10^{-5}$. Leakage and the shorter integration may limit astrometric precision even if c is detected.
+
+Fit the complex coherent flux on all six baselines with separate leakage terms and shared metrology errors. Split the exposures and omit one baseline at a time to measure repeatability. Retain multiple peaks in the position likelihood for a faint c. Propagate both objects to a common epoch using their exposure times, and fit the historical astrometry together with the new data. Release two-dimensional likelihoods and the covariance of the measured arc.
+
+The primary deliverable is the sky-plane differential velocity and its uncertainty. At per-axis errors of 100 and 225 $\mu$as for B and c, respectively, the expected slope uncertainty is 1.15 mas/yr. If c cannot be localised, the four B positions still test its predicted 14.5 mas displacement and quantify the usable precision. Four months alone cannot establish a 0.76 yr orbit.
+
+\newpage
+\subsection{Figures}
+\includegraphics[width=\linewidth]{pilot-fig.pdf}
+
+\textbf{Figure 1. A differential arc accessible in one season.}
+(a) The four positions in each group are predictions from a fit including the two known companions. East is to the left. The dotted sight lines show the first visit. The fibre offsets are acquisition estimates and will be updated with the latest ephemerides.
+(b) Subtracting the two astrometric vectors yields a large westward change and a smaller northward component. Differences from May share its uncertainty. We fit the original vectors.
+(c) The teal point is the reference prediction. The shaded contour marks one standard error on each slope for the precision goal of 60 and 100 $\mu$as. Orange squares show eight selected fits containing an additional planet around A. They illustrate allowed orbital variations and carry no posterior weights. The measured arc would differentiate the more widely separated predictions.
+
+\textbf{Precision budget.}
+The median published coordinate errors are 50 and 125 $\mu$as [2]. Rescaling each by the square root of its nominal integration divided by 720 s gives medians of 99 and 224 $\mu$as. Resolution, weather and stellar suppression differ between visits. The calculation sets a planning scale only. For the four nominal times, $\sigma_\mu=\sqrt{\sigma_{\rm B}^2+\sigma_{\rm c}^2}/\sqrt{\sum_i(t_i-\bar t)^2}$ is 0.55 mas/yr at the precision goal and 1.15 mas/yr in the conservative case, assuming independent coordinate errors. We will propagate cross-covariance from the common reference and report excess scatter.
+
+\subsection{References}
+{\footnotesize
+[1] Hinkley et al. (2023), A\&A 671, L5.
+[2] Kral et al. (2026), A\&A 705, A217, Tables 1 and D.1.
+[3] Pourr\'e et al. (2024), A\&A 686, A258.
+[4] ESO, GRAVITY User Manual, P118, Sects. 5.1.7--5.1.8.}
+\end{document}

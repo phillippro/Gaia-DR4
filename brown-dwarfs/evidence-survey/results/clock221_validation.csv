@@ -1,0 +1,4 @@
+test,max_error,minimum_precision
+check,2.9923015461e-05,0.0001
+log_norm_err,4.05065726667e-05,0.0001
+err,6.1199045831e-11,1e-06

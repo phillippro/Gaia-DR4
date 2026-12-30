@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which body is moving? · Brown dwarf companions</title>
+<style>%%CSS%%</style></head>
+<body>
+<a class="skip" href="#main">Skip to the evidence</a>
+<header><div class="wide top">
+<a class="word" href="#main"><svg width="35" height="35" viewBox="0 0 35 35" aria-hidden="true"><ellipse cx="16" cy="18" rx="15" ry="8" fill="none" stroke="currentColor" stroke-width="1.4" transform="rotate(-33 16 18)"/><circle cx="11" cy="21" r="4.5" fill="currentColor"/><circle cx="27" cy="8" r="3.5" fill="#b9613f"/></svg>Companion astrometry</a>
+<nav aria-label="Page sections"><a href="#host">HD 206893</a><a href="#gaia">Gaia</a><a href="#cd">CD−35 2722</a><a href="#survey">Survey</a><a href="#sloan">Spectra</a><a href="#limits">Limits</a><a href="#sum">Host test</a></nav>
+<a class="pdf" href="REPORT.pdf">PDF report ↗</a></div></header>
+<main id="main" class="wide">
+<section class="hero">
+<div><span class="kicker">Joint orbit analysis &nbsp; / &nbsp; %%DAY%%</span>
+<h1>Which body<br>is moving?</h1>
+<p class="lede">A planet around a star and a satellite around a brown dwarf can trace the same relative orbit. We used absolute astrometry and velocities to test which object moves.</p>
+<p class="minor"><a href="#survey">89 systems</a> &nbsp;·&nbsp; 11,593 Gaia transits &nbsp;·&nbsp; 69 pairs with two tracks</p>
+</div>
+<figure class="signal"><div class="kicker green">A periodic velocity signal</div>
+<div class="sigtop"><h2>CD−35 2722 B</h2><span>22 spectral nights</span></div>
+<div id="heroRV" class="plot"></div>
+<figcaption>Relative radial velocity of B in m/s. The plot shows the 22 re-extracted nights with internal errors. Two further nights enter the fit as one velocity difference. The same exposures contribute to the <a href="https://doi.org/10.1038/s41586-026-10751-w">published detection</a>.</figcaption></figure>
+</section>
+<div class="thesis"><strong>No secure new satellite.</strong>
+<span>Absolute astrometry distinguishes motion of A from motion of B. In HD 206893 the known orbits suffice. In CD−35 2722 the evidence depends on how changes in line shape affect the measured velocity.</span></div>
+<div class="quick"><a href="#limits">Mass limits and peak tests</a><a href="#timing">Timing the visits</a><a href="#follow">34 wide pairs</a><a href="#sloan">Stellar and companion velocities</a><a href="#dips">TESS and ZTF dips</a><a href="#surface">Rotating surfaces</a><a href="#design">Survey design</a><a href="#sum">14 simultaneous tests</a></div>
+<noscript>This explorer needs JavaScript. All results are also available in the <a href="REPORT.md">text report</a> and <a href="REPORT.pdf">PDF</a>.</noscript>
+<section id="host"><div class="kicker"><b>01</b> Absolute astrometry</div>
+<div class="pairtitle"><h2>Which orbit fits HD 206893?</h2><a href="results/matched_attribution.csv">Channel contributions ↗</a></div>
+<p class="intro">Change the host of an imposed motion while preserving its full trace in B−A. The stellar measurements and the relative position of c then test which host fits better. Compare the winning model with the known system before interpreting a large B/A ratio.</p>
+<div class="panel"><div class="pick" id="band" role="group" aria-label="Select a period range"></div>
+<div class="two"><div><h3>Contribution to log evidence for B over A</h3><div id="channels" class="plot"></div><p class="minor">Each contribution averages all 24 orders of adding channels. Positive values favor B. Negative values favor A. Natural logarithms.</p></div>
+<aside id="choice" class="highlight" aria-live="polite"></aside></div>
+<div class="rule" id="hostNote"></div></div>
+<div class="rule" id="hostPhysical"></div><details><summary>Why was Gaia A absent from the first analysis?</summary>
+<p>The initial server request failed during DNS lookup. The local astrometry was filed under <a href="https://github.com/phillippro/Gaia-DR4/blob/90359cd1e0169e15730e90cedb4ce2149b37d736/rv-accelerations/HipDR4/al/a102.parquet">a102.parquet</a>. Source <code>6843672087120107264</code> identifies A. The current reduction accepts 56 of 96 transits, containing 476 CCD measurements. The maximum position difference in the <a href="results/gaia_replay.csv">independent replay</a> is 0.000187 mas. The joint analysis also uses 51 Gaia radial velocities of A. B has no separate Gaia track in this fit. The absolute positions constrain A directly. They can leave a weak or well absorbed signal unresolved.</p></details>
+</section>
+<section id="gaia"><div class="kicker"><b>02</b> Held-out astrometry</div>
+<div class="pairtitle"><h2>Does the star move as predicted?</h2><a href="results/held_gaia.csv">Predictions for 13 stars ↗</a></div>
+<p class="intro">Fit the known orbits without Gaia’s stellar positions. Compare the projected motion with each observed transit after fitting the astrometric reference frame. The scan direction changes between visits.</p>
+<div class="panel">
+<div class="filters"><label>Star<select id="trackStar"></select></label><label>Display<select id="trackMode"><option value="paired">Observed and predicted</option><option value="resid">Residuals</option></select></label></div>
+<div class="two"><div><div id="motion" class="plot"></div><p id="motionKey" class="minor"></p></div><aside class="highlight" id="motionStats" aria-live="polite"></aside></div>
+<div class="rule" id="motionNote"></div>
+<h3 class="sub">What disappears in a catalogue summary?</h3>
+<p>Inject a displacement in the held-out positions. Compare the individual visits with three overlapping summaries derived from those same visits. Retain their covariance. Choose a period, an angular scale and an assumed noise level for the selected star above.</p>
+<div class="filters"><label>Period, days<select id="trialP"></select></label><label>Reflex scale, µas<select id="trialAmp"></select></label><label>Shared noise, µas<select id="trialNoise"></select></label></div>
+<div class="two"><div><div id="sweepPlot" class="plot"></div>
+<div class="minor"><span class="swatch teal"></span> Individual visits &nbsp;&nbsp; <span class="swatch shade"></span> Three summaries</div></div>
+<aside class="soft" id="sweepRead" aria-live="polite"></aside></div>
+<p class="rule" id="trialWarning"></p>
+<p class="minor">A known waveform allows a direct choice between its presence and absence on A. The blind test searches all periods and uses a simulated 1% threshold. Period recovery also requires agreement within 10%. Only the stellar sky data receive the injection. The nominal masses indicate scale. Orbital stability and the other measurements can rule out such a signal. <a href="results/held_transfer_rates.csv">Trials and ranges ↗</a></p>
+</div>
+</section>
+<section id="cd"><div class="kicker"><b>03</b> The brown dwarf’s spectrum</div>
+<div class="pairtitle"><h2>CD−35 2722 B changes shape</h2><a href="results/cd_doppler.csv">Spectral comparisons ↗</a></div>
+<p class="intro">The strongest velocity signal is on B. A planet around A cannot give B this short-period reflex motion directly. A change in a line’s asymmetry can also move its measured centre. Test how much the orbital evidence depends on that effect.</p>
+<div class="panel">
+<div class="two"><div><h3>Satellite evidence on the same 22 nights</h3><div id="profilesPlot" class="plot"></div><p class="minor">Bayes factors for adding a satellite, averaged over the presence of a stellar planet. Log scale. The vertical rule marks equal evidence.</p></div>
+<aside class="highlight" aria-live="polite"><label class="light">Spectral treatment<select id="profilePick"></select></label><div id="profileRead"></div></aside></div>
+<div class="two explain"><article><h3>What do artificial signals tell us?</h3>
+<p>A true 318 m/s shift inserted into the spectra gave a 308 m/s response in the coupled fit. A distortion with zero centroid shift produced 258 m/s of apparent motion. Its asymmetry had the opposite sign from the observed change. This one distortion cannot explain both signs.</p>
+<p>Changing the spectral model changes the evidence. These are alternative readings of the same photons. The slider uses the selected 22-night model alone.</p>
+<p><a href="results/cd_clock_response.csv">Injection test</a> &nbsp;·&nbsp; <a href="results/cd_spin.csv">Rotation tests</a></p></article>
+<article class="soft"><h3>How much does the prior matter?</h3>
+<p>Try a hypothetical satellite occurrence probability. The prior for an additional planet on A stays at 50%.</p>
+<div class="slider"><label for="prior">Prior probability</label><output id="priorLabel" for="prior"></output></div>
+<input type="range" id="prior" min="-3" max="-0.30103" step="0.001" value="-2" aria-label="Prior satellite probability on a logarithmic scale">
+<div id="post" aria-live="polite"></div>
+<span class="minor">Illustration under the specified models. The target was selected. The result depends on both the prior and the spectral model.</span></article></div>
+<div class="rule"></div><h3>Test the published 171.112-day waveform</h3>
+<div class="pick" id="clockPick" role="group" aria-label="Which nights to include"></div>
+<div class="two"><div><div class="plot" id="clockPlot"></div><p class="minor">Signed amplitude in m/s, with one standard deviation. A negative value reverses the phase. The profile response is learned from changes outside the specified waveform.</p></div>
+<article class="soft" id="clockRead" aria-live="polite"></article></div>
+<p class="rule">The period and phase are fixed here. Choosing them from the published velocities makes this a comparison of reductions. It cannot provide independent period evidence. The four low measurements were identified retrospectively. <a href="results/cd_clock_protected.csv">All omissions ↗</a></p>
+</div>
+<h3 class="sub">Do all the lines of B move together?</h3>
+<p class="intro">An orbital velocity should move all lines together. Compare lines that gain or lose sensitivity as the model warms from 1,700 to 1,900 K. The graph measures the difference at the published orbital phase after allowing a common shift on every night.</p>
+<div class="panel">
+<div class="pick" id="linePick" role="group" aria-label="Line test nights"></div>
+<div class="two"><div><div class="plot" id="linePlot"></div><p class="minor">m/s per standard deviation of the line score, with one standard error. Negative values indicate a smaller signed amplitude in lines that gain sensitivity in the warmer model.</p></div>
+<article class="soft" id="lineRead" aria-live="polite"></article></div>
+<p class="rule">The clearer pixels have atmospheric transmission above 97%. The observer model allows features fixed to the atmosphere and detector. Wider errors allow larger such features. These tests reuse the same spectra. <a href="results/cd_color_nonlinear.csv">Pixel fits ↗</a> &nbsp;·&nbsp; <a href="results/cd_color_offset.csv">Shifted labels ↗</a></p>
+</div>
+<h3 class="sub">How stable is the period if shifts are orbital?</h3>
+<p class="intro">In a separate 24-night fit, treat each velocity as a rigid shift and add two otherwise missing dates as a single difference. Three reductions share exposures. All period and mass estimates below are conditional on a satellite.</p>
+<div class="panel"><div class="pick" id="cdPick" role="group" aria-label="Spectral extraction"></div>
+<div class="two"><div><h3>Probability across orbital periods</h3><div id="distribution" class="plot"></div><p class="minor" id="densityNote"></p></div>
+<aside class="highlight" id="cdFocus" aria-live="polite"></aside></div>
+<div class="keygrid" id="cdStats"></div>
+</div>
+<div class="two explain"><article><h3>What distinguishes B?</h3>
+<p id="cdReason"></p>
+<p>The strongest evidence comes from the companion’s own spectrum. A planet around A cannot directly produce that shift. Atmospheric changes on B, line blending and calibration remain possible alternatives.</p>
+<p><a href="results/cd_seasons.csv">Withheld seasons</a> &nbsp;·&nbsp; <a href="results/cd24_density.csv">Period distributions</a></p></article>
+<article class="soft"><h3>What would resolve the ambiguity?</h3><p>Take velocities and line-shape measurements together. Repeat at different barycentric velocities. Combine them with relative astrometry that tests the predicted sky phase. Withhold the new spectra from the template fit.</p><p><a href="#sum">Seven nights with simultaneous astrometry</a> · <a href="#test">Rigid-spectrum forecast</a></p></article></div>
+</section>
+<section id="survey"><div class="kicker"><b>04</b> Target comparison</div>
+<div class="pairtitle"><h2>Search all 89 systems</h2><a href="results/overview.csv">Survey CSV ↗</a></div>
+<p class="intro">A/0 and B/0 compare an extra orbit on each component to the known system. AB/A adds a satellite while a planet on A is already allowed. Ratios near one have little power to distinguish these models.</p>
+<p class="minor">Among 86 reference comparisons the largest B/0 is 1.171 at GQ Lup and the largest AB/A is 1.131 at AL 189. The sample has no uniform selection in mass or age.</p>
+<div class="filters"><label>Find a target<input type="search" id="query" placeholder="Name, catalogue number or Gaia ID"></label>
+<label>Gaia coverage<select id="subset"><option value="all">All 89 systems</option><option value="both">Both components</option><option value="star">Primary only</option><option value="ranked">86 reference comparisons</option><option value="wide">34 wide pairs</option><option value="pairs">25 peak tests</option><option value="sloan">Repeat SDSS tests</option><option value="special">Three separate cases</option><option value="caution">Numerical caution</option></select></label>
+<label>Order by<select id="sort"><option value="index">Survey order</option><option value="system">Target name</option><option value="B0">Largest B/0</option><option value="AB_A">Largest AB/A</option><option value="Gaia_B">Most Gaia B transits</option></select></label></div>
+<div class="twotable"><div><div id="count" class="minor" role="status"></div>
+<div class="scroller"><table><thead><tr><th>System</th><th>Gaia A / B</th><th>A/0</th><th>B/0</th><th>AB/A</th></tr></thead><tbody id="surveybody"></tbody></table></div>
+</div><aside class="soft" id="target" aria-live="polite"></aside></div>
+<p class="minor">These are target-specific comparisons. Period and mass priors, available data and known companions differ. A/0 includes sensitivity to stellar variability. A zero in the transit column means that component has no separate track in the fit. Gl 229 uses a dedicated binary model. A dagger indicates a numerical warning. CD−35 2722 uses the rigid 24-night series here. The 22-night alternatives appear above. ‡ marks three systems interpreted separately. The index retains the initial models. The new imaging and velocity tests are below.</p>
+</section>
+<section id="checks"><div class="kicker"><b>05</b> Competing explanations</div>
+<h2>Can a satellite explain the peak?</h2>
+<p class="intro">Across 25 pairs, a dark satellite with up to 10% of the subsystem mass could reproduce the entire strongest B peak in just one system at the assumed mass and noise levels. That peak also occurs frequently in simulated noise.</p>
+<div class="panel"><div class="filters"><label>Pair for the Gaia-only search<select id="pairPick"></select></label></div>
+<div class="two"><div><h3>Recovering a 10% satellite by period</h3><div id="pairPlot" class="plot"></div><p class="minor">The strongest signal must be on B, above threshold and within 10% of the injected period. Simulated trials use each target’s actual sampling.</p></div><aside class="soft" id="pairRead" aria-live="polite"></aside></div>
+<p class="rule">This check concerns the full improvement at a selected peak, allowing eccentricities up to 0.8 and half an inverse baseline on either side in frequency. A smaller satellite could escape detection. Masses here are those of the initial test. <a href="results/pair_peak_test.csv">Full peak test ↗</a></p></div>
+<h3 class="sub">Known binaries and long-term curvature</h3>
+<div class="tri">
+<article><h3>Königstuhl 1 B</h3><p>A binary orbit competes with smooth curvature. The length of the Gaia baseline makes the noise assumptions important.</p><div id="k1plot" class="plot"></div><p class="minor">Binary / no binary, with matched assumptions. <a href="results/long_mixtures.csv">Data</a></p></article>
+<article><h3>Gl 229 Ba and Bb</h3><p>The known pair’s inferred mass shifts as later closure phases enter. Orbital calibration and a third mass need separate tests.</p><div id="glplot" class="plot"></div><p class="minor">Pair-only mass in Jupiter masses. Shown with a shared RV uncertainty of 300 m/s. The shaded band spans the 16th to 84th percentiles of the wide fit without an extra inner signal. <a href="results/gl_inner_dates.csv">Pair</a> · <a href="tables/added_summary_42581.csv">Wide orbit</a></p></article>
+<article><h3>Luhman 16</h3><p>Both members are brown dwarfs. Their two Gaia tracks test smaller companions on either side.</p><label>Data and error model<select id="lumPick"></select></label><div id="lumStats" aria-live="polite"></div><p class="minor"><a href="results/twin_odds.csv">Full benchmark</a></p></article>
+</div></section>
+%%EXTENSION%%
+<section id="test"><div class="kicker"><b>10</b> Predictive test</div>
+<div class="pairtitle"><h2>The earlier six-night spectral test</h2><a href="results/reserved_contrasts.csv">All predicted differences ↗</a></div>
+<p class="intro">Six proposed dates in 2027 can test the competing periods under the rigid velocity model. The <a href="#sum">seven-night alternative</a> allows for line-shape changes. Adjust the precision and look at simulated recovery on independent realizations. Each velocity series has a common zero point.</p>
+<div class="panel"><div class="filters"><label>RV precision per night<select id="rvError"><option value="50">50 m/s</option><option value="100">100 m/s</option><option value="150">150 m/s</option></select></label>
+<label>Two relative positions<select id="imageError"><option value="0">Spectroscopy only</option><option value="0.1">100 µas per coordinate</option><option value="0.03">30 µas per coordinate</option></select></label></div>
+<div class="calendar" id="dates"></div><div id="planning" class="two" aria-live="polite"></div>
+<p class="minor" id="caution"></p></div>
+<div class="two explain"><div><h3>20 October minus 5 March</h3>
+<div id="rvpred" class="plot"></div><p class="minor">Predicted velocity change, m/s. Median and central 90% interval. Each visit has 50 m/s formal error in this comparison.</p></div>
+<article class="soft"><label>Velocity extraction<select id="whichPred"></select></label><div id="discussion"></div><a href="spectral/design_dates.csv">Paranal visibility and dates ↗</a></article></div>
+</section>
+<section id="design"><div class="kicker"><b>11</b> Blind injection and recovery</div>
+<div class="pairtitle"><h2>Which observing program helps?</h2><a href="results/schedule_choices.csv">624 simulations ↗</a></div>
+<p class="intro">We injected both a stellar planet and a satellite. Each design has 1,024 satellite injections. Detection uses a search-wide threshold for the target and design. Recovery also requires a period within 10% of the injected value.</p>
+<div class="panel"><div class="filters">
+<label>System<select id="simhost"></select></label>
+<label>Period, days<select id="period"></select></label>
+<label>Mass, Jupiter units<select id="mass"><option value="0.4">0.4</option><option value="1">1.0</option></select></label>
+<label>Visits<select id="visits"><option value="12">12 in two seasons</option><option value="16">16 in three seasons</option></select></label>
+<label>Precision, µas and m/s<select id="noise"><option>30</option><option selected>50</option><option>100</option></select></label></div>
+<div class="two"><div><h3>Recovery by data type</h3><div id="simplot" class="plot"></div>
+<p class="minor"><span class="swatch shade"></span> Detection &nbsp;&nbsp;<span class="swatch teal"></span> Correct period</p></div><aside id="simread" class="highlight" aria-live="polite"></aside></div>
+<p class="minor">The precision is per relative sky coordinate in µas and per velocity of B in m/s. Each season has separate position and velocity origins. These linearized forecasts depend on cadence and the fitted outer orbit.</p></div></section>
+%%OBSERVATIONS%%
+</main>
+<footer><div class="wide"><div><strong>Data and methods</strong><p>All charts and calculations on this page work offline. Keep the results folder alongside the report for the linked tables.</p></div>
+<p><a href="REPORT.md">Text</a> &nbsp; <a href="REPORT.pdf">PDF</a> &nbsp; <a href="METHODS.md">Methods</a> &nbsp; <a href="REPRODUCTION.md">Run record</a> &nbsp; <a href="SOURCES.md">References</a> &nbsp; <a href="https://github.com/phillippro/Gaia-DR4/tree/main/brown-dwarfs">Upstream repository ↗</a></p></div></footer>
+<script type="application/json" id="data">%%DATA%%</script>
+<script>%%JS%%</script>
+</body></html>
+

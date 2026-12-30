@@ -1,0 +1,4 @@
+url,temperature,log_g,metal,n,file,sha256,nm_flux_hash
+https://svo2.cab.inta-csic.es/theory/newov2/ssap.php?model=bt-settl-cifist&fid=52,1800,4.5,0,100028,bt1800.vot,5eb01dcf38dd6414af42d67386c7faebbfafa8be3dd50a3e87648d8ae42afdd1,99dc6bff91c5ec5518954d989ff0e905e74da141ae7f02a59e15c3dd719e9883
+https://svo2.cab.inta-csic.es/theory/newov2/ssap.php?model=bt-settl-cifist&fid=43,1700,4.5,0,100028,bt1700.vot,c1f3eeb7052a056691e519aa45c0560d1cee0ca92d230fa7af943b98457d8b81,9b7fb27428e48e16db1790adaa059d473284740af354d601247b68542ac165db
+https://svo2.cab.inta-csic.es/theory/newov2/ssap.php?model=bt-settl-cifist&fid=61,1900,4.5,0,100028,bt1900.vot,1763380e83b6e8a2d36702a5c102a56093ff85c5fba236691fb7b987323dc4b8,9f9b06421c6fd5133e6aabc7cf54f16d8668e15e76c062fcddb88f1f525ebf3d

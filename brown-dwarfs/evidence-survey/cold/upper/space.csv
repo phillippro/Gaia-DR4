@@ -1,0 +1,7 @@
+name,url,sha256,bytes,checks,hdu
+tess2025099153000-s0091-0000000049040340-0288-s_lc.fits,https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2025099153000-s0091-0000000049040340-0288-s_lc.fits,4dde2f3ba759c5413bf29d359f461d0d71625b51d369361fee4dbcabf07e7e35,2007360,3,3
+ktwo205137295-c02_llc.fits,https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:K2/url/missions/k2/lightcurves/c2/205100000/37000/ktwo205137295-c02_llc.fits,44ac1fddce2c0510f3b07e4cca1339d8d2ac0097331a45ccf56db9b8bb7e83fa,414720,3,3
+ktwo205137295-c02_lpd-targ.fits.gz,https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:K2/url/missions/k2/target_pixel_files/c2/205100000/37000/ktwo205137295-c02_lpd-targ.fits.gz,b839eda04ba3cd4ef296db03a1b51e96ca5d6c9fcef8492cd8f8423f88b5a4fb,7281402,3,3
+ktwo205137430-c02_llc.fits,https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:K2/url/missions/k2/lightcurves/c2/205100000/37000/ktwo205137430-c02_llc.fits,aaec33863700f22d86281ee299e3650e7ce459640fdbf10b19d1e641e0b27b94,414720,3,3
+ktwo205137430-c02_lpd-targ.fits.gz,https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:K2/url/missions/k2/target_pixel_files/c2/205100000/37000/ktwo205137430-c02_lpd-targ.fits.gz,a4459cfdf1d2c4643b8277ad1a30dff995ef2dec3b78f3024f5c6c1156dd7a97,8609648,3,3
+kplr19.4_2011265_prf.fits,https://archive.stsci.edu/missions/kepler/fpc/prf/kplr19.4_2011265_prf.fits,2b75ef92fa6f86c6b2a8a589228161a92b6b1e80ccdc918dd1d402945da448e1,6079680,6,6

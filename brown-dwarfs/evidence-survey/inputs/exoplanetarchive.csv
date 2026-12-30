@@ -1,0 +1,8 @@
+pl_name,hostname,pl_orbper,pl_orbpererr1,pl_orbpererr2,pl_orbeccen,pl_bmassj,pl_rvamp,pl_refname
+"HD 206893 b","HD 206893",10600.00000000000,3000.00000000000,-2400.00000000000,0.230000,26.00000000,,"<a refstr=WARD_DUONG_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021AJ....161....5W/abstract target=ref>Ward-Duong et al. 2021</a>"
+"HD 206893 b","HD 206893",9350.00000000000,440.00000000000,-440.00000000000,0.140000,28.00000000,,"<a refstr=HINKLEY_ET_AL_2023 href=https://ui.adsabs.harvard.edu/abs/2023A&A...671L...5H/abstract target=ref>Hinkley et al. 2023</a>"
+"HD 206893 c","HD 206893",2290.00000000000,30.00000000000,-30.00000000000,0.283000,11.10000000,,"<a refstr=KRAL_ET_AL_2026 href=https://ui.adsabs.harvard.edu/abs/2026A&A...705A.217K/abstract target=ref>Kral et al. 2026</a>"
+"HD 206893 c","HD 206893",2090.00000000000,44.00000000000,-37.00000000000,0.410000,12.70000000,,"<a refstr=HINKLEY_ET_AL_2023 href=https://ui.adsabs.harvard.edu/abs/2023A&A...671L...5H/abstract target=ref>Hinkley et al. 2023</a>"
+"HD 206893 b","HD 206893",,,,,48.00000000,,"<a refstr=MILLI_ET_AL__2017 href=https://ui.adsabs.harvard.edu/abs/2017A&A...597L...2M/abstract target=ref>Milli et al. 2017</a>"
+"HD 206893 b","HD 206893",11100.00000000000,200.00000000000,-200.00000000000,0.069000,19.50000000,,"<a refstr=KRAL_ET_AL_2026 href=https://ui.adsabs.harvard.edu/abs/2026A&A...705A.217K/abstract target=ref>Kral et al. 2026</a>"
+"HD 13724 c","HD 13724",142.22895000000,0.58279000000,-0.17514000000,0.651000,0.16000000,8.17900,"<a refstr=FENG_ET_AL__2022 href=https://ui.adsabs.harvard.edu/abs/2022ApJS..262...21F/abstract target=ref>Feng et al. 2022</a>"

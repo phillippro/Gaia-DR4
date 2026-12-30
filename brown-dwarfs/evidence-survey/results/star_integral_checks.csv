@@ -1,0 +1,6 @@
+test,machine,n,max_err,min_norm,max_norm,max_standardized
+stellar,mac,96,9.31322574615e-10,,,
+stellar,pi,192,9.31322574615e-10,,,
+guide,mac,96,1.41841011405e-10,,,
+guide,pi,192,4.6362269579e-10,,,
+prior moments,pi,12582912,0.00395572994671,0.999473587751,1.00395572995,1.44830149041

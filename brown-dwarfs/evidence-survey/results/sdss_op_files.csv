@@ -1,0 +1,17 @@
+file,url,bytes,sha256
+spec-1448-53120-0235.fits,https://data.sdss.org/sas/dr17/sdss/spectro/redux/26/spectra/lite/1448/spec-1448-53120-0235.fits,172800,8ce18fe6d07b00a1d2898d4d0823c0ce37c0e36704bcf7933e34fb14bd576873
+spec-1934-53357-0128.fits,https://data.sdss.org/sas/dr17/sdss/spectro/redux/26/spectra/lite/1934/spec-1934-53357-0128.fits,172800,e8bd24fa1c6bed34965e7203327da4c59b502932e23c6cd5b11f91ceb97b941f
+spec-5780-56274-0606.fits,https://data.sdss.org/sas/dr17/eboss/spectro/redux/v5_13_2/spectra/lite/5780/spec-5780-56274-0606.fits,218880,fb867def11b3a5ba6cc104e895a7edc031cc6c502ffb638cdf8beffc1b522eec
+spec-8382-57513-0728.fits,https://data.sdss.org/sas/dr17/eboss/spectro/redux/v5_13_2/spectra/lite/8382/spec-8382-57513-0728.fits,216000,93bc0fbed6321062ee364175608348c4854f55151dec27d4055f5815544d2734
+spec-1793-53883-0072.fits,https://data.sdss.org/sas/dr17/sdss/spectro/redux/26/spectra/lite/1793/spec-1793-53883-0072.fits,172800,88077802c9755abfad3f5d6567de8e6d1557d6bc82f67e5676df1c0a473eabf0
+spec-2428-53801-0164.fits,https://data.sdss.org/sas/dr17/sdss/spectro/redux/26/spectra/lite/2428/spec-2428-53801-0164.fits,172800,9062b511574b27b0ce65480dba63075ec422e96e8fb4ea5904fa6023d671ed3d
+spec-5188-55803-0621.fits,https://data.sdss.org/sas/dr17/eboss/spectro/redux/v5_13_2/spectra/lite/5188/spec-5188-55803-0621.fits,218880,626aac1f50e89600fd3c6061b685d2aa8febecd3593318f77f4a6396089d579e
+spec-5195-56048-0244.fits,https://data.sdss.org/sas/dr17/eboss/spectro/redux/v5_13_2/spectra/lite/5195/spec-5195-56048-0244.fits,218880,d28dde0d480162af41506b9873833cfd8a3e37f7524e2133dc4cd727b645157d
+spec-5287-55952-0782.fits,https://data.sdss.org/sas/dr17/eboss/spectro/redux/v5_13_2/spectra/lite/5287/spec-5287-55952-0782.fits,218880,0517e9b90f8e1f5929a1a6510432fb882b3ae030768549c05b54238ec877a277
+spec-5288-55865-0334.fits,https://data.sdss.org/sas/dr17/eboss/spectro/redux/v5_13_2/spectra/lite/5288/spec-5288-55865-0334.fits,218880,9ed6db38bb3499576730a8a23c6ea7a51d0f74ca1e33359896b03034b311215d
+spec-10238-58155-0121.fits,https://data.sdss.org/sas/dr17/eboss/spectro/redux/v5_13_2/spectra/lite/10238/spec-10238-58155-0121.fits,216000,9eb02c87e028c2939b529e4027464fa2a4ea6e7bff0eb34a2b7b8ef821493fdf
+spec-1319-52791-0524.fits,https://data.sdss.org/sas/dr17/sdss/spectro/redux/26/spectra/lite/1319/spec-1319-52791-0524.fits,172800,64f959c4c09fb792da2354d702cae7b76548d71e08ccdd1f96f3b2b662ab001d
+spec-8200-58174-0098.fits,https://data.sdss.org/sas/dr17/eboss/spectro/redux/v5_13_2/spectra/lite/8200/spec-8200-58174-0098.fits,216000,3654e2f00efe801011039e9ef1c1e4e240d15952a17c205a4071716677eec32e
+spec-0428-51883-0388.fits,https://data.sdss.org/sas/dr17/sdss/spectro/redux/26/spectra/lite/0428/spec-0428-51883-0388.fits,172800,da56f66c77e1eca0460c604d2580e46fa905b56901d7892069c2bc3190b5fc14
+spec-6631-56364-0270.fits,https://data.sdss.org/sas/dr17/eboss/spectro/redux/v5_13_2/spectra/lite/6631/spec-6631-56364-0270.fits,218880,8264bf5c920bc69a287158132c64d4ffb1135953b1e3cd9582341972b9714662
+opfield69.csv,https://skyserver.sdss.org/dr17/SkyServerWS/SearchTools/SqlSearch?cmd=SELECT%20TOP%2035000%20specObjID%2CbestObjID%2Cra%2Cdec%2Cplate%2Cmjd%2CfiberID%2Cinstrument%2Cclass%2Csubclass%2Cz%2CzErr%2CzWarning%2CsnMedian%2Crun2d%20FROM%20SpecObjAll%20WHERE%20class%3D'STAR'%20AND%20(subclass%20like%20'L%25'%20or%20subclass%20in%20('M8'%2C'M9'))&format=csv,2927979,1929b50eb1b381f9d66b3b80f75833866bb5ed9ee7b07011bf31952b1b3931dd

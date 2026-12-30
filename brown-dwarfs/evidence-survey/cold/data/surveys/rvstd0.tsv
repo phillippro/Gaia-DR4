@@ -1,0 +1,62 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-27T15:16:50 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-27T15:16:50	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/A+A/616/A7/rvstdmes&ID=HIP065121&-out.max=200	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+
+#RESOURCE=yCat_36160007
+#Name: J/A+A/616/A7
+#Title: Gaia DR2 radial velocity standard stars catalog (Soubiran+, 2018)
+#INFO	ivoid=ivo://cds.vizier/j/a+a/616/a7	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/a+a/616/a7	    IVOID of underlying data collection
+#INFO	creator=Soubiran C.	    First author or institution
+#INFO	cites=bibcode:2018A&A...616A...7S	    Article or Data origin sources
+#INFO	journal=A&A	    Journal name
+#INFO	original_date=2018	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/616/A7	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.36160007	    Dataset identifier that can be used for citation
+#INFO	publication_date=2019-11-22	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_A_A_616_A7_rvstdmes:
+#Name: J/A+A/616/A7/rvstdmes
+#Title: Original ground-based radial velocity measurements
+#Column	ID	(a22)	Star ID (HIP, TYC or 2MASS)	[ucd=meta.id]
+#Column	Instr	(A1)	Instrument (1)	[ucd=meta.id;instr]
+#Column	JD	(I5)	Julian Day of observation (JD-2400000)	[ucd=time.epoch;obs]
+#Column	RV	(F8.3)	Radial Velocity	[ucd=spect.dopplerVeloc.opt;pos.barycenter]
+#Column	e_RV	(F7.4)	Radial Velocity error	[ucd=stat.error]
+#Column	Mask	(A2)	Spectral type of the mask used for the CCF (2)	[ucd=src.spType]
+#Column	Idspec	(a24)	? Identification number in public archive (3)	[ucd=meta.id]
+ID	Instr	JD	RV	e_RV	Mask	Idspec
+ 	 	d	km/s	km/s	 	
+----------------------	-	-----	--------	-------	--	------------------------
+HIP065121             	S	54900	 -21.132	 0.0027	K5	   758700
+HIP065121             	S	55576	 -21.212	 0.0020	K5	  1091820
+HIP065121             	S	56038	 -21.191	 0.0020	K5	  1355900
+HIP065121             	S	56065	 -21.191	 0.0020	K5	  1369230
+HIP065121             	S	56292	 -21.195	 0.0016	K5	  1514810
+HIP065121             	S	56439	 -21.188	 0.0020	K5	  1610060
+HIP065121             	S	56643	 -21.201	 0.0019	K5	  1709390
+HIP065121             	S	56666	 -21.200	 0.0019	K5	  1715260
+HIP065121             	S	56678	 -21.191	 0.0019	K5	  1719910
+HIP065121             	S	56681	 -21.197	 0.0020	K5	  1721430
+HIP065121             	S	56685	 -21.184	 0.0019	K5	  1723330
+HIP065121             	S	56702	 -21.214	 0.0026	K5	  1730090
+HIP065121             	S	56754	 -21.206	 0.0022	K5	  1616510
+HIP065121             	S	56794	 -21.180	 0.0019	K5	  1633281
+HIP065121             	S	56818	 -21.214	 0.0028	K5	  1645830
+HIP065121             	S	57032	 -21.185	 0.0018	K5	  1755230
+HIP065121             	S	57035	 -21.195	 0.0019	K5	  1757410
+HIP065121             	S	57082	 -21.201	 0.0024	K5	  1782890
+HIP065121             	S	57087	 -21.183	 0.0018	K5	  1785250
+HIP065121             	S	57095	 -21.193	 0.0023	K5	  1789670
+HIP065121             	S	57188	 -21.186	 0.0018	K5	  1837000
+

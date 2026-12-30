@@ -6,7 +6,22 @@
 
 **研究结论**　用 Gaia DR4 检查 113 个系统中的 132 个超冷天体，其中 124 个搜索方向同时纳入目标和参考星的天测。结合视向速度及成像资料，尚无可信的新卫星探测。ε Indi 的三源分析同时使用 A、Ba、Bb。在周期固定为 100 天、暗伴星和圆轨道假设下，Ba 和 Bb 的 99% 质量上限分别为 1.46 和 1.63 个木星质量。小质量卫星仍可能漏检。
 
-## Start with the scientific question
+## Which body is moving?
+
+The [joint exomoon search](evidence-survey/README.md) compares motion of the host star with motion of its companion. It covers [89 systems](evidence-survey/results/overview.csv), including 69 with Gaia astrometry of both sources. The samples overlap with the earlier Gaia survey above. Read the [report PDF](evidence-survey/REPORT.pdf) or [full analysis](evidence-survey/REPORT.md).
+
+| Question | Where to look |
+|---|---|
+| Does Gaia constrain a planet around HD 206893 A? | [Fit with 56 absolute positions of A](host-test-gaia/README.md) · [What simultaneous measurements can separate](evidence-survey/HOST_SUM.md) |
+| How common could massive satellites be? | [Occurrence pilot](evidence-survey/population/README.md) · [Sample selection](evidence-survey/population/input/sample.csv) · [Conditional bounds](evidence-survey/population/results/population.csv) |
+| Which observations could test the candidates? | [Three draft ESO programmes](evidence-survey/observing-proposals/README.md) · [Planning guide](evidence-survey/observing-proposals/output/pdf/guide.pdf) · [CD−35 2722 B](evidence-survey/observing-proposals/output/pdf/cd.pdf) · [HD 206893 pilot](evidence-survey/observing-proposals/output/pdf/pilot.pdf) · [HD 206893 monitoring](evidence-survey/observing-proposals/output/pdf/monitor.pdf) |
+| How do I check the calculations? | [Reproduction instructions](evidence-survey/REPRODUCTION.md) · [Data sources](evidence-survey/SOURCES.md) · [Survey checksums](MANIFEST.sha256) |
+
+The occurrence calculation uses 22 selected systems. Its upper limits depend on the assumed masses, periods and selection. Neither candidate is confirmed. The proposed observations are forecasts and the applications have not been submitted.
+
+**联合分析**　89 个系统中，69 个同时有主星和伴星的 Gaia 天测数据。联合分析尚未确认新的系外卫星。发生率试算仅选用 22 个系统，所得上限取决于假设的质量、周期和样本选择。三份 ESO 观测申请均为草稿。
+
+## Earlier Gaia survey and follow-up
 
 | Question | Results and data |
 |---|---|

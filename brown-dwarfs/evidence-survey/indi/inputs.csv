@@ -1,0 +1,12 @@
+source,sha256,bytes,url
+brown-dwarfs/companion-data/input/indi_gaia.csv,9626203f286a59483ba6155bd4ae94b664c096b6b9df27de290356ba060c5f49,18278,
+epsilon-indi/observed/cache/epoch_6412596012147286784-43631b3619b56a69,03efbec7f20d5d7f75335adb84b9cc74ff52bbd7a67bc450e3899c57d9897c91,198193,https://gea.esac.esa.int/data-server/data?ID=6412596012147286784&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA
+epsilon-indi/observed/cache/epoch_6412596012148550528-6a41129604ca21ae,4d0b71ffe6e486811c64043e5f560b7c6fd5a0a16e67f3215a56c563b2829236,196230,https://gea.esac.esa.int/data-server/data?ID=6412596012148550528&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_GAIA
+brown-dwarfs/evidence-survey/indi/raw/Chen2022.tsv,ce3f85ba52bfab85c9f7aa0f7a9a95ca990d5d5021980b6139b029f9538d7234,6837,https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/AJ/163/288&-out.all&-out.max=999
+brown-dwarfs/companion-data/input/indi_relative.csv,fb60c829cf1580174eaa93b59bb83ea0e4ffa751394f1c3f55430ffbc0114e83,1322,
+brown-dwarfs/companion-data/results/indi_naco_log.csv,d5caa93fee244acd3fefb7ec6d0be3a249839fdfb499eb6f496d1916937d174d,21906,
+brown-dwarfs/companion-data/results/indi_epochs.csv,f2c1c7db4d552d14a838afb9638f6817f74f40ddf423cdd57f9e1bd3320aa7ec,1536,
+brown-dwarfs/companion-data/results/indi_extra.csv,0a60ad5c1b09712cf43b6ac210d4a48ba7ef3f58857f6442bc0fe4fc73c6c7c8,45607,
+brown-dwarfs/companion-data/results/fors_epochs.csv,0a3d5b901c063ee42461783d97340f6450d08fd66292488eb3f85e3cf7e8a39e,10783,
+brown-dwarfs/companion-data/results/india_transits.csv,23b665c9d19f2c034728f819e36e65eb33445f4b5463445273f325d127a544c4,27889,
+brown-dwarfs/companion-data/raw/india_cat.csv,0c6d663b51e421f5907d412f5e034460c0322cd654090aa13fff393116f94af1,5347,

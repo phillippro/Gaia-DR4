@@ -1,0 +1,1 @@
+SELECT TOP 3 * FROM ivoa.ObsCore WHERE s_ra BETWEEN 167.499 AND 168.06 AND s_dec BETWEEN -30 AND -28 AND instrument_name = 'HARPS'

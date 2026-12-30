@@ -1,0 +1,1 @@
+SELECT table_name,column_name,unit,description FROM TAP_SCHEMA.columns WHERE table_name IN ('koa_nirc2','koa_nirspec','koa_hires','koa_osiris','koa_nires')

@@ -1,0 +1,14 @@
+location,file,sha256,content
+https://gea.esac.esa.int/data-server/data?RETRIEVAL_TYPE=EPOCH_ASTROMETRY&RELEASE=Gaia+DR4&ID=5353626573566855040&FORMAT=votable&DATA_STRUCTURE=DATAMODEL_GAIA,gaia/5353626573566855040_EPOCH_ASTROMETRY.votable,9b06011bf39dab65d83d25ce92b027a1531861a38d2dd7af699b2366bc629181,EPOCH_ASTROMETRY
+https://gea.esac.esa.int/data-server/data?RETRIEVAL_TYPE=EPOCH_PHOTOMETRY&RELEASE=Gaia+DR4&ID=5353626573566855040&FORMAT=votable&DATA_STRUCTURE=DATAMODEL_GAIA,gaia/5353626573566855040_EPOCH_PHOTOMETRY.votable,e4ff2650bb4b934de76e8922f09768685640b43c4bbfde4066d63c8d0bf3ef0d,EPOCH_PHOTOMETRY
+luhman-16/observed/cache/epoch_5353626573566855040-395c471532937aa0,gaia/5353626573566855040.csv,4c91525cb800ae89db1b38a159056a4ce280bc6cbd53e726713cd4b02e45da2e,Gaia DR4 independent CSV
+https://gea.esac.esa.int/data-server/data?RETRIEVAL_TYPE=EPOCH_ASTROMETRY&RELEASE=Gaia+DR4&ID=5353626573563200384&FORMAT=votable&DATA_STRUCTURE=DATAMODEL_GAIA,gaia/5353626573563200384_EPOCH_ASTROMETRY.votable,1aec09b4ec23ecbbcaccbcb2699fea70a0f3d110dc18e0010a40a1ba4d47d2a6,EPOCH_ASTROMETRY
+https://gea.esac.esa.int/data-server/data?RETRIEVAL_TYPE=EPOCH_PHOTOMETRY&RELEASE=Gaia+DR4&ID=5353626573563200384&FORMAT=votable&DATA_STRUCTURE=DATAMODEL_GAIA,gaia/5353626573563200384_EPOCH_PHOTOMETRY.votable,0ffc3f9036940a949db9b343ee1bdad0f7c5193dceb0267ddd6df1ab66e58cff,EPOCH_PHOTOMETRY
+luhman-16/observed/cache/epoch_5353626573563200384-3a5c71afbd7ac815,gaia/5353626573563200384.csv,6a767b65e8b26e42b1603816eac235e27d4b542d84ecd586e61651d3d5bfe1d1,Gaia DR4 independent CSV
+luhman-16/observed/cache/gaia-579129ce9210f2d7,gaia/positions.csv,5f27c3650d83e6dd99f233b1d54ea87086e48515b8a2906b28bb8f6347aef361,Source IDs and reference directions
+brown-dwarfs/companion-data/input/luhman_relative.csv,input/relative.csv,a8c606b434c78553e8e3b1fdc7ba6afdf72d413a7a5c936060db44488648bb40,Bedin et al. F814W and F606W
+brown-dwarfs/companion-data/input/luhman_timing.csv,input/timing.csv,bd761deb5e00d6c9afa9818e9058ecdcdb8dc3914970e9f09c999eb12d4da0aa,HST headers
+brown-dwarfs/companion-data/input/luhman_ground.csv,input/ground.csv,ae0514f61768dcc5dd507785a005d15f5bc2649a20a950b7ff2fd61ea9cabc2f,"Schmidt, FORS2 and GeMS"
+brown-dwarfs/companion-data/input/luhman_rv.csv,input/rv.csv,26984e3e13a87cf182141c64f4d4da01e0741b34d2efb800d5766cd68df7926a,Three CRIRES controls only
+brown-dwarfs/companion-data/results/lcr_nights.csv,input/nights.csv,57d1461475e98bb6ddf3cfb246259dfcdebc84adeaa4b9c785b4b6baedcb508c,CRIRES A minus B from the archive. Ignore residual columns
+brown-dwarfs/companion-data/results/lcr_times.csv,input/times.csv,54dea8e9a5957f68edbf23605ea8600c57670ea1d702f0b549be38f9d0fb75d6,CRIRES A minus B from the archive. Ignore residual columns

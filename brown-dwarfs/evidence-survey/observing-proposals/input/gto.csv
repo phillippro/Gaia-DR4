@@ -1,0 +1,21 @@
+ESO Period 118 - Protected Guaranteed Time Observations - GRAVITY+ GTO Consortium,,,,,,,,,,,,,
+"Note: Protection column concerns the period for target protection. 12 months is the default, 24 months should be entered if the GTO proposal will run over four periods (GTO-Large).",,,,,,,,,,,,,
+,,,,,,,,,,,,,
+Target id,Right Ascension,,,Declination,,,Instrument,Instrument setup,Telescope,Execution time (h),PI,Protection ,Comments
+,hh,mm,ss.ss,#NAME?,pp,ss,,,,,,months (see Note),
+,,,,,,,,,,,,,
+Galactic_Center,17,45,40,-29,0,28,GRAVITY,LR+MR,UT1-4,70,Eisenhauer,6,
+,,,,,,,,,,,,,
+GAIA_DR4_exoplanet_candidate_#01,0,0,0,0,0,0,GRAVITY,MR&HR,UT1-4,1.5,Kreidberg/Bouquin,12,target will be specified after GAIA DR 4 (Dec 2026)
+GAIA_DR4_exoplanet_candidate_#02,0,0,0,0,0,0,GRAVITY,MR&HR,UT1-4,1.5,Kreidberg/Bouquin,12,target will be specified after GAIA DR 4 (Dec 2026)
+GAIA_DR4_exoplanet_candidate_#03,0,0,0,0,0,0,GRAVITY,MR&HR,UT1-4,1.5,Kreidberg/Bouquin,12,target will be specified after GAIA DR 4 (Dec 2026)
+GAIA_DR4_exoplanet_candidate_#04,0,0,0,0,0,0,GRAVITY,MR&HR,UT1-4,1.5,Kreidberg/Bouquin,12,target will be specified after GAIA DR 4 (Dec 2026)
+GAIA_DR4_exoplanet_candidate_#05,0,0,0,0,0,0,GRAVITY,MR&HR,UT1-4,1.5,Kreidberg/Bouquin,12,target will be specified after GAIA DR 4 (Dec 2026)
+GAIA_DR4_exoplanet_candidate_#06,0,0,0,0,0,0,GRAVITY,MR&HR,UT1-4,1.5,Kreidberg/Bouquin,12,target will be specified after GAIA DR 4 (Dec 2026)
+GAIA_DR4_exoplanet_candidate_#07,0,0,0,0,0,0,GRAVITY,MR&HR,UT1-4,1,Kreidberg/Bouquin,12,target will be specified after GAIA DR 4 (Dec 2026)
+,,,,,,,,,,,,,
+beta Pic d,05,37,17.09,-51,03,59.44,GRAVITY,High,UT1-4,2,Kreidberg,12,NoComments
+Luhman16,10,49,18.92,-53,19,10.08,GRAVITY,"Hgh, LGS",UT1-4,8,Kreidberg,12,Comments^M
+,,,,,,,,,,,,,
+Gaia_J0954-2628,9,54,17.517,-26,28,25.52,GRAVITY,DUAL_WIDE,UT1-4,4,Hoenig/Shimizu,12,
+Gaia_J1327-1935,13,27,51.538,-19,35,29.19,GRAVITY,DUAL_WIDE,UT1-4,4,Hoenig/Shimizu,12,

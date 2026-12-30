@@ -1,0 +1,81 @@
+<section id="limits">
+<div class="kicker"><b>13</b> Archival data · Conditional limits</div>
+<div class="pairtitle"><h2>How massive could a satellite be?</h2><a href="results/host_continuous.csv">Numerical bounds ↗</a></div>
+<p class="intro">With B − A alone, the same periodic displacement can be assigned to either body. Adding the absolute record of A restored all four circular sky coefficients in 271 of 272 tests. The next question is how much motion could remain hidden.</p>
+<div class="panel"><div class="filters"><label>HD 206893 B · circular period<select id="boundPeriod"></select></label></div>
+<div class="two"><div><h3>99% upper mass in Jupiter units</h3><div id="boundFig" class="plot"></div>
+<p class="minor">Each bar allows a planet of up to 13 Jupiter masses on A with a single circular sky and velocity orbit, anywhere from 10 to 1,000 days. A tick marks 10% of the fitted B mass. A bar beyond its tick leaves the entire search range open.</p></div>
+<aside class="soft" id="boundDetail" aria-live="polite"></aside></div>
+<p class="rule">These are conditional limits at one B period, with the covariance fixed and the wide orbit locally linearized. A faint secondary is assumed. Enlarging the uncertainty model or changing the orbit shape can weaken them. At 600 days the revised bound goes from 0.80 to 1.04 Jupiter masses if satellite eccentricity is 0.4 and we take the weakest of eight phase constraints. <a href="results/host_shape_summary.csv">Eccentricity tests</a> · <a href="results/host_stress.csv">Calibration tests</a></p>
+</div>
+<h3 class="sub">Which observations could hide one Jupiter mass?</h3>
+<div class="panel"><div class="filters"><label>HD 206893 · 600 days · interacting orbits<select id="orbitExample"></select></label></div>
+<div class="two"><div><h3>Change in fit score relative to the known system</h3><div id="orbitBars" class="plot"></div>
+<p class="minor"><span class="swatch teal"></span> Favors the example &nbsp; <span class="swatch" style="background:#ae4c27"></span> Favors the known system</p>
+<p id="orbitGaia" class="minor"></p></div>
+<aside class="soft" id="orbitInfo" aria-live="polite"></aside></div>
+<p class="rule">Each pair has a circular planet on A and an eccentric satellite around B. The sky data selected these particular orbits. The total adds the change in χ² to the change in −2 log score for the two KPIC measurements and the 2025 HiRISE profiles. A small difference does not establish a detection. The integrations omit tides and relativity. <a href="results/example_costs.csv">Score breakdown</a> · <a href="results/example_span.csv">Long integrations</a> · <a href="results/example_spectra.csv">Spectral checks</a></p>
+</div>
+<h3 class="sub">Can the highest peak survive a mass constraint?</h3>
+<div class="panel"><div class="filters"><label>System and reduction<select id="peakTarget"></select></label>
+<label>Additional motion on A<select id="peakChoice"></select></label></div>
+<div class="two"><div><h3>How often did simulations reach the measured peak?</h3><div id="peakBars" class="plot"></div>
+<p class="minor">Each row searches the full 10–1,000-day grid. The last two rows restrict the satellite mass to 10% of the B subsystem. The last row adds a random stellar planet. Even a fit that allows stellar motion at the trial frequency can miss a planet at a different frequency.</p></div>
+<aside class="soft" id="peakDetail" aria-live="polite"></aside></div>
+<p class="rule">No mass-limited peak reaches 1% in 8,192 Gaussian noise trials per fit. Each target has one reference reduction. Two original reductions are retained as comparisons. A free mass larger than B itself describes an infeasible sky solution. <a href="results/host_peaks.csv">All 32 searches</a> · <a href="results/host_measured.csv">All fixed periods</a></p>
+</div>
+<h3 class="sub">ε Indi · What if both brown dwarfs wobble?</h3>
+<div class="panel"><div class="filters"><label>Orbit around<select id="indiSide"></select></label>
+<label>Period<select id="indiDays"></select></label><label>Reduction<select id="indiVersion"></select></label></div>
+<div class="two"><div><h3>99% upper mass in Jupiter units</h3><div id="indiChart" class="plot"></div></div>
+<aside class="soft" id="indiInfo" aria-live="polite"></aside></div>
+<p class="rule">Ba and Bb have separate absolute Gaia tracks. Their relative images alone cannot separate two identical-period signals. Comparisons use the fitted Ba–Bb orbit and fixed adopted noise parameters. <a href="results/host_indi.csv">All 380 limits</a> · <a href="results/host_indi_replay.csv">Checks against the earlier calculation</a></p>
+</div>
+</section>
+<section id="timing">
+<div class="kicker"><b>14</b> Simulated observations · Blind period search</div>
+<div class="pairtitle"><h2>Same 16 visits, different dates</h2><a href="inputs/sum_extended.csv">Proposed times ↗</a></div>
+<p class="intro">A strong peak can occur at the wrong period. Keep the number of visits and precision fixed. Test whether changing the observing seasons can separate the competing peaks. The measurement errors are 30 µas per axis in each of A and B − A.</p>
+<div class="panel"><div class="filters">
+<label>System<select id="aliasName"></select></label>
+<label>Injected period<select id="aliasPeriod"></select></label>
+<label>Mass<select id="aliasMass"></select></label>
+<label>Position offsets<select id="aliasShift"></select></label>
+<label>False-alarm target<select id="aliasCut"></select></label></div>
+<div class="two"><div><h3>Correct period / any significant peak</h3><div id="aliasPlot" class="plot"></div>
+<p class="minor"><span class="swatch teal"></span> Significant and within 10% &nbsp; <span class="swatch shade"></span> Any significant peak</p></div>
+<aside class="soft" id="aliasDetail" aria-live="polite"></aside></div>
+<div id="relativePanel" class="soft"><h3>HD 206893 · Use c as a second reference</h3>
+<p>On the same date, subtract c − A from B − A. This cancels A’s displacement. Uncertainty in the orbit of c limits what can be recovered. The rates below follow the choices above.</p>
+<div id="relativeCompare"></div>
+<p class="minor">Each pair gives correct period recovery using absolute A plus B − A, then B − A minus c − A. Both use 30 µas per channel and coordinate. The two tests share imaging data. <a href="results/contrast_calendar_summary.csv">Paired experiment</a></p></div>
+<div class="filters"><label>Preview the proposed UTC dates<select id="aliasPlan"></select></label></div>
+<p class="rule" id="aliasDates"></p>
+<p class="minor">The original calendar and each revised design use identical injected systems. The revised dates aim to separate sky trajectories at different periods. Rates condition on eligible orbits. A 1% target applies to the selected design under the assumed noise and residual bound. These are forecasts. No observing time has been allocated. <a href="results/sum14_calendar_summary.csv">Calendar tests</a> · <a href="results/sum14_blind_power.csv">Blind search by precision</a> · <a href="results/sum14_calendar_nulls.csv">Null tests</a></p>
+</div>
+<h3 class="sub">HD 206893 · Can four specific orbits be distinguished?</h3>
+<div class="panel"><div class="filters"><label>Calendar<select id="orbPlan"></select></label><label>Precision per input and axis<select id="orbSigma"></select></label></div>
+<div class="two"><div><h3>Chance of detecting excess motion</h3><div id="orbPower" class="plot"></div>
+<p class="minor">For each observing strategy, show the lowest probability across cases 21, 24, 47 and 49 and three choices of training data for the reference motion. Each of these selected cases kept all sampled pericentres above 0.01 au at both numerical tolerances.</p></div>
+<aside class="soft" id="orbPowerInfo" aria-live="polite"></aside></div>
+<p class="rule">This test asks whether the data depart from the known motion after allowing for uncertainty in the wide orbits. It does not identify a period. Both inputs have independent Gaussian errors. The 1% threshold is conditional on the assumed noise and displacement remaining after the fit. <a href="results/contrast_sensitivity.csv">Precision tests</a> · <a href="results/contrast_predictions.csv">1,440 predictions</a></p></div>
+<h3 class="sub" id="velocity">HD 206893 · A short test using B velocities</h3>
+<div class="panel"><div class="filters">
+<label>Visits<select id="rvDesign"></select></label>
+<label>Per-visit error<select id="rvNoise"></select></label>
+<label>Comparison eccentricity<select id="rvEcc"></select></label></div>
+<div class="two"><div><h3>Chance of flagging a velocity change</h3><div class="plot" id="rvRates"></div>
+<p class="minor">The four cases were selected for agreement with past observations. The random comparison uses all orientations and phases at the chosen eccentricity, with a one-Jupiter-mass satellite at 600 days.</p></div>
+<aside id="rvDetail" class="soft" aria-live="polite"></aside></div>
+<div class="two"><div><h3>Proposed UTC times and weights</h3><div id="rvTimes"></div></div>
+<div><h3>Predicted contrast in m/s</h3><div id="rvValues"></div></div></div>
+<p class="rule" id="rvExplain"></p>
+<p class="minor">Use the velocities of B in a barycentric frame. Weights apply at the exact time centres in the CSV. Recalculate for other dates. A flag calls for independent checks of the line shapes and confirmation of periodic motion. The threshold applies to one test selected before taking the data. <a href="results/rv_short_dates.csv">Times and coefficients</a> · <a href="results/rv_short_power.csv">Power and validation</a> · <a href="results/rv_short_orientation.csv">Random orientations</a> · <a href="results/rv_short_designs.csv">Backup designs</a></p></div>
+<h3 class="sub" id="calibration">How stable must the velocity calibration be?</h3>
+<div class="panel"><p>Use the four proposed visits to HD 206893 B. A constant offset in each season cancels. A shift within a season can bias the final contrast D. Allow the remaining bias to take either sign, up to the bound below.</p>
+<div class="filters">
+<label>Maximum absolute bias in D<select id="biasD"></select></label>
+<label>Random error per visit<select id="biasNoise"></select></label></div>
+<div class="two"><div id="biasCompare"></div><aside class="soft" id="biasLimits" aria-live="polite"></aside></div>
+<p class="rule" id="biasOutcome"></p>
+<p class="minor">These are separate settings for the four-visit test alone. Each rate uses the least favorable allowed shift for that comparison. Establish any bound independently of the velocities. The comparison assumes independent Gaussian random errors. <a href="RV_PLAN.md">Observing plan</a> · <a href="results/rv_short_bias.csv">All bias tests</a> · <a href="results/rv_short_precision.csv">Precision for 90% power</a></p></div></section>

@@ -1,0 +1,1 @@
+SELECT TOP 300 obs_collection,obs_id,instrument_name,dataproduct_type,calib_level,target_name,s_ra,s_dec,t_min,t_max,access_url FROM ivoa.obscore WHERE (target_name='205137430' OR (obs_collection IN ('K2','TESS','K2SFF') AND s_ra BETWEEN 242.626 AND 242.641 AND s_dec BETWEEN -19.225 AND -19.211))

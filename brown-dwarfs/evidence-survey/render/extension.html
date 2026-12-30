@@ -1,0 +1,53 @@
+<section id="follow"><div class="kicker"><b>06</b> More systems</div>
+<div class="pairtitle"><h2>Would Gaia recover a moon?</h2><a href="results/cold_injections.csv">1,836 injection tests ↗</a></div>
+<p class="intro">For each of 34 wide pairs we gave the same relative orbit to A or to B. The first two tests know the waveform in advance. The last test searches for the period in noisy observations at the actual dates.</p>
+<div class="panel">
+<div class="filters wideinputs">
+<label>Wide pair<select id="wideKey"></select></label>
+<label>Satellite mass<select id="wideMass"></select></label>
+<label>Period range<select id="widePeriod"></select></label>
+<label>Astrometry<select id="wideNuisance"></select></label></div>
+<div class="two"><div><h3>Chance of a correct decision</h3><div class="plot" id="widePlot"></div><p class="minor">A forced choice gives either orbit equal prior odds. A blind recovery requires B to beat A and the detection threshold, with a period within 10% of the true value.</p></div>
+<aside class="soft" id="wideRead" aria-live="polite"></aside></div>
+<div class="rule" id="wideSummary"></div></div>
+<details><summary>What does a high score for choosing the host mean?</summary><p>A copy on the more massive star can predict a large velocity, or require a mass above the planetary range. The data may easily reject that copy even if the actual signal on B is undetectable. A 20% mass fraction is a stress test of a small-mass approximation. Recovery counts include chance period matches.</p>
+<p>For <strong>HIP 54597</strong> the matched motion favours B over A by a factor of about 158, with numerical uncertainty in the denominator. B against the known system gives 0.9996. When the stellar model includes the transit and an unknown planet, the factor for adding B is 1.0008. The TESS dip favours A over B spatially.</p>
+<p>For <strong>HD 164507</strong> the unrestricted 19.36-day peak corresponds to a motion around 2 mas. A dark 13 Jupiter mass companion gives only 0.20 mas at that period. The peak also predicts withheld blocks poorly when the period is unknown.</p>
+<p><a href="results/hip54597_four_contrasts.csv">HIP 54597 ↗</a> · <a href="results/benchmark_masses.csv">Physical scales ↗</a> · <a href="results/cold_calibration.csv">Noise controls ↗</a></p></details>
+</section>
+<section id="sloan"><div class="kicker"><b>07</b> Independent spectroscopy</div>
+<div class="pairtitle"><h2>Which velocities break the tie?</h2><a href="results/infrared_change.csv">J1351 results ↗</a></div>
+<p class="intro">Three older APOGEE spectra of J1351 A test a prediction from Gaia. They reduce the evidence for short stellar periods while leaving the satellite comparison almost unchanged.</p>
+<div class="panel">
+<div class="filters"><label>Gaia velocities<select id="apInput"></select></label><label>Gaia visit selection<select id="apVisits"></select></label></div>
+<div class="two"><div><h3>Period share within the stellar planet model</h3><div id="apPlot" class="plot"></div>
+<p class="minor"><span class="swatch shade"></span> Before APOGEE &nbsp;&nbsp; <span class="swatch teal"></span> With APOGEE</p>
+<p class="minor">Each interval extends by 1/1,900 cycles per day around a Gaia peak. Shares are conditional on a planet. A selected interval cannot establish a detection.</p></div>
+<aside id="apRead" class="soft" aria-live="polite"></aside></div>
+<div class="rule" id="apGlobal"></div></div>
+<h3 class="sub">Five further velocity tests on A and five on B</h3>
+<div class="panel"><div class="filters"><label>Field and instrument<select id="moreField"></select></label></div>
+<div class="two"><div id="moreRead" aria-live="polite"></div><aside class="soft" id="moreNote"></aside></div>
+<p class="minor"><a href="results/sdss_joint_selected.csv">Stellar tests ↗</a> · <a href="results/sdss_op_pairs.csv">Companion shifts ↗</a> · <a href="results/sdss_op_combined.csv">Joint update ↗</a></p></div>
+</section>
+<section id="dips"><div class="kicker"><b>08</b> J1316+5735</div>
+<div class="pairtitle"><h2>Do the same dips recur?</h2><a href="results/timing_ranges.csv">Timing and positions ↗</a></div>
+<p class="intro">Two reductions of overlapping TESS observations select different periods. At 9.19 days, a neighbour brightens as B fades. At 14.33 days a key event also overlaps a stellar alert. Neither search clears a 5% threshold.</p>
+<div class="panel">
+<div class="filters wideinputs"><label>TESS timing<select id="dipKey"></select></label><label>Mass on B, Jupiter units<select id="dipMass"></select></label>
+<label>Conjunction<select id="dipOrbit"></select></label><label>Optical depth<select id="dipWeight"></select></label></div>
+<div class="two"><div><h3>Changes in the light assigned to B</h3><div class="plot" id="dipPlot"></div><p id="dipCaption" class="minor"></p></div>
+<aside class="soft" id="dipRead" aria-live="polite"></aside></div>
+<div id="dipSummary" class="rule"></div></div>
+<p class="minor">The joint factor combines optical images and positions conditional on the chosen transit timing. It excludes the TESS discovery evidence and transit probability. Ranges span the four possible component assignments. The overlapping TESS reductions must be kept separate.</p>
+</section>
+<section id="surface"><div class="kicker"><b>09</b> CD−35 2722 B</div>
+<div class="pairtitle"><h2>Could changing brightness mimic the orbit?</h2><a href="results/cd_split_replay.csv">Spectral checks ↗</a></div>
+<p class="intro">Let an uneven rotating surface move the line centroid. Require one surface and velocity to describe two disjoint wavelength intervals. If either residual exceeds the reference boundary, the proposed surface fails this check.</p>
+<div class="panel">
+<div class="filters"><label>Local spectrum<select id="localTemplate"></select></label><label>Maximum change in mixture weight<select id="surfaceCap"></select></label></div>
+<div class="two"><div><h3>Residual relative to the reference boundary</h3><div class="plot" id="surfacePlot"></div>
+<p class="minor">Lower is better. The vertical line marks the two-band cutoff. The cap bounds local contrast, not the total brightness of the brown dwarf.</p></div>
+<aside class="soft" id="surfaceRead" aria-live="polite"></aside></div></div>
+<p class="minor">The shape pattern is allowed to follow the proposed 171-day waveform. This is a test of compatibility with selected line measurements. It assigns no physical probability to such a surface.</p>
+</section>

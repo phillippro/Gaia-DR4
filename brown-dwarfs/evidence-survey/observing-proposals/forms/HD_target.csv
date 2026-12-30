@@ -1,0 +1,2 @@
+Name,RA,Dec,System,Mag,pmra_arcsec,pmde_arcsec,Epoch,Plx,Note
+HD 206893,21:45:22.00819,-12:47:00.0682,ICRS,"V=6.69,G=6.59,K=5.593",0.0941117,-0.0004634,2016.000,24.5275,A is the FT and AO reference. Use separate SC fibre offsets for B and c.

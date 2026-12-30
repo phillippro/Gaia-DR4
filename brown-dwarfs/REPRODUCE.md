@@ -4,7 +4,11 @@
 
 These analyses have separate entry points. Run each program in its own directory. Several historical stages share module names. The compact Git checkout contains fitted products and the inputs for the ε Indi astrometric replay. Full reconstructions of the wider survey from original archive responses require additional files.
 
-## Quick checks
+## Joint survey, occurrence pilot and observing proposals
+
+Follow the [joint survey guide](evidence-survey/REPRODUCTION.md) for the 89-system analysis and the [HD 206893 check](host-test-gaia/METHODS.md) for the separate Gaia fit. The [population pilot](evidence-survey/population/METHODS.md) and [proposal forecasts](evidence-survey/observing-proposals/README.md) have their own tests. Run these on an unchanged checkout before regenerating any tables.
+
+## Quick checks for the earlier surveys
 
 Start from the repository root. With Python 3.9, use an isolated environment for the measurement analysis. The original numerical versions appear in [environment.json](companion-data/environment.json). The first install needs access to the packages. The checks themselves run offline.
 

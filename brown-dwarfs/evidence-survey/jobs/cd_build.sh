@@ -1,0 +1,12 @@
+#!/bin/bash
+#SBATCH --job-name=bd_cdbuild
+#SBATCH --partition=cpu
+#SBATCH --time=00:12:00
+#SBATCH --cpus-per-task=1
+#SBATCH --ntasks=1
+#SBATCH --mem=1400M
+#SBATCH --output=logs/%x_%j.out
+#SBATCH --error=logs/%x_%j.err
+source operations/common.sh
+g++ -std=c++17 -O3 -ffp-contract=off -fno-math-errno -fPIC -shared spectral/cd_orbit.cpp -o lib/cd.so
+date -u

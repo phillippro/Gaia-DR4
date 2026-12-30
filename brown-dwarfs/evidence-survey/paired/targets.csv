@@ -1,0 +1,15 @@
+key,name,a_id,b_id,sep,note,reference
+scr83,SCR 0838-5855 B,5302788969816553600,5302788969816553472,0.4394823754,Boundary object. Severe blending and multipeak contamination in Gaia. Exploratory only.,https://arxiv.org/pdf/2612.03650
+j1520,2M1520-4422 B,6000386835164904192,6000386835153463680,1.000025408,L4.5 companion.,https://arxiv.org/abs/astro-ph/0611697
+j1707,2M1707-0558 B,4364185165038935040,4364185160742355200,1.196060997,L3. Published range 0.064-0.077 solar.,https://arxiv.org/abs/astro-ph/0608143
+sips,SIPS J2045-6332 B,6450595924277607040,6450595924275742848,0.7917830702,Resolved Gaia companion at about 0.79 arcsec. Spectral decomposition is system-level.,https://doi.org/10.1093/mnras/stag2171
+j0915,2M0915+0422 B,579379032258351488,579379032258066432,0.6246641572,L6+L6. No individual dynamical mass adopted.,https://arxiv.org/pdf/1612.02824#page=79
+l347,L 347-72 B,6659099681505711232,6659099681507716736,5.877782294,UCDC J1927-4833. L2.4 estimate from photometry. Stellar boundary uncertain.,https://arxiv.org/abs/2408.07024
+2m0219,2M0219-3925 B,4963614887043956096,4963614887043331072,3.907823143,L4 gamma near planet/BD transition.,https://arxiv.org/abs/1505.01747
+delorme,Delorme 1 (AB)b,4914632365579875200,4914632365579874432,1.805499797,Young companion at the planet to brown dwarf boundary. Midpoint of the 12–14 Jupiter mass estimate. The DR4 position is flagged.,https://arxiv.org/abs/1303.4525
+futau,FU Tau B,149629483705467008,149629479408410240,5.687152972,Young M9.25. Scale from the original 0.015 solar mass estimate. The primary parallax differs somewhat.,https://arxiv.org/abs/0902.0425
+g196,G 196-3 B,824017070904063104,824017070904063488,16.06887825,Young lithium-bearing L dwarf. Discovery mass used for scale only.,https://arxiv.org/pdf/astro-ph/9811413#page=9
+g203,G 203-50 B,1341903196663707904,1341903196662424320,6.459102698,Blue L5. The model upper range touches the stellar boundary.,https://arxiv.org/pdf/0808.1575#page=8
+g210,G 210-26 B,1857525458053641344,1857525389328342784,10.01380898,UCDC J2033+2823. M9.9 estimate from photometry. Stellar boundary uncertain.,https://arxiv.org/abs/2408.07024
+hd89744,HD 89744 B,804739952015901056,804745827531820288,63.07943442,Early L companion near the stellar boundary. UCDC J1022+4114.,https://iopscience.iop.org/article/10.3847/1538-4357/ad1f6d
+hd221356,HD 221356 D,2633449134434620288,2633449095780158720,12.47465757,L1. The UCDC mass interval straddles the stellar limit.,https://arxiv.org/pdf/2106.05049#page=4

@@ -1,0 +1,29 @@
+id,system,sample,period_days,Gaia_A,Gaia_B,A0,B0,AB_A,definition,source,note,ref_B0,ref_AB_A
+206893,HD 206893,Imaging,10–1000,56,0,0.617798762096,0.688992307109,0.67906260472,"Three GRAVITY fields, with known c",results/map_odds.csv,Replaces the sensitive July epoch,4.2872389797,2.0585327999
+4747,HD 4747,Imaging,10–1000,71,0,0.135755380386,0.991394598623,1.01320576202,Three GRAVITY fields,results/map_odds.csv,Checks on neighbouring dates,1.1568767727,1.0945057592
+984,HD 984,Imaging,10–1000,49,0,0.62626085298,1.0027275255,0.99974694359,Bennett,results/all_targets.csv,Reference search,1.0027275255,0.99974694359
+190406,HR 7672,Imaging,10–1000,88,0,0.30852688069,1.2830246025,0.98880430419,Bennett,results/all_targets.csv,Reference search,1.2830246025,0.98880430419
+182488,Gl 758,Imaging,10–1000,110,0,0.10146306988,1.0082814412,1.005483385,Bennett,results/all_targets.csv,Reference search,1.0082814412,1.005483385
+72946,HD 72946,Imaging,10–1000,69,0,0.44226811198,1.0491363159,1.0189007499,Bennett,results/all_targets.csv,Reference search,1.0491363159,1.0189007499
+13724,HD 13724,Imaging,10–1000,83,0,0.61584325454,0.99975795781,1.0015120681,Bennett,results/all_targets.csv,Reference set before adding GRAVITY,0.99975795781,1.0015120681
+33632,HD 33632,Imaging,10–1000,89,0,0.38645983869,0.99923056681,1.0033441308,Bennett,results/all_targets.csv,Reference search,0.99923056681,1.0033441308
+19467,HD 19467,Imaging,10–1000,121,0,0.18354773717,0.99332515244,0.99415902838,Bennett,results/all_targets.csv,Reference search,0.99332515244,0.99415902838
+42581,Gl 229,Imaging,10–1000,174,0,63.109387165,0.82648286961,0.78291549017,Bennett,results/all_targets.csv,Initial screen only. B is a known binary,0.82648286961,0.78291549017
+174429,PZ Tel,Imaging,10–1000,69,0,0.80764364619,0.96303319404,0.90766584094,Bennett,results/all_targets.csv,Reference search,0.96303319404,0.90766584094
+176535,HD 176535,Imaging,10–1000,73,0,0.24401914598,0.99920723019,0.99905749159,Bennett,results/all_targets.csv,Two imaging dates,0.99920723019,0.99905749159
+112863,HD 112863,Imaging,10–1000,48,0,0.30662276417,0.99909723937,1.0007958741,Bennett,results/all_targets.csv,Two imaging dates,0.99909723937,1.0007958741
+206505,HD 206505,Imaging,10–1000,77,0,0.30910834356,0.99919809659,0.99910312041,Bennett,results/all_targets.csv,Two imaging dates,0.99919809659,0.99910312041
+4113,HD 4113,Imaging,10–1000,76,0,0.11427137784,0.9979033464,0.99778191776,Bennett,results/all_targets.csv,C is the target. Includes the established Ab planet,0.9979033464,0.99778191776
+gqlup,GQ Lup,Imaging,10–1000,70,0,1.037884559,1.1713756774,1.1218704778,paired Sobol,results/all_targets.csv,Includes velocities of B,1.1713756774,1.1218704778
+hd1160,HD 1160,Imaging,10–1000,56,0,0.94739056965,0.8799429782,0.88042018514,paired Sobol,results/all_targets.csv,Includes the resolved third component,0.8799429782,0.88042018514
+hr3549,HR 3549,Imaging,10–1000,85,0,1.0273752342,0.97430033634,0.9766785314,paired Sobol,results/all_targets.csv,Reference search,0.97430033634,0.9766785314
+hip64892,HIP 64892,Imaging,10–1000,64,0,0.93295322169,0.98377431405,0.98271405046,paired Sobol,results/all_targets.csv,Reference search,0.98377431405,0.98271405046
+hip81208,HIP 81208,Imaging,10–1000,44,0,1.0316791456,1.0226519411,1.0220510384,paired Sobol,results/all_targets.csv,Reference search,1.0226519411,1.0220510384
+cd,CD−35 2722,Resolved,10–800,84,16,0.476811886632,69.3326165099,89.0403964871,"Joint template, 24 distinct nights",results/cd24_odds.csv,Previously reported signal. Reductions differ,,
+scr,SCR J1845−6357,Resolved,10–300,102,25,0.545486301666,0.986512634741,1.02648382904,Both Gaia tracks plus imaging and velocities,results/scr_odds.csv,72-day interval examined separately,,
+al189,AL 189,Resolved,300–2000,65,50,0.436085393239,1.1207965776,1.13118960243,Both Gaia tracks and additional data,results/wide_odds.csv,"Large, slow signal. Binary and calibration tests",,
+k1,Königstuhl 1,Resolved,10–1000,93,35,0.512137914666,0.930111282466,0.888967683994,Both Gaia tracks and additional data,results/wide_odds.csv,At the stellar mass boundary. Sensitive to period range,,
+g1048,GJ 1048,Resolved,10–1000,89,68,0.626903067405,0.859926406717,0.909299431538,Both Gaia tracks and additional data,results/wide_odds.csv,Has velocity data for A and B,,
+m1510,2M1510,Resolved,10–1000,83,85,0.586874522866,0.890634546054,0.922483565655,Both Gaia tracks and additional data,results/wide_odds.csv,Known inner binary on A,,
+j1559,J1559+4403,Resolved,10–1000,87,66,0.872442373193,0.89836841719,0.930627046649,Paired Gaia errors,results/hierarchy_odds.csv,Known astrometric orbit on A retained,,
+j1633,J1633−6808,Resolved,10–1000,175,139,1.87712559336,0.664501515213,0.662174090524,Paired Gaia errors,results/hierarchy_odds.csv,Known astrometric orbit on A retained,,
