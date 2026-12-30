@@ -1,0 +1,1 @@
+for i in 0 1 2;do for k in 3 22 31;do (for s in 11 22 33;do python fit.py $i $k $s >l${i}_${k}_$s || break;done) & done;done;wait
