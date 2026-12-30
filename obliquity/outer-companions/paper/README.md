@@ -4,6 +4,8 @@
 
 [Read the paper](Gaia_DR4_Obliquity.pdf) · [Review with line numbers](Gaia_DR4_Obliquity_review.pdf) · [Download the source and calculations](Gaia_DR4_LaTeX.zip?raw=true) · [Main LaTeX file](latex/source/obliquity.tex)
 
+[Author review guide](AJ_author_review.md) · [SHA-256 checksums for both PDFs and the ZIP](SHA256SUMS)
+
 ## What the survey finds
 
 Five of 74 stars with projected obliquities above 30° in absolute value show nonannual astrometric motion. So do 11 of the other 188. The Gaia search uses no outer radial velocities. Such signals can have several origins.
