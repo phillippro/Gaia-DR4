@@ -1,0 +1,170 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-30T11:59:48 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-30T11:59:48	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2fAJ%2f163%2f161&-out.max=3000&-out.all=1&HIP=56282	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+
+#RESOURCE=yCat_51630161
+#Name: J/AJ/163/161
+#Title: Spectro. of Subsystems in Multiple Stars. VIII. (Tokovinin, 2022)
+#INFO	ivoid=ivo://cds.vizier/j/aj/163/161	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/aj/163/161	    IVOID of underlying data collection
+#INFO	creator=Tokovinin A.	    First author or institution
+#INFO	cites=bibcode:2022AJ....163..161T	    Article or Data origin sources
+#INFO	journal=AJ	    Journal name
+#INFO	original_date=2022	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AJ/163/161	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.51630161	    Dataset identifier that can be used for citation
+#INFO	publication_date=2022-09-30	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_AJ_163_161_table1:
+#Name: J/AJ/163/161/table1
+#Title: Basic parameters of observed multiple systems
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	WDS	(A10)	WDS identification (J2000)	[ucd=meta.id.part;meta.main]
+#Column	Comp	(A2)	System component	[ucd=meta.id.part;meta.main]
+#Column	HIP	(A6)	Hipparcos number (1)	[ucd=meta.id.cross]
+#Column	HD	(A6)	Henry Draper number (1)	[ucd=meta.id.cross]
+#Column	SpT	(A4)	Spectral type (1)	[ucd=src.spType]
+#Column	Vmag	(F5.2)	[7.4/17.9] V band magnitude (1)	[ucd=phot.mag;em.opt.V]
+#Column	V-K	(F5.2)	[0.54/5.81]? V-K 2MASS color (1)	[ucd=phot.color;em.opt.V;em.IR.K]
+#Column	pmRA	(I4)	[-103/212] Proper Motion, in Right Ascension (2)	[ucd=pos.pm;pos.eq.ra]
+#Column	pmDE	(I4)	[-179/270] Proper Motion, in Declination (2)	[ucd=pos.pm;pos.eq.dec]
+#Column	RVel	(F5.1)	[-40.3/52.1]? Radial velocity, this work	[ucd=phys.veloc;pos.heliocentric]
+#Column	plx	(F5.2)	[3.25/22.03] Parallax (2)	[ucd=pos.parallax.trig]
+#Column	u_plx	(A1)	Uncertainty flag on plx (2)	[ucd=meta.code.error;pos.parallax]
+#Column	r_plx	(A1)	Reference for plx (3)	[ucd=meta.ref;pos.frame]
+#Column	SimbadName	(f)	Simbad column added by the CDS	[ucd=meta.id]
+#Column	_RA	(F11.7)	Position from Washington Double Stars catalog (B/WDS) (right ascension part)	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F11.7)	Position from Washington Double Stars catalog (B/WDS) (declination part)	[ucd=pos.eq.dec;meta.main]
+#Table	J_AJ_163_161_table2:
+#Name: J/AJ/163/161/table2
+#Title: CCF parameters
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	HIP	(I6)	Hipparcos or HD number	[ucd=meta.id.part;meta.main]
+#Column	Comp	(A3)	System Component	[ucd=meta.id.part;meta.main]
+#Column	Nobs	(I2)	[2/15] Number of observations	[ucd=meta.number]
+#Column	a	(F6.3)	[0.02/0.51] Amplitude of Cross-Correlation Function	[ucd=src.var.amplitude]
+#Column	sigma	(F6.3)	[3.13/12.8] Width of the CCF peak, {sigma}	[ucd=spect.line.width]
+#Column	asigma	(F5.2)	[0.15/1.93] Product of amplitude and width of CCF	[ucd=spect.line.width]
+#Column	Vsini	(F4.1)	[0/22.1] Rotational velocity (1)	[ucd=phys.veloc.rotat]
+#Column	u_Vsini	(A1)	Uncertainty flag on Vsini (1)	[ucd=meta.code.error;phys.veloc.rotat]
+#Column	Li	(A2)	Li 6708A line detected?	[ucd=meta.code]
+recno	HIP	Comp	Nobs	a	sigma	asigma	Vsini	u_Vsini	Li
+ 	 	 	 	 	km/s	km/s	km/s	 	
+--------	------	---	--	------	------	-----	----	-	--
+      11	 56282	Aa1	15	 0.297	 3.933	 1.17	 3.6	 	Y!
+
+#Table	J_AJ_163_161_table3:
+#Name: J/AJ/163/161/table3
+#Title: Spectroscopic orbits
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	HIP	(I6)	Hipparcos or HD number	[ucd=meta.id.part;meta.main]
+#Column	Comp	(A7)	System components	[ucd=meta.id.part;meta.main]
+#Column	Per	(F10.5)	[7.94/3650] Orbital Period (1)	[ucd=time.period]
+#Column	e_Per	(F8.5)	[2e-05/19]? Uncertainty in Per (1)	[ucd=stat.error]
+#Column	T	(F9.3)	[56600/59322] Time of periastron passage, JD-2400000	[ucd=time.epoch]
+#Column	e_T	(F8.3)	[0.04/1271] Uncertainty in T	[ucd=stat.error]
+#Column	e	(F7.4)	[0/0.83] Orbital eccentricity (1)	[ucd=src.orbital.eccentricity]
+#Column	e_e	(F7.4)	[0.0005/0.07]? Uncertainty in e (1)	[ucd=stat.error]
+#Column	omega	(F5.1)	[0/337] Longitude of periastron for the primary component {omega} (1)	[ucd=src.orbital.periastron]
+#Column	e_omega	(F5.1)	[0.5/124]? Uncertainty in omega (1)	[ucd=stat.error]
+#Column	K1	(F6.3)	[2.52/36.8] Radial velocity amplitude of the primary component	[ucd=spect.dopplerVeloc]
+#Column	e_K1	(F6.3)	[0.03/0.7] Uncertainty in K1	[ucd=stat.error]
+#Column	K2	(F6.3)	[9.55/28]? Radial velocity amplitude of the secondary component	[ucd=spect.dopplerVeloc]
+#Column	e_K2	(F6.3)	[0.06/0.5]? Uncertainty in K2	[ucd=stat.error]
+#Column	gamma	(F7.3)	[-40.4/52.06]? Center-of-mass velocity {gamma} (1)	[ucd=spect.dopplerVeloc]
+#Column	e_gamma	(F6.3)	[0.02/0.8]? Uncertainty in gamma (1)	[ucd=stat.error]
+#Column	rms1	(F6.3)	[0.014/1.2] Weighted rms residual for primary component	[ucd=stat.fit.residual]
+#Column	rms2	(F5.2)	[0.04/0.57]? Weighted rms residual for secondary component	[ucd=stat.fit.residual]
+#Column	M1sini	(F5.2)	[0.11/1.67] Primary component mass*sin(i)	[ucd=phys.mass]
+#Column	SLflag	(A1)	Single-line flag (2)	[ucd=meta.code]
+#Column	M2sini	(F5.2)	[0.1/1.11] Secondary component mass*sin(i)	[ucd=phys.mass]
+recno	HIP	Comp	Per	e_Per	T	e_T	e	e_e	omega	e_omega	K1	e_K1	K2	e_K2	gamma	e_gamma	rms1	rms2	M1sini	SLflag	M2sini
+ 	 	 	d	d	d	d	 	 	deg	deg	km/s	km/s	km/s	km/s	km/s	km/s	km/s	km/s	Msun	 	Msun
+--------	------	-------	----------	--------	---------	--------	-------	-------	-----	-----	------	------	------	------	-------	------	------	-----	-----	-	-----
+      11	 56282	Aa1,Aa2	 122.17700	 0.05800	58945.350	   2.230	 0.0460	 0.0060	264.9	  6.6	 8.284	 0.063	      	      	       	      	 0.066	     	 1.14	:	 0.24
+      12	 56282	Aa,Ab  	3650.00000	        	57233.000	1271.000	 0.0560	 0.0660	228.5	123.4	 2.527	 0.520	      	      	  8.254	 0.455	 0.066	     	 1.38	:	 0.25
+
+#Table	J_AJ_163_161_table4:
+#Name: J/AJ/163/161/table4
+#Title: Radial velocities and residuals
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	HIP	(I6)	Hipparcos or HD number	[ucd=meta.id.part;meta.main]
+#Column	Comp	(A7)	System designation	[ucd=meta.id.part;meta.main]
+#Column	Date	(F10.4)	[52499/59567] Julian date; JD-2400000	[ucd=time.epoch]
+#Column	RVel	(F6.2)	[-50.92/70.14] Radial Velocity	[ucd=phys.veloc;pos.heliocentric]
+#Column	e_RVel	(F5.2)	[0.03/50] RVel error	[ucd=stat.error;spect.dopplerVeloc]
+#Column	O-C	(F6.2)	[-12.14/3.6] Residual to Orbit	[ucd=stat.fit.residual]
+#Column	Inst	(A4)	Component/instrument label (1)	[ucd=meta.id]
+recno	HIP	Comp	Date	RVel	e_RVel	O-C	Inst
+ 	 	 	d	km/s	km/s	km/s	
+--------	------	-------	----------	------	-----	------	----
+     153	 56282	Aa1,Aa2	57479.4740	  6.89	 0.42	  0.02	a, R
+     154	 56282	Aa1,Aa2	57495.4130	 13.54	 0.37	 -0.06	a, R
+     155	 56282	Aa1,Aa2	57500.4260	 14.98	 0.45	  0.06	a, R
+     156	 56282	Aa1,Aa2	57817.5330	  0.47	 0.40	 -0.33	a, R
+     157	 56282	Aa1,Aa2	57819.4790	  0.88	 0.51	  0.08	a, R
+     158	 56282	Aa1,Aa2	57821.5480	  1.43	 0.43	  0.54	a, R
+     159	 56282	Aa1,Aa2	57833.5190	  2.82	 0.38	 -0.51	a, R
+     160	 56282	Aa1,Aa2	57859.4270	 14.84	 0.37	  0.42	a, R
+     161	 56282	Aa1,Aa2	57861.4070	 14.80	 0.87	 -0.30	a, R
+     162	 56282	Aa1,Aa2	58193.6769	  2.81	 0.10	 -0.02	a,
+     163	 56282	Aa1,Aa2	58195.6861	  3.29	 0.10	  0.02	a,
+     164	 56282	Aa1,Aa2	58855.8568	 18.55	 0.10	  0.02	a,
+     165	 56282	Aa1,Aa2	58875.8873	 14.14	 0.10	  0.03	a,
+     166	 56282	Aa1,Aa2	58896.8665	  6.16	 0.10	 -0.05	a,
+     167	 56282	Aa1,Aa2	58899.8231	  5.27	 0.10	  0.05	a,
+     168	 56282	Aa1,Aa2	58907.7759	  3.02	 0.10	 -0.05	a,
+     169	 56282	Aa1,Aa2	59185.8559	  6.90	 0.10	  0.01	a,
+     170	 56282	Aa1,Aa2	59229.8537	 16.55	 0.10	 -0.03	a,
+     171	 56282	Aa1,Aa2	59242.8646	 12.88	 0.10	 -0.02	a,
+     172	 56282	Aa1,Aa2	59257.8312	  7.19	 0.10	  0.02	a,
+     173	 56282	Aa1,Aa2	59280.6981	  1.00	 0.10	  0.03	a,
+     174	 56282	Aa1,Aa2	59305.6408	  5.46	 0.10	  0.03	a,
+     175	 56282	Aa1,Aa2	59314.6580	  9.48	 0.10	 -0.01	a,
+     176	 56282	Aa1,Aa2	59320.6346	 12.13	 0.10	 -0.03	a,
+
+#Table	J_AJ_163_161_table5:
+#Name: J/AJ/163/161/table5
+#Title: Radial velocities of other components
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	HIP	(I6)	Hipparcos or HD number	[ucd=meta.id.part;meta.main]
+#Column	Comp	(A1)	System component	[ucd=meta.id.part;meta.main]
+#Column	Date	(F10.4)	[54576/59405] Julian date, JD-2400000	[ucd=time.epoch]
+#Column	RVel	(F6.3)	[35.9/49.5] Radial velocity	[ucd=phys.veloc;pos.heliocentric]
+#Column	u_RVel	(A1)	Uncertainty flag on RVel	[ucd=meta.code.error;spect.dopplerVeloc]
+#Table	J_AJ_163_161_table6:
+#Name: J/AJ/163/161/table6
+#Title: Visual and astrometric orbits
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	HIP	(I5)	Hipparcos or HD number	[ucd=meta.id.part;meta.main]
+#Column	Comp	(A5)	System components	[ucd=meta.id.part;meta.main]
+#Column	Per	(F6.2)	[5.07/107] Orbital Period (1)	[ucd=time.period]
+#Column	e_Per	(F5.2)	[0.05/5]? Uncertainty in Per (1)	[ucd=stat.error]
+#Column	T	(F8.3)	[2010/2021] Time of periastron passage	[ucd=time.epoch]
+#Column	e_T	(F6.3)	[0.08/0.9]? Uncertainty in T	[ucd=stat.error]
+#Column	e	(F6.3)	[0.38/0.55] Orbital eccentricity	[ucd=src.orbital.eccentricity]
+#Column	e_e	(F6.3)	[0.01/0.04] Uncertainty in e (1)	[ucd=stat.error]
+#Column	a	(F7.4)	[0.011/0.57] Semi-major axis of the orbit	[ucd=phys.angSize.smajAxis]
+#Column	e_a	(F7.4)	[0.0009/0.02] Uncertainty in a	[ucd=stat.error]
+#Column	Omega	(F5.1)	[42.4/321] Position angle of the node	[ucd=src.orbital.node]
+#Column	e_Omega	(F4.1)	[0.4/12]? Uncertainty in {Omega}	[ucd=stat.error]
+#Column	omega	(F5.1)	[63.4/276] Longitude of periastron for the primary component {omega}	[ucd=src.orbital.periastron]
+#Column	e_omega	(F4.1)	[1.6/22] Uncertainty in omega (1)	[ucd=stat.error]
+#Column	i	(F5.1)	[79.7/145] Inclination	[ucd=src.orbital.inclination]
+#Column	e_i	(F4.1)	[0.4/4] Uncertainty in i	[ucd=stat.error]
+#Column	K1	(F5.2)	[1.41/5.02] Radial velocity amplitude of the primary component	[ucd=spect.dopplerVeloc]
+#Column	e_K1	(F5.2)	[0.4/0.7] Uncertainty in K1	[ucd=stat.error]
+#Column	K2	(F5.2)	[4.69]? Radial velocity amplitude of the secondary component	[ucd=spect.dopplerVeloc]
+#Column	e_K2	(F5.2)	[0.88]? Uncertainty in K2	[ucd=stat.error]
+#Column	gamma	(F5.2)	[-7.28/45.1]? Center-of-mass velocity {gamma} (1)	[ucd=spect.dopplerVeloc]
+#Column	e_gamma	(F6.2)	[0.71]? Uncertainty in gamma (1)	[ucd=stat.error]

@@ -1,0 +1,13 @@
+# Keep exact bytes of the archived measurements and inputs in the checksum manifest.
+*.csv -text whitespace=cr-at-eol
+*.psv -text
+*.adql -text
+validation/ground/raw/*.tsv -text -whitespace
+validation/ground/raw/*.d -text -whitespace
+validation/ground/deep/raw/*.d -text -whitespace
+
+# Preserve the final empty line of the four scripts hashed by both cluster runs.
+src/driver.py -text whitespace=-blank-at-eof
+src/follow.py -text whitespace=-blank-at-eof
+src/model.py -text whitespace=-blank-at-eof
+src/search.py -text whitespace=-blank-at-eof

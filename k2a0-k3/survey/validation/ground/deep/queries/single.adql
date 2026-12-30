@@ -1,0 +1,1 @@
+SELECT source_id,transit_id,obs_time_rv,radial_velocity,radial_velocity_error,rv_validity_flag,rv_assumed_sb2 FROM gaiadr4.rvs_epoch_parameters_single WHERE source_id IN (1515952176488267008,163233981593016064,6423735473686817664,2907602738096182784,3797206978968367616,1310908754150989824)

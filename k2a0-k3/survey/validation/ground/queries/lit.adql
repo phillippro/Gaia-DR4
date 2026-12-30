@@ -1,0 +1,1 @@
+SELECT b.main_id,r.bibcode,r.title FROM basic b JOIN has_ref h ON h.oidref=b.oid JOIN ref r ON r.oidbib=h.oidbibref WHERE b.oid IN (817223,3385173,2814999,12444891,697864,2008282,1829872)

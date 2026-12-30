@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "field_sources": 60,
+  "tight_sources": 13,
+  "fits": 144,
+  "selected": 36,
+  "max_replay_difference_mas": 0.0,
+  "scans": 24,
+  "held_out_per_model": 116,
+  "dynamics_runs": 12
+}

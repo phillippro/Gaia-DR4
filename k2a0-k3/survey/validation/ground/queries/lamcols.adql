@@ -1,0 +1,1 @@
+SELECT table_name,column_name,description FROM tap_schema.columns WHERE table_name LIKE 'external.lamost%'

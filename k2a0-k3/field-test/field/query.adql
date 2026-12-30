@@ -1,0 +1,1 @@
+SELECT source_id,ra,dec,phot_g_mean_mag,bp_rp,ruwe,ipd_frac_multi_peak FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',249.46639696,28.53227704,3.0)) AND phot_g_mean_mag BETWEEN 9.7 AND 11.9 AND bp_rp BETWEEN 1.26 AND 2.58 AND ruwe BETWEEN 0.8 AND 1.2 AND ipd_frac_multi_peak<=1

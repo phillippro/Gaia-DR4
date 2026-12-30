@@ -1,0 +1,8 @@
+/work/
+/results/fits/
+/results/*.npz
+!/field/selected.csv
+!/field/group[0-3].zip
+!/results/*.csv
+!/checkpoints.zip
+!/output/pdf/Gaia_K3_Field_CN.pdf

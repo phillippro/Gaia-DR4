@@ -1,0 +1,1 @@
+SELECT m.source_id,m.period,m.period2,m.eccentricity,m.eccentricity2,m.t_periastron,m.t_periastron2,m.parallax,m.astrometric_jitter,m.gof,g.phot_g_mean_mag,g.bp_rp,g.ra,g.dec FROM gaiadr4.nss_multiple_orbits m LEFT OUTER JOIN gaiadr4.gaia_source g ON g.source_id=m.source_id WHERE m.solution_type='OrbitalAlternativeMultiple'

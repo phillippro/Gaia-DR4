@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>K2A0 companion search</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;color:#192f40;background:#f6f7f7;margin:0}main{max-width:1290px;margin:auto;padding:25px 3vw 50px}header{color:#e6f6f2;background:#103446;padding:28px 4vw}header div{max-width:1290px;margin:auto}h1,h2,h3,p{margin:6px 0 12px}h1{font-size:clamp(1.7rem,4vw,2.6rem);font-weight:620}header p{color:#cde0e3;max-width:800px}strong,a{color:#006554}header small{color:#82e1cc;letter-spacing:2px}small{font-weight:550;color:#5d6e78}button,input,select{font:inherit;color:inherit;border:1px solid #b6c8ca;border-radius:5px;padding:7px 11px;background:white}button,select{cursor:pointer}input{max-width:85%}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ed9522}button[aria-pressed=true],button:hover{color:white;background:#006658}nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}table{border-collapse:separate;border-spacing:0;font-size:.9rem;font-variant-numeric:tabular-nums;width:100%;background:white;text-align:right}td,th{padding:8px 10px;white-space:nowrap;border-bottom:1px solid #e0e9ec}th{position:sticky;top:0;background:#e6f0ef;z-index:1}td:first-child,th:first-child{text-align:left}th button,td button{border:0;padding:0;background:transparent;font-weight:600}td button{color:#005d70}th button:hover,td button:hover{text-decoration:underline;background:transparent;color:#006658}tr:hover td, tr[data-on=true] td{background:#dff2ed}#grid{max-height:480px;overflow:auto;border:1px solid #ccdadb}section{padding:18px 0}.tag{color:#99441d;font-weight:600}#details{background:white;padding:18px 22px;border-left:5px solid #087c70;margin:16px 0}#details p{margin:5px 0}label{white-space:nowrap}footer{border-top:1px solid #b6c8ca;padding-top:20px;font-size:.91rem}summary{cursor:pointer;font-weight:650}
+.follow{background:#edf5f4;border-left:3px solid #007463;padding:10px 14px;margin-top:14px}.follow p:last-child{margin-bottom:0}.name{display:block;font-weight:550;font-size:.85em;color:#526874}#details{overflow-wrap:anywhere}
+</style></head><body><header><div><small>GAIA DR4 &nbsp; / &nbsp; K2A0 &nbsp; / &nbsp; 30 DEC 2026</small>
+<h1>Third-orbit search</h1><p id="lead"></p></div></header><main>
+<nav id="tabs"></nav><nav><input id="search" placeholder="Gaia ID, name or HIP" aria-label="Gaia source ID, star name or HIP number" size="23"><label><input type="checkbox" id="strict"> Strict sample</label><label><input type="checkbox" id="free"> Robust to free scan terms</label><label><input type="checkbox" id="joint"> Joint ΔBIC &gt; 20 at same period</label></nav>
+<small id="counter"></small><section id="details" aria-live="polite"></section>
+<div id="grid"><table><thead><tr id="head"></tr></thead><tbody id="list"></tbody></table></div>
+<section><details open><summary>How to read the results</summary>
+<p>Click a source ID for diagnostics. Star names and HIP numbers are searchable for the 48 archive checks. The original prediction test starts near the selected period. For six stars the follow-up repeats the full period search in each training set. An error ratio below one means a better prediction. Select any column header to sort. A positive ΔBIC favors the extra orbit within the chosen model. The screen requires convergence, full linear rank and astrometric ΔBIC above 20. An additional signal was outside the archived in-band shortlist. It may have appeared in previous work.</p>
+<p>The free model fits scan harmonics 4 and 6 without a control prior. The joint model shares timing and eccentricity, with independent astrometric and velocity amplitudes. A large joint ΔBIC alone can be driven by astrometry. A dash means unavailable or not evaluated.</p>
+<p>Limits include all fitted parameters, including the two known orbits. Harmonic and annual flags indicate proximity within one inverse observing span. Stability assumes a dark 3+1 hierarchy and a solar-mass primary. A short survival test cannot establish long-term stability.</p>
+</details></section>
+<footer><a href="../validation/ground/deep/REPORT.md">Six-star report</a> &nbsp; · &nbsp; <a href="../validation/ground/results/inventory.csv">Archive inventory</a> &nbsp; · &nbsp; <a href="all_systems.csv">All results</a> &nbsp; · &nbsp; <a href="additional_signals.csv">Additional signals</a> &nbsp; · &nbsp; <a href="../RESULTS.md">Results and caveats</a></footer>
+<script>
+const D=DATA_HERE;
+const el=id=>document.getElementById(id),fmt=(v,d=1)=>v==null?'—':Number(v).toFixed(d);
+const filters=[['Strong signals',x=>x.flag],['Additional signals',x=>x.new_screen],['Earlier shortlist',x=>x.old_flag],['Survey-wide test',x=>x.family_pass],['All systems',x=>true],['Archive checks',x=>!!x.archive],['Six follow-ups',x=>!!x.archive?.prediction]];
+const cols=[['source_id','Gaia DR4 ID'],['P1','P₁ (d)',2],['P2','P₂ (d)',2],['bestP','P₃ (d)',3],['e3','e₃',3],['amp','a (mas)',3],['old_bic','Old ΔBIC'],['bic','ΔBIC'],['free_bic','Free'],['joint_bic','Joint'],['nrv','RV visits',0],['boundary','Limit']];
+let view=0,selected='',key='bic',sign=-1;
+el('lead').textContent=D.length.toLocaleString('en-US')+' systems, '+D.reduce((s,x)=>s+x.n,0).toLocaleString('en-US')+' astrometric visits. The signals below require follow-up. None is a confirmed new companion.';
+function archiveInfo(a){
+ if(!a)return '';
+ const p=a.prediction;
+ const hip=a.hip?'HIP '+a.hip:'No Hipparcos match';
+ const repeat=p?'<p><strong>Period search repeated in each fold</strong> &nbsp; '+p.valid+'/5 converged. '+p.near+' recovered the proposed period within 5%. '+p.better+' both recovered it and improved prediction. Summed error ratio '+fmt(p.ratio,2)+'. <a href="../validation/ground/deep/REPORT.md">Read the follow-up</a></p>':'';
+ return '<div class="follow"><p><strong>'+a.name+'</strong> &nbsp; '+hip+' &nbsp; · &nbsp; '+a.ground+' ground dates, '+a.rv_dates+' with numerical RVs.</p>'+repeat+'</div>';
+}
+function match(x,query){
+ const clean=t=>t.toLowerCase().replace(/\s+/g,'');
+ const q=clean(query);
+ if(x.source_id.includes(q))return true;
+ const a=x.archive;
+ return !!a && (clean(a.name).includes(q) || (a.hip && ('hip'+a.hip).includes(q)));
+}
+function describe(x){
+ if(!x){el('details').textContent='No systems match these filters.';return}
+ let flags=[x.period_limit&&'period limit',x.e_limit&&'eccentricity limit',x.boundary&&'fit boundary',x.near_harmonic&&'known-period harmonic',x.annual&&'annual frequency',!x.fit_ok&&'unresolved fit'].filter(Boolean);
+ let trials=x.deep_n==null?'No extended noise test':x.family_proxy==null?'Noise test stopped early after '+x.deep_n+' trials':'Survey-wide probability proxy '+fmt(x.family_proxy,5)+' from '+x.deep_n+' trials';
+ let dyn=x.dyn_status==='tested'?x.survived+'/4 node choices survived to '+fmt(x.outer_cycles,2)+' outer cycles':'Outside the adopted mass or parallax range';
+ let rv=x.rv_status==='fit'?x.nrv+' usable velocities, joint ΔBIC '+fmt(x.joint_bic)+', velocity contribution before penalty '+fmt(x.joint_rv_gain):x.nrv+' usable velocities, '+(x.rv_status==='review'?'joint fit requires review':'insufficient coverage for joint fit');
+ el('details').innerHTML='<h3>'+x.source_id+' &nbsp; · &nbsp; '+fmt(x.bestP,3)+' days</h3><p class="tag">'+flags.join(' · ')+'</p><p>'+trials+'. '+rv+'.</p><p>'+dyn+'. '+(x.folds_ok==null?'':'Original local fit improved '+x.folds_better+'/'+x.folds_ok+' converged folds. Prediction error ratio '+fmt(x.pred_ratio,2)+'.')+'</p><p>Injection recovery at 1×, 2× and 4× residual RMS was '+[x.rec1,x.rec2,x.rec4].map(v=>fmt(v*100,0)+'%') .join(', ')+'.</p>'+archiveInfo(x.archive);
+}
+function show(){
+ let rows=D.filter(x=>filters[view][1](x)&&match(x,el('search').value.trim())&&(!el('strict').checked||x.strict_sample)&&(!el('free').checked||x.free_pass)&&(!el('joint').checked||x.joint_pass));
+ rows.sort((a,b)=>a[key]==null?b[key]==null?0:1:b[key]==null?-1:sign*(a[key]>b[key]?1:a[key]<b[key]?-1:0));
+ if(!rows.some(x=>x.source_id===selected))selected=rows.length?rows[0].source_id:'';
+ el('counter').textContent=rows.length+' matching systems';
+ el('tabs').innerHTML=filters.map(([label,fn],i)=>'<button aria-pressed="'+(view===i)+'" data-index="'+i+'">'+label+' ('+D.filter(fn).length+')</button>').join('');
+ el('head').innerHTML=cols.map(([k,n])=>'<th><button data-key="'+k+'">'+n+(key===k?sign>0?' ↑':' ↓':'')+'</button></th>').join('');
+ el('list').innerHTML=rows.map(x=>'<tr data-on="'+(selected===x.source_id)+'">'+cols.map(([k,n,d])=>'<td>'+(k==='source_id'?'<button data-sid="'+x[k]+'">'+x[k]+'</button>'+(x.archive?'<span class="name">'+x.archive.name+'</span>':''):k==='boundary'?x[k]?'Yes':'No':fmt(x[k],d))+'</td>').join('')+'</tr>').join('');
+ describe(rows.find(x=>x.source_id===selected));
+}
+el('tabs').onclick=e=>{if(e.target.dataset.index!=null){view=Number(e.target.dataset.index);selected='';show()}};
+el('head').onclick=e=>{let k=e.target.dataset.key;if(k){sign=k===key?-sign:-1;key=k;show()}};
+el('list').onclick=e=>{if(e.target.dataset.sid){selected=e.target.dataset.sid;show()}};
+for(const k of ['search','strict','free','joint'])el(k).oninput=show;
+show();
+</script></main></body></html>

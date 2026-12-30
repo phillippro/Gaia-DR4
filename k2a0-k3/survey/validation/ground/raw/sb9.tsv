@@ -1,0 +1,52 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-30T11:57:01 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-30T11:57:01	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=B%2fsb9&-c=299.72077+-68.76258&-c.rs=15&-out.all=1	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	MaxTuples=50000	
+#INFO	-c=299.720770-68.762580,rs=15.	
+#Constraint -out.all=1
+
+#RESOURCE=yCat_102020
+#Name: B/sb9
+#Title: SB9: 9th Catalogue of Spectroscopic Binary Orbits (Pourbaix+ 2004-2014)
+#INFO	ivoid=ivo://cds.vizier/b/sb9	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/b/sb9	    IVOID of underlying data collection
+#INFO	creator=Pourbaix D.	    First author or institution
+#INFO	cites=bibcode:2004A&A...424..727P	    Article or Data origin sources
+#INFO	journal=A&A	    Journal name
+#INFO	original_date=2004	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/B/sb9	    Dataset landing page
+#INFO	publication_date=2024-07-01	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	B_sb9_main:
+#Name: B/sb9/main
+#Title: Position, magnitudes and spectral types
+#Column	_r	(F5.2)	Distance from center (19 58 52.98-68 45 45.3)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	Seq	(I4)	System Number (SB8 number when Seq<=1469)	[ucd=meta.id;meta.main]
+#Column	N	(A1)	VizieR added column, not part of original data	[ucd=phot.mag;em.IR.8-15um]
+#Column	RAJ2000	(A11)	Right Ascension J2000	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A11)	Declination J2000	[ucd=pos.eq.dec;meta.main]
+#Column	Comp	(a7)	? Component	[ucd=meta.code.multip]
+#Column	mag1	(F6.3)	? Magnitude of component 1	[ucd=phot.mag]
+#Column	n_mag1	(A1)	[GJPBVRyrIK] Filter in which mag1 is given	[ucd=meta.note]
+#Column	mag2	(F6.3)	? Magnitude of component 2	[ucd=phot.mag]
+#Column	n_mag2	(A1)	[PBVRyrIK] Filter in which mag2 is given	[ucd=meta.note]
+#Column	Sp1	(a32)	MK Spectral type component 1	[ucd=src.spType]
+#Column	Sp2	(a10)	MK Spectral type component 2	[ucd=src.spType]
+#Column	Name	(a29)	Name of the source (HIP when existing)	[ucd=meta.id]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+_r	recno	Seq	N	RAJ2000	DEJ2000	Comp	mag1	n_mag1	mag2	n_mag2	Sp1	Sp2	Name	Simbad
+arcsec	 	 	 	"h:m:s"	"d:m:s"	 	mag	 	mag	 	 	 	 	
+-----	--------	----	-	-----------	-----------	-------	------	-	------	-	--------------------------------	----------	-----------------------------	------
+ 0.03	    1183	1183	N	19 58 52.99	-68 45 45.3	       	 6.380	V	      	 	A3p                             	A         	HIP 98346                    	Simbad
+

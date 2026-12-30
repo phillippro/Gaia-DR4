@@ -1,0 +1,10 @@
+https://dr17.sdss.org/sas/dr17/apogee/spectro/redux/dr17/visit/apo25m/TAUL1495/9258/57682/apVisit-dr17-9258-57682-219.fits
+https://dr17.sdss.org/sas/dr17/apogee/spectro/redux/dr17/visit/apo25m/TAUL1495/9258/58007/apVisit-dr17-9258-58007-219.fits
+https://dr17.sdss.org/sas/dr17/apogee/spectro/redux/dr17/visit/apo25m/TAUL1495/9258/58009/apVisit-dr17-9258-58009-219.fits
+https://dr17.sdss.org/sas/dr17/apogee/spectro/redux/dr17/visit/apo25m/TAUL1495/9258/58010/apVisit-dr17-9258-58010-219.fits
+https://dr17.sdss.org/sas/dr17/apogee/spectro/redux/dr17/visit/apo25m/TAUL1495/9258/58036/apVisit-dr17-9258-58036-220.fits
+https://dr17.sdss.org/sas/dr17/apogee/spectro/redux/dr17/visit/apo25m/TAUL1495/9258/58039/apVisit-dr17-9258-58039-225.fits
+https://dr17.sdss.org/sas/dr17/apogee/spectro/redux/dr17/visit/apo25m/TAUL1495_btx/11592/58854/apVisit-dr17-11592-58854-027.fits
+https://dr17.sdss.org/sas/dr17/apogee/spectro/redux/dr17/visit/apo25m/TAUL1495_btx/11592/58499/apVisit-dr17-11592-58499-111.fits
+https://dr17.sdss.org/sas/dr17/apogee/spectro/redux/dr17/visit/apo25m/TAUL1495_btx/11592/58503/apVisit-dr17-11592-58503-028.fits
+https://dr17.sdss.org/sas/dr17/apogee/spectro/redux/dr17/visit/apo25m/TAUL1495_btx/11592/58744/apVisit-dr17-11592-58744-010.fits

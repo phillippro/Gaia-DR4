@@ -1,0 +1,32 @@
+Job 52750090 Wed Dec 30 20:55:10 CST 2026
+Python 3.11.7
+gj field 0 1 12.2 True True
+gj field 1 1 11.2 True True
+gj field 0 0 -4.5 True False
+gj free 0 1 12.1 True True
+gj free 1 1 10.7 True True
+gj free 0 0 -16.4 True False
+gj wide 0 0 -20.8 True False
+gj wide 1 1 -1.2 True True
+hd field 0 0 21.5 True True
+hd field 0 1 22.6 True True
+gj wide 0 1 0.9 True True
+hd free 0 0 20.3 True True
+hd field 1 1 13.9 True True
+hd free 0 1 22.8 True True
+hd wide 0 0 18.9 True True
+hd free 1 1 15.9 True True
+hd wide 0 1 18.7 True True
+hd wide 1 1 15.8 True True
+nu field 0 0 -16.6 True False
+nu field 1 0 -12.7 True False
+nu free 0 0 -17.8 True True
+nu free 1 0 -13.2 True False
+nu wide 0 0 -24.0 True True
+long field 0 0 -17.7 True True
+long field 1 0 -23.9 True True
+nu wide 1 0 -37.4 False False
+long free 0 0 -21.3 True True
+long wide 0 0 -20.2 True True
+long free 1 0 -28.8 True True
+long wide 1 0 -27.0 True True

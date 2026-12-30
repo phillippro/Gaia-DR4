@@ -1,0 +1,202 @@
+[
+  {
+    "group": "tau",
+    "file": "apVisit-dr17-9258-57682-219.fits",
+    "url": "https://dr17.sdss.org/sas/dr17/apogee/spectro/redux/dr17/visit/apo25m/TAUL1495/9258/57682/apVisit-dr17-9258-57682-219.fits",
+    "size": 498240,
+    "sha256": "1814eff76e6abfc4885102b83c69eff9f5fbb9f3db1049ac127d9350962b54b9"
+  },
+  {
+    "group": "tau",
+    "file": "apVisit-dr17-9258-58007-219.fits",
+    "url": "https://dr17.sdss.org/sas/dr17/apogee/spectro/redux/dr17/visit/apo25m/TAUL1495/9258/58007/apVisit-dr17-9258-58007-219.fits",
+    "size": 495360,
+    "sha256": "1422e8175692813293772ff98173990f26da02e53562f374fd844773a56c4f6a"
+  },
+  {
+    "group": "tau",
+    "file": "apVisit-dr17-9258-58009-219.fits",
+    "url": "https://dr17.sdss.org/sas/dr17/apogee/spectro/redux/dr17/visit/apo25m/TAUL1495/9258/58009/apVisit-dr17-9258-58009-219.fits",
+    "size": 495360,
+    "sha256": "8ce8f141991cbc27db9126bf7cd7cbab11be059ca7bb2f579aed5527cab9c4ad"
+  },
+  {
+    "group": "tau",
+    "file": "apVisit-dr17-9258-58010-219.fits",
+    "url": "https://dr17.sdss.org/sas/dr17/apogee/spectro/redux/dr17/visit/apo25m/TAUL1495/9258/58010/apVisit-dr17-9258-58010-219.fits",
+    "size": 495360,
+    "sha256": "ae836d5245534ec648871117be2eb5ea4e8030b7b3a6213ffb4b8e4c552d5f13"
+  },
+  {
+    "group": "tau",
+    "file": "apVisit-dr17-9258-58036-220.fits",
+    "url": "https://dr17.sdss.org/sas/dr17/apogee/spectro/redux/dr17/visit/apo25m/TAUL1495/9258/58036/apVisit-dr17-9258-58036-220.fits",
+    "size": 495360,
+    "sha256": "85789e640adc9d063c3f466ab7b5d4dbbf3ea28f69b7ad1a2f200f1c29e5afa9"
+  },
+  {
+    "group": "tau",
+    "file": "apVisit-dr17-9258-58039-225.fits",
+    "url": "https://dr17.sdss.org/sas/dr17/apogee/spectro/redux/dr17/visit/apo25m/TAUL1495/9258/58039/apVisit-dr17-9258-58039-225.fits",
+    "size": 495360,
+    "sha256": "83b9a33c10fd5d562ad756cd55f5959b870f1e62b665aee24aa2ff6a3d581926"
+  },
+  {
+    "group": "tau",
+    "file": "apVisit-dr17-11592-58854-027.fits",
+    "url": "https://dr17.sdss.org/sas/dr17/apogee/spectro/redux/dr17/visit/apo25m/TAUL1495_btx/11592/58854/apVisit-dr17-11592-58854-027.fits",
+    "size": 495360,
+    "sha256": "91065fa1b3ec764f9ac0cd01801878da86f14e721c14ed778c29d7afa59a3381"
+  },
+  {
+    "group": "tau",
+    "file": "apVisit-dr17-11592-58499-111.fits",
+    "url": "https://dr17.sdss.org/sas/dr17/apogee/spectro/redux/dr17/visit/apo25m/TAUL1495_btx/11592/58499/apVisit-dr17-11592-58499-111.fits",
+    "size": 495360,
+    "sha256": "763a6187bbbee9f9b2708de29b57cc292d7589def2ade06bd16bd0d4e6cc318e"
+  },
+  {
+    "group": "tau",
+    "file": "apVisit-dr17-11592-58503-028.fits",
+    "url": "https://dr17.sdss.org/sas/dr17/apogee/spectro/redux/dr17/visit/apo25m/TAUL1495_btx/11592/58503/apVisit-dr17-11592-58503-028.fits",
+    "size": 495360,
+    "sha256": "f2f21afff95ba77de799980b7edc47f67093fb169e71f358b1c5ef5f69b5bd4a"
+  },
+  {
+    "group": "tau",
+    "file": "apVisit-dr17-11592-58744-010.fits",
+    "url": "https://dr17.sdss.org/sas/dr17/apogee/spectro/redux/dr17/visit/apo25m/TAUL1495_btx/11592/58744/apVisit-dr17-11592-58744-010.fits",
+    "size": 495360,
+    "sha256": "2cc6bbd8fd9a8de61c0f0b6afdd0b83ac32c1ee82272608ff8fa742faa03b1f9"
+  },
+  {
+    "group": "stkm",
+    "file": "apVisit-dr17-11823-58607-172.fits",
+    "url": "https://dr17.sdss.org/sas/dr17/apogee/spectro/redux/dr17/visit/apo25m/048+41_MGA/11823/58607/apVisit-dr17-11823-58607-172.fits",
+    "size": 495360,
+    "sha256": "7f4f4b9993f793b56f72b963e4aa0df3150fbab681024330790becdefb9683c6"
+  },
+  {
+    "group": "stkm",
+    "file": "apVisit-dr17-11823-58612-172.fits",
+    "url": "https://dr17.sdss.org/sas/dr17/apogee/spectro/redux/dr17/visit/apo25m/048+41_MGA/11823/58612/apVisit-dr17-11823-58612-172.fits",
+    "size": 495360,
+    "sha256": "b7514fc3b5d12463ec857e20e7796f719ddd087af4508f4e711bebbee8f149a4"
+  },
+  {
+    "group": "stkm",
+    "file": "apVisit-dr17-11823-58617-172.fits",
+    "url": "https://dr17.sdss.org/sas/dr17/apogee/spectro/redux/dr17/visit/apo25m/048+41_MGA/11823/58617/apVisit-dr17-11823-58617-172.fits",
+    "size": 495360,
+    "sha256": "0914bd2ed73beafb2155aaed338a07c26b0131cb0a1d3be9ec2bd45a8e2a8dfd"
+  },
+  {
+    "group": "stkm",
+    "file": "apVisit-dr17-11823-58631-172.fits",
+    "url": "https://dr17.sdss.org/sas/dr17/apogee/spectro/redux/dr17/visit/apo25m/048+41_MGA/11823/58631/apVisit-dr17-11823-58631-172.fits",
+    "size": 495360,
+    "sha256": "7b060abb211fb23fc004b9e5a50fd00a9e53bc2b3728b5d031e232ae9aedc70c"
+  },
+  {
+    "group": "template",
+    "file": "apStar-dr17-2M18451027+0620158.fits",
+    "url": "https://dr17.sdss.org/sas/dr17/apogee/spectro/redux/dr17/stars/apo25m/038+04/apStar-dr17-2M18451027+0620158.fits",
+    "size": 2548800,
+    "sha256": "6c2c1a066125b8280ced15e56273e44da9adcce12bd0e6843240e0ee2690b13b"
+  },
+  {
+    "group": "template",
+    "file": "apStar-dr17-2M04584599+5056378.fits",
+    "url": "https://dr17.sdss.org/sas/dr17/apogee/spectro/redux/dr17/stars/apo25m/158+04/apStar-dr17-2M04584599+5056378.fits",
+    "size": 2548800,
+    "sha256": "969ef18113fe9586508c876cc7cbe5e7e060ca47fe5b3df3f49ece75a66c22d0"
+  },
+  {
+    "group": "template",
+    "file": "apStar-dr17-2M11053367+4500316.fits",
+    "url": "https://dr17.sdss.org/sas/dr17/apogee/spectro/redux/dr17/stars/apo25m/165+62_MGA/apStar-dr17-2M11053367+4500316.fits",
+    "size": 3545280,
+    "sha256": "736aea227906b6864a3c2a114516bbd0be91b8e021c9f5ef05af6e01d4f5c166"
+  },
+  {
+    "group": "template",
+    "file": "apStar-dr17-2M09160520+2919451.fits",
+    "url": "https://dr17.sdss.org/sas/dr17/apogee/spectro/redux/dr17/stars/apo25m/196+42_MGA/apStar-dr17-2M09160520+2919451.fits",
+    "size": 2548800,
+    "sha256": "c8d081ecad0ac0a7ebcd375ce805509d3a8fc30494a5e4bed7011641d1e4f9be"
+  },
+  {
+    "group": "template",
+    "file": "apStar-dr17-2M14134677+4618227.fits",
+    "url": "https://dr17.sdss.org/sas/dr17/apogee/spectro/redux/dr17/stars/apo25m/086+66_MGA/apStar-dr17-2M14134677+4618227.fits",
+    "size": 3038400,
+    "sha256": "7f9cfaa3dce82e86748db73f38bb2b805e44e66cfea1c827a0d59d63a4ae1ef2"
+  },
+  {
+    "group": "template",
+    "file": "apStar-dr17-2M13451104+2852012.fits",
+    "url": "https://dr17.sdss.org/sas/dr17/apogee/spectro/redux/dr17/stars/apo25m/M3/apStar-dr17-2M13451104+2852012.fits",
+    "size": 17709120,
+    "sha256": "334c697613cff9dba15de6054726e5cd357f3c86e9d00ce943c6836813ff2eec"
+  },
+  {
+    "group": "template",
+    "file": "apStar-dr17-2M06421118+0334527.fits",
+    "url": "https://dr17.sdss.org/sas/dr17/apogee/spectro/redux/dr17/stars/apo25m/210+00/apStar-dr17-2M06421118+0334527.fits",
+    "size": 4057920,
+    "sha256": "c6e0fe5a34df0e9a80198162d230e32e1afa670b435bc4e851fffb516103b73a"
+  },
+  {
+    "group": "optical",
+    "file": "MRS.fits",
+    "url": "https://www.lamost.org/dr9/v1.1/medspectrum/fits/716005105",
+    "size": 605282,
+    "sha256": "858587736cecc83a94fec055d1f2fa6a25775a235b7318ad693d599f7c659c06",
+    "uncompressed_sha256": "0e1d8320fa4b2eb5f3c02f347ce01f438d81775be2f0aae4ba0ce644de0ade6b"
+  },
+  {
+    "group": "optical",
+    "file": "857005105.fits.gz",
+    "url": "https://www.lamost.org/dr9/v1.1/medspectrum/fits/857005105",
+    "size": 430833,
+    "sha256": "372e660d0348b2c4218c495b49eb94e99223ab0e52754a25504e074713b7efb4",
+    "uncompressed_sha256": "73561942dc4f5002dadd74aea46628e29403e45d9903fabd064d913e7ec41224"
+  },
+  {
+    "group": "optical",
+    "file": "883505105.fits.gz",
+    "url": "https://www.lamost.org/dr9/v1.1/medspectrum/fits/883505105",
+    "size": 342459,
+    "sha256": "17bd5c05c9f28a98ee9f33dec627316cb174301ba7cf6dbee815d91500bdb797",
+    "uncompressed_sha256": "9a8023c5a0c10ebda256dec054b85b495c7f5ae5597cde990688c239b171d9c4"
+  },
+  {
+    "group": "optical",
+    "file": "884805105.fits.gz",
+    "url": "https://www.lamost.org/dr9/v1.1/medspectrum/fits/884805105",
+    "size": 344880,
+    "sha256": "958949e804984876014ff437fcd4a5ac87ca9a6fc62d7e6b3133f07d3ea9c5f3",
+    "uncompressed_sha256": "6e4ac763acfd7d21415614ded4d491518db36b6157b9a683f65bc152846ea367"
+  },
+  {
+    "group": "optical",
+    "file": "uves.fits",
+    "url": "https://dataportal.eso.org/dataPortal/file/ADP.2021-12-08T10:52:01.924",
+    "size": 2681280,
+    "sha256": "30770a27b57a87c08131c4db29883cc36f12010d90b5362fbde5438b1b228c00"
+  },
+  {
+    "group": "optical",
+    "file": "phoenix.fits",
+    "url": "https://phoenix.astro.physik.uni-goettingen.de/data/HiResFITS/PHOENIX-ACES-AGSS-COND-2011/Z-0.0/lte04000-4.50-0.0.PHOENIX-ACES-AGSS-COND-2011-HiRes.fits",
+    "size": 6287040,
+    "sha256": "130442d2487b00b572f20e5772add9ea6edddfec4b5eaed3ff2a9cc83aa42f68"
+  },
+  {
+    "group": "optical",
+    "file": "wave.fits",
+    "url": "https://phoenix.astro.physik.uni-goettingen.de/data/HiResFITS/WAVE_PHOENIX-ACES-AGSS-COND-2011.fits",
+    "size": 12556800,
+    "sha256": "9befb317a6d37bf8cf031e9ef1ba8a942f2f13786c953348f437aaffadf60f73"
+  }
+]

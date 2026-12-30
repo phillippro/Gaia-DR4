@@ -1,0 +1,75 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-30T11:57:38 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-30T11:57:38	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2fA%2bA%2f626%2fA31&-out.max=3000&-out.all=1&Name=HIP+63253	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+
+#RESOURCE=yCat_36260031
+#Name: J/A+A/626/A31
+#Title: Radial velocities of nearby stars (Sperauskas+, 2019)
+#INFO	ivoid=ivo://cds.vizier/j/a+a/626/a31	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/a+a/626/a31	    IVOID of underlying data collection
+#INFO	creator=Sperauskas J.	    First author or institution
+#INFO	cites=bibcode:2019A&A...626A..31S	    Article or Data origin sources
+#INFO	journal=A&A	    Journal name
+#INFO	original_date=2019	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/626/A31	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.36260031	    Dataset identifier that can be used for citation
+#INFO	publication_date=2019-07-24	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_A_A_626_A31_table1:
+#Name: J/A+A/626/A31/table1
+#Title: Object list
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	Name	(A11)	Object identification. HIP numbers when available, HD, BD or GJ as the second choice	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(A11)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A11)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	Vmag	(F5.2)	V magnitude	[ucd=phot.mag;em.opt.V]
+#Column	varpi	(F6.2)	Parallax	[ucd=pos.parallax]
+#Column	SpType	(a5)	MK spectral type	[ucd=src.spType]
+#Column	VType	(A2)	Variability type (1)	[ucd=meta.note]
+#Column	NRV	(I2)	Number of RV measurements	[ucd=meta.number]
+#Column	VC	(A2)	Show the Radial Velocity curves	[ucd=meta.ref.url]
+#Column	DeltaT	(I5)	Time span of RV measurements	[ucd=time.interval]
+#Column	<RV>	(F7.2)	Weighted mean velocity (2)	[ucd=spect.dopplerVeloc;stat.mean]
+#Column	e_<RV>	(F5.2)	? rms of mean velocity	[ucd=stat.error]
+#Column	chi2	(F4.1)	? Statistic, {chi}^2^/(N-1)	[ucd=stat.fit.chi2]
+#Column	SimbadName	(f)	Simbad column added by the CDS	[ucd=meta.id]
+recno	Name	RAJ2000	DEJ2000	Vmag	varpi	SpType	VType	NRV	VC	DeltaT	<RV>	e_<RV>	chi2	SimbadName
+ 	 	"h:m:s"	"d:m:s"	mag	mas	 	 	 	 	d	km/s	km/s	 	
+--------	-----------	-----------	-----------	-----	------	-----	--	--	--	-----	-------	-----	----	-----------
+      77	HIP 63253  	12 57 40.21	+35 13 30.1	10.68	 46.84	M0V  	V 	11	VC	 2615	 -10.00	 1.32	25.7	HIP 63253
+
+#Table	J_A_A_626_A31_table2:
+#Name: J/A+A/626/A31/table2
+#Title: Individual radial velocity measurements
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	Name	(A11)	Object identification. HIP numbers when available, HD, BD or GJ as the second choice	[ucd=meta.id;meta.main]
+#Column	JD	(F9.3)	Observation date (JD-2400000)	[ucd=time.epoch]
+#Column	RV	(F7.2)	Heliocentric radial velocity	[ucd=spect.dopplerVeloc;pos.heliocentric]
+#Column	e_RV	(F5.2)	Uncertainty on radial velocity	[ucd=stat.error]
+#Column	Inst	(A1)	[CV] Instrument code (1)	[ucd=meta.code;instr]
+#Column	Comp	(A1)	[abc] Spectroscopic component identification	[ucd=meta.code.multip]
+recno	Name	JD	RV	e_RV	Inst	Comp
+ 	 	d	km/s	km/s	 	
+--------	-----------	---------	-------	-----	-	-
+    1535	HIP 63253  	55655.550	  -4.20	 1.00	C	
+    1536	HIP 63253  	55707.458	  -3.60	 0.60	C	
+    1537	HIP 63253  	56676.682	  -8.20	 0.60	C	
+    1538	HIP 63253  	56694.683	  -9.00	 0.60	C	
+    1539	HIP 63253  	56764.426	  -6.50	 0.60	C	
+    1540	HIP 63253  	57862.473	  -9.71	 0.20	V	
+    1541	HIP 63253  	57887.440	  -9.78	 0.21	V	
+    1542	HIP 63253  	57890.373	  -9.88	 0.21	V	
+    1543	HIP 63253  	57925.376	 -11.28	 0.23	V	
+    1544	HIP 63253  	58182.523	 -11.11	 0.21	V	
+    1545	HIP 63253  	58271.404	 -10.32	 0.20	V	
+

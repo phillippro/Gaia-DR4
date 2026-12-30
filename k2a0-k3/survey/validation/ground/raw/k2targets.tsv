@@ -1,0 +1,3934 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-30T12:02:24 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-30T12:02:24	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-oc.form=D.&-source=J/AJ/162/184/dr17samp,J/AJ/162/184/table1,J/AJ/153/208,J/A+A/616/A7,J/A+A/640/A161,J/A+A/636/A74,J/AJ/168/103,J/A+A/594/A39,V/130,III/199,III/272&-c.rs=8&-out.max=1000&-c=299.720770266 -68.762583255&	  Full request URL (POST)
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=yCat_51620184
+#Name: J/AJ/162/184
+#Title: APOGEE: Properties & radial velocities of binaries (Kounkel+, 2021)
+#INFO	ivoid=ivo://cds.vizier/j/aj/162/184	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/aj/162/184	    IVOID of underlying data collection
+#INFO	creator=Kounkel M.	    First author or institution
+#INFO	cites=bibcode:2021AJ....162..184K	    Article or Data origin sources
+#INFO	journal=AJ	    Journal name
+#INFO	original_date=2021	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AJ/162/184	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/be-52-5r	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-07-02	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#INFO	-c=299.720770-68.762583,rs=8.	
+#Constraint 299.720770266 -68.762583255
+#
+#Table	J_AJ_162_184_dr17samp:
+#Name: J/AJ/162/184/dr17samp
+#Title: systems from Table A1 (Table added by CDS)
+#Column	ID	(A18)	APOGEE identifier	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F10.6)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F10.6)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	DR16	(I3)	Properties of this system from APOGEE DR16 data (link to Table 1)	[ucd=meta.number]
+#Column	nCCF	(I3)	Number of CCFs from APOGEE DR17 for this system (link to Table A1)	[ucd=meta.number]
+#Column	RV17	(A4)	Radial velocity curves from Table A1 data	[ucd=meta.ref.url]
+#Column	SimbadName	(A23)	Simbad column added by the CDS	[ucd=meta.id]
+#Table	J_AJ_162_184_table1:
+#Name: J/AJ/162/184/table1
+#Title: Properties of the identified SB2s and higher order multiples
+#Column	ID	(A18)	APOGEE identifier	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F10.6)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F10.6)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	SBn	(I1)	[2/4] Number of deconvolved components for a source (1)	[ucd=meta.number]
+#Column	Nepoch	(I2)	[1/47] Number of epochs available for the source	[ucd=meta.number;time.epoch]
+#Column	DR17	(I3)	System information from APOGEE DR17 data (link to Table A1)	[ucd=meta.number]
+#Column	qW	(F8.3)	[-373.1/79.2]? Mass ratio from a Wilson plot	[ucd=phys.mass;arith.ratio]
+#Column	e_qW	(E10.3)	[0/65947.1]? qW uncertainty	[ucd=stat.error;phys.mass;arith.ratio]
+#Column	RVelW	(F9.3)	[-3748/291]? Barycenter radial velocity from a Wilson plot	[ucd=spect.dopplerVeloc]
+#Column	e_RVelW	(E10.3)	[-58300/2200]? RVelW uncertainty	[ucd=stat.error;spect.dopplerVeloc]
+#Column	Per	(F7.3)	[0.8/348]? Period (2)	[ucd=time.period]
+#Column	e_Per	(E10.3)	[3.1e-7/52]? Per uncertainty	[ucd=stat.error;time.period]
+#Column	T0	(F9.1)	[2.4e+6/2.5e+6]? Time of periastron passage (2)	[ucd=src.orbital.periastron;time.epoch]
+#Column	e_T0	(E10.3)	[8.8e-5/52]? T0 uncertainty	[ucd=stat.error;src.orbital.periastron;time.epoch]
+#Column	e	(E10.3)	[1.07e-5/0.92]? Eccentricity (2)	[ucd=src.orbital.eccentricity]
+#Column	e_e	(E10.3)	[9.5e-6/0.25]? e uncertainty	[ucd=stat.error;src.orbital.eccentricity]
+#Column	omega	(F7.3)	[-46.5/608]? Longitude of periastron (2)	[ucd=src.orbital.periastron]
+#Column	e_omega	(F7.3)	[0.01/271]? omega uncertainty	[ucd=stat.error;src.orbital.periastron]
+#Column	RVel	(F8.3)	[-117.2/243]? Barycenter radial velocity (2)	[ucd=spect.dopplerVeloc]
+#Column	e_RVel	(E10.3)	[3.6e-4/6.4]? RVel uncertainty	[ucd=stat.error;spect.dopplerVeloc]
+#Column	K1	(F7.3)	[7.1/173.1]? Semiamplitude of the velocity for component 1 (2)	[ucd=phys.veloc.orbital]
+#Column	e_K1	(E10.3)	[6.7e-4/71]? K1 uncertainty	[ucd=stat.error;phys.veloc.orbital]
+#Column	K2	(F7.3)	[10.8/169]? Semiamplitude of the velocity for component 2 (2)	[ucd=phys.veloc.orbital]
+#Column	e_K2	(E10.3)	[7.8e-4/40.1]? K2 uncertainty	[ucd=stat.error;phys.veloc.orbital]
+#Column	M1sin3i	(E10.3)	[2.7e-4/4.8]? Inclination-dependent mass of component 1 (2)	[ucd=phys.mass]
+#Column	e_M1sin3i	(E10.3)	[6.3e-6/5.3]? M1sin3i uncertainty	[ucd=stat.error;phys.mass]
+#Column	M2sin3i	(E10.3)	[1.5e-4/6.4]? Inclination-dependent mass of component 2 (2)	[ucd=phys.mass]
+#Column	e_M2sin3i	(E10.3)	[5.4e-6/5.5]? M2sin3i uncertainty	[ucd=stat.error;phys.mass]
+#Column	asini	(E10.3)	[220359/1.9e+8]? Inclination-dependent semi-major axis (2)	[ucd=phys.size.smajAxis]
+#Column	e_asini	(E10.3)	[46.6/4.6e+7]? asini uncertainty	[ucd=stat.error;phys.size.smajAxis]
+#Column	MaxdRV	(F7.3)	[18.3/407.6] Maximum observed separation in RV between the primary and the secondary in any epoch	[ucd=spect.dopplerVeloc;arith.diff]
+#Column	AmpRV1	(E10.3)	[0/354.4]? Observed amplitude of variation in radial velocity of component 1 across all of the available data	[ucd=src.var.amplitude;spect.dopplerVeloc]
+#Column	AmpRV2	(E10.3)	[0/387.5]? Observed amplitude of variation in radial velocity of component 2 across all of the available data	[ucd=src.var.amplitude;spect.dopplerVeloc]
+#Column	MaxT	(F8.3)	[0/2979]? Maximum temporal baseline	[ucd=time.interval]
+#Column	fLOS	(A5)	Line-of-sight coincidence flag (3)	[ucd=meta.code]
+#Column	fVar	(A3)	Flag for a variable light curve in TESS data (4)	[ucd=meta.code;src.var]
+#Column	PerTESS	(F7.3)	[0.22/172.1]? Period derived from TESS light curves for periodic variables	[ucd=time.period]
+#Column	RV16	(A4)	Radial velocity curves from Table 3 data	[ucd=meta.ref.url]
+#Column	SimbadName	(A23)	Simbad column added by the CDS	[ucd=meta.id]
+
+#RESOURCE=yCat_51530208
+#Name: J/AJ/153/208
+#Title: LCES HIRES/Keck radial velocity Exoplanet Survey (Butler+, 2017)
+#INFO	ivoid=ivo://cds.vizier/j/aj/153/208	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/aj/153/208	    IVOID of underlying data collection
+#INFO	creator=Butler R.P.	    First author or institution
+#INFO	cites=bibcode:2017AJ....153..208B	    Article or Data origin sources
+#INFO	journal=AJ	    Journal name
+#INFO	original_date=2017	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AJ/153/208	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.51530208	    Dataset identifier that can be used for citation
+#INFO	publication_date=2019-02-07	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_AJ_153_208_targets:
+#Name: J/AJ/153/208/targets
+#Title: Stars observed (corrected velocities in Tal-Or et al, 2019, Cat. J/MNRAS/484/L8)
+#Column	Name	(a14)	Target identifier	[ucd=meta.id;meta.main]
+#Column	CORRECTION	(a10)	Display corrected velocities from Tal-Or et al., 2019. Cat. J/MNRAS/484/L8	[ucd=meta.ref.url]
+#Column	Nrv	(I3)	Number of radial velocity measurements (table1)	[ucd=meta.number]
+#Column	Ns	(I3)	Number of signals (table2)	[ucd=meta.number]
+#Column	L	(I3)	indicates maximum Likelihood parameter estimate and standard errors for the "nuisance" parameters (table3)	[ucd=meta.number]
+#Column	VP	(A2)	Velocity Plot	[ucd=meta.ref.url]
+#Column	SimbadName	(f)	Simbad column added by the CDS	[ucd=meta.id]
+#Column	_RA	(F9.5)	Position from SIMBAD database (right ascension part)	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F9.5)	Position from SIMBAD database (declination part)	[ucd=pos.eq.dec;meta.main]
+
+#RESOURCE=yCat_36160007
+#Name: J/A+A/616/A7
+#Title: Gaia DR2 radial velocity standard stars catalog (Soubiran+, 2018)
+#INFO	ivoid=ivo://cds.vizier/j/a+a/616/a7	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/a+a/616/a7	    IVOID of underlying data collection
+#INFO	creator=Soubiran C.	    First author or institution
+#INFO	cites=bibcode:2018A&A...616A...7S	    Article or Data origin sources
+#INFO	journal=A&A	    Journal name
+#INFO	original_date=2018	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/616/A7	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.36160007	    Dataset identifier that can be used for citation
+#INFO	publication_date=2019-11-22	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Coosys	H_2015.500:	ICRS
+#Table	J_A_A_616_A7_rvstdcat:
+#Name: J/A+A/616/A7/rvstdcat
+#Title: Mean radial velocities on absolute scale
+#Column	ID	(a22)	Star ID (HIP, TYC or 2MASS)	[ucd=meta.id]
+#Column	RV	(F8.3)	[-382.272/339.061] Mean Radial Velocity	[ucd=spect.dopplerVeloc.opt;pos.barycenter]
+#Column	eRV	(F7.4)	[0.0001/0.2157] Internal error of RV	[ucd=stat.error]
+#Column	s_RV	(F7.4)	[0/1.6164] Standard deviation of RV	[ucd=stat.stdev]
+#Column	e_RV	(F7.4)	[0.0001/0.6374] Uncertainty of RV	[ucd=stat.error]
+#Column	Tbase	(I5)	Time baseline of the N observations	[ucd=time.epoch]
+#Column	JDm	(I5)	Mean Julian Day of observations (JD-2400000)	[ucd=time.epoch;stat.mean]
+#Column	N	(I3)	Number of ground-based radial velocities	[ucd=meta.number]
+#Column	VC	(A2)	Velocity Plot	[ucd=meta.ref.url]
+#Column	Source	(I19)	? Source ID in Gaia DR2	[ucd=meta.id;meta.main]
+#Column	Flag	(A4)	Calibration or validation status (1)	[ucd=meta.code.error]
+#Column	RVS	(F7.2)	[-382.02/339.66]? Gaia DR2 Radial Velocity	[ucd=spect.dopplerVeloc.opt;pos.barycenter]
+#Column	e_RVS	(F5.2)	[0.11/19.07]? Gaia DR2 Radial Velocity error	[ucd=stat.error]
+#Column	o_RVS	(I3)	[0/92] Number of RVS transits	[ucd=meta.number]
+#Column	2MASS	(A22)	? 2MASS ID (2MASSJHHMMSSss+DDMMSSS)	[ucd=meta.id]
+#Column	Jmag	(F7.3)	? 2MASS J magnitude	[ucd=phot.mag;em.IR.J]
+#Column	Hmag	(F7.3)	? 2MASS H magnitude	[ucd=phot.mag;em.IR.H]
+#Column	Kmag	(F7.3)	? 2MASS K magnitude	[ucd=phot.mag;em.IR.K]
+#Column	e_Jmag	(F7.3)	? 2MASS J magnitude error	[ucd=stat.error;phot.mag;em.IR.J]
+#Column	e_Hmag	(F7.3)	? 2MASS H magnitude error	[ucd=stat.error;phot.mag;em.IR.H]
+#Column	e_Kmag	(F7.3)	? 2MASS K magnitude error	[ucd=stat.error;phot.mag;em.IR.K]
+#Column	Qflag	(A3)	2MASS Qflag	[ucd=meta.code.qual]
+#Column	RA_ICRS	(F10.6)	Right ascension (ICRS) (2)	[ucd=pos.eq.ra;meta.main]
+#Column	DE_ICRS	(F9.5)	Declination (ICRS) (2)	[ucd=pos.eq.dec;meta.main]
+#Column	Epoch	(F6.1)	Epoch for RAdeg and DEdeg	[ucd=meta.ref;time.epoch]
+#Column	Bmag	(F5.2)	? Simbad B magnitude	[ucd=phot.mag;em.opt.B]
+#Column	Vmag	(F5.2)	? Simbad V magnitude	[ucd=phot.mag;em.opt.V]
+#Column	SpType	(a15)	? Simbad spectral type	[ucd=src.spType]
+#Column	otype	(a14)	Simbad object type	[ucd=src.class]
+#Column	_RA.icrs	(F10.6)	Right ascension (ICRS) at Epoch=J2015.5 (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.ra]
+#Column	_DE.icrs	(F9.5)	Declination (ICRS) at Epoch=J2015.5 (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.dec]
+
+#RESOURCE=yCat_36360074
+#Name: J/A+A/636/A74
+#Title: HARPS radial velocity database (Trifonov+, 2020)
+#INFO	ivoid=ivo://cds.vizier/j/a+a/636/a74	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/a+a/636/a74	    IVOID of underlying data collection
+#INFO	creator=Trifonov T.	    First author or institution
+#INFO	cites=bibcode:2020A&A...636A..74T	    Article or Data origin sources
+#INFO	journal=A&A	    Journal name
+#INFO	original_date=2020	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/636/A74	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.36360074	    Dataset identifier that can be used for citation
+#INFO	publication_date=2023-11-20	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_A_A_636_A74_list:
+#Name: J/A+A/636/A74/list
+#Title: List of target
+#Column	Nrv	(I3)	VizieR added column, not part of original data	[ucd=meta.number]
+#Column	VC	(A2)	Show the Radial Velocity curves	[ucd=meta.ref.url]
+#Column	Name	(a15)	Target name	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(A13)	Rihgt ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A13)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	SpType	(a20)	MK spectral type	[ucd=src.spType]
+#Column	Teff	(F6.1)	? Effective temperature	[ucd=phys.temperature.effective]
+#Column	Bmag	(F6.3)	? B magnitude	[ucd=phot.mag;em.opt.B]
+#Column	Vmag	(F6.3)	? V magnitude	[ucd=phot.mag;em.opt.V]
+#Column	Gmag	(F6.3)	? Gaia magnitude	[ucd=phot.mag;em.opt]
+#Column	Dist	(F7.2)	? Distance	[ucd=pos.distance;pos.heliocentric]
+#Column	SimbadName	(f)	Simbad column added by the CDS	[ucd=meta.id]
+
+#RESOURCE=yCat_51680103
+#Name: J/AJ/168/103
+#Title: Hydra spectroscopy of stars in NGC 2204 (Anthony-Twarog+, 2024)
+#INFO	ivoid=ivo://cds.vizier/j/aj/168/103	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/aj/168/103	    IVOID of underlying data collection
+#INFO	creator=Anthony-Twarog B.J.	    First author or institution
+#INFO	cites=bibcode:2024AJ....168..103A	    Article or Data origin sources
+#INFO	journal=AJ	    Journal name
+#INFO	original_date=2024	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AJ/168/103	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.51680103	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-03-03	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Coosys	H_2016.000:	ICRS
+#Table	J_AJ_168_103_table1:
+#Name: J/AJ/168/103/table1
+#Title: Hydra sample
+#Column	RA_ICRS	(F9.5)	[93.6/94.2] Right Ascension (ICRS) at Epoch=2016.0	[ucd=pos.eq.ra;meta.main]
+#Column	DE_ICRS	(F9.5)	[-19/-18.4] Declination (ICRS) at Epoch=2016.0	[ucd=pos.eq.dec;meta.main]
+#Column	WOCS	(A5)	WIYN Open Cluster Survey identifier (G1)	[ucd=meta.id;meta.main]
+#Column	WEBDA	(I4)	[1115/6330]? WEBDA identifier (Hawarden T.G. 1976MNRAS.174..225H ; <NGC 2204 NNNN> in Simbad)	[ucd=meta.id.cross]
+#Column	Vmag	(F6.3)	[11.49/16.91] Apparent V band magnitude	[ucd=phot.mag;em.opt.V]
+#Column	B-V	(F6.3)	[0.36/1.77] The (B-V) color index	[ucd=phot.color;em.opt.B;em.opt.V]
+#Column	Mm	(A1)	Membership: (M)ember, (N)on-member	[ucd=meta.code.member]
+#Column	RV	(F6.2)	[-81.4/168.5] Radial velocity	[ucd=spect.dopplerVeloc]
+#Column	e_RV	(F5.2)	[0.5/9.6] Uncertainty in RV	[ucd=stat.error;spect.dopplerVeloc]
+#Column	Giant	(I3)	Display data for this giant (link to Table 4)	[ucd=meta.ref.url]
+#Column	ALi	(I3)	Display the Lithium results (link to Table 5)	[ucd=meta.ref.url]
+#Column	Notes	(a30)	Additional notes (1)	[ucd=meta.note]
+#Column	Gaia	(A4)	Display data from Gaia DR3 (I/355) within 1"	[ucd=meta.ref.url]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+
+#RESOURCE=yCat_35940039
+#Name: J/A+A/594/A39
+#Title: LAMOST-Kepler parameters and activity indicators (Frasca+, 2016)
+#INFO	ivoid=ivo://cds.vizier/j/a+a/594/a39	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/a+a/594/a39	    IVOID of underlying data collection
+#INFO	creator=Frasca A.	    First author or institution
+#INFO	cites=bibcode:2016A&A...594A..39F	    Article or Data origin sources
+#INFO	journal=A&A	    Journal name
+#INFO	original_date=2016	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/594/A39	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.35940039	    Dataset identifier that can be used for citation
+#INFO	publication_date=2018-09-03	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_A_A_594_A39_tablea3:
+#Name: J/A+A/594/A39/tablea3
+#Title: Stellar parameters
+#Column	LAMOST	(a6)	Display the nearest LAMOST DR1 (Cat. V/146) spectrum within 3 arcsec	[ucd=meta.ref.url]
+#Column	SpName	(A43)	LAMOST spectrum name	[ucd=meta.id;meta.file]
+#Column	HJD	(F10.4)	Reduced Heliocentric Julian day (HJD-2400000)	[ucd=time.epoch;pos.heliocentric]
+#Column	KIC	(I8)	Kepler Input Catalog number	[ucd=meta.id;meta.main]
+#Column	S/Nr	(I3)	Signal-to-noise ratio in r band	[ucd=stat.snr;instr.bandpass]
+#Column	RAJ2000	(F11.7)	Right ascention (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F11.7)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	SpType	(A14)	Spectral type in MK or HD	[ucd=src.spType]
+#Column	Teff	(I5)	Effective temperature	[ucd=phys.temperature.effective]
+#Column	logg	(F5.2)	Logarithm of surface gravity	[ucd=phys.gravity]
+#Column	[Fe/H]	(F5.2)	Iron abundance relative to the Sun	[ucd=phys.abund.Fe]
+#Column	HRV	(F6.1)	? Heliocentric Radial Velocity	[ucd=spect.dopplerVeloc;pos.heliocentric]
+#Column	l_vsini	(A1)	Limit flag on vsini	[ucd=meta.code.error;phys.veloc.rotat]
+#Column	vsini	(I3)	Projected rotational velocity	[ucd=phys.veloc.rotat]
+#Column	P(chi2)	(F7.4)	Chi-square probability for RV variations	[ucd=stat.fit.goodness]
+#Column	[Fe/H]cor	(F5.2)	Corrected iron abundance relative to the Sun (1)	[ucd=phys.abund.Fe]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+#Table	J_A_A_594_A39_tablea4:
+#Name: J/A+A/594/A39/tablea4
+#Title: Activity indicators
+#Column	LAMOST	(a6)	Display the nearest LAMOST DR1 (Cat. V/146) spectrum within 3 arcsec	[ucd=meta.ref.url]
+#Column	SpName	(A43)	LAMOST spectrum name	[ucd=meta.id;meta.file]
+#Column	HJD	(F11.5)	Reduced Heliocentric Julian day (HJD-2400000)	[ucd=time.epoch;pos.heliocentric]
+#Column	KIC	(I8)	Kepler Input Catalog number	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F10.6)	Right Ascention (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F10.6)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	EWHa	(F5.2)	? H{alpha} equivalent width	[ucd=spect.line.eqWidth;em.line.Halpha]
+#Column	n_EWHa	(A2)	[END ] H{alpha} behavior (1)	[ucd=meta.note]
+#Column	EW8498	(F5.2)	? CaII-8498 equivalent width	[ucd=spect.line.eqWidth]
+#Column	EW8542	(F5.2)	? CaII-8542 equivalent width	[ucd=spect.line.eqWidth]
+#Column	EW8662	(F5.2)	? CaII-8542 equivalent width	[ucd=spect.line.eqWidth]
+#Column	Prot	(F6.3)	? Rotational period	[ucd=time.period]
+#Column	r_Prot	(A4)	Reference for Prot (2)	[ucd=meta.ref;pos.frame]
+
+#RESOURCE=yCat_5130
+#Name: V/130
+#Title: Geneva-Copenhagen Survey of Solar neighbourhood III (Holmberg+, 2009)
+#INFO	ivoid=ivo://cds.vizier/v/130	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/v/130	    IVOID of underlying data collection
+#INFO	creator=Holmberg J.	    First author or institution
+#INFO	cites=bibcode:2009A&A...501..941H	    Article or Data origin sources
+#INFO	journal=A&A	    Journal name
+#INFO	original_date=2009	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/V/130	    Dataset landing page
+#INFO	publication_date=2017-07-03	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	V_130_gcs3:
+#Name: V/130/gcs3
+#Title: Geneva-Copenhagen catalogue III
+#Column	Name	(a11)	Object name (HD, BD, CD or CP) (1)	[ucd=meta.id;meta.main]
+#Column	m_Name	(A4)	Components included in photometry (2)	[ucd=meta.code.multip]
+#Column	RAJ2000	(A10)	Right ascension (ICRF)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A9)	Declination (ICRF)	[ucd=pos.eq.dec;meta.main]
+#Column	logTe	(F6.3)	? Effective temperature	[ucd=phys.temperature.effective]
+#Column	[Fe/H]	(F5.2)	? Metallicity	[ucd=phys.abund.Z]
+#Column	Dist	(I4)	? Distance	[ucd=pos.distance;pos.heliocentric]
+#Column	VMag	(F5.2)	? Absolute magnitude	[ucd=phys.magAbs;em.opt.V]
+#Column	age	(F4.1)	? Age, in Gigayears	[ucd=time.age]
+#Column	Vmag	(F6.3)	Visual magnitude	[ucd=phot.mag;em.opt.V]
+#Column	b-y	(F6.3)	Stroemgren (b-y) index	[ucd=phot.color;em.opt.B;em.opt.V]
+#Column	m1	(F6.3)	Stroemgren m_1_ index ((v-b) - (b-y))	[ucd=phot.color]
+#Column	c1	(F6.3)	Stroemgren c_1_ index ((u-v) - (v-b))	[ucd=phot.color]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+
+#RESOURCE=yCat_3199
+#Name: III/199A
+#Title: Observed Periods of Ap and Bp stars (Catalano+ 1998)
+#INFO	ivoid=ivo://cds.vizier/iii/199a	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/iii/199a	    IVOID of underlying data collection
+#INFO	creator=Catalano F.A.	    First author or institution
+#INFO	cites=bibcode:1998A&AS..127..421C	    Article or Data origin sources
+#INFO	journal=A&AS	    Journal name
+#INFO	original_date=1998	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/III/199A	    Dataset landing page
+#INFO	publication_date=1998-08-27	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	III_199A_stars:
+#Name: III/199A/stars
+#Title: List of the CP stars
+#Column	Star	(a10)	Star name (HD or Rns)	[ucd=meta.id;meta.main]
+#Column	Table	(I1)	[1/3] Table number (1)	[ucd=meta.id;meta.dataset]
+#Column	Rns	(I5)	? Renson (Cat. <III/162>) number	[ucd=meta.id]
+#Column	RA2000	(A10)	Right ascension (2000.0)	[ucd=pos.eq.ra;meta.main]
+#Column	DE2000	(A9)	Declination sign	[ucd=pos.eq.dec;meta.main]
+#Column	SpType	(a15)	Spectral type (2)	[ucd=src.spType]
+#Column	Vmag	(F5.2)	V magnitude	[ucd=phot.mag;em.opt.V]
+#Column	Per	(F10.5)	? Main Period	[ucd=time.period]
+#Column	Var	(a4)	[lsvm ] type of variability (4)	[ucd=meta.code;src.var]
+#Column	Note	(A1)	[*] indicates a remark in notes.dat file	[ucd=meta.note]
+
+#RESOURCE=yCat_3272
+#Name: III/272
+#Title: RAVE 4th data release (Kordopatis+, 2013)
+#INFO	ivoid=ivo://cds.vizier/iii/272	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/iii/272	    IVOID of underlying data collection
+#INFO	creator=Kordopatis G.	    First author or institution
+#INFO	cites=bibcode:2013AJ....146..134K	    Article or Data origin sources
+#INFO	journal=AJ	    Journal name
+#INFO	original_date=2013	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/III/272	    Dataset landing page
+#INFO	publication_date=2017-06-27	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Coosys	J2000_2000.000:	eq_FK5 J2000
+#Table	III_272_ravedr4:
+#Name: III/272/ravedr4
+#Title: RAVE catalog, DR4
+#Column	RAVE	(A18)	! RAVE designation (JHHMMSS.S+DDMMSS)	[ucd=meta.id]
+#Column	HRV	(F6.1)	Heliocentric radial velocity	[ucd=spect.dopplerVeloc;pos.heliocentric]
+#Column	e_HRV	(F6.1)	Error on HRV	[ucd=stat.error]
+#Column	TeffK	(F7.2)	?=9999.99 Effective temperature from Stellar Parameter Pipeline (Teff_K)	[ucd=phys.temperature.effective]
+#Column	loggK	(F5.2)	?=99.99 Log gravity from Stellar Parameter Pipeline (logg_K)	[ucd=phys.gravity]
+#Column	c[M/H]K	(F5.2)	? Calibrated Metallicity [m/H] from Stellar Parameter Pipeline (c[M/H]_K)	[ucd=phys.abund]
+#Column	Jmag2	(F6.3)	?=99.999 2MASS J magnitude (Jmag_2MASS)	[ucd=phot.mag;em.IR.J]
+#Column	Hmag2	(F6.3)	?=99.999 2MASS H magnitude (Hmag_2MASS)	[ucd=phot.mag;em.IR.H]
+#Column	Kmag2	(F6.3)	?=99.999 2MASS K magnitude (Kmag_2MASS)	[ucd=phot.mag;em.IR.K]
+#Column	ImagD	(F6.3)	?=99.999 DENIS I magnitude (Imag_DENIS)	[ucd=phot.mag;em.opt.I]
+#Column	plx	(F11.6)	?=0 Spectrophotometric Parallax (parallax) (4)	[ucd=pos.parallax.spect]
+#Column	c1	(A1)	? 1st minimum distance (6)	[ucd=meta.code]
+#Column	c2	(A1)	? 2nd minimum distance (6)	[ucd=meta.code]
+#Column	c3	(A1)	? 3rd minimum distance (6)	[ucd=meta.code]
+#Column	RAJ2000	(F9.5)	Right ascension (J2000.0, Ep=J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F9.5)	Declination (J2000.0, Ep=J2000)	[ucd=pos.eq.dec;meta.main]
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=084.318747-27.871359,rs=8.	
+#Constraint 84.318746944 -27.871358761
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+Name	m_Name	RAJ2000	DEJ2000	logTe	[Fe/H]	Dist	VMag	age	Vmag	b-y	m1	c1	Simbad
+ 	 	"h:m:s"	"d:m:s"	[K]	[Sun]	pc	mag	Gyr	mag	mag	mag	mag	
+-----------	----	----------	---------	------	-----	----	-----	----	------	------	------	------	------
+HD 37430   	    	05 37 16.4	-27 52 16	 3.844	-0.22	  39	 3.16	 0.7	 6.140	 0.209	 0.162	 0.656	Simbad
+
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=249.466007+28.532216,rs=8.	
+#Constraint 249.46600653 +28.532215547
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=292.945739+40.586519,rs=8.	
+#Constraint 292.945738746 +40.586518807
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+LAMOST	SpName	HJD	KIC	S/Nr	RAJ2000	DEJ2000	SpType	Teff	logg	[Fe/H]	HRV	l_vsini	vsini	P(chi2)	[Fe/H]cor	Simbad
+ 	 	d	 	 	deg	deg	 	K	[cm/s2]	[Sun]	km/s	 	km/s	 	[Sun]	
+------	-------------------------------------------	----------	--------	---	-----------	-----------	--------------	-----	-----	-----	------	-	---	-------	-----	------
+LAMOST	spec-56096-kepler08B56096_2_sp03-218.fits  	56096.2691	 5366254	 35	292.9458313	+40.5866890	           G5V	 5689	 4.29	 0.05	 -18.0	 	152	-1.0000	 0.28	Simbad
+
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=303.152073-07.720783,rs=8.	
+#Constraint 303.152073303 -7.720783298
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=229.256164+15.224080,rs=8.	
+#Constraint 229.256163975 +15.224080498
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=173.077471-00.414734,rs=8.	
+#Constraint 173.077471173 -0.414734297
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+Name	m_Name	RAJ2000	DEJ2000	logTe	[Fe/H]	Dist	VMag	age	Vmag	b-y	m1	c1	Simbad
+ 	 	"h:m:s"	"d:m:s"	[K]	[Sun]	pc	mag	Gyr	mag	mag	mag	mag	
+-----------	----	----------	---------	------	-----	----	-----	----	------	------	------	------	------
+HD 100269  	    	11 32 18.5	-00 24 53	 3.790	-0.13	  62	 4.13	 2.3	 8.094	 0.334	 0.169	 0.348	Simbad
+
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=148.857235-32.781971,rs=8.	
+#Constraint 148.857234958 -32.781971143
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=357.350712-42.615002,rs=8.	
+#Constraint 357.350711941 -42.615001921
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=044.160507-53.160921,rs=8.	
+#Constraint 44.160506913 -53.160921323
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+RAVE	HRV	e_HRV	TeffK	loggK	c[M/H]K	Jmag2	Hmag2	Kmag2	ImagD	plx	c1	c2	c3	RAJ2000	DEJ2000
+ 	km/s	km/s	K	[cm/s2]	[Sun]	mag	mag	mag	mag	mas	 	 	 	deg	deg
+------------------	------	------	-------	-----	-----	------	------	------	------	-----------	-	-	-	---------	---------
+J025638.5-530939  	   1.3	   1.5	4629.40	 4.49	 0.26	 8.056	 7.504	 7.387	 9.321	  24.792900	e	e	e	044.16046	-53.16094
+
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=054.473606-22.098873,rs=8.	
+#Constraint 54.473606041 -22.098872613
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=057.018989-56.577166,rs=8.	
+#Constraint 57.018989074 -56.577165658
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=187.507147-50.796423,rs=8.	
+#Constraint 187.507146559 -50.796422817
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=330.085950-10.491021,rs=8.	
+#Constraint 330.085950124 -10.491021104
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=237.127631+60.311310,rs=8.	
+#Constraint 237.127630637 +60.311310255
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=327.436617-41.642395,rs=8.	
+#Constraint 327.436616615 -41.642394613
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+RAVE	HRV	e_HRV	TeffK	loggK	c[M/H]K	Jmag2	Hmag2	Kmag2	ImagD	plx	c1	c2	c3	RAJ2000	DEJ2000
+ 	km/s	km/s	K	[cm/s2]	[Sun]	mag	mag	mag	mag	mas	 	 	 	deg	deg
+------------------	------	------	-------	-----	-----	------	------	------	------	-----------	-	-	-	---------	---------
+J214944.8-413833  	  10.6	   1.8	3200.00	 1.00	-2.68	 9.389	 8.867	 8.544	10.798	   0.294740	e	d	d	327.43667	-41.64242
+
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=182.545351+42.904009,rs=8.	
+#Constraint 182.545350698 +42.904009116
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=328.316523+57.054708,rs=8.	
+#Constraint 328.316522574 +57.054707768
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=311.462487+53.126830,rs=8.	
+#Constraint 311.462487407 +53.126830033
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=082.504551+05.614481,rs=8.	
+#Constraint 82.504550979 +5.614481392
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=245.764449-37.905010,rs=8.	
+#Constraint 245.764448664 -37.905010457
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=208.716000-02.380353,rs=8.	
+#Constraint 208.716000058 -2.380353001
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=168.012634-21.338311,rs=8.	
+#Constraint 168.012633951 -21.338310867
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+Name	m_Name	RAJ2000	DEJ2000	logTe	[Fe/H]	Dist	VMag	age	Vmag	b-y	m1	c1	Simbad
+ 	 	"h:m:s"	"d:m:s"	[K]	[Sun]	pc	mag	Gyr	mag	mag	mag	mag	
+-----------	----	----------	---------	------	-----	----	-----	----	------	------	------	------	------
+HD 97342   	    	11 12 03.0	-21 20 17	 3.764	-0.06	  61	 4.37	 7.2	 8.306	 0.395	 0.200	 0.348	Simbad
+
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=041.983452-05.450941,rs=8.	
+#Constraint 41.983451586 -5.450941234
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=323.707981+59.680834,rs=8.	
+#Constraint 323.707981488 +59.680834451
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=085.363206-56.903768,rs=8.	
+#Constraint 85.363205794 -56.903768344
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=279.904359-84.466096,rs=8.	
+#Constraint 279.904358862 -84.466096306
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+RAVE	HRV	e_HRV	TeffK	loggK	c[M/H]K	Jmag2	Hmag2	Kmag2	ImagD	plx	c1	c2	c3	RAJ2000	DEJ2000
+ 	km/s	km/s	K	[cm/s2]	[Sun]	mag	mag	mag	mag	mas	 	 	 	deg	deg
+------------------	------	------	-------	-----	-----	------	------	------	------	-----------	-	-	-	---------	---------
+J183937.0-842758  	  -7.2	   5.1	3200.00	 1.00	-2.30	10.669	10.053	 9.842	11.899	   0.178351	e	e	b	279.90429	-84.46606
+
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=136.732264+71.166341,rs=8.	
+#Constraint 136.732264301 +71.166340785
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=240.853744-12.209550,rs=8.	
+#Constraint 240.853744022 -12.209550198
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+RAVE	HRV	e_HRV	TeffK	loggK	c[M/H]K	Jmag2	Hmag2	Kmag2	ImagD	plx	c1	c2	c3	RAJ2000	DEJ2000
+ 	km/s	km/s	K	[cm/s2]	[Sun]	mag	mag	mag	mag	mas	 	 	 	deg	deg
+------------------	------	------	-------	-----	-----	------	------	------	------	-----------	-	-	-	---------	---------
+J160324.9-121234  	 -29.2	   1.2	4039.30	 4.83	-0.27	 9.582	 8.929	 8.713	10.662	           	n	n	n	240.85371	-12.20953
+J160324.9-121234  	 -34.3	   0.8	3800.00	 4.50	-0.92	 9.582	 8.929	 8.713	10.662	  35.735300	n	n	e	240.85371	-12.20953
+
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=284.939596+56.213003,rs=8.	
+#Constraint 284.939595724 +56.213003236
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=313.255196+51.086968,rs=8.	
+#Constraint 313.255196431 +51.086967538
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=063.363424+28.273516,rs=8.	
+#Constraint 63.36342425 +28.273516184
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+ID	RAJ2000	DEJ2000	SBn	Nepoch	DR17	qW	e_qW	RVelW	e_RVelW	Per	e_Per	T0	e_T0	e	e_e	omega	e_omega	RVel	e_RVel	K1	e_K1	K2	e_K2	M1sin3i	e_M1sin3i	M2sin3i	e_M2sin3i	asini	e_asini	MaxdRV	AmpRV1	AmpRV2	MaxT	fLOS	fVar	PerTESS	RV16	SimbadName
+ 	deg	deg	 	 	 	 	 	km/s	km/s	d	d	d	d	 	 	deg	deg	km/s	km/s	km/s	km/s	km/s	km/s	Msun	Msun	Msun	Msun	km	km	km/s	km/s	km/s	d	 	 	d	 	
+------------------	----------	----------	-	--	---	--------	----------	---------	----------	-------	----------	---------	----------	----------	----------	-------	-------	--------	----------	-------	----------	-------	----------	----------	----------	----------	----------	----------	----------	-------	----------	----------	--------	-----	---	-------	----	-----------------------
+2M04132722+2816247	 63.363444	+28.273550	3	 6	  0	        	          	         	          	       	          	         	          	          	          	       	       	        	          	       	          	       	          	          	          	          	          	          	          	 51.154	 2.431e+01	 1.170e+02	 357.061	false	   	       	RV16	2MASS J04132722+2816247
+
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=194.417713+35.225067,rs=8.	
+#Constraint 194.417713241 +35.225066719
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=125.370687+32.034180,rs=8.	
+#Constraint 125.3706873 +32.034180415
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=337.574792+29.410692,rs=8.	
+#Constraint 337.574792252 +29.410692348
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=266.803437+50.106932,rs=8.	
+#Constraint 266.803436989 +50.106932015
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=012.857108-37.116552,rs=8.	
+#Constraint 12.857108467 -37.116551952
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=036.073042+62.682010,rs=8.	
+#Constraint 36.073042068 +62.682009795
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=233.433705+06.367827,rs=8.	
+#Constraint 233.433705034 +6.367826871
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=242.899795+32.895725,rs=8.	
+#Constraint 242.899795074 +32.895725344
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=066.397482+35.667993,rs=8.	
+#Constraint 66.397482074 +35.667992544
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=118.808511-61.731901,rs=8.	
+#Constraint 118.808510843 -61.731901011
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=225.960111-26.885382,rs=8.	
+#Constraint 225.960110998 -26.885381864
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=339.704355-43.489752,rs=8.	
+#Constraint 339.704354693 -43.489752192
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=299.662638+02.131120,rs=8.	
+#Constraint 299.662637791 +2.131120237
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=067.678427+16.819138,rs=8.	
+#Constraint 67.678426713 +16.819137549
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=128.319114+54.332410,rs=8.	
+#Constraint 128.319114069 +54.332410288
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=096.384905+41.825663,rs=8.	
+#Constraint 96.384905043 +41.825662805
+#
+#Table	J_AJ_162_184_dr17samp:J_AJ_162_184_dr17samp
+#Name: J/AJ/162/184/dr17samp
+#Title:
+#Table	J_AJ_162_184_table1:J_AJ_162_184_table1
+#Name: J/AJ/162/184/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_153_208_targets:J_AJ_153_208_targets
+#Name: J/AJ/153/208/targets
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_616_A7_rvstdcat:J_A_A_616_A7_rvstdcat
+#Name: J/A+A/616/A7/rvstdcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_636_A74_list:J_A_A_636_A74_list
+#Name: J/A+A/636/A74/list
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_AJ_168_103_table1:J_AJ_168_103_table1
+#Name: J/AJ/168/103/table1
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	J_A_A_594_A39_tablea3:J_A_A_594_A39_tablea3
+#Name: J/A+A/594/A39/tablea3
+#Title:
+#Table	J_A_A_594_A39_tablea4:J_A_A_594_A39_tablea4
+#Name: J/A+A/594/A39/tablea4
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	V_130_gcs3:V_130_gcs3
+#Name: V/130/gcs3
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_199A_stars:III_199A_stars
+#Name: III/199A/stars
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#Table	III_272_ravedr4:III_272_ravedr4
+#Name: III/272/ravedr4
+#Title:
+#INFO	CatalogsExamined=10	
+#  10 catalogues with potential matches were examined.
+#

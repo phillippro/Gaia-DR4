@@ -1,0 +1,49 @@
+source_id,name,hip,hd,hip_positive_sigma,screen_P3_days,P1_days,P2_days,ground_dates,dates_with_numeric_rv,first_ground_date,last_ground_date,APOGEE17,APOGEE19,RAVE6,LAMOST_MRS,LAMOST_LRS,Tokovinin22,Sperauskas19,Grenier99,XSHOOTER,UVES,CRIRES,MRS_BR1_dates,simbad_non_gaia_entries,assessment
+6423735473686817664,HD 188164,98346,188164,283,1500.0,14.985702,647.961975,2,0,2007-10-02,2008-04-25,0,0,0,0,0,0,0,0,0,0,2,0,4,SB9 1183 gives the inner orbit and gamma only. Extract both components from two CRIRES nights. Test long drift after 14.986 d and 648 d.
+2907602738096182784,nu1 Col / HD 37430,26412,37430,136,23.94394,3368.975134,99.126402,1,1,1991-11-25,1991-11-25,0,0,0,0,0,0,0,1,0,0,0,0,1,One dated 1991 RV. Need new component velocities around the predicted 23.94 d extrema.
+1310908754150989824,StKM 1-1369,,,,41.20789,710.149498,24.068914,5,4,2014-03-22,2019-05-28,4,0,0,0,1,0,0,0,0,0,0,0,1,APOGEE already used. LAMOST LRS SNRr 2.65. Need new C-sensitive infrared spectra over several 41.37 d cycles.
+2053347177588115584,KIC 5366254,,,,67.05188,2833.445275,66.789349,1,1,2012-06-17,2012-06-17,0,0,0,0,1,0,0,0,0,0,0,0,1,One LAMOST night. Published ROTFIT RV is from the same spectrum. Near the known 66.79 d orbit.
+4215887400373540864,,,,,15.60064,1872.724862,121.972699,0,0,,,0,0,0,0,0,0,0,0,0,0,0,0,0,No independent ground RV found in searched sources.
+1183288920550744576,,,,,26.55182,1863.002811,188.764383,0,0,,,0,0,0,0,0,0,0,0,0,0,0,0,0,No independent ground RV found in searched sources.
+3797206978968367616,HD 100269,56282,100269,81,97.25035,2426.902903,122.120189,25,25,2016-03-31,2021-04-16,1,0,0,0,0,24,0,0,0,0,0,0,4,Known quadruple. Published velocities disfavor adding the 97.25 d waveform to measured star.
+5438849612435714944,,,,,221.11951,226.976027,22.633977,0,0,,,0,0,0,0,0,0,0,0,0,0,0,0,0,No independent ground RV found in searched sources.
+6532985006309102976,UCAC4 237-176473,,,,20.5904,2218.217473,71.969385,0,0,,,0,0,0,0,0,0,0,0,0,0,0,0,0,No independent ground RV found in searched sources.
+4747090226849408896,CD-53 596,,,,75.76016,117.296419,6.217857,1,1,2009-08-11,2009-08-11,0,0,1,0,0,0,0,0,0,0,0,0,2,SACY and RAVE report different velocities. Recover the SACY epoch and check line blending.
+5088266279769174656,HD 22658,16932,22658,124,80.88636,568.508482,42.394445,1,0,2009-12-18,2009-12-18,0,0,0,0,0,0,0,0,1,0,0,0,0,Three X-shooter arms on one night. No new period test.
+4731137206483614848,,,,,14.2125,2594.441464,8.027084,0,0,,,0,0,0,0,0,0,0,0,0,0,0,0,0,No independent ground RV found in searched sources.
+6127163858734511488,2MASS J12300170-5047471,,,,61.22382,693.402857,50.633251,0,0,,,0,0,0,0,0,0,0,0,0,0,0,0,0,No independent ground RV found in searched sources.
+2616849665655714048,HD 208989,,208989,,13.5666,396.055308,18.049675,0,0,,,0,0,0,0,0,0,0,0,0,0,0,0,0,No independent ground RV found in searched sources.
+1627145856125324544,TYC 4182-1145-1,,,,35.21556,435.710331,6.84659,1,1,2023-01-13,2023-01-13,0,1,0,0,0,0,0,0,0,0,0,0,0,Sparse or blended data. Verify the measured star.
+6572223552647639552,WT 818,,,,35.82918,1593.707491,678.670419,1,1,2006-06-17,2006-06-17,0,0,1,0,0,0,0,0,0,0,0,0,2,Sparse or blended data. Verify the measured star.
+1537565036037353728,HD 105721,,105721,,57.6877,6439.931527,57.680328,3,3,2018-05-16,2021-02-03,2,0,0,1,0,0,0,0,0,0,0,1,0,Sparse or blended data. Verify the measured star.
+2199178978194353024,HD 239791,,239791,,45.80507,655.361435,30.661093,1,1,2022-12-30,2022-12-30,0,1,0,0,0,0,0,0,0,0,0,0,0,Sparse or blended data. Verify the measured star.
+2182429705248617472,UCAC4 716-075862,,,,107.59188,2203.807452,24.32202,0,0,,,0,0,0,0,0,0,0,0,0,0,0,0,0,No independent ground RV found in searched sources.
+3237675505981334272,UCAC4 479-011704,,,,15.92844,87.297164,11.450211,2,0,2014-01-17,2015-01-28,0,0,0,0,2,0,0,0,0,0,0,0,0,Spectrum found. RV quality needs checking.
+6018442259203588736,UCAC4 261-094625,,,,10.2209,2155.804557,17.583174,0,0,,,0,0,0,0,0,0,0,0,0,0,0,0,0,No independent ground RV found in searched sources.
+3657850030540805504,HD 121322,67946,121322,85,11.00775,235.996674,2930.455156,1,0,2018-02-25,2018-02-25,0,0,0,0,1,0,0,0,0,0,0,0,0,Spectrum found. RV quality needs checking.
+3539548180030720384,HD 97342,54707,97342,68,360.23128,166.23683,10.980923,0,0,,,0,0,0,0,0,0,0,0,0,0,0,0,2,Geneva-Copenhagen reports 4 observations as a summary. No dated series recovered.
+5184145854075768960,,,,,12.57965,40.159027,3557.544107,0,0,,,0,0,0,0,0,0,0,0,0,0,0,0,0,No independent ground RV found in searched sources.
+2179683709314021504,,,,,13.55878,6241.443067,21.131617,0,0,,,0,0,0,0,0,0,0,0,0,0,0,0,0,No independent ground RV found in searched sources.
+4766524678986437504,,,,,99.30168,1152.059022,2858.054721,0,0,,,0,0,0,0,0,0,0,0,0,0,0,0,0,No independent ground RV found in searched sources.
+6346818549353136512,UCAC3 12-23019,,,,11.53689,3059.288984,181.197882,1,1,2006-08-15,2006-08-15,0,0,1,0,0,0,0,0,0,0,0,0,2,Sparse or blended data. Verify the measured star.
+1118834930455090816,TYC 4379-1282-1,,,,47.21455,2122.208685,69.606531,1,1,2022-03-19,2022-03-19,0,1,0,0,0,0,0,0,0,0,0,0,0,Sparse or blended data. Verify the measured star.
+4342808867990667904,PM J16034-1212,,,,11.05739,1858.293484,28.971175,2,2,2008-05-03,2009-04-16,0,0,2,0,0,0,0,0,0,0,0,0,3,Sparse or blended data. Verify the measured star.
+2153306661580717568,TYC 3923-23-1,,,,41.71374,366.5762,91.171454,0,0,,,0,0,0,0,0,0,0,0,0,0,0,0,0,No independent ground RV found in searched sources.
+2169747731974937728,TYC 3587-104-1,,,,25.82478,2657.889105,1331.720695,2,2,2017-10-04,2017-10-29,0,0,0,2,0,0,0,0,0,0,0,2,0,Sparse or blended data. Verify the measured star.
+163233981593016064,V1096 Tau,,,,10.28188,39.514768,2517.618108,18,14,2014-11-05,2021-11-02,10,0,0,6,1,0,0,0,0,1,0,4,4,Published SB3 spectra. Re-extract all components to test 10.28 d. No single-star RV fit.
+1515952176488267008,GJ 490 A,63253,,93,107.94409,1724.91501,22.953776,11,11,2011-04-04,2018-06-01,0,0,0,0,0,0,11,0,0,0,0,0,9,Known multiple. 107.94 d result is fragile with only 3 remaining degrees of freedom.
+901336721434004096,,,,,11.86202,2065.787041,35.738152,3,1,2013-01-05,2019-12-08,0,0,0,1,2,0,0,0,0,0,0,1,0,Sparse or blended data. Verify the measured star.
+1882470254440324864,PM J22302+2924E,,,,20.21215,221.210344,9.529306,2,0,2016-09-19,2020-11-02,0,0,0,1,1,0,0,0,0,0,0,0,0,Spectrum found. RV quality needs checking.
+1367428393462172416,,,,,71.52037,2123.034336,71.281151,1,0,2021-05-26,2021-05-26,0,0,0,1,0,0,0,0,0,0,0,0,0,Spectrum found. RV quality needs checking.
+5001623663985701120,,,,,100.98899,2107.002744,99.611925,0,0,,,0,0,0,0,0,0,0,0,0,0,0,0,0,No independent ground RV found in searched sources.
+513881777436692992,,,,,13.30592,1400.496709,13.306511,0,0,,,0,0,0,0,0,0,0,0,0,0,0,0,0,No independent ground RV found in searched sources.
+4429177537873460608,,,,,21.94722,260.013919,2699.867182,1,0,2017-04-27,2017-04-27,0,0,0,0,1,0,0,0,0,0,0,0,0,Spectrum found. RV quality needs checking.
+1322713832541086848,,,,,14.77009,1516.109103,14.783994,0,0,,,0,0,0,0,0,0,0,0,0,0,0,0,0,No independent ground RV found in searched sources.
+176434889994209152,,,,,10.49935,1636.080917,89.199379,0,0,,,0,0,0,0,0,0,0,0,0,0,0,0,0,No independent ground RV found in searched sources.
+5290612531367373056,,,,,11.01548,558.849897,90.054431,0,0,,,0,0,0,0,0,0,0,0,0,0,0,0,0,No independent ground RV found in searched sources.
+6224937792798662784,,,,,13.32057,1929.621697,395.752775,0,0,,,0,0,0,0,0,0,0,0,0,0,0,0,0,No independent ground RV found in searched sources.
+6520085883789923072,,,,,10.76272,1687.503309,120.808683,0,0,,,0,0,0,0,0,0,0,0,0,0,0,0,0,No independent ground RV found in searched sources.
+4240824049220607360,UCAC4 461-112620,,,,12.66588,128.771807,2508.82062,0,0,,,0,0,0,0,0,0,0,0,0,0,0,0,0,No independent ground RV found in searched sources.
+3313329950449219200,Melotte 25 VA 593,,,,13.1558,1251.541426,34.975916,9,4,2018-09-25,2021-02-17,1,0,0,3,5,0,0,0,0,0,0,3,1,Check component identity and LAMOST fiber offsets before mixing LRS and MRS velocities.
+1030561768994572672,,,,,84.47183,2166.920109,264.579455,3,1,2014-02-10,2020-12-09,0,0,0,1,2,0,0,0,0,0,0,1,0,Sparse or blended data. Verify the measured star.
+958480814631891072,Gaia DR3 958480814631891072,,,,10.89786,920.383236,29.83071,0,0,,,0,0,0,0,0,0,0,0,0,0,0,0,0,No independent ground RV found in searched sources.

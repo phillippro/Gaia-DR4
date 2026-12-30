@@ -1,0 +1,86 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-30T12:06:16 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-30T12:06:16	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=V%2f117A%2fnewcat&-out.max=3000&-out.all=1&HIP=56282	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+
+#RESOURCE=yCat_5117
+#Name: V/117A
+#Title: Geneva-Copenhagen Survey of Solar neighbourhood (Holmberg+, 2007)
+#INFO	ivoid=ivo://cds.vizier/v/117a	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/v/117a	    IVOID of underlying data collection
+#INFO	creator=Nordstrom B.	    First author or institution
+#INFO	cites=bibcode:2004A&A...418..989N	    Article or Data origin sources
+#INFO	journal=A&A	    Journal name
+#INFO	original_date=2004	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/V/117A	    Dataset landing page
+#INFO	publication_date=2017-09-20	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	V_117A_newcat:
+#Name: V/117A/newcat
+#Title: Main catalogue recalibrated data (2007)
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	HIP	(I6)	? Hipparcos number if available	[ucd=meta.id;meta.main]
+#Column	Name	(a11)	Object name (HD,BD,CD or CP) (1)	[ucd=meta.id;meta.main]
+#Column	Comp	(A4)	Components included in photometry (2)	[ucd=meta.code.multip]
+#Column	RAJ2000	(A10)	Right ascension (ICRF)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A9)	Declination (ICRF)	[ucd=pos.eq.dec;meta.main]
+#Column	logTe	(F6.3)	? Effective temperature	[ucd=phys.temperature.effective]
+#Column	[Fe/H]	(F5.2)	? Metallicity	[ucd=phys.abund.Z]
+#Column	Dist	(I3)	? Distance	[ucd=pos.distance;pos.heliocentric]
+#Column	VMAG	(F5.2)	? Absolute magnitude	[ucd=phys.magAbs]
+#Column	Age	(F4.1)	? Age, in Gigayears	[ucd=time.age]
+#Column	clAge	(F4.1)	? Lower confidence limit on Age	[ucd=time.age;stat.fit.param]
+#Column	chAge	(F4.1)	? Upper confidence limit on Age	[ucd=time.age;stat.fit.param]
+#Column	UVel	(I4)	? Heliocentric space velocity component U (3)	[ucd=pos.cartesian.x]
+#Column	VVel	(I4)	? Heliocentric space velocity component V (3)	[ucd=pos.cartesian.y]
+#Column	WVel	(I4)	? Heliocentric space velocity component W (3)	[ucd=pos.cartesian.z]
+#Column	fb	(A1)	Flag for binaries of all types (3)	[ucd=meta.code.multip]
+#Column	fs	(A1)	Flag for cool dwarfs south of -26deg	[ucd=meta.code]
+#Column	Vmag	(F6.3)	Johnson V magnitude	[ucd=phot.mag;em.opt.V]
+#Column	b-y	(F6.3)	Stromgren b-y colour	[ucd=phot.color;em.opt.B;em.opt.V]
+#Column	Hbeta	(F6.3)	? Stromgren Hbeta index	[ucd=spect.index;em.line.Hbeta]
+#Column	E(b-y)	(F6.3)	? Colour excess (5)	[ucd=phot.color.excess]
+#Column	dVMag	(F5.2)	? Magnitude difference to ZAMS	[ucd=phot.mag;arith.diff]
+#Column	fr	(A1)	Source for the distance (8)	[ucd=meta.ref;pos.frame]
+#Column	fg	(A1)	Flag for suspected giants (9)	[ucd=meta.code]
+#Column	mass	(F5.2)	? Mass, in solar masses	[ucd=phys.mass]
+#Column	clmass	(F5.2)	? Lower confidence limit on mass	[ucd=phys.mass]
+#Column	chmass	(F5.2)	? Upper confidence limit on mass	[ucd=phys.mass]
+#Column	RVel	(F6.1)	? Mean radial velocity (10)	[ucd=spect.dopplerVeloc;stat.mean]
+#Column	meRVel	(F4.1)	? Mean error of radial velocity	[ucd=stat.error;spect.dopplerVeloc]
+#Column	e_RVel	(F5.1)	? Standard deviation of RVel measurements	[ucd=stat.error;spect.dopplerVeloc]
+#Column	o_RVel	(I3)	? Number of RVel measurements	[ucd=meta.number]
+#Column	dT	(I4)	? Time-span of RVel measurements	[ucd=time.interval]
+#Column	P(chi2)	(F6.3)	? Probability of constant RVel	[ucd=stat.probability]
+#Column	fd	(A1)	Flag for spectroscopic binaries (10)	[ucd=meta.code.multip]
+#Column	q	(A1)	Simbad column added by the CDS	[ucd=meta.ref.url]
+#Column	fv	(A1)	Source of RVel (11)	[ucd=meta.ref;pos.frame]
+#Column	vsini	(I3)	? Rotational velocity	[ucd=phys.veloc.rotat]
+#Column	pmRA	(I5)	? Proper motion in right ascension (4)	[ucd=pos.pm;pos.eq.ra]
+#Column	pmDE	(I5)	? Proper motion in declination (4)	[ucd=pos.pm;pos.eq.dec]
+#Column	e_pm	(I2)	? Standard error of total proper motion (4)	[ucd=stat.error]
+#Column	plx	(F5.1)	? Hipparcos parallax	[ucd=pos.parallax.trig]
+#Column	e_plx	(F4.1)	? Standard error of parallax	[ucd=stat.error;pos.parallax]
+#Column	Rgal	(F6.3)	? Galactic radial position (13)	[ucd=pos.distance;pos.galactocentric]
+#Column	zgal	(F6.3)	? Galactic vertical position (13)	[ucd=pos.distance;pos.cartesian.z]
+#Column	Rmin	(F7.2)	? Perigalactic distance	[ucd=src.orbital]
+#Column	Rmax	(F7.2)	? Apogalactic distance	[ucd=src.orbital]
+#Column	ecc	(F5.2)	? Eccentricity of galactic orbit	[ucd=src.orbital.eccentricity;pos.galactic]
+#Column	zmax	(F7.2)	? Maximum distance from galactic plane	[ucd=src.orbital]
+#Column	Notes	(A4)	General note (14)	[ucd=meta.note]
+#Column	Tycho-2	(a7)	Tycho-2 data for this star	[ucd=meta.ref.url]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=]
+recno	HIP	Name	Comp	RAJ2000	DEJ2000	logTe	[Fe/H]	Dist	VMAG	Age	clAge	chAge	UVel	VVel	WVel	fb	fs	Vmag	b-y	Hbeta	E(b-y)	dVMag	fr	fg	mass	clmass	chmass	RVel	meRVel	e_RVel	o_RVel	dT	P(chi2)	fd	q	fv	vsini	pmRA	pmDE	e_pm	plx	e_plx	Rgal	zgal	Rmin	Rmax	ecc	zmax	Notes	Tycho-2	Simbad
+ 	 	 	 	"h:m:s"	"d:m:s"	[K]	[Sun]	pc	mag	Gyr	Gyr	Gyr	km/s	km/s	km/s	 	 	mag	mag	mag	mag	mag	 	 	solMass	solMass	solMass	km/s	km/s	km/s	 	d	 	 	 	 	km/s	mas/a	mas/a	mas/a	mas	mas	kpc	kpc	kpc	kpc	 	kpc	 	 	
+--------	------	-----------	----	----------	---------	------	-----	---	-----	----	----	----	----	----	----	-	-	------	------	------	------	-----	-	-	-----	-----	-----	------	----	-----	---	----	------	-	-	-	---	-----	-----	--	-----	----	------	------	-------	-------	-----	-------	----	-------	------
+    7773	 56282	HD 100269  	    	11 32 18.5	-00 24 53	 3.790	-0.13	 60	 4.22	 0.5	    	 3.5	  33	 -33	 -12	*	 	 8.094	 0.334	 2.617	-0.015	 0.21	H	 	 1.11	 1.05	 1.17	   6.7	 4.3	  7.4	  3	1489	 0.000	 	 	C	  4	   44	 -160	 1	 16.8	 1.1	 8.003	 0.050	   6.07	   8.53	 0.17	   0.08	a   	Tycho-2	Simbad
+

@@ -1,6 +1,6 @@
 # Gaia DR4 研究项目 · Research projects
 
-共 **53 个课题**，每个目录均提供代码和说明。点击目录名查看各课题的使用说明。代码包含先导分析、模拟和后随观测工具。各项目的观测数据、运行环境及验证程度不同，解读结果前请核对相应说明。
+共 **54 个课题**，每个目录均提供代码和说明。点击目录名查看各课题的使用说明。代码包含先导分析、模拟和后随观测工具。各项目的观测数据、运行环境及验证程度不同，解读结果前请核对相应说明。
 
 ## 学生如何开始
 
@@ -50,6 +50,7 @@
 
 | 课题目录 | 研究内容 | 材料 |
 |---|---|---|
+| [K2A0 · 第三轨道搜索](k2a0-k3/) | 在 1,102 个系统中筛出 47 个信号，对 48 个目标核查 Hipparcos 和地面光谱，并对 6 个目标重新搜索周期、检验预测能力。尚未确认新伴星。 | [全样本结果](k2a0-k3/survey/RESULTS.md) · [六个目标的复验](k2a0-k3/survey/validation/ground/deep/REPORT.md) · [41 天信号中文报告](k2a0-k3/field-test/output/pdf/Gaia_K3_Field_CN.pdf) |
 | [AI4Gaia / GJCC 0.6 · 多峰开普勒伴星搜寻](gjcc-multipeak/) | 12 个独立天区、100 万次暗伴星注入及等量对照。按同一假阳性率比较 0.6、0.5 和原版 OpenOrbit，另对 34 个边界源进行独立拟合，2 个源显示稳健的 RV 漂移。 | [双源质量与零点检验](gjcc-multipeak/ai4gaia/refit34/physical/) · [34 源轨道复核](gjcc-multipeak/ai4gaia/AI4Gaia_34_Refits_CN.pdf) · [逐源结论](gjcc-multipeak/ai4gaia/refit34/targets.csv) · [英文科学报告](gjcc-multipeak/ai4gaia/AI4Gaia_Research_Report_EN.pdf) · [复验与数据](gjcc-multipeak/ai4gaia/) · [中文报告](gjcc-multipeak/GJCC_ML_Pilot_CN.pdf) · [离线复验](gjcc-multipeak/v06/compact.py) · [结果表](gjcc-multipeak/v06/results/summary.csv) |
 | [hat-p-7](hat-p-7/) | 逐轨配对检验远距伴星 B 对行星损失与热木星存留的影响。两组模拟均显示早期损失增加，存留率变化尚不确定。 | [论文初稿](hat-p-7/paper/output/pdf/HAT-P-7-draft.pdf) · [博士后指南](hat-p-7/POSTDOC.md) · [早期报告](hat-p-7/hat-p-7-cascade/postdoc/HAT-P-7_Postdoc_EN.pdf) |
 | [hd20794](hd20794/) | HD 20794 的冷行星质量、倾角及外伴星约束 | [中文研究简报](hd20794/study.pdf) · [复验说明](hd20794/) |

@@ -1,0 +1,1 @@
+SELECT ra,dec,target,object,ob_name,prog_id,prog_title,dp_id,dp_cat,dp_tech,dp_type,exposure,lambda_min,lambda_max FROM dbo.raw WHERE instrument='CRIRES' AND ob_name LIKE 'HR7588%'

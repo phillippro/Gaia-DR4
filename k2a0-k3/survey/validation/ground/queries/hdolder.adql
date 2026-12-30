@@ -1,0 +1,1 @@
+SELECT r.bibcode,r.title FROM ref AS r JOIN has_ref AS h ON h.oidbibref=r.oidbib WHERE h.oidref=3385173 AND r.bibcode < '1980'

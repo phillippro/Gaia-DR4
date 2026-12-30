@@ -1,0 +1,525 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-30T12:06:14 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-30T12:06:14	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-oc.form=D.&-source=V/117A/newcat&-c.rs=12&-out.max=1000&-out=HIP,Name,RVel,meRVel,e_RVel,o_RVel,dT,fv&-c=299.720770266 -68.762583255&	  Full request URL (POST)
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+
+#RESOURCE=yCat_5117
+#Name: V/117A
+#Title: Geneva-Copenhagen Survey of Solar neighbourhood (Holmberg+, 2007)
+#INFO	ivoid=ivo://cds.vizier/v/117a	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/v/117a	    IVOID of underlying data collection
+#INFO	creator=Nordstrom B.	    First author or institution
+#INFO	cites=bibcode:2004A&A...418..989N	    Article or Data origin sources
+#INFO	journal=A&A	    Journal name
+#INFO	original_date=2004	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/V/117A	    Dataset landing page
+#INFO	publication_date=2017-09-20	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#INFO	-c=299.720770-68.762583,rs=12.	
+#Constraint 299.720770266 -68.762583255
+#
+#Table	V_117A_newcat:
+#Name: V/117A/newcat
+#Title: Main catalogue recalibrated data (2007)
+#Column	HIP	(I6)	? Hipparcos number if available	[ucd=meta.id;meta.main]
+#Column	Name	(a11)	Object name (HD,BD,CD or CP) (1)	[ucd=meta.id;meta.main]
+#Column	RVel	(F6.1)	? Mean radial velocity (10)	[ucd=spect.dopplerVeloc;stat.mean]
+#Column	meRVel	(F4.1)	? Mean error of radial velocity	[ucd=stat.error;spect.dopplerVeloc]
+#Column	e_RVel	(F5.1)	? Standard deviation of RVel measurements	[ucd=stat.error;spect.dopplerVeloc]
+#Column	o_RVel	(I3)	? Number of RVel measurements	[ucd=meta.number]
+#Column	dT	(I4)	? Time-span of RVel measurements	[ucd=time.interval]
+#Column	fv	(A1)	Source of RVel (11)	[ucd=meta.ref;pos.frame]
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=084.318747-27.871359,rs=12.	
+#Constraint 84.318746944 -27.871358761
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+HIP	Name	RVel	meRVel	e_RVel	o_RVel	dT	fv
+ 	 	km/s	km/s	km/s	 	d	
+------	-----------	------	----	-----	---	----	-
+ 26412	HD 37430   	  26.7	 2.0	     	   	    	L
+
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=249.466007+28.532216,rs=12.	
+#Constraint 249.46600653 +28.532215547
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=292.945739+40.586519,rs=12.	
+#Constraint 292.945738746 +40.586518807
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=303.152073-07.720783,rs=12.	
+#Constraint 303.152073303 -7.720783298
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=229.256164+15.224080,rs=12.	
+#Constraint 229.256163975 +15.224080498
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=173.077471-00.414734,rs=12.	
+#Constraint 173.077471173 -0.414734297
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+HIP	Name	RVel	meRVel	e_RVel	o_RVel	dT	fv
+ 	 	km/s	km/s	km/s	 	d	
+------	-----------	------	----	-----	---	----	-
+ 56282	HD 100269  	   6.7	 4.3	  7.4	  3	1489	C
+
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=148.857235-32.781971,rs=12.	
+#Constraint 148.857234958 -32.781971143
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=357.350712-42.615002,rs=12.	
+#Constraint 357.350711941 -42.615001921
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=044.160507-53.160921,rs=12.	
+#Constraint 44.160506913 -53.160921323
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=054.473606-22.098873,rs=12.	
+#Constraint 54.473606041 -22.098872613
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=057.018989-56.577166,rs=12.	
+#Constraint 57.018989074 -56.577165658
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=187.507147-50.796423,rs=12.	
+#Constraint 187.507146559 -50.796422817
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=330.085950-10.491021,rs=12.	
+#Constraint 330.085950124 -10.491021104
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=237.127631+60.311310,rs=12.	
+#Constraint 237.127630637 +60.311310255
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=327.436617-41.642395,rs=12.	
+#Constraint 327.436616615 -41.642394613
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=182.545351+42.904009,rs=12.	
+#Constraint 182.545350698 +42.904009116
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=328.316523+57.054708,rs=12.	
+#Constraint 328.316522574 +57.054707768
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=311.462487+53.126830,rs=12.	
+#Constraint 311.462487407 +53.126830033
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=082.504551+05.614481,rs=12.	
+#Constraint 82.504550979 +5.614481392
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=245.764449-37.905010,rs=12.	
+#Constraint 245.764448664 -37.905010457
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=208.716000-02.380353,rs=12.	
+#Constraint 208.716000058 -2.380353001
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=168.012634-21.338311,rs=12.	
+#Constraint 168.012633951 -21.338310867
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+HIP	Name	RVel	meRVel	e_RVel	o_RVel	dT	fv
+ 	 	km/s	km/s	km/s	 	d	
+------	-----------	------	----	-----	---	----	-
+ 54707	HD 97342   	  31.2	 4.5	  8.9	  4	1029	C
+
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=041.983452-05.450941,rs=12.	
+#Constraint 41.983451586 -5.450941234
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=323.707981+59.680834,rs=12.	
+#Constraint 323.707981488 +59.680834451
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=085.363206-56.903768,rs=12.	
+#Constraint 85.363205794 -56.903768344
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=279.904359-84.466096,rs=12.	
+#Constraint 279.904358862 -84.466096306
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=136.732264+71.166341,rs=12.	
+#Constraint 136.732264301 +71.166340785
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=240.853744-12.209550,rs=12.	
+#Constraint 240.853744022 -12.209550198
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=284.939596+56.213003,rs=12.	
+#Constraint 284.939595724 +56.213003236
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=313.255196+51.086968,rs=12.	
+#Constraint 313.255196431 +51.086967538
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=063.363424+28.273516,rs=12.	
+#Constraint 63.36342425 +28.273516184
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=194.417713+35.225067,rs=12.	
+#Constraint 194.417713241 +35.225066719
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=125.370687+32.034180,rs=12.	
+#Constraint 125.3706873 +32.034180415
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=337.574792+29.410692,rs=12.	
+#Constraint 337.574792252 +29.410692348
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=266.803437+50.106932,rs=12.	
+#Constraint 266.803436989 +50.106932015
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=012.857108-37.116552,rs=12.	
+#Constraint 12.857108467 -37.116551952
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=036.073042+62.682010,rs=12.	
+#Constraint 36.073042068 +62.682009795
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=233.433705+06.367827,rs=12.	
+#Constraint 233.433705034 +6.367826871
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=242.899795+32.895725,rs=12.	
+#Constraint 242.899795074 +32.895725344
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=066.397482+35.667993,rs=12.	
+#Constraint 66.397482074 +35.667992544
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=118.808511-61.731901,rs=12.	
+#Constraint 118.808510843 -61.731901011
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=225.960111-26.885382,rs=12.	
+#Constraint 225.960110998 -26.885381864
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=339.704355-43.489752,rs=12.	
+#Constraint 339.704354693 -43.489752192
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=299.662638+02.131120,rs=12.	
+#Constraint 299.662637791 +2.131120237
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=067.678427+16.819138,rs=12.	
+#Constraint 67.678426713 +16.819137549
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=128.319114+54.332410,rs=12.	
+#Constraint 128.319114069 +54.332410288
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:
+
+#RESOURCE=
+#Name:
+#Title:
+#INFO	-c=096.384905+41.825663,rs=12.	
+#Constraint 96.384905043 +41.825662805
+#
+#Table	V_117A_newcat:V_117A_newcat
+#Name: V/117A/newcat
+#Title:

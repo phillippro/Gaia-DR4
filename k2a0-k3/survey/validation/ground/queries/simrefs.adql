@@ -1,0 +1,1 @@
+SELECT r.bibcode,r.title FROM ref AS r WHERE r.bibcode IN ('1967RGOB..130..355B','2016A&A...594A..39F','2019AJ....157..196K','2006AstL...32..759G','2006A&A...460..695T')

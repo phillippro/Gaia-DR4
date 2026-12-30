@@ -1,0 +1,1 @@
+SELECT ra,dec,ra_pnt,dec_pnt,target,object,ob_name,prog_title,dp_id,dp_tech,dp_type,exposure,lambda_min,lambda_max FROM dbo.raw WHERE instrument='CRIRES' AND ra BETWEEN 299.68 AND 299.76 AND dec BETWEEN -68.78 AND -68.74

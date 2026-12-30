@@ -1,0 +1,148 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-30T12:02:25 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-30T12:02:25	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2fAJ%2f162%2f184&-out.max=3000&-out.all=1&ID=2M04132722%2b2816247	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+
+#RESOURCE=yCat_51620184
+#Name: J/AJ/162/184
+#Title: APOGEE: Properties & radial velocities of binaries (Kounkel+, 2021)
+#INFO	ivoid=ivo://cds.vizier/j/aj/162/184	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/aj/162/184	    IVOID of underlying data collection
+#INFO	creator=Kounkel M.	    First author or institution
+#INFO	cites=bibcode:2021AJ....162..184K	    Article or Data origin sources
+#INFO	journal=AJ	    Journal name
+#INFO	original_date=2021	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AJ/162/184	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/be-52-5r	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-07-02	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_AJ_162_184_table1:
+#Name: J/AJ/162/184/table1
+#Title: Properties of the identified SB2s and higher order multiples
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	ID	(A18)	APOGEE identifier	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F10.6)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F10.6)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	SBn	(I1)	[2/4] Number of deconvolved components for a source (1)	[ucd=meta.number]
+#Column	Nepoch	(I2)	[1/47] Number of epochs available for the source	[ucd=meta.number;time.epoch]
+#Column	DR17	(I3)	System information from APOGEE DR17 data (link to Table A1)	[ucd=meta.number]
+#Column	qW	(F8.3)	[-373.1/79.2]? Mass ratio from a Wilson plot	[ucd=phys.mass;arith.ratio]
+#Column	e_qW	(E10.3)	[0/65947.1]? qW uncertainty	[ucd=stat.error;phys.mass;arith.ratio]
+#Column	RVelW	(F9.3)	[-3748/291]? Barycenter radial velocity from a Wilson plot	[ucd=spect.dopplerVeloc]
+#Column	e_RVelW	(E10.3)	[-58300/2200]? RVelW uncertainty	[ucd=stat.error;spect.dopplerVeloc]
+#Column	Per	(F7.3)	[0.8/348]? Period (2)	[ucd=time.period]
+#Column	e_Per	(E10.3)	[3.1e-7/52]? Per uncertainty	[ucd=stat.error;time.period]
+#Column	T0	(F9.1)	[2.4e+6/2.5e+6]? Time of periastron passage (2)	[ucd=src.orbital.periastron;time.epoch]
+#Column	e_T0	(E10.3)	[8.8e-5/52]? T0 uncertainty	[ucd=stat.error;src.orbital.periastron;time.epoch]
+#Column	e	(E10.3)	[1.07e-5/0.92]? Eccentricity (2)	[ucd=src.orbital.eccentricity]
+#Column	e_e	(E10.3)	[9.5e-6/0.25]? e uncertainty	[ucd=stat.error;src.orbital.eccentricity]
+#Column	omega	(F7.3)	[-46.5/608]? Longitude of periastron (2)	[ucd=src.orbital.periastron]
+#Column	e_omega	(F7.3)	[0.01/271]? omega uncertainty	[ucd=stat.error;src.orbital.periastron]
+#Column	RVel	(F8.3)	[-117.2/243]? Barycenter radial velocity (2)	[ucd=spect.dopplerVeloc]
+#Column	e_RVel	(E10.3)	[3.6e-4/6.4]? RVel uncertainty	[ucd=stat.error;spect.dopplerVeloc]
+#Column	K1	(F7.3)	[7.1/173.1]? Semiamplitude of the velocity for component 1 (2)	[ucd=phys.veloc.orbital]
+#Column	e_K1	(E10.3)	[6.7e-4/71]? K1 uncertainty	[ucd=stat.error;phys.veloc.orbital]
+#Column	K2	(F7.3)	[10.8/169]? Semiamplitude of the velocity for component 2 (2)	[ucd=phys.veloc.orbital]
+#Column	e_K2	(E10.3)	[7.8e-4/40.1]? K2 uncertainty	[ucd=stat.error;phys.veloc.orbital]
+#Column	M1sin3i	(E10.3)	[2.7e-4/4.8]? Inclination-dependent mass of component 1 (2)	[ucd=phys.mass]
+#Column	e_M1sin3i	(E10.3)	[6.3e-6/5.3]? M1sin3i uncertainty	[ucd=stat.error;phys.mass]
+#Column	M2sin3i	(E10.3)	[1.5e-4/6.4]? Inclination-dependent mass of component 2 (2)	[ucd=phys.mass]
+#Column	e_M2sin3i	(E10.3)	[5.4e-6/5.5]? M2sin3i uncertainty	[ucd=stat.error;phys.mass]
+#Column	asini	(E10.3)	[220359/1.9e+8]? Inclination-dependent semi-major axis (2)	[ucd=phys.size.smajAxis]
+#Column	e_asini	(E10.3)	[46.6/4.6e+7]? asini uncertainty	[ucd=stat.error;phys.size.smajAxis]
+#Column	MaxdRV	(F7.3)	[18.3/407.6] Maximum observed separation in RV between the primary and the secondary in any epoch	[ucd=spect.dopplerVeloc;arith.diff]
+#Column	AmpRV1	(E10.3)	[0/354.4]? Observed amplitude of variation in radial velocity of component 1 across all of the available data	[ucd=src.var.amplitude;spect.dopplerVeloc]
+#Column	AmpRV2	(E10.3)	[0/387.5]? Observed amplitude of variation in radial velocity of component 2 across all of the available data	[ucd=src.var.amplitude;spect.dopplerVeloc]
+#Column	MaxT	(F8.3)	[0/2979]? Maximum temporal baseline	[ucd=time.interval]
+#Column	fLOS	(A5)	Line-of-sight coincidence flag (3)	[ucd=meta.code]
+#Column	fVar	(A3)	Flag for a variable light curve in TESS data (4)	[ucd=meta.code;src.var]
+#Column	PerTESS	(F7.3)	[0.22/172.1]? Period derived from TESS light curves for periodic variables	[ucd=time.period]
+#Column	RV16	(A4)	Radial velocity curves from Table 3 data	[ucd=meta.ref.url]
+#Column	SimbadName	(A23)	Simbad column added by the CDS	[ucd=meta.id]
+recno	ID	RAJ2000	DEJ2000	SBn	Nepoch	DR17	qW	e_qW	RVelW	e_RVelW	Per	e_Per	T0	e_T0	e	e_e	omega	e_omega	RVel	e_RVel	K1	e_K1	K2	e_K2	M1sin3i	e_M1sin3i	M2sin3i	e_M2sin3i	asini	e_asini	MaxdRV	AmpRV1	AmpRV2	MaxT	fLOS	fVar	PerTESS	RV16	SimbadName
+ 	 	deg	deg	 	 	 	 	 	km/s	km/s	d	d	d	d	 	 	deg	deg	km/s	km/s	km/s	km/s	km/s	km/s	Msun	Msun	Msun	Msun	km	km	km/s	km/s	km/s	d	 	 	d	 	
+--------	------------------	----------	----------	-	--	---	--------	----------	---------	----------	-------	----------	---------	----------	----------	----------	-------	-------	--------	----------	-------	----------	-------	----------	----------	----------	----------	----------	----------	----------	-------	----------	----------	--------	-----	---	-------	----	-----------------------
+    2373	2M04132722+2816247	 63.363444	+28.273550	3	 6	  0	        	          	         	          	       	          	         	          	          	          	       	       	        	          	       	          	       	          	          	          	          	          	          	          	 51.154	 2.431e+01	 1.170e+02	 357.061	false	   	       	RV16	2MASS J04132722+2816247
+
+#Table	J_AJ_162_184_table3:
+#Name: J/AJ/162/184/table3
+#Title: Vetted radial velocities of the individual components
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	ID	(A18)	APOGEE identifier	[ucd=meta.id;meta.main]
+#Column	HJD	(D14.7)	[55804/58933] Heliocentric Julian Date; HJD-2400000	[ucd=time.epoch]
+#Column	RVel1	(E10.3)	[-317.9/327.4]? Radial velocity of component 1	[ucd=spect.dopplerVeloc]
+#Column	e_RVel1	(E10.3)	[0/170]? RV1 uncertainty	[ucd=stat.error;spect.dopplerVeloc]
+#Column	RVel2	(E10.3)	[-302.4/329.7]? Radial velocity of component 2	[ucd=spect.dopplerVeloc]
+#Column	e_RVel2	(E10.3)	[0/180]? RV2 uncertainty	[ucd=stat.error;spect.dopplerVeloc]
+#Column	RVel3	(E10.3)	[-3.3e+7/6.8e+9]? Radial velocity of component 3	[ucd=spect.dopplerVeloc]
+#Column	e_RVel3	(E10.3)	[0/2.5e+10]? RV3 uncertainty	[ucd=stat.error;spect.dopplerVeloc]
+#Column	RVel4	(E10.3)	[-98/157.6]? Radial velocity of component 4	[ucd=spect.dopplerVeloc]
+#Column	e_RVel4	(E10.3)	[0/20]? RV4 uncertainty	[ucd=stat.error;spect.dopplerVeloc]
+recno	ID	HJD	RVel1	e_RVel1	RVel2	e_RVel2	RVel3	e_RVel3	RVel4	e_RVel4
+ 	 	d	km/s	km/s	km/s	km/s	km/s	km/s	km/s	km/s
+--------	------------------	--------------	----------	----------	----------	----------	----------	----------	----------	----------
+   17481	2M04132722+2816247	 5.8039944e+04	 2.700e+01	 6.400e+00	-7.000e+00	 1.200e+01	          	          	          	
+   17482	2M04132722+2816247	 5.8036973e+04	 2.760e+01	 5.500e+00	 7.880e+01	 9.400e+00	-5.910e+01	 4.400e+00	          	
+   17483	2M04132722+2816247	 5.8010935e+04	 1.500e+01	 1.300e+00	          	          	          	          	          	
+   17484	2M04132722+2816247	 5.8009981e+04	 1.450e+01	 1.200e+00	          	          	          	          	          	
+   17485	2M04132722+2816247	 5.8007944e+04	 2.820e+01	 5.600e+00	 7.770e+01	 7.600e+00	-5.320e+01	 3.600e+00	          	
+   17486	2M04132722+2816247	 5.7682882e+04	 3.900e+00	 5.100e+00	-3.830e+01	 9.800e+00	 9.610e+01	 7.100e+00	          	
+
+#Table	J_AJ_162_184_dr17samp:
+#Name: J/AJ/162/184/dr17samp
+#Title: systems from Table A1 (Table added by CDS)
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	ID	(A18)	APOGEE identifier	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F10.6)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F10.6)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	DR16	(I3)	Properties of this system from APOGEE DR16 data (link to Table 1)	[ucd=meta.number]
+#Column	nCCF	(I3)	Number of CCFs from APOGEE DR17 for this system (link to Table A1)	[ucd=meta.number]
+#Column	RV17	(A4)	Radial velocity curves from Table A1 data	[ucd=meta.ref.url]
+#Column	SimbadName	(A23)	Simbad column added by the CDS	[ucd=meta.id]
+#Table	J_AJ_162_184_tablea1:
+#Name: J/AJ/162/184/tablea1
+#Title: Parameters of the cross-correlation function (CCF) components extracted by the pipeline in DR17 data
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	ID	(A18)	APOGEE identifier	[ucd=meta.id;meta.main]
+#Column	HJD	(F13.7)	[55804/59236] Heliocentric Julian Date; HJD-2400000	[ucd=time.epoch]
+#Column	RAJ2000	(F10.6)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F10.6)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	Amp1	(F7.4)	[0/0.65]? Amplitude of component 1	[ucd=src.var.amplitude]
+#Column	e_Amp1	(F11.4)	[2e-3/4.7e+5]? Amp1 uncertainty	[ucd=stat.error]
+#Column	Amp2	(F7.4)	[0/3.5]? Amplitude of component 2	[ucd=src.var.amplitude]
+#Column	e_Amp2	(E10.3)	[1.8e-3/2.8e+8]? Amp2 uncertainty	[ucd=stat.error]
+#Column	Amp3	(F7.4)	[0/1.03]? Amplitude of component 3	[ucd=src.var.amplitude]
+#Column	e_Amp3	(E10.3)	[6e-3/2.2e+11]? Amp3 uncertainty	[ucd=stat.error]
+#Column	Amp4	(F6.3)	[0/0.3]? Amplitude of component 4	[ucd=src.var.amplitude]
+#Column	e_Amp4	(F6.3)	[0.016/6.6]? Amp4 uncertainty	[ucd=stat.error]
+#Column	RVel1	(F7.2)	[-318/328.7]? Radial velocity of component 1	[ucd=spect.dopplerVeloc]
+#Column	e_RVel1	(F10.2)	[0.6/1e+6]? RVel1 uncertainty	[ucd=stat.error;spect.dopplerVeloc]
+#Column	RVel2	(F7.2)	[-298/329]? Radial velocity of component 2	[ucd=spect.dopplerVeloc]
+#Column	e_RVel2	(E8.1)	[0.6/7.7e+9]? RVel2 uncertainty	[ucd=stat.error;spect.dopplerVeloc]
+#Column	RVel3	(F7.2)	[-179.1/321]? Radial velocity of component 3	[ucd=spect.dopplerVeloc]
+#Column	e_RVel3	(E8.1)	[0.9/1.7e+10]? RVel3 uncertainty	[ucd=stat.error;spect.dopplerVeloc]
+#Column	e_RVel4	(F5.1)	[1.5/100]? RVel4 uncertainty	[ucd=stat.error;spect.dopplerVeloc]
+#Column	RVel4	(F7.2)	[-144/200.8]? Radial velocity of component 4	[ucd=spect.dopplerVeloc]
+#Column	FWHM1	(F7.2)	[0/1861.1]? Full width at half maximum of component 1	[ucd=spect.line.width]
+#Column	e_FWHM1	(F7.1)	[1.4/8.7e+4]? FWHM1 uncertainty	[ucd=stat.error]
+#Column	FWHM2	(F7.2)	[0/1310.3]? Full width at half maximum of component 2	[ucd=spect.line.width]
+#Column	e_FWHM2	(E9.2)	[1e-3/1.5e+11]? FWHM2 uncertainty	[ucd=stat.error]
+#Column	FWHM3	(F6.2)	[0/648]? Full width at half maximum of comp onent 3	[ucd=spect.line.width]
+#Column	e_FWHM3	(E8.1)	[2.3/6.8e+10]? FWHM3 uncertainty	[ucd=stat.error]
+#Column	FWHM4	(F5.2)	[0.11/55]? Full width at half maximum of comp onent 4	[ucd=spect.line.width]
+#Column	e_FWHM4	(F5.1)	[3.5/130]? FWHM4 uncertainty	[ucd=stat.error]
+#Column	Flag1	(I1)	[0/4]? Classification flag for component 1 (1)	[ucd=meta.code.error]
+#Column	Flag2	(I1)	[0/4]? Classification flag for component 2 (1)	[ucd=meta.code.error]
+#Column	Flag3	(I1)	[0/4]? Classification flag for component 3 (1)	[ucd=meta.code.error]
+#Column	Flag4	(I1)	[0/2]? Classification flag for component 4 (1)	[ucd=meta.code.error]
+#Column	N	(I1)	[0/4] Number of components (2)	[ucd=meta.number]
+#Column	DR16comp	(A8)	Comparison to DR16 (3)	[ucd=meta.code]

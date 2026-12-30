@@ -1,0 +1,86 @@
+table_name,column_name,description
+external.lamost_dr9_lrs,obsid,Unique Spectra ID
+external.lamost_dr9_lrs,uid,"Unique source identifier calculated with the ""ura"" and ""udec"" in table 10"
+external.lamost_dr9_lrs,gp_id,"For each LAMOST source, the equatorial coordinates (""ura"" and ""udec"" in table 10) used to calculate ""uid"" were from which survey (Pan-STARRS, Gaia or LAMOST), ""gp_id"" gives the corresponding source identifier in that survey."
+external.lamost_dr9_lrs,designation,Target designation
+external.lamost_dr9_lrs,obsdate,Target Observation Date
+external.lamost_dr9_lrs,lmjd,Local modified Julian day
+external.lamost_dr9_lrs,mjd,Modified Julian Day
+external.lamost_dr9_lrs,planid,Plan Name
+external.lamost_dr9_lrs,spid,Spectrograph ID
+external.lamost_dr9_lrs,fiberid,Fiber ID of object
+external.lamost_dr9_lrs,ra_obs,Fiber pointing right ascension
+external.lamost_dr9_lrs,dec_obs,Fiber pointing declination
+external.lamost_dr9_lrs,snru,Signal-to-noise ratio of u filter
+external.lamost_dr9_lrs,snrg,Signal-to-noise ratio of g filter
+external.lamost_dr9_lrs,snrr,Signal-to-noise ratio of r filter
+external.lamost_dr9_lrs,snri,Signal-to-noise ratio of i filter
+external.lamost_dr9_lrs,snrz,Signal-to-noise ratio of z filter
+external.lamost_dr9_lrs,class,Spectral type
+external.lamost_dr9_lrs,subclass,Stellar spectral type
+external.lamost_dr9_lrs,z,Redshift
+external.lamost_dr9_lrs,z_err,Redshift uncertainty
+external.lamost_dr9_lrs,ps_id,The objID in the Pan-STARRS catalog
+external.lamost_dr9_lrs,mag_ps_g,Pan-STARRS g band magnitude
+external.lamost_dr9_lrs,mag_ps_r,Pan-STARRS r band magnitude
+external.lamost_dr9_lrs,mag_ps_i,Pan-STARRS i band magnitude
+external.lamost_dr9_lrs,mag_ps_z,Pan-STARRS z band magnitude
+external.lamost_dr9_lrs,mag_ps_y,Pan-STARRS y band magnitude
+external.lamost_dr9_lrs,fibertype,"Fiber Type of target [Obj, Sky, F-std, Unused, PosErr, Dead]"
+external.lamost_dr9_lrs,offsets,Whether there is a fiber offset during observation
+external.lamost_dr9_lrs,fibermask,Possible fiber problems
+external.lamost_dr9_lrs,with_norm_flux,"It has two values of 0 and 1, 1 represents the FITS file provides the normalized spectrum, and 0 means it does not. The normalized flux is in the data array of extension 1."
+external.lamost_dr9_lrs,postcard_url,
+external.lamost_dr9_lrs,product_url,
+external.lamost_dr9_lrs,offsets_v,"If the ""offsets"" field is true, ""offsets_v"" gives the offset distance from the targets coordinator in input catalog"
+external.lamost_dr9_lrs,ra,Right Ascension from input catalog
+external.lamost_dr9_lrs,dec,Declination from input catalog
+external.lamost_dr9_mrs,moon_angle,The angular distance of each target to the moon
+external.lamost_dr9_mrs,bad_r,A flag to show whether the R band spectra is problematic
+external.lamost_dr9_mrs,bad_b,A flag to show whether the B band spectra is problematic
+external.lamost_dr9_mrs,rv_b0_err,Uncertainty of rv_b0 measured by the method LASP used
+external.lamost_dr9_mrs,rv_b0,Radial velocity of B band spectra measured with 483 selected KURUCZ synthetic templates
+external.lamost_dr9_mrs,dec,Declination from input catalog
+external.lamost_dr9_mrs,ra,Right Ascension from input catalog
+external.lamost_dr9_mrs,offsets_v,"If the ""offsets"" field is true, ""offsets_v"" gives the offset distance from the target's coordinator in input catalog"
+external.lamost_dr9_mrs,offsets,Whether there is a fiber offset during observation
+external.lamost_dr9_mrs,fibertype,"Fiber Type of target [Obj, Sky, F-std, Unused, PosErr, Dead]"
+external.lamost_dr9_mrs,obsid,Unique spectrum ID for each observation of each target
+external.lamost_dr9_mrs,uid,"Unique source identifier calculated with the ""ura"" and ""udec"" in table 9"
+external.lamost_dr9_mrs,gp_id,"For each LAMOST source, the equatorial coordinates (""ura"" and ""udec"" in table 9) used to calculate ""uid"" were from which survey ((Pan-STARRS, Gaia or LAMOST), ""gp_id"" gives the corresponding source identifier in that survey."
+external.lamost_dr9_mrs,designation,Target designation
+external.lamost_dr9_mrs,mjd,Modified Julian Day
+external.lamost_dr9_mrs,fibermask,Possible fiber problems
+external.lamost_dr9_mrs,coadd,A flag to show whether it is a coadd spectrum
+external.lamost_dr9_mrs,rv_lasp1_err,Uncertainty of rv_lasp1 measured by the error propagation
+external.lamost_dr9_mrs,rv_lasp1,Radial velocity after zero-point correction of rv_lasp0
+external.lamost_dr9_mrs,rv_lasp0_err,Uncertainty of rv_lasp0 also given by the LASP
+external.lamost_dr9_mrs,rv_lasp0,Radial velocity measured by the LASP
+external.lamost_dr9_mrs,rv_br_flag,Radial velocity flag for B and R band spectra
+external.lamost_dr9_mrs,rv_br1_err,Uncertainty of rv_br1 measured by the error propagation
+external.lamost_dr9_mrs,rv_br1,Radial velocity after zero-point correction of rv_br0
+external.lamost_dr9_mrs,rv_br0_err,Uncertainty of rv_br0 measured by the method LASP used
+external.lamost_dr9_mrs,rv_br0,Radial velocity of B and R band spectra measured with 483 selected KURUCZ synthetic templates
+external.lamost_dr9_mrs,rv_r_flag,Radial velocity flag for R band spectra
+external.lamost_dr9_mrs,rv_r1_err,Uncertainty of rv_r1 measured by the error propagation
+external.lamost_dr9_mrs,rv_r1,Radial velocity after zero-point correction of rv_r0
+external.lamost_dr9_mrs,rv_r0_err,Uncertainty of rv_r0 measured by the method LASP used
+external.lamost_dr9_mrs,rv_r0,Radial velocity of R band spectra measured with 483 selected KURUCZ synthetic templates
+external.lamost_dr9_mrs,rv_b_flag,Radial velocity flag for B band spectra
+external.lamost_dr9_mrs,rv_b1_err,Uncertainty of rv_b1 measured by the error propagation
+external.lamost_dr9_mrs,rv_b1,Radial velocity after zero-point correction of rv_b0
+external.lamost_dr9_mrs,obsdate,Target Observation Date
+external.lamost_dr9_mrs,lmjd,Local Modified Julian Day
+external.lamost_dr9_mrs,mobsid,Unique ID for each medium-resolution spectrum in each exposure
+external.lamost_dr9_mrs,planid,Plan Name
+external.lamost_dr9_mrs,spid,Spectrograph ID
+external.lamost_dr9_mrs,fiberid,Fiber ID
+external.lamost_dr9_mrs,lmjm,Local modified Julian minute
+external.lamost_dr9_mrs,band,"Having two values of B and R, which represent B and R band spectra"
+external.lamost_dr9_mrs,ra_obs,Fiber pointing right ascension
+external.lamost_dr9_mrs,dec_obs,Fiber pointing declination
+external.lamost_dr9_mrs,snr,The median value of all pixel S/Ns in B band spectrum or R band
+external.lamost_dr9_mrs,lunardate,"The date of Chinese lunar calendar, which represents the moon phase, and its value is from 1 to 30."
+external.lamost_dr9_mrs,moon_flg,"This is a flag for ""moon_angle"", and it has two values of 0 and 1, which represent the range of angular distance. If ""moon_flg"" equals to 1, it indicates that angular distance is in the range of [10 degree, 30 degree], and it represents that the angular distance is larger than 30 degree when ""moon_flg"" equals to 0."
+external.lamost_dr9_mrs,subproject,The sub-project names of LAMOST Medium-Resolution Spectroscopic Survey
+external.lamost_dr9_mrs,product_url,

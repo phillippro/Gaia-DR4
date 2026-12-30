@@ -1,0 +1,14 @@
+ threshold  offset  offset_slope  one_day_worst  one_day_slope_worst  one_day_split_min  one_day_median  worst_slope_drop
+       0.0   1.675         0.786          1.391                0.618              0.032           1.566             0.354
+       1.0   1.553         1.350          1.136                1.059              0.032           1.417             0.631
+       2.0   1.431         1.147          1.126                0.916              0.057           1.336             0.150
+APOGEE differences 10.530550859294443 6.02172748792659 2.3933070134760097
+Counts {'1310908754150989824': 64, '1515952176488267008': 41, '163233981593016064': 25, '2907602738096182784': 66, '3797206978968367616': 40}
+Joint converged               min        max  count
+target
+gj      -1.172072  12.215037      6
+hd      13.890613  22.779941      9
+long   -28.846132 -17.742154      6
+nu     -24.024638 -17.844068      2
+physical geometry, RV sign, scales, BIC checked on 9
+limits geometry, RV sign, scales, BIC checked on 5

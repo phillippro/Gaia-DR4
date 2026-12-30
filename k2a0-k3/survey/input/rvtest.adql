@@ -1,0 +1,1 @@
+SELECT TOP 5 source_id,transit_id,obs_time_rv,radial_velocity,radial_velocity_error,rv_validity_flag,rv_assumed_sb2 FROM gaiadr4.rvs_epoch_parameters_single WHERE source_id=1310908754150989824

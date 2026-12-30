@@ -1,0 +1,112 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-30T12:06:51 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-30T12:06:51	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2fA%2bAS%2f135%2f503&-out.max=3000&-out.all=1&HIP=26412	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+
+#RESOURCE=yCat_41350503
+#Name: J/A+AS/135/503
+#Title: Hipparcos southern B8-F2 stars radial velocities (Grenier+ 1999)
+#INFO	ivoid=ivo://cds.vizier/j/a+as/135/503	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/a+as/135/503	    IVOID of underlying data collection
+#INFO	creator=Grenier S.	    First author or institution
+#INFO	cites=bibcode:1999A&AS..135..503G	    Article or Data origin sources
+#INFO	journal=A&AS	    Journal name
+#INFO	original_date=1999	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+AS/135/503	    Dataset landing page
+#INFO	publication_date=2015-07-17	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_A_AS_135_503_table6:
+#Name: J/A+AS/135/503/table6
+#Title: Notes about peculiar and multiple stars
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	HIP	(I6)	HIP (Cat. <I/239>) number	[ucd=meta.id;meta.main]
+#Column	HD	(I6)	HD (Cat. <III/135>) number	[ucd=meta.id]
+#Column	m_HD	(A2)	Multiplicity index on HD	[ucd=meta.code.multip]
+#Column	Note	(a34)	Text of the note	[ucd=meta.note]
+#Column	r_Note	(A5)	References (1)	[ucd=meta.ref;pos.frame]
+#Table	J_A_AS_135_503_table7:
+#Name: J/A+AS/135/503/table7
+#Title: Individual radial velocities
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	HIP	(I6)	HIP (Cat. <I/239>) number	[ucd=meta.id;meta.main]
+#Column	m_HIP	(A1)	Multiplicity index on HIP	[ucd=meta.code.multip]
+#Column	HD	(I6)	HD (Cat. <III/135>) number	[ucd=meta.id]
+#Column	m_HD	(A2)	Multiplicity index on HD	[ucd=meta.code.multip]
+#Column	HJD	(F12.4)	Heliocentric Julian Day	[ucd=time.epoch;pos.heliocentric]
+#Column	RV	(F7.2)	Radial velocity	[ucd=spect.dopplerVeloc;pos.heliocentric]
+#Column	e_RV	(F5.2)	Error on RV from the equation given in section 3.1	[ucd=stat.error]
+#Column	Teff	(I6)	Effective temperature of the synthetic spectrum	[ucd=phys.temperature.effective]
+#Column	Rot	(I4)	Rotation broadening of the synthetic spectrum	[ucd=phys.veloc.rotat]
+#Column	Dg-p	(F6.2)	Difference between gaussian and parabolic fitting	[ucd=stat.error]
+recno	HIP	m_HIP	HD	m_HD	HJD	RV	e_RV	Teff	Rot	Dg-p
+ 	 	 	 	 	d	km/s	km/s	K	km/s	km/s
+--------	------	-	------	--	------------	-------	-----	------	----	------
+     244	 26412	 	 37430	  	2448585.7062	  21.95	 0.54	  7500	 150	 -0.20
+
+#Table	J_A_AS_135_503_table8:
+#Name: J/A+AS/135/503/table8
+#Title: Mean radial velocities and others parameters
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	HIP	(I6)	HIP (Cat. <I/239>) number	[ucd=meta.id;meta.main]
+#Column	m_HIP	(A1)	Multiplicity index on HIP	[ucd=meta.code.multip]
+#Column	HD	(I6)	HD (Cat. <III/135>) number	[ucd=meta.id]
+#Column	m_HD	(A2)	Multiplicity index on HD	[ucd=meta.code.multip]
+#Column	RAJ2000	(A11)	Right ascension (J2000) (1)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A11)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	Vmag	(F5.2)	Magnitude V	[ucd=phot.mag;em.opt.V]
+#Column	Source	(A1)	[HGT] Source of magnitude (G2)	[ucd=meta.ref]
+#Column	SpType	(a11)	Spectral type	[ucd=src.spType]
+#Column	RV	(F7.2)	Mean radial velocity	[ucd=spect.dopplerVeloc;stat.mean]
+#Column	e_RV	(F6.2)	? rms on radial velocity when o_RV > 1	[ucd=stat.error]
+#Column	ErrRV	(F6.2)	? Error on radial velocity when o_RV > 1	[ucd=stat.error;pos.cartesian.y]
+#Column	o_RV	(I3)	Number of observations	[ucd=meta.number]
+#Column	eInt	(F5.2)	Mean adopted internal error	[ucd=stat.error;pos.cartesian.y]
+#Column	E/I	(F5.2)	? Ratio E/I of external to internal error	[ucd=stat.error;arith.ratio]
+#Column	Var	(A3)	[var ] Variability indication	[ucd=meta.code;src.var]
+#Column	Shape	(I2)	[0/10] Flag on the shape of correlation peak (2)	[ucd=stat.fit.param]
+#Column	Note	(A1)	Note on the star in the table6.dat	[ucd=meta.note]
+#Column	HvarType	(A1)	[D] variability type (G4)	[ucd=meta.code;src.var]
+#Column	Ncomp	(I2)	? Number of components in this entry	[ucd=meta.number]
+#Column	MultFlag	(A1)	[CGOVX] Double/Multiple Systems flag (G3)	[ucd=meta.note]
+#Column	Qual	(A1)	[ABCDS] Solution quality (G1)	[ucd=meta.code.qual;stat.fit]
+#Column	HIPcomp	(A2)	Component identifiers	[ucd=meta.id]
+#Column	rho	(F7.3)	? Angular separation between components	[ucd=pos.angDistance]
+#Column	dHp	(F5.2)	? Magnitude difference of components	[ucd=phot.mag;arith.diff]
+#Column	Flag	(A1)	[*] * when rho and dHp are from CCDM (Dommanget & Nys, 1994, Cat. <I/211>)	[ucd=meta.code.error]
+recno	HIP	m_HIP	HD	m_HD	RAJ2000	DEJ2000	Vmag	Source	SpType	RV	e_RV	ErrRV	o_RV	eInt	E/I	Var	Shape	Note	HvarType	Ncomp	MultFlag	Qual	HIPcomp	rho	dHp	Flag
+ 	 	 	 	 	"h:m:s"	"d:m:s"	mag	 	 	km/s	km/s	km/s	 	km/s	 	 	 	 	 	 	 	 	 	arcsec	mag	
+--------	------	-	------	--	-----------	-----------	-----	-	-----------	-------	------	------	---	-----	-----	---	--	-	-	--	-	-	--	-------	-----	-
+     119	 26412	 	 37430	  	05 37 16.49	-27 52 16.3	 6.15	H	F0IV       	  21.95	      	      	  1	 0.46	     	   	 5	 	 	 1	G	 	  	       	     	
+
+#Table	J_A_AS_135_503_table9:
+#Name: J/A+AS/135/503/table9
+#Title: Stars with two measured peaks
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	HIP	(I6)	HIP (Cat. <I/239>) number	[ucd=meta.id;meta.main]
+#Column	m_HIP	(A1)	Multiplicity index on HIP	[ucd=meta.code.multip]
+#Column	HD	(I6)	HD (Cat. <III/135>) number	[ucd=meta.id]
+#Column	m_HD	(A2)	Multiplicity index on HD	[ucd=meta.code.multip]
+#Column	RAJ2000	(A11)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A11)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	Vmag	(F5.2)	Magnitude V	[ucd=phot.mag;em.opt.V]
+#Column	Source	(A1)	[HGT] Source of magnitude (G2)	[ucd=meta.ref]
+#Column	SpType	(a7)	Spectral type	[ucd=src.spType]
+#Column	Shape	(I2)	Flag on the shape of the correlation peak (see table 4)	[ucd=stat.fit.param]
+#Column	Note	(A1)	Note on the star in the table 6	[ucd=meta.note]
+#Column	HvarType	(A1)	[D] variability type (G4)	[ucd=meta.code;src.var]
+#Column	Ncomp	(I2)	? Number of components in this entry	[ucd=meta.number]
+#Column	MultFlag	(A1)	[CGOVX] Double/Multiple Systems flag (G3)	[ucd=meta.note]
+#Column	Qual	(A1)	[ABCDS] Solution quality (G1)	[ucd=meta.code.qual;stat.fit]
+#Column	HIPcomp	(A2)	Component identifiers	[ucd=meta.id]
+#Column	rho	(F7.3)	? Angular separation between components	[ucd=pos.angDistance]
+#Column	dHp	(F5.2)	? Magnitude difference of components	[ucd=phot.mag;arith.diff]
+#Column	Flag	(A1)	[*] * when rho and dHp are from CCDM (Dommanget & Nys, 1994, Cat. <I/211>)	[ucd=meta.code.error]

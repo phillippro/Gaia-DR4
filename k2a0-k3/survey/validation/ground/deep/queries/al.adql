@@ -1,0 +1,1 @@
+SELECT source_id,transit_id,obs_time_bary_corr,parallax_factor_al,multipeak,blended,obs_time_tcb,scan_pos_angle,centroid_pos_al,centroid_pos_error_al,used_by_agis_al,gates FROM gaiadr4.epoch_astrometry WHERE source_id IN (1515952176488267008,163233981593016064,6423735473686817664,2907602738096182784,3797206978968367616,1310908754150989824)
