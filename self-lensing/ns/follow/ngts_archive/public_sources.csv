@@ -1,0 +1,4 @@
+name,url,sha256
+dr1doc,https://www.eso.org/rm/api/v1/public/releaseDescriptions/122,13b3e62e7af724099003e87f656def455c39ddbb0772b029db85f04c5562a9d9
+dr2,https://www.eso.org/rm/api/v1/public/releaseDescriptions/154,03b50f883d261eb911d228e41f822f096192e24d617957bbac74b98f1e0a21ce
+all,https://www.eso.org/qi/catalog/list,d3b9c6214c18284855f5441a7fb8c4790c527e21b0ff1d9f7fd64873b9184b9b

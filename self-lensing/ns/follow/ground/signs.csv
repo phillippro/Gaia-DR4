@@ -1,0 +1,5 @@
+sample,group,n,positive,median_ppm,p_binom
+direct,year,10,9,13087.32572,0.0107421875
+direct,cycle,22,19,11533.47471,0.0004277229309
+sub_ref,year,10,10,10373.15241,0.0009765625
+sub_ref,cycle,24,17,10950.02674,0.03195732832

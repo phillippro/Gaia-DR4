@@ -1,5 +1,7 @@
 # Gaia DR4 中子星候选双星的自透镜检验
 
+[两颗候选体复核与多站观测时段](follow/) · [中文补充报告](follow/Gaia_SL_Followup_CN.pdf) · [NGTS、TRAPPIST、SPECULOOS 和冷湖排班表](follow/Gaia_SL_Followup_2027_2029.csv)
+
 [中文研究报告](Gaia_DR4_NS_Self_Lensing_CN.pdf) · [逐星清单](results/systems.csv) · [轨道复核](results/epoch_fit.csv) · [合相过境](results/events.csv) · [天语观测窗口](tic/results/nights.csv)
 
 2026 年 12 月 30 日。对 845 颗星的 1,215 组备选轨道进行检验。现有数据没有同时确认自透镜脉冲和中子星身份。暗伴星近似下的动力学质量会受到主星参数、光心运动、发光伴星和层级多星影响。
