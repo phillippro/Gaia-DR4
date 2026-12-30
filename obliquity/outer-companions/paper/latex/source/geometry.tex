@@ -1,6 +1,6 @@
-\section{Is the outer orbit more tilted at larger stellar obliquity?}\label{geometry}
+\section{What measured orbital inclinations can tell us}\label{geometry}
 
-\subsection{What two inclinations determine}
+\subsection{The missing orbital node}
 
 The inclination $i$ of a transiting planet and the inclination $o$ of an outer orbit are measured from the line of sight. For a difference $D$ in ascending nodes the angle $\Phi$ between their angular momenta satisfies
 \begin{equation}
@@ -18,11 +18,15 @@ In particular a small minimum does not imply coplanarity. The stellar inclinatio
  \cos\psi=\cos i\cos s+\sin i\sin s\cos\lambda .
  \label{spin}
 \end{equation}
-A measurement of $\lambda$ leaves the absolute direction of the projected spin unknown. Rotating both the spin and the inner orbit about the line of sight preserves $\lambda$ and $\psi$ while changing $D$, even if astrometry fixes the outer node. Could Gaia resolve the inner node directly? For all nine pairs below, even a $90\dgr$ rotation of the inner orbit changes the predicted astrometric track by less than one noise standard deviation in our reference calculation (Appendix~\ref{innernode}).
+A measurement of $\lambda$ leaves the absolute direction of the projected spin unknown. Rotating both the spin and the inner orbit about the line of sight preserves $\lambda$ and $\psi$ while changing $D$, even if astrometry fixes the outer node.
 
-\subsection{Pairs with published outer orbits}\label{pairs}
+\subsection{Nine pairs with published orbits}\label{pairs}
 
-We match the inner planet carrying the obliquity measurement to 12 of the 19 systems in \citet[][Table B2]{esp}. These joint astrometric and radial-velocity solutions include two validation systems with lower-mass inner planets, HAT-P-11 and $\pi$~Men. Nine outer companions have median masses below $13\,\mj$. HAT-P-2~c crosses this convention within its uncertainties. We keep $\pi$~Men and HD~118203 here despite the brightness of the first and the large angle uncertainty of the second. The outer orbits can lie well outside $\pwin$. This is a conditional comparison among known companions, separate from our occurrence analysis.
+We match the planet carrying the obliquity measurement to 12 of the 19 systems in \citet[][Table~B2]{esp}. Their fits combine astrometry and radial velocities. Nine companions have median masses below $13\,\mj$, including HAT-P-2~c whose mass uncertainty spans this threshold. We include $\pi$~Men and HD~118203 in the nine despite the brightness of the former and the large angle error of the latter. Seven systems also enter our survey. This comparison conditions on known outer companions and includes periods beyond $\pwin$.
+
+For these nine pairs the rank correlation of $\alam$ with the published median minimum tilt $\Dmin$ is 0.017 (two-sided $p=0.982$ over all $9!$ permutations). Using only the seven survey members gives 0.071. Including all 12 outer masses gives 0.375. The permutation calculation assumes exchangeable ranks and leaves the discovery selection uncorrected.
+
+The minimum tilt calculated from two central inclinations can differ appreciably from the median of the minimum-tilt distribution (\Fref{planes}a). For HAT-P-2, folding $86.16\dgr$ and $93\dgr$ gives $0.84\dgr$. The outer inclination has an uncertainty of about $33\dgr$, and the reported minimum is $21^{+19}_{-17}$ degrees. Using central inclinations throughout would give $\rho=0.650$. Propagating uncertainties in $\lambda$ and the reported minima gives a median of 0.083 and central 95\% range $[-0.417,0.617]$ for the same nine pairs (Appendix~\ref{orbitapp}).
 
 \begin{figure*}[t]
 \centering
@@ -31,18 +35,12 @@ We match the inner planet carrying the obliquity measurement to 12 of the 19 sys
 \label{planes}
 \end{figure*}
 
-For these nine systems the Spearman rank correlation of $\alam$ with the published median $\Dmin$ is 0.017 (two-sided $p=0.982$ over all $9!$ permutations). It is 0.071 for the seven satisfying our survey cuts, $-0.357$ for the seven with giant inner planets, and 0.375 for all 12 outer masses. The latter two comparisons give $p=0.444$ and 0.229. The exact reference distribution assumes exchangeability. It cannot correct discovery or follow-up selection.
+Even perfect inclinations would leave a geometric ambiguity. All nine allowed intervals at the central inclinations contain $[32.827\dgr,90\dgr]$. Assign nine distinct angles inside this common interval in any order and solve Equation~(\ref{poles}) for each relative node. Every solution is real. Thus $\rho=+1$ and $\rho=-1$ for $\phi$ versus $\alam$ are both possible with exactly the same observables (\Fref{planes}b). Assigning independent uniform nodes instead gives a median of 0.067 and a central 95\% range of $[-0.617,0.717]$. That range depends on the assumed node distribution.
 
-A larger, more heterogeneous sample illustrates the sensitivity to membership. We add HD~191939~b, TOI-677~b and TOI-778~b to the 12 systems, reading the three additional minimum tilts from Figure~4 of \citet{dai}. We match the planet with the obliquity measurement, retain only one entry per system and cross-check the plotted bars against their Figure~2. We leave the three new mass classes unassigned. This gives $\rho=0.512$ for 15 hosts ($p=0.053$). Allowing the three points to take any strict rank order consistent with their plotted bars gives $p=0.025$--0.123 over 210 placements. Excluding the three known companions above $13\,\mj$ gives $p=0.115$--0.391 over 28 placements. These ranges measure sensitivity to ranking. The plot coordinates do not supply posterior draws.
+We also fit one dark Keplerian to each of the 16 Gaia motion signals without outer radial velocities (Appendix~\ref{orbitapp}). Conditional on this interpretation the median correlation of $\alam$ with $\Dmin$ is 0.224 with a central 95\% range of $[-0.203,0.615]$. These fits admit stellar companions and poorly covered orbits. The two comparisons share observations and systems, so we keep them separate.
 
-The distinction between a median of a difference and a difference computed at two medians matters here (\Fref{planes}a). For HAT-P-2, folding the central inclinations of $86.16\dgr$ and $93\dgr$ gives a separation of $0.84\dgr$. The reported minimum is $21^{+19}_{-17}$ degrees. The outer inclination is uncertain by about $33\dgr$. Using the central inclinations for all nine would give $\rho=0.650$. When we draw the signed $\lambda$ and the reported minimum separately from their approximate marginal distributions, the median rank correlation is 0.083 with a central 95\% range of $[-0.417,0.617]$. This describes uncertainty for the same nine systems. We used 50,000 draws with separate normal scales above and below the median, wrapping $\lambda$ and transforming the minimum by $\Lg(\Dmin/90\dgr)$ before interpolation. The original joint chains are unavailable in this analysis.
+\subsection{A test of precession from alignment}\label{conetest}
 
-The rank of the actual plane separation is even less determined. At the central inclinations all nine intervals in Equation~(\ref{plane_range}) contain $[32.827\dgr,90\dgr]$. For any permutation, assign nine equally spaced angles in the interior of this common interval and solve Equation~(\ref{poles}) for $D$ in each system. Every solution is real. Thus both $\rho=+1$ and $\rho=-1$ for $\phi$ versus $\alam$ are consistent with the same inclinations and projected obliquities (\Fref{planes}b). Independent uniform nodes would give a median $\rho=0.067$ and central 95\% range $[-0.617,0.717]$ at those fixed inclinations. That calculation puts a distribution on the unmeasured nodes.
+An individual system can place a stronger constraint on a particular history. Suppose the inner orbit began aligned with a stationary stellar spin and precessed at constant tilt about a fixed outer pole \citep[e.g.,][]{yee,xuan}. The initial and final inner poles must then lie on the same cone. With the stellar inclination and relative node free, this requirement sets a lower bound on the tilt (Appendix~\ref{coneapp}).
 
-\subsection{Conditional constraints from astrometry alone}
-
-We also ask what the 16 motion flags would imply if each were caused by a single dark companion. For 14 flags the eccentric-orbit grid includes a period of 25 yr, the search boundary, within 10\% of the smallest weighted residual sum of squares. Marginalizing over the orbits out to 40 yr (Appendix~\ref{orbitapp}) gives a median rank correlation between $\alam$ and $\Dmin$ of 0.224, with central 95\% range $[-0.203,0.615]$. This is conditional on the one-companion interpretation of all 16 flags. The prior extends to $80\,\mj$ and allows partial orbits. Restricting each draw to inferred masses below $13\,\mj$ leaves a median of nine systems, with median $\rho=0.34$ and central 95\% range $[-0.31,0.83]$. The membership of this subset changes from draw to draw.
-
-We model the distribution of $\phi$ as a function of $\psi$ using an axisymmetric distribution of orbital poles and an empirical stellar spin prior (Appendix~\ref{orbitapp}). The implied population rank correlation has median 0.44 and 95\% interval $[-0.42,0.69]$ for the nine joint fits. Omitting HAT-P-11 moves the median to 0.12. For the 16 motion flags the median is 0.08 and the interval is $[-0.64,0.66]$. The Bayes factors for allowing a trend in angular width against a constant width are 1.19 and 0.80, respectively. The two samples share stars and astrometry. We do not multiply their likelihoods. A covariance test and a separate comparison of nine transiting pairs also allow either sign (Appendices~\ref{momentapp} and \ref{sharedapp}).
-
-\input{cones}
+For WASP-8 the joint fit gives a median minimum tilt of $7.3\dgr$ \citep{esp}. To produce $\lambda=-143\dgr$ \citep{wasp8rm} by this mechanism requires at least $70.5\dgr$ at the central inclinations. The corresponding thresholds are $46.5\dgr$ for HAT-P-11 and $18.0\dgr$ for KELT-6. For WASP-8, adopting $\lambda=-123.3\dgr$ from \citet{wasp8} instead reduces the threshold to $61.1\dgr$. Because these bounds use $\lambda$ explicitly, entering them in the correlation test would be circular. Motion of the stellar spin, an initially tilted disk or additional torques can relax the condition.

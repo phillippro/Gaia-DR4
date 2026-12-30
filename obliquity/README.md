@@ -1,7 +1,7 @@
 # 恒星自转与行星轨道几何
 
-**论文草稿 · 2026 年 12 月 29 日**  
-[阅读论文（PDF，34 页）](outer-companions/paper/Gaia_DR4_Obliquity.pdf) · [LaTeX 源文件、插图与表 3](outer-companions/paper/) · [下载 LaTeX 压缩包](outer-companions/paper/Gaia_DR4_LaTeX.zip?raw=true)
+**《天文学杂志》（AJ）投稿准备稿 · 2026 年 12 月 30 日**  
+[阅读论文（PDF，16 页）](outer-companions/paper/Gaia_DR4_Obliquity.pdf) · [带行号版本](outer-companions/paper/Gaia_DR4_Obliquity_review.pdf) · [数据表与复现代码](outer-companions/paper/) · [下载 LaTeX 压缩包](outer-companions/paper/Gaia_DR4_LaTeX.zip?raw=true)
 
 [总目录](../README.md) · [研究概览](outer-companions/) · [303 颗主星的交叉匹配表](outer-companions/mutual_inclinations/results/host_crossmatch.csv) · [复现说明](outer-companions/REPRODUCE.md)
 

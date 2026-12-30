@@ -1,10 +1,14 @@
 % Research draft. Add authors, affiliations and correspondence after review.
-\documentclass[twocolumn,amsmath]{aastex702}
+\ifdefined\AJreferee
+  \documentclass[twocolumn,amsmath,linenumbers]{aastex702}
+\else
+  \documentclass[twocolumn,amsmath]{aastex702}
+\fi
 \usepackage{booktabs}
 \usepackage{microtype}
 \graphicspath{{../figures/}}
 % Freeze the internal review version date for reproducible article builds.
-\renewcommand{\today}{December 29, 2026}
+\renewcommand{\today}{December 30, 2026}
 \shorttitle{Outer Giants and Stellar Obliquity}
 \shortauthors{Research draft}
 \newcommand{\mj}{M_{\rm Jup}}
@@ -34,13 +38,14 @@
 \begin{document}
 \title{Gaia DR4 Limits on Surviving Outer Giant Planets in Systems with Measured Stellar Obliquities}
 \begin{abstract}
-Do transiting systems with large stellar obliquities preferentially harbor inclined outer giants?
-We search 21,072 \gaiadr{} astrometric visits to 262 systems without fitting outer radial velocities. Nonannual motion passes our thresholds for 5 of 74 stars with projected obliquity $\alam>30\dgr$ and 11 of 188 at smaller angles. Requiring a parallax in the consolidated source table would remove all five high-angle signals.
-We repeat the search after injecting companions. For independent hosts with a common probability of retaining a $3$--$10\,\mj$ companion, the one-sided 95\% upper limit is 0.33 at high angle. We assume logarithmically uniform masses and periods, isotropic poles, uniform eccentricities from 0 to 0.7, and periods of 1.41--5.66 yr at least five times the inner period.
-Allowing host-dependent mixtures of mutual inclinations in $30\dgr$ intervals and twofold variation in occurrence gives a conservative limit of 0.68. The reference limit for $1$--$3\,\mj$ is 0.96.
-The inferred occurrence difference allows either sign. In a two-component model of $1$--$10\,\mj$ survivors, the rank correlation of $\alam$ with the acute mutual inclination has a 95\% interval of $[-0.21,0.33]$, similar to its prior.
-For nine published orbit pairs the rank correlation with the reported minimum mutual inclination is 0.017. Unknown nodes allow any tilt ordering.
-For WASP-8, precession from alignment on a fixed cone with stationary spin requires at least $70.5\dgr$ of tilt at the central inclinations, despite a geometric minimum of $7.3\dgr$. Spin precession can relax this condition.
+How often do systems with large projected stellar obliquities retain outer giant planets?
+We search 21,072 Gaia Data Release 4 astrometric visits to 262 stars with measured projected obliquities $\lambda$. Our search uses no outer radial velocities.
+We find nonannual motion in five of 74 systems with $|\lambda|>30^\circ$ and 11 of 188 at smaller angles. Requiring a parallax in the consolidated catalogue would remove all five high-angle signals.
+We inject planets with periods of 1.41--5.66 yr, each at least five times the inner period. We assume log-uniform masses and periods, isotropic poles and eccentricities uniform from 0 to 0.7.
+A $3$--$10\,\mj$ planet at every high-angle star would yield 29.8 signals on average. The one-sided 95\% upper limit on common occurrence is 0.33, compared with 0.49 for $1$--$10\,\mj$ and 0.96 for $1$--$3\,\mj$.
+For $3$--$10\,\mj$, the limit is 0.65 among high-angle hot-giant hosts alone. Across all 74 stars, allowing twofold variation in occurrence and host-specific inclination mixtures in $30^\circ$ bins gives a conservative bound of 0.68. The adjusted occurrence difference between angle groups has a 95\% credible interval of $-11.6$ to $+12.7$ percentage points.
+In nine published orbit pairs, projected obliquity and minimum mutual inclination have rank correlation 0.017. Unknown nodes permit any ordering of the true plane separations.
+The link between surviving giants and the origin of obliquity depends on how often the original perturbers remain in these orbits.
 \end{abstract}
 
 \input{introduction}
@@ -49,7 +54,6 @@ For WASP-8, precession from alignment on a fixed cone with stationary spin requi
 \input{calibration}
 \input{incidence}
 \input{geometry}
-\input{dynamics}
 \input{discussion}
 \input{credits}
 \appendix

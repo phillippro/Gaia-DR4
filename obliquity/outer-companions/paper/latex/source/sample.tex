@@ -1,18 +1,23 @@
-\section{An obliquity-selected sample}\label{sample}
+\section{An obliquity-selected survey}\label{sample}
 
 \subsection{One reference planet per star}
 
-We searched all literature rows of the NASA Exoplanet Archive Planetary Systems table (PS) for a physical measurement of $\lambda$ or $\psi$, excluding limits. There were 234 distinct stars. Preferred numerical entries of TEPCat \citep{south11,south}, accessed via its SOCat mirror \citep{wwb}, added 69. We froze this list of 303 stars on 2026 December 28. The mirror starts from the 2026 October 5 TEPCat release and has additions. We used the Planetary Systems Composite Parameters table (PSCompPars) for the inner planet, host parameters and distances. The archive queries, per-planet references and identifier checks accompany the analysis.
+On 2026 December 28 we identified 234 stars with measurements of $\lambda$ or $\psi$ in the NASA Exoplanet Archive Planetary Systems table (PS). We excluded limits. The TEPCat compilation \citep{south11,south}, accessed through the SOCat mirror \citep{wwb}, added 69 stars. We used the Planetary Systems Composite Parameters table (PSCompPars) for planet and host properties and distances. Of 303 stars, 294 had DR4 identifiers. For nine with only a DR3 identifier we checked the DR4 source with that number. Propagating the archive positions by two years gave separations below 66 mas for every star and below 0.68 mas for these nine. All $G$ magnitudes agreed within 0.072 mag.
 
-We matched 294 stars by exact DR4 identifiers. For nine with only a DR3 identifier we checked the DR4 star with the same numerical identifier. Across all 303 stars the median position offset along the archive proper motion corresponds to 2.00 yr. Advancing the archive positions by two years leaves separations below 66 mas for every star and below 0.68 mas for the nine and for all 16 motion flags. All $G$ differences are below 0.072 mag.
+At each star we took the shortest-period planet with an angle in our list as the reference planet. We required a measured $\lambda$ for that planet, giving priority to the mirror and otherwise to the smallest mean quoted error. We wrapped $\lambda$ into $[-180\dgr,180\dgr)$ and required a positive mean error at most $30\dgr$. We excluded TOI-4504 because the reported angles are orbital longitudes \citep[][Table~4]{vit}. Of the remaining 282 hosts, five failed the mass cut $0<\minn<13\,\mj$, two failed $G\geq6$, and 13 failed the image cuts. We required an image-parameter multipeak fraction at most 5\% where available and at most 10\% of visits before clipping marked blended or multipeak.
 
-We chose the shortest-period planet in the angle list at each star and required a projected measurement for that planet. This planet need not be the innermost known planet. We preferred the mirror value when available, then the smallest average of the two quoted errors. We wrapped $\lambda$ into $[-180\dgr,180\dgr)$ and required a positive mean uncertainty $\leq30\dgr$. We removed TOI-4504, for which the reported orbital longitudes do not measure stellar obliquity \citep[][Table~4]{vit}. This left 282 stars. We required a reported inner mass scale $0<\minn<13\,\mj$, $G\geq6$, an image-parameter multipeak fraction at most 5\% where available, and at most 10\% of retained visits before clipping marked blended or multipeak. The last three types of cut removed five stars for mass, two for brightness and 13 more for image quality, counting each exclusion once.
+The sample contains 74 stars with $\alam>30\dgr$ (high angle) and 188 with $\alam\leq30\dgr$ (lower angle). Even a small $\alam$ can hide a large $\psi$. We distinguish 64 systems with $\minn<0.3\,\mj$, 172 with heavier planets on orbits shorter than 10 days (hot giants), and 26 with longer-period giants. The mass classification uses 242 measurements, 12 upper limits and eight estimates from mass--radius relations. Appendix~\ref{sampleapp} tests alternative selections.
 
-The resulting 262 stars have 256 mirror and six PS angles. We call the 74 stars with $\alam>30\dgr$ the high-angle group and the other 188 the lower-angle group. A small $\alam$ can hide a large $\psi$. We separate 64 systems with $\minn<0.3\,\mj$, 172 with more massive inner planets and $\pin<10$ days (hot giants), and 26 with longer-period giants. We use the archive mass scale for classification. Twelve values are upper limits and eight follow from mass--radius relations. We repeat the comparison for 242 measured masses. Published inner-planet and stellar parameters may incorporate spectroscopy.
+\subsection{Known exterior planets}
 
-\subsection{What the catalogues contain}\label{inventory}
+We define the trial population by the outer period $\pout$ and the reference period $\pin$,
+\begin{equation}
+ \pout\in\pwin=[\sqrt{2},4\sqrt{2}]\ {\rm yr},\qquad
+ \pout\geq 5\pin .\label{window}
+\end{equation}
+We use $\pwin$ below for the interval after applying both conditions. The factor of five separates the orbits in period. The interval spans two octaves outside the annual parallax feature and extends to approximately the observing baseline. Three high-angle hosts have a raised lower endpoint.
 
-The DR4 exoplanet candidate table \citep{gec} gives 141 entries for 138 of the 303 stars. Of these, 137 are transits and two spectroscopic periods match the reference planets. Only two entries are astrometric. Both have small $\alam$. The first, $\pi$~Men ($24\dgr$), falls below our $G$ cut. TOI-677 ($0\dgr$) has an \texttt{OrbitalPoorlyConstrained} solution. We exclude DR4 solutions incorporating radial velocities from our motion search.
+\Tref{known} distinguishes planets from hosts. At a period ratio of at least five, nine known outer planets orbit seven high-angle stars, compared with 17 planets around 13 lower-angle stars (two-sided Fisher test on hosts, $p=0.45$). Only one known planet in $\pwin$ around a high-angle star, KELT-6~c, has a reported mass or minimum mass of $1$--$10\,\mj$ without a limit flag. These counts reflect heterogeneous follow-up. A minimum mass can underestimate the true mass.
 
 \begin{table}[t]
 \centering
@@ -31,14 +36,7 @@ $\pout\geq 5\pin$                 & 9 (7)   & 17 (13)\\
 \quad in $\pwin$, $1$--$10\,\mj$   & 1 (1)   & 1 (1)\\
 \bottomrule
 \end{tabular}\par\vspace{5pt}
-\parbox{.97\columnwidth}{\footnotesize\textit{Note.} Entries give planets followed by distinct hosts in parentheses. The last three rows require a period ratio of at least five. The final row allows measured masses or minimum masses and excludes limits. $\pwin$ spans $\sqrt{2}$ to $4\sqrt{2}$ yr. The inventory includes discoveries made with other techniques.}
+\parbox{.97\columnwidth}{\footnotesize\textit{Note.} Entries give planets followed by distinct hosts in parentheses. We omit periods reported only as limits. The last three rows require a period ratio of at least five. The final row allows measured masses or minimum masses and excludes limits. $\pwin$ spans $\sqrt{2}$ to $4\sqrt{2}$ yr. The inventory includes discoveries made with other techniques.}
 \end{table}
 
-The archive lists longer-period companions in 10 high-angle systems (\Tref{known}). Requiring $\pout/\pin\geq5$ leaves GJ~3090~c, HAT-P-11~c, HD~3167~c, d and e, KELT-6~c, Kepler-1656~c, WASP-107~c and WASP-8~c. The host fractions are $7/74$ and $13/188$ (descriptive two-sided Fisher $p=0.45$). Three high-angle hosts have an exterior planet in the period interval
-\begin{equation}
-  \pwin = [\sqrt{2},4\sqrt{2}]\ {\rm yr},\qquad \pout\geq5\pin .
-  \label{window}
-\end{equation}
-Only KELT-6~c also has an archive mass or minimum mass in $1$--$10\,\mj$ without a limit flag. A minimum mass need not equal the true mass. The archive snapshot is incomplete, particularly for recent discoveries, and follow-up depth varies strongly between hosts. We use this inventory to identify systems, with no completeness correction.
-
-One angle choice accounts for three of the nine planets. For HD~3167~b, \citet{winn} favor $\lambda=-66^{+14}_{-12}$ degrees but stress the sensitivity to individual transits. Using $-6.6$ degrees from \citet{bour} moves all three companions to the lower-angle group. The high-angle inventory then contains six planets in six of 73 systems at period ratio at least five. The five systems with companions beyond one year are unchanged. We examine further changes in membership in Appendix~\ref{sampleapp}.
+HD~3167 illustrates the sensitivity to the adopted angle. Its three outer planets enter the high-angle count with $\lambda=-66^{+14}_{-12}$ degrees for planet b \citep{winn}. Using $-6.6\dgr$ \citep{bour} instead gives six outer planets in six of 73 high-angle systems. The five hosts with companions beyond one year remain unchanged.

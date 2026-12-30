@@ -1,7 +1,7 @@
 # Can outer planets explain stellar obliquity?
 
-**Research draft · 29 December 2026**  
-[Read the manuscript (PDF, 34 pages)](paper/Gaia_DR4_Obliquity.pdf) · [LaTeX, figures and Table 3](paper/) · [Download the LaTeX package](paper/Gaia_DR4_LaTeX.zip?raw=true)
+**Research draft for AJ · 30 December 2026**  
+[Read the manuscript (PDF, 16 pages)](paper/Gaia_DR4_Obliquity.pdf) · [Line-numbered PDF](paper/Gaia_DR4_Obliquity_review.pdf) · [Tables and reproducibility code](paper/) · [Download the LaTeX package](paper/Gaia_DR4_LaTeX.zip?raw=true)
 
 **Gaia DR4 · 28 December 2026 · exploratory analysis**
 

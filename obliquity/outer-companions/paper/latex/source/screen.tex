@@ -1,28 +1,30 @@
-\section{A search for nonannual motion}\label{screen}
+\section{Astrometric motion in the two samples}\label{screen}
 
-\subsection{Epoch astrometry}
+\subsection{A search independent of outer radial velocities}
 
-We used along-scan astrometry from the Gaia archive at the Leibniz Institute for Astrophysics Potsdam for the targets and from ESA for comparison stars \citep{epoch,archive}. For five targets the two deliveries yielded the same 411 accepted visits, with centroid differences below $1.2\times10^{-8}$ mas after reduction. We required at least five valid astrometric-field CCDs used by the global astrometric solution, excluding Sky Mapper. Inverse-variance averaging gives a centroid $y$, time $t$ and east and north scan coefficients $E,N$ for each visit. We applied the supplied barycentric correction and along-scan parallax factor $F$. Times are in Julian years from J2017.5 in TCB. We added 0.04 mas in quadrature to the propagated error per visit.
+We obtained Gaia DR4 along-scan astrometry from the Leibniz Institute for Astrophysics Potsdam for targets and from the European Space Agency (ESA) for controls \citep{epoch,archive}. We used no external periods or radial velocities for the outer orbits. The catalogue stellar and reference-planet parameters can include spectroscopy. We required at least five valid astrometric-field CCDs used by the global solution per visit, excluding Sky Mapper. We applied the supplied barycentric correction, averaged with inverse-variance weights, and added 0.04 mas in quadrature to each visit uncertainty.
 
-The sample contains 21,072 visits after clipping, with 39--190 visits per star and a median span of 5.10 yr. We fit independent astrometric parameters for each star. Our baseline model is
-\begin{align}
- y_0(t) ={}& E(x+\mu_x t)+N(y_\star+\mu_y t)+\varpi F \nonumber\\
+For east and north scan coefficients $E,N$, parallax factor $F$ and time $t$ in Julian years from J2017.5 in barycentric coordinate time, the baseline centroid model is
+\begin{equation}
+\begin{aligned}
+ y_0(t) ={}& E(x+\mu_x t)+N(y_\star+\mu_y t)+\varpi F \\
           &{}+c_1\sin 3\theta+c_2\cos 3\theta ,\label{baseline}
-\end{align}
-where $\theta=\operatorname{atan2}(E,N)$. The last two terms allow scan-angle structure. Two preliminary five-parameter fits remove visits whose absolute standardized residual exceeds eight times the larger of unity and the scaled median absolute deviation. We require at least 18 visits.
+\end{aligned}
+\end{equation}
+where $x,y_\star$ are sky offsets, $\mu_x,\mu_y$ their proper motions, $\varpi$ the parallax and $\theta=\operatorname{atan2}(E,N)$. The last two terms allow scan-angle structure. Two preliminary five-parameter fits remove visits whose absolute standardized residual exceeds eight times the larger of unity and the scaled median absolute deviation. We require at least 18 visits.
 
-We add $E\cos\omega t$, $N\cos\omega t$, $E\sin\omega t$ and $N\sin\omega t$ with free coefficients. The score
+At angular frequency $\omega$ we add $E\cos\omega t$, $N\cos\omega t$, $E\sin\omega t$ and $N\sin\omega t$ with free coefficients. The score
 \begin{equation}
  S=\max_\omega\left(1-\chi^2_\omega/\chi^2_0\right)
  \label{score}
 \end{equation}
-uses weighted least squares with all nuisance coefficients refit. We use 76 evenly spaced frequencies spanning periods from $\max(0.60\,{\rm yr},5\pin)$ to 10 yr, augmented by 12 logarithmically spaced periods from the larger of 3 yr and the lower limit to 10 yr. The circular basis is a search template. Even a monotonic arc can yield a large $S$.
+uses weighted least squares with all nuisance coefficients refit. We use 76 evenly spaced frequencies spanning periods from $\max(0.60\,{\rm yr},5\pin)$ to 10 yr, augmented by 12 logarithmically spaced periods from the larger of 3 yr and the lower limit to 10 yr. Even a monotonic arc can give a large score.
 
-\subsection{Decision rule}
+The final sample has 21,072 visits, with 39--190 per star and a median span of 5.10 yr. At the best frequency we require a per-star tail probability at most 0.01 under each of three calibrations that account for the search over frequencies (Appendix~\ref{protocol}). We veto peaks from 0.85 to 1.15 yr. We call a remaining significant peak a \emph{motion flag}. A flag can come from a planet, a stellar companion or a systematic error. We repeat the search allowing a free acceleration in each sky coordinate and separately test stronger correlated noise.
 
-We require a per-star tail probability at most 0.01 under each of three calibrations. For a fixed frequency and independent Gaussian errors the fractional improvement has a $\mathrm{Beta}(2,(n-11)/2)$ distribution. We multiply its tail by the number of distinct frequencies. We also maximize over the same grid in 1,999 block sign resamples of the baseline residuals and 2,999 Gaussian realizations with 25\% of the variance shared within each block. A gap longer than one day starts a new block. With diagonal leverage $h_j$ we scale standardized residuals by $[\max(0.1,1-h_j)]^{-1/2}$ before flipping signs. Simulation tails include one extra exceedance and trial. These gates are correlated checks, and the threshold is per star.
+\subsection{Five high-angle and eleven lower-angle signals}\label{missing}
 
-We veto peaks at 0.85--1.15 yr. A remaining significant peak is a \emph{motion flag}. We separately count peaks in $\pwin$ and repeat the test with two acceleration terms, $Et^2/2$ and $Nt^2/2$, in both models. A stricter noise check requires passing an additional 4,999 Gaussian trials with 50\% shared variance. We use no external period or radial-velocity constraint on any outer orbit. An independent implementation fitting all 11 coefficients simultaneously reproduces the scores of all 1,716 scored stars, including controls before the final alias exclusions, to within $2\times10^{-12}$ using the same visits. It also recovers the peaks and shape categories. This numerical check reuses the simulated threshold values.
+The motion fractions are $5/74=6.8\%$ and $11/188=5.9\%$ (\Tref{flags}, \Fref{signals}). The difference is $+0.9$ percentage points with a 95\% score interval of $[-4.9,+9.4]$ points \citep{newcombe} and two-sided Fisher $p=0.778$. Two further peaks fall in the annual veto. Only one high-angle and six lower-angle peaks fall in $\pwin$. The stricter noise test retains four and ten flags, respectively, including zero and five in $\pwin$.
 
 \begin{table}[t]
 \centering
@@ -48,13 +50,12 @@ All &262&16&7&4\\
 \parbox{.97\columnwidth}{\footnotesize\textit{Note.} The last two columns are subsets of the motion column. The curvature criterion requires periodic terms also to pass against free sky acceleration. The best frequency may change in this test.}
 \end{table}
 
-\subsection{Observed flags and missing parallaxes}\label{missing}
 \input{slab}
-
-The motion fractions are $5/74=6.8\%$ and $11/188=5.9\%$ (\Tref{flags}). Their difference is $+0.9$ percentage points, with a 95\% score interval of $[-4.9,+9.4]$ points \citep{newcombe} and two-sided Fisher $p=0.778$. Two further peaks are vetoed as annual. Peaks in $\pwin$ occur in $1/74$ and $6/188$ ($p=0.677$). The stricter noise check retains 4 and 10 motion flags, including 0 and 5 in the window. We treat these related tests as descriptive.
-
 \input{ledger}
-\Tref{ledger} links the obliquity measurements, known exterior planets and search results for each system. The five high-angle flags in \Fref{signals} are HAT-P-11, HAT-P-7, TOI-1268, TOI-1842 and WASP-8. HAT-P-7 alone peaks in the period window and fails the stricter noise check. Only WASP-8 also passes against acceleration. Of the seven high-angle hosts with known more distant planets at period ratio at least five, only HAT-P-11 and WASP-8 trigger our search. Both have published outer periods exceeding the window.
 
-A catalogue filter would substantially change these results. In the consolidated \texttt{gaia\_source} table, 17 targets lack a parallax, including 14 of 16 stars with motion and three of 246 without it. The missing entries correspond to 15 \texttt{JerkColour} and two poorly constrained orbital solutions. ESA documents a consolidation issue affecting these solution types.\footnote{\glink{https://gea.esac.esa.int/archive/documentation/GDR4/Catalogue_consolidation/chap_cu9cva/sec_cu9cva_coin/ssec_cu9cva_coin_issues.html}{Gaia DR4 documentation on catalogue consolidation issues.}}
-Requiring this field would leave $0/69$ high-angle flags and $2/176$ lower-angle flags. We retain the stars, fit parallax in Equation~(\ref{baseline}) and use \texttt{all\_source\_astrometry} for control matching. The association with missingness follows from the choice of solution and cannot independently verify a companion.
+The five high-angle flags are HAT-P-11, HAT-P-7, TOI-1268, TOI-1842 and WASP-8 (\Tref{ledger}). HAT-P-7 alone peaks in $\pwin$ and fails the stricter noise test. Only WASP-8 passes the additional test against free acceleration. Of the seven high-angle hosts with known companions at period ratios of at least five, HAT-P-11 and WASP-8 trigger our search. Their published outer periods both exceed the upper edge of $\pwin$.
+
+\subsection{The effect of requiring a catalogue parallax}
+
+The consolidated \texttt{gaia\_source} table lacks parallaxes for 14 of 16 flagged stars and only three of 246 other stars. All 17 have affected solution types, 15 with \texttt{JerkColour} and two with poorly constrained orbits.\footnote{\glink{https://gea.esac.esa.int/archive/documentation/GDR4/Catalogue_consolidation/chap_cu9cva/sec_cu9cva_coin/ssec_cu9cva_coin_issues.html}{ESA documents the DR4 consolidation issue in Section 18.4.2 of the catalogue documentation.}}
+Requiring this field would remove every high-angle flag and leave two of 176 lower-angle stars flagged. We retain the affected stars, fit parallax in Equation~(\ref{baseline}) and match controls using \texttt{all\_source\_astrometry}. The missing field reflects the astrometric solution chosen for the catalogue. It supplies no independent evidence for a planet.

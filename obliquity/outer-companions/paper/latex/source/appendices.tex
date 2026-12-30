@@ -1,14 +1,12 @@
-\section{Sensitivity to sample construction}\label{sampleapp}
+\section{Selection and validation of the motion search}\label{sampleapp}
 
-We froze the primary sample to keep the previous search and its denominator reproducible. This is an exploratory analysis. We had seen the target motion flags before designing the controls and additional tests. We recorded the matching rules before computing control motion outcomes. The catalogue audits, extended models and several sensitivity tests followed inspection of the results. The intervals refer to individual comparisons without adjustment for the number examined.
+We analyzed the full $1$--$10\,\mj$ interval and its two mass subranges in an exploratory survey. We inspected the target outcomes before designing the control comparisons, catalogue audits and extended models. We fixed the matching rules before measuring motion in the controls. Each interval refers to one comparison, with no correction for the number examined.
 
-\subsection{Planet names and angle choices}
+\subsection{Sample membership and obliquity choices}
 
-An audit of 20 additional labels in the TEPCat mirror identified four stars already represented by other names, nine cases without a qualifying planetary measurement, and seven additional systems. A later merged catalogue supplied WASP-23. We analyzed the eight as a separate extension, using 2,048 reference injections per host. The stars are IRAS~04125+2902, KELT-14, TOI-1355, WASP-109, WASP-111, WASP-134, TOI-3972 and WASP-23. TOI-1355 is HD~210058, with an uncertain planetary mass \citep{balk}. Four supplemental distances use inverse core parallax. None of the eight triggers the motion screen. Including them gives five flags among 77 high-angle hosts and 11 among 193 others. The $3$--$10\,\mj$ upper limit for the former becomes 0.324.
+\Tref{selectiontab} reports how the counts and limits change with sample selection. We held the primary sample fixed after a name audit found seven further systems and the merged SOCat catalogue supplied WASP-23. One of these eight, TOI-1355 (HD~210058), has an uncertain planetary mass \citep{balk}. These eight stars yield no additional flags in a separate search. Adding them after 2,048 injections per star gives five flags among 77 high-angle hosts and 11 among 193 others. The high-angle $3$--$10\,\mj$ limit becomes 0.324.
 
-We compared the adopted values with the 2026 December 28 merged \glink{https://www.stellarobliquity.com/stellarobliquity.csv}{SOCat table} \citep{wwb}. We require the same planet, allowing six explicit aliases, relative period discrepancy below 0.002 and the same angle precision cut. This prevents assigning an angle for a different planet in a multiple system. In particular the row for Kepler-89~d fails the period check. The merged preferred values give 258 usable pairs. One angle crosses the threshold. For TOI-1268~b, the mirror uses $40\dgr$, whereas the merged catalogue uses $14\dgr$. Multiple fits appear in \citet{dong}. Moving just this star gives $4/73$ and $12/189$ flags. A homogeneous set of 179 angles from \citet{wwb} changes 13 classifications. It gives $5/50$ and $8/129$ flags. At fixed membership the original angles instead yield $5/45$ and $8/134$. The larger change in the limit in \Tref{selectiontab} reflects which systems have homogeneous fits. We have not independently refitted all the obliquity measurements.
-
-For the nine joint planet pairs in \Sref{pairs}, the preferred SOCat angles give $\rho=0.000$ between $\alam$ and the published minimum tilt. Eight have homogeneous fits, with $\rho=-0.287$ (exact $p=0.487$) compared with $-0.024$ for the original angles on those same eight. Repeating the uncertainty calculation with these homogeneous angles gives a median of 0.000 and central 95\% range $[-0.500,0.643]$. For the 16 astrometric flags the preferred SOCat angles give a median of 0.168 and range $[-0.282,0.579]$. For these comparisons we use 50,000 realizations per set with the same random numbers for alternative measurements of each planet.
+We checked the adopted values against the merged \glink{https://www.stellarobliquity.com/stellarobliquity.csv}{SOCat compilation} of 2026 December 28 \citep{wwb}, requiring the same planet, relative period agreement within 0.002 and the same angle precision cut. There are 258 usable matches. TOI-1268~b moves across the threshold from $40\dgr$ to $14\dgr$ \citep{dong}. For the 179 systems with homogeneous measurements, 13 classifications change. Much of the shift in the upper limit follows from the membership of that subset. For the nine joint pairs, using the preferred SOCat measurements gives $\rho=0.000$ for $\alam$ versus the published minimum inclination.
 
 \begin{table*}[t]
 \centering
@@ -27,13 +25,27 @@ Selection & High & Lower & $1$--$10\,\mj$ & $3$--$10\,\mj$\\
 \parbox{.9\textwidth}{\footnotesize\textit{Note.} One variable changes at a time relative to the primary comparison unless specified. The limits assume the reference log-uniform law on the stated mass interval with efficiencies held fixed. The weaker-tide subset excludes stars cooler than 6250 K hosting planets with $\minn\geq0.3\,\mj$ and $a/R_\star<11$. This cut only approximates a regime favorable to realignment.}
 \end{table*}
 
-\subsection{Control selection}\label{matchapp}
+\subsection{Frequency search and injection checks}\label{protocol}
 
-For field matches the distance is the Euclidean norm of differences in $G$, $G_{\rm BP}-G_{\rm RP}$, log parallax, log matched-transit count, visibility periods and angular separation, divided respectively by $(0.32,0.14,0.21,0.18,6,4\dgr)$. Absolute maxima are $(0.60,0.23,0.35,0.28,9,8\dgr)$, or $(0.40,0.16,0.25,0.22,7,5\dgr)$ for the tight subset. We take natural logarithms. In each of five passes, we process candidate pairs in order of increasing distance and assign at most one additional control per target. We never reuse a control.
+We use three per-star thresholds. At one frequency, under independent Gaussian errors, $S$ before maximization follows a $\mathrm{Beta}(2,(n-11)/2)$ law for $n$ visits. We multiply its tail probability by the number of distinct trial frequencies. We also maximize over this grid in 1,999 block sign resamples of the baseline residuals and 2,999 Gaussian realizations with 25\% of the variance shared within each block. A gap exceeding one day starts a new block. We multiply each standardized residual by $[\max(0.1,1-h_j)]^{-1/2}$ for diagonal leverage $h_j$ and draw one sign per block. For $r$ exceedances in $R$ simulations we use $(r+1)/(R+1)$. The three tests are correlated. We require all three probabilities to be at most 0.01.
 
-For other transiting systems we select the shortest qualifying planet and require the same planet class. We scale differences in $G$, color, log parallax, log matched-transit count, temperature, log planet mass and log period by $(0.8,0.22,0.42,0.30,500\,{\rm K},1,0.85)$ and impose maxima $(1.5,0.40,0.85,0.65,900\,{\rm K},2.1,1.7)$. We minimize the sum of distances at maximum matching cardinality. Tight matches have norm below two. Of 247 original matches, two fail visit image cuts. We remove the pairs of TOI-2109 with KELT-14 (WASP-122) and WASP-45 with WASP-23 after finding obliquities for these controls, without rematching. We retain the initial assignments and outcomes in the electronic tables.
+The acceleration check adds $Et^2/2$ and $Nt^2/2$ with free coefficients in both models. The stricter noise test adds 4,999 Gaussian trials with 50\% shared variance. A second implementation fitting all 11 coefficients simultaneously reproduces the original scores to within $2\times10^{-12}$ for the 1,716 scored targets and controls before the final alias exclusions. It reuses the simulated thresholds.
 
-\input{binaryapp}
+In each injection we repeat clipping, nuisance fitting, frequency selection, noise calibration and the annual veto. We reuse design-only thresholds for unchanged visits and compute the sign test on each trial's residuals when it passes the other tests. Without a companion, the mean flag rate is 0.037\% under sign resampling, 0.47\% with 25\% shared Gaussian variance and 1.37\% with 50\% shared variance. For simulated $1$--$10\,\mj$ companions at 5.66--22.63 yr, 19.8\% give a flag and 4.6\% peak inside $\pwin$.
+
+For an external check we simulate 1,024 orbits per system using the marginal mass, period, eccentricity and inclination summaries of \citet{esp} for 12 pairs. We draw the other angles and phase uniformly and approximate the reported marginals independently. HAT-P-11~c and WASP-8~c give flags in 93.8\% and 99.9\% of trials, respectively, despite periods of 9.35 and 8.38 yr. KELT-6~c at 3.54 yr and $3.96\,\mj$ triggers none in 1,024 trials. These checks reuse Gaia data.
+
+\subsection{Comparison stars}\label{matchapp}
+
+We matched field stars and transiting hosts outside the obliquity list without using their astrometric score, renormalized unit weight error or multiplicity classification. From 44,362 distinct field candidates we required a positive core parallax, at least 20 matched transits and a separation exceeding one arcminute from every target. We excluded all 303 parent stars and known transiting hosts by available DR4 identifiers.
+
+For field matches the distance metric is the Euclidean norm of differences in $G$, $G_{\rm BP}-G_{\rm RP}$, log parallax, log matched-transit count, visibility periods and angular separation, divided respectively by $(0.32,0.14,0.21,0.18,6,4\dgr)$. Absolute maxima are $(0.60,0.23,0.35,0.28,9,8\dgr)$. We take natural logarithms. In each of five passes, we process candidate pairs in order of increasing distance and assign at most one additional control per target. We never reuse a control.
+
+For other transiting systems we select the shortest qualifying planet and require the same planet class. We scale differences in $G$, color, log parallax, log matched-transit count, temperature, log planet mass and log period by $(0.8,0.22,0.42,0.30,500\,{\rm K},1,0.85)$ and impose maxima $(1.5,0.40,0.85,0.65,900\,{\rm K},2.1,1.7)$. We minimize the sum of distances at maximum matching cardinality. Of 247 original matches, two fail visit image cuts. We remove the pairs of TOI-2109 with KELT-14 (WASP-122) and WASP-45 with WASP-23 after finding obliquities for these controls, without rematching. 
+
+We applied the same image criteria and motion search, setting the lower period limit from the matched target for field stars and from each control's own planet for transit hosts. We averaged the control rates within each matched set and assigned equal weight to each set. Among 1,209 field stars matched to 253 targets the mean rate is 19.3\%, compared with 6.3\% for the targets. Of the 235 field flags, 198 occur in stars with Gaia two-body or acceleration solutions. The controls can contain binaries and genuine planets. In the 243 matched transit pairs we find 15 target and seven control flags. Conditioning on the number of flags per pair and exchanging labels gives a two-sided probability of 0.134. The controls are 0.39 mag fainter on average, limiting exchangeability.
+
+For the empirical limits in \Sref{transfer} we added 128 orbits per comparison star, using the target mass and distance to compute angular amplitude. Quiet controls have scores below threshold before the annual veto. We required the same injected period interval and averaged efficiencies within each set, assigning zero to targets without matches. We found quiet controls for 70 of the 74 high-angle stars in the field comparison and 62 in the transit comparison. We did not condition target selection on the score.
 
 \section{Conservative bounds with uncertain population properties}\label{gridapp}
 
@@ -52,7 +64,7 @@ Now fix the reference orbital law and allow arbitrary probabilities $f_i$ on the
 \begin{equation}
   0\leq f_i\leq1,\qquad \sum_i f_i\widehat\eff_i\leq U+D .
 \end{equation}
-It suffices to cover that vector before projecting the set onto the mean. We maximize $\sum_i f_i/n$ subject to these linear constraints, adding $r\leq f_i\leq\Gamma r$ for an unknown $r\geq0$ when appropriate. We check both a direct allocation in order of increasing efficiency and the dual optimum against an independent linear solver. For 74 high-angle stars and $3$--$10\,\mj$, $U=10.464$ and $D=0.399$. With $\Gamma=2$, treating the estimated efficiencies as exact instead ($D=0$, tail 0.05) gives 0.463. These limits relax occurrence alone and are separate from the grid-weight test.
+It suffices to cover that vector before projecting the set onto the mean. We maximize $\sum_i f_i/n$ subject to these linear constraints, adding $r\leq f_i\leq\Gamma r$ for an unknown $r\geq0$ when appropriate. We check the solution against an independent linear program. For 74 high-angle stars and $3$--$10\,\mj$, $U=10.464$ and $D=0.399$. With $\Gamma=2$, treating the estimated efficiencies as exact instead ($D=0$, tail 0.05) gives 0.463. These limits relax occurrence alone and are separate from the grid-weight test.
 
 \subsection{A different distribution of poles at each star}
 
@@ -62,7 +74,3 @@ At each star replace $\widehat\eff_i$ in the preceding constraint by the smalles
 
 \input{modelapp}
 \input{orbitapp}
-\input{dynapp}
-\input{spinapp}
-\input{momentapp}
-\input{sharedapp}
