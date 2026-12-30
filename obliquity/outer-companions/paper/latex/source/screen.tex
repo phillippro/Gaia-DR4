@@ -1,0 +1,60 @@
+\section{A search for nonannual motion}\label{screen}
+
+\subsection{Epoch astrometry}
+
+We used along-scan astrometry from the Gaia archive at the Leibniz Institute for Astrophysics Potsdam for the targets and from ESA for comparison stars \citep{epoch,archive}. For five targets the two deliveries yielded the same 411 accepted visits, with centroid differences below $1.2\times10^{-8}$ mas after reduction. We required at least five valid astrometric-field CCDs used by the global astrometric solution, excluding Sky Mapper. Inverse-variance averaging gives a centroid $y$, time $t$ and east and north scan coefficients $E,N$ for each visit. We applied the supplied barycentric correction and along-scan parallax factor $F$. Times are in Julian years from J2017.5 in TCB. We added 0.04 mas in quadrature to the propagated error per visit.
+
+The sample contains 21,072 visits after clipping, with 39--190 visits per star and a median span of 5.10 yr. We fit independent astrometric parameters for each star. Our baseline model is
+\begin{align}
+ y_0(t) ={}& E(x+\mu_x t)+N(y_\star+\mu_y t)+\varpi F \nonumber\\
+          &{}+c_1\sin 3\theta+c_2\cos 3\theta ,\label{baseline}
+\end{align}
+where $\theta=\operatorname{atan2}(E,N)$. The last two terms allow scan-angle structure. Two preliminary five-parameter fits remove visits whose absolute standardized residual exceeds eight times the larger of unity and the scaled median absolute deviation. We require at least 18 visits.
+
+We add $E\cos\omega t$, $N\cos\omega t$, $E\sin\omega t$ and $N\sin\omega t$ with free coefficients. The score
+\begin{equation}
+ S=\max_\omega\left(1-\chi^2_\omega/\chi^2_0\right)
+ \label{score}
+\end{equation}
+uses weighted least squares with all nuisance coefficients refit. We use 76 evenly spaced frequencies spanning periods from $\max(0.60\,{\rm yr},5\pin)$ to 10 yr, augmented by 12 logarithmically spaced periods from the larger of 3 yr and the lower limit to 10 yr. The circular basis is a search template. Even a monotonic arc can yield a large $S$.
+
+\subsection{Decision rule}
+
+We require a per-star tail probability at most 0.01 under each of three calibrations. For a fixed frequency and independent Gaussian errors the fractional improvement has a $\mathrm{Beta}(2,(n-11)/2)$ distribution. We multiply its tail by the number of distinct frequencies. We also maximize over the same grid in 1,999 block sign resamples of the baseline residuals and 2,999 Gaussian realizations with 25\% of the variance shared within each block. A gap longer than one day starts a new block. With diagonal leverage $h_j$ we scale standardized residuals by $[\max(0.1,1-h_j)]^{-1/2}$ before flipping signs. Simulation tails include one extra exceedance and trial. These gates are correlated checks, and the threshold is per star.
+
+We veto peaks at 0.85--1.15 yr. A remaining significant peak is a \emph{motion flag}. We separately count peaks in $\pwin$ and repeat the test with two acceleration terms, $Et^2/2$ and $Nt^2/2$, in both models. A stricter noise check requires passing an additional 4,999 Gaussian trials with 50\% shared variance. We use no external period or radial-velocity constraint on any outer orbit. An independent implementation fitting all 11 coefficients simultaneously reproduces the scores of all 1,716 scored stars, including controls before the final alias exclusions, to within $2\times10^{-12}$ using the same visits. It also recovers the peaks and shape categories. This numerical check reuses the simulated threshold values.
+
+\begin{table}[t]
+\centering
+\caption{Astrometric screening outcomes\label{flags}}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & Stars & Motion & In $\pwin$ & Curved\\
+\midrule
+$\alam>30\dgr$ & 74 & 5 & 1 & 1\\
+\quad Lower mass &25&2&0&0\\
+\quad Hot giant &47&3&1&1\\
+\quad Longer giant &2&0&0&0\\
+\addlinespace
+$\alam\leq30\dgr$ &188&11&6&3\\
+\quad Lower mass &39&1&0&0\\
+\quad Hot giant &125&5&2&2\\
+\quad Longer giant &24&5&4&1\\
+\midrule
+All &262&16&7&4\\
+\bottomrule
+\end{tabular}\par\vspace{5pt}
+\parbox{.97\columnwidth}{\footnotesize\textit{Note.} The last two columns are subsets of the motion column. The curvature criterion requires periodic terms also to pass against free sky acceleration. The best frequency may change in this test.}
+\end{table}
+
+\subsection{Observed flags and missing parallaxes}\label{missing}
+\input{slab}
+
+The motion fractions are $5/74=6.8\%$ and $11/188=5.9\%$ (\Tref{flags}). Their difference is $+0.9$ percentage points, with a 95\% score interval of $[-4.9,+9.4]$ points \citep{newcombe} and two-sided Fisher $p=0.778$. Two further peaks are vetoed as annual. Peaks in $\pwin$ occur in $1/74$ and $6/188$ ($p=0.677$). The stricter noise check retains 4 and 10 motion flags, including 0 and 5 in the window. We treat these related tests as descriptive.
+
+\input{ledger}
+\Tref{ledger} links the obliquity measurements, known exterior planets and search results for each system. The five high-angle flags in \Fref{signals} are HAT-P-11, HAT-P-7, TOI-1268, TOI-1842 and WASP-8. HAT-P-7 alone peaks in the period window and fails the stricter noise check. Only WASP-8 also passes against acceleration. Of the seven high-angle hosts with known more distant planets at period ratio at least five, only HAT-P-11 and WASP-8 trigger our search. Both have published outer periods exceeding the window.
+
+A catalogue filter would substantially change these results. In the consolidated \texttt{gaia\_source} table, 17 targets lack a parallax, including 14 of 16 stars with motion and three of 246 without it. The missing entries correspond to 15 \texttt{JerkColour} and two poorly constrained orbital solutions. ESA documents a consolidation issue affecting these solution types.\footnote{\glink{https://gea.esac.esa.int/archive/documentation/GDR4/Catalogue_consolidation/chap_cu9cva/sec_cu9cva_coin/ssec_cu9cva_coin_issues.html}{Gaia DR4 documentation on catalogue consolidation issues.}}
+Requiring this field would leave $0/69$ high-angle flags and $2/176$ lower-angle flags. We retain the stars, fit parallax in Equation~(\ref{baseline}) and use \texttt{all\_source\_astrometry} for control matching. The association with missingness follows from the choice of solution and cannot independently verify a companion.

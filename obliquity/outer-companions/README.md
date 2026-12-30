@@ -1,5 +1,8 @@
 # Can outer planets explain stellar obliquity?
 
+**Research draft · 29 December 2026**  
+[Read the manuscript (PDF, 34 pages)](paper/Gaia_DR4_Obliquity.pdf) · [LaTeX, figures and Table 3](paper/) · [Download the LaTeX package](paper/Gaia_DR4_LaTeX.zip?raw=true)
+
 **Gaia DR4 · 28 December 2026 · exploratory analysis**
 
 [Host table](mutual_inclinations/results/host_crossmatch.csv) · [Gaia epoch search](epoch_study/) · [Mutual inclinations](mutual_inclinations/) · [Dynamical tests](mutual_inclinations/dynamics/) · [Offline reproduction](REPRODUCE.md)

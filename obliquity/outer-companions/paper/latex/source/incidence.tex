@@ -1,0 +1,60 @@
+\section{Joint inference on incidence and orbital orientation}\label{population}
+
+\subsection{Using the shape of the motion}
+
+Two systems with the same score can have very different apparent sky motions. At the best frequency we arrange the east and north coefficients of the sine and cosine terms into a $2\times2$ matrix. Let $u$ be the smaller singular value divided by the larger. For a noiseless circular orbit at the correct period $u=|\cos o|$, where $o$ is the outer inclination to the line of sight. An almost coplanar companion to a transiting planet should generally give a narrow ellipse. Eccentricity, partial coverage, an incorrect frequency and the search itself can all distort $u$. We therefore calibrate its distribution on the recovered signals.
+
+Each star contributes one of four outcomes. There are 246 nonflags, six peaks in $\pwin$ with $u\leq\sin20\dgr$, one peak in $\pwin$ with larger $u$ (TOI-2202), and nine flags outside $\pwin$. We vary the division between apparent shapes and also merge the two in-window bins. We use no point estimate of an inclination in this part of the analysis.
+
+We consider a selected host $i$ with true projected angle class $g=0,1$ below or above the cut. Let $f_{ig}$ be the probability of a surviving $1$--$10\,\mj$ companion in $\pwin$, and $q_g$ the fraction of these companions with an isotropic pole. The remaining fraction follows a thin distribution with Rayleigh scale $3\dgr$ around the inner pole. Let $\vect N_i$, $\vect D_i$, $\vect U_i$ be the four-outcome probability vectors for residual noise, a thin distribution and isotropic orbits. With probability $b_i$ a different source of motion dominates the search and produces a flag with distribution $\vect B$. The model is
+\begin{align}
+ \vect R_{ig}&=(1-q_g)\vect D_i+q_g\vect U_i, \nonumber\\
+ \vect p_{ig}&=(1-b_i)[(1-f_{ig})\vect N_i+f_{ig}\vect R_{ig}]
+              +b_i\vect B. \label{mix}
+\end{align}
+The nuisance component can include companions of different masses or periods, multiplicity and residual instrumental effects. An overriding signal can coexist with a trial companion. We do not know which stars have one.
+
+For measured outcome $y_i$ the likelihood contribution is
+\begin{equation}
+ (1-w_i)p_{i0,y_i}+w_i p_{i1,y_i},
+ \label{measure}
+\end{equation}
+where $w_i$ is the probability of $\alam>30\dgr$ given the reported $\lambda$, a wrapped Gaussian error and a uniform prior on the signed projected angle. This averages over class uncertainty. We repeat it with an aligned prior and with fixed classes. We use partially pooled logistic regressions for the three inner-planet classes and adjust for temperature, scaled separation, inner mass, age, metallicity and stellar multiplicity. Appendix~\ref{priors} specifies the priors and response estimates.
+
+\subsection{Incidence at common host properties}
+
+We evaluate the two fitted probabilities at \emph{each} star's covariates and average over the same stars. This gives two standardized fractions. Their difference, $\Delta f$, compares high and lower spin angles with the same distribution of measured covariates. It describes an association within the sample. It requires extrapolation for combinations seen in only one group, particularly for the longer-period giants.
+
+\begin{table*}[t]
+\centering
+\caption{Standardized survival probabilities in the $1$--$10\,\mj$ model\label{inferTab}}
+\small
+\setlength{\tabcolsep}{9pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Hosts averaged over & Lower angle (\%) & High angle (\%) & $\Delta f$ (percentage points) & $\Prb(\Delta f>0)$\\
+\midrule
+\input{inference_rows}
+\bottomrule
+\end{tabular}\par\vspace{5pt}
+\parbox{.92\textwidth}{\footnotesize\textit{Note.} Medians and central 95\% credible intervals. We compute the difference at each posterior draw before taking percentiles. The two angle columns use the same host distribution within each row. The contrast includes the common angle coefficient and the deviations of individual planet classes.}
+\end{table*}
+
+The median $\Delta f$ is $-2.9$ percentage points with a 95\% credible interval from $-17.0$ to $+22.7$ points (\Tref{inferTab}). The probability of an excess is 0.35. The common angle coefficient corresponds to an odds ratio of 0.64, with interval $[0.07,4.67]$, before class deviations. For the 74 stars actually classified as high angle, the posterior number with a survivor has median six and interval $[0,28]$, including companions that escape detection. Among their five flags, the model attributes a median of one to the trial component without a dominant nuisance signal, with interval $[0,3]$. These are uncertain counts conditional on the model. They do not identify individual planets.
+
+The estimated change in the broad fraction, $\Delta q=q_1-q_0$, is $+0.005$ with interval $[-0.389,0.564]$. Its probability of being positive is 0.51. The prior interval is $[-0.495,0.495]$. The marginal likelihood ratios for the full model relative to models with equal incidence, equal broad fractions, or both equal are 0.88, 0.99 and 0.89. The data provide little leverage on an obliquity dependence of orbital orientation.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{population.pdf}
+\caption{Sensitivity of the inferred differences to model assumptions. Points and thick and thin segments show the median and central 68\% and 95\% intervals. The first row is the prior. The shaded row gives the reference posterior. (a) Incidence averaged over the same covariates in both angle classes. (b) Fraction of survivors with an isotropic pole in the two-component model. The horizontal scales differ. All alternatives change one aspect of the reference analysis.}
+\label{post}
+\end{figure*}
+
+\subsection{The correlation among survivors}\label{rankpop}
+
+We can express the mixture in terms of an orbital angle. Imagine repeating the 262-star design and drawing companions from the fitted population before testing for motion. Among the $1$--$10\,\mj$ survivors in $\pwin$, how often does a high-angle host have the more inclined orbit in a comparison with a lower-angle host? This probability has posterior median 0.50 with 95\% interval $[0.31,0.78]$. The difference in mean acute plane separation is $+0.3\dgr$ with interval $[-20.8\dgr,30.2\dgr]$.
+
+The implied population Spearman correlation of $\alam$ and $\phi$ has median 0.002 and interval $[-0.21,0.33]$, compared with a prior interval of $[-0.31,0.31]$. Here $\phi$ is the smaller angle between the two orbital planes, independent of the sense of revolution. The calculation assumes no additional tilt trend \emph{within} either angle class. Replacing the sharp transition by a smooth interpolation gives $-0.003$ and $[-0.18,0.23]$ (Appendix~\ref{rankmethod}). Both results reflect strong model restrictions. In particular the data have not measured 262 orbital orientations. We examine the individual inclination constraints in \Sref{geometry}.
+
+\input{stress}

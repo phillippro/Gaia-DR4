@@ -1,0 +1,555 @@
+\begin{thebibliography}{}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+\providecommand{\url}[1]{\href{#1}{#1}}
+\providecommand{\dodoi}[1]{doi:~\href{http://doi.org/#1}{\nolinkurl{#1}}}
+\providecommand{\doeprint}[1]{\href{http://ascl.net/#1}{\nolinkurl{http://ascl.net/#1}}}
+\providecommand{\doarXiv}[1]{\href{https://arxiv.org/abs/#1}{\nolinkurl{https://arxiv.org/abs/#1}}}
+
+% type= article
+\bibitem[{S.~H. Albrecht {et~al.}(2022)Albrecht, Dawson, \& Winn}]{albrecht}
+Albrecht, S.~H., Dawson, R.~I., \& Winn, J.~N. 2022, \bibinfo{title}{Stellar
+  Obliquities in Exoplanetary Systems,} PASP, 134, 082001,
+  \dodoi{10.1088/1538-3873/ac6c09}
+
+% type= article
+\bibitem[{Q. An {et~al.}(2025)An, Lu, Brandt, Brandt, \& Li}]{an25}
+An, Q., Lu, T., Brandt, G.~M., Brandt, T.~D., \& Li, G. 2025,
+  \bibinfo{title}{Significant Mutual Inclinations Between the Stellar Spin and
+  the Orbits of Both Planets in the {HAT-P-11} System,} AJ, 169, 22,
+  \dodoi{10.3847/1538-3881/ad90b4}
+
+% type= article
+\bibitem[{K.~R. Anderson \& D. Lai(2018)Anderson \& Lai}]{anderson}
+Anderson, K.~R., \& Lai, D. 2018, \bibinfo{title}{Teetering stars: resonant
+  excitation of stellar obliquities by hot and warm Jupiters with external
+  companions,} MNRAS, 480, 1402, \dodoi{10.1093/mnras/sty1937}
+
+% type= article
+\bibitem[{K.~R. Anderson {et~al.}(2016)Anderson, Storch, \& Lai}]{asl}
+Anderson, K.~R., Storch, N.~I., \& Lai, D. 2016, \bibinfo{title}{Formation and
+  stellar spin-orbit misalignment of hot Jupiters from Lidov--Kozai
+  oscillations in stellar binaries,} MNRAS, 456, 3671,
+  \dodoi{10.1093/mnras/stv2906}
+
+% type= article
+\bibitem[{ {Astropy Collaboration} {et~al.}(2022){Astropy Collaboration},
+  Price-Whelan, Lim, {et~al.}}]{astropy}
+{Astropy Collaboration}, Price-Whelan, A.~M., Lim, P.~L., {et~al.} 2022,
+  \bibinfo{title}{The {Astropy} Project: Sustaining and Growing a
+  Community-oriented Open-source Project and the Latest Major Release (v5.0) of
+  the Core Package,} ApJ, 935, 167, \dodoi{10.3847/1538-4357/ac7c74}
+
+% type= article
+\bibitem[{Z. Balk{\'o}ov{\'a} {et~al.}(2026)Balk{\'o}ov{\'a}, {\v Z}{\'a}k,
+  Skarka, {et~al.}}]{balk}
+Balk{\'o}ov{\'a}, Z., {\v Z}{\'a}k, J., Skarka, M., {et~al.} 2026,
+  \bibinfo{title}{{HD 210058 b and BD+37 4838 b: A precessing eccentric hot
+  Jupiter and a misaligned substellar companion around two A-type stars},}
+  arXiv e-prints.
+\newblock \doarXiv{2611.00378}
+
+% type= article
+\bibitem[{O. Benomar {et~al.}(2014)Benomar, Masuda, Shibahashi, \&
+  Suto}]{benomar}
+Benomar, O., Masuda, K., Shibahashi, H., \& Suto, Y. 2014,
+  \bibinfo{title}{Determination of three-dimensional spin--orbit angle with
+  joint analysis of asteroseismology, transit lightcurve, and the
+  {Rossiter--McLaughlin} effect: Cases of {HAT-P-7} and {Kepler-25},} PASJ, 66,
+  94, \dodoi{10.1093/pasj/psu069}
+
+% type= article
+\bibitem[{L. Borsato {et~al.}(2021)Borsato, Piotto, Gandolfi,
+  {et~al.}}]{borsato}
+Borsato, L., Piotto, G., Gandolfi, D., {et~al.} 2021,
+  \bibinfo{title}{Exploiting timing capabilities of the {CHEOPS} mission with
+  warm-Jupiter planets,} MNRAS, 506, 3810, \dodoi{10.1093/mnras/stab1782}
+
+% type= article
+\bibitem[{G. Bou{\'e} \& D.~C. Fabrycky(2014)Bou{\'e} \& Fabrycky}]{boue}
+Bou{\'e}, G., \& Fabrycky, D.~C. 2014, \bibinfo{title}{Compact Planetary
+  Systems Perturbed by an Inclined Companion. II. Stellar Spin-Orbit
+  Evolution,} ApJ, 789, 111, \dodoi{10.1088/0004-637X/789/2/111}
+
+% type= article
+\bibitem[{V. Bourrier {et~al.}(2023)Bourrier, Attia, Mallonn, {et~al.}}]{dream}
+Bourrier, V., Attia, O., Mallonn, M., {et~al.} 2023, \bibinfo{title}{{DREAM: I.
+  Orbital architecture orrery},} A\&A, 669, A63,
+  \dodoi{10.1051/0004-6361/202245004}
+
+% type= article
+\bibitem[{V. Bourrier {et~al.}(2017)Bourrier, Cegla, Lovis, \&
+  Wyttenbach}]{wasp8rm}
+Bourrier, V., Cegla, H.~M., Lovis, C., \& Wyttenbach, A. 2017,
+  \bibinfo{title}{Refined architecture of the {WASP-8} system: a cautionary
+  tale for traditional {Rossiter-McLaughlin} analysis,} A\&A, 599, A33,
+  \dodoi{10.1051/0004-6361/201629973}
+
+% type= article
+\bibitem[{V. Bourrier {et~al.}(2021)Bourrier, Lovis, Cretignier,
+  {et~al.}}]{bour}
+Bourrier, V., Lovis, C., Cretignier, M., {et~al.} 2021, \bibinfo{title}{The
+  Rossiter--McLaughlin effect revolutions: an ultra-short period planet and a
+  warm mini-Neptune on perpendicular orbits,} A\&A, 654, A152,
+  \dodoi{10.1051/0004-6361/202141527}
+
+% type= article
+\bibitem[{V. Bourrier {et~al.}(2025)Bourrier, Steiner, Castro-Gonz{\'a}lez,
+  {et~al.}}]{pairtoi421}
+Bourrier, V., Steiner, M., Castro-Gonz{\'a}lez, A., {et~al.} 2025,
+  \bibinfo{title}{{ATREIDES. I. Embarking on a trek across the exo-Neptunian
+  landscape with the TOI-421 system},} A\&A, 701, A190,
+  \dodoi{10.1051/0004-6361/202554856}
+
+% type= article
+\bibitem[{M. Brady {et~al.}(2023)Brady, Bean, Seifahrt, {et~al.}}]{pairt1b}
+Brady, M., Bean, J.~L., Seifahrt, A., {et~al.} 2023, \bibinfo{title}{{Measuring
+  the Obliquities of the TRAPPIST-1 Planets with MAROON-X},} AJ, 165, 129,
+  \dodoi{10.3847/1538-3881/acb5f7}
+
+% type= article
+\bibitem[{S. Csizmadia {et~al.}(2026)Csizmadia, Smith, Harre, \&
+  Bal{\'a}zs}]{csiz}
+Csizmadia, S., Smith, A. M.~S., Harre, J.~V., \& Bal{\'a}zs, G.~G. 2026,
+  \bibinfo{title}{A comprehensive {Rossiter--McLaughlin} modelling framework in
+  {TLCM}: application to {HD 2685 = TOI-135} system,} MNRAS, 550, stag1041,
+  \dodoi{10.1093/mnras/stag1041}
+
+% type= article
+\bibitem[{K. Cui {et~al.}(2026)Cui, Armstrong, Hadjigeorghiou, {et~al.}}]{cui}
+Cui, K., Armstrong, D.~J., Hadjigeorghiou, A., {et~al.} 2026,
+  \bibinfo{title}{{Close-in planets are more common around stars with Gaia DR4
+  giant planets},} arXiv e-prints.
+\newblock \doarXiv{2612.27197}
+
+% type= article
+\bibitem[{F. Dai {et~al.}(2020)Dai, Roy, Fulton, {et~al.}}]{pairhd6}
+Dai, F., Roy, A., Fulton, B., {et~al.} 2020, \bibinfo{title}{{The TESS-Keck
+  Survey. III. A Stellar Obliquity Measurement of TOI-1726 c},} AJ, 160, 193,
+  \dodoi{10.3847/1538-3881/abb3bd}
+
+% type= article
+\bibitem[{Y.-Z. Dai {et~al.}(2026)Dai, Wang, \& Li}]{dai}
+Dai, Y.-Z., Wang, S., \& Li, G. 2026, \bibinfo{title}{{Inner-Outer Orbital
+  Alignment from Gaia DR4: Only Hot Singles Show Large Mutual Inclinations with
+  Cold Jupiters},} arXiv e-prints.
+\newblock \doarXiv{2612.10883}
+
+% type= article
+\bibitem[{J.~H.~J. de~Bruijne {et~al.}(2026)de~Bruijne, Massalkhi, C{\'a}novas,
+  {et~al.}}]{archive}
+de~Bruijne, J. H.~J., Massalkhi, S., C{\'a}novas, H., {et~al.} 2026,
+  \bibinfo{title}{{Gaia Data Release 4: The Gaia ESA archive},} arXiv e-prints.
+\newblock \doarXiv{2612.02808}
+
+% type= article
+\bibitem[{E. Distefano {et~al.}(2026)Distefano, Lanzafame, Lanza,
+  {et~al.}}]{distefano}
+Distefano, E., Lanzafame, A.~C., Lanza, A.~F., {et~al.} 2026,
+  \bibinfo{title}{{Gaia Data Release 4: A galactic census of stellar magnetic
+  activity},} arXiv e-prints.
+\newblock \doarXiv{2612.02744}
+
+% type= article
+\bibitem[{J. Dong \& D. Foreman-Mackey(2023)Dong \& Foreman-Mackey}]{dfm}
+Dong, J., \& Foreman-Mackey, D. 2023, \bibinfo{title}{A Hierarchical {Bayesian}
+  Framework for Inferring the Stellar Obliquity Distribution,} AJ, 166, 112,
+  \dodoi{10.3847/1538-3881/ace105}
+
+% type= article
+\bibitem[{J. Dong {et~al.}(2022)Dong, Huang, Zhou, {et~al.}}]{dong}
+Dong, J., Huang, C.~X., Zhou, G., {et~al.} 2022, \bibinfo{title}{{NEID}
+  Rossiter--McLaughlin measurement of {TOI-1268b}: a young warm Saturn aligned
+  with its cool host star,} ApJL, 926, L7, \dodoi{10.3847/2041-8213/ac4da0}
+
+% type= article
+\bibitem[{J.~I. Espinoza-Retamal {et~al.}(2026)Espinoza-Retamal, Lammers, Winn,
+  {et~al.}}]{esp}
+Espinoza-Retamal, J.~I., Lammers, C., Winn, J.~N., {et~al.} 2026,
+  \bibinfo{title}{{Orbital Alignment Between Hot Jupiters and Their Cold
+  Friends},} arXiv e-prints.
+\newblock \doarXiv{2612.06423}
+
+% type= article
+\bibitem[{D.~C. Fabrycky \& J.~N. Winn(2009)Fabrycky \& Winn}]{fw}
+Fabrycky, D.~C., \& Winn, J.~N. 2009, \bibinfo{title}{Exoplanetary Spin-Orbit
+  Alignment: Results from the Ensemble of Rossiter-McLaughlin Observations,}
+  ApJ, 696, 1230, \dodoi{10.1088/0004-637X/696/2/1230}
+
+% type= article
+\bibitem[{A.~D. Feinstein {et~al.}(2021)Feinstein, Montet, Johnson,
+  {et~al.}}]{pairv12c}
+Feinstein, A.~D., Montet, B.~T., Johnson, M.~C., {et~al.} 2021,
+  \bibinfo{title}{{H-alpha and Ca II Infrared Triplet Variations During a
+  Transit of the 23 Myr Planet V1298 Tau c},} AJ, 162, 213,
+  \dodoi{10.3847/1538-3881/ac1f24}
+
+% type= article
+\bibitem[{E. Frid{\'e}n {et~al.}(2026)Frid{\'e}n, Zapatero~Osorio, Bourrier,
+  {et~al.}}]{pairgj}
+Frid{\'e}n, E., Zapatero~Osorio, M.~R., Bourrier, V., {et~al.} 2026,
+  \bibinfo{title}{{Joint Rossiter-McLaughlin Revolutions analysis of the
+  multi-planetary system GJ 9827},} A\&A, 710, A242,
+  \dodoi{10.1051/0004-6361/202557501}
+
+% type= article
+\bibitem[{ {Gaia Collaboration} {et~al.}(2026{\natexlab{a}}){Gaia
+  Collaboration}, Brown, Vallenari, {et~al.}}]{dr4}
+{Gaia Collaboration}, Brown, A. G.~A., Vallenari, A., {et~al.}
+  2026{\natexlab{a}}, \bibinfo{title}{{Gaia Data Release 4. Content and
+  Properties},} arXiv e-prints.
+\newblock \doarXiv{2612.06191}
+
+% type= article
+\bibitem[{ {Gaia Collaboration} {et~al.}(2016){Gaia Collaboration}, Prusti,
+  de~Bruijne, {et~al.}}]{gaia16}
+{Gaia Collaboration}, Prusti, T., de~Bruijne, J. H.~J., {et~al.} 2016,
+  \bibinfo{title}{The {Gaia} mission,} A\&A, 595, A1,
+  \dodoi{10.1051/0004-6361/201629272}
+
+% type= article
+\bibitem[{ {Gaia Collaboration} {et~al.}(2026{\natexlab{b}}){Gaia
+  Collaboration}, Sozzetti, Pinamonti, {et~al.}}]{gec}
+{Gaia Collaboration}, Sozzetti, A., Pinamonti, M., {et~al.} 2026{\natexlab{b}},
+  \bibinfo{title}{{Gaia Data Release 4: The Exoplanet Candidate Catalogue},}
+  arXiv e-prints.
+\newblock \doarXiv{2612.15775}
+
+% type= article
+\bibitem[{S. Grouffal {et~al.}(2022)Grouffal, Santerne, Bourrier,
+  {et~al.}}]{pairhipd}
+Grouffal, S., Santerne, A., Bourrier, V., {et~al.} 2022,
+  \bibinfo{title}{{Rossiter-McLaughlin detection of the 9-month period
+  transiting exoplanet HIP41378 d},} A\&A, 668, A172,
+  \dodoi{10.1051/0004-6361/202244182}
+
+% type= article
+\bibitem[{S. Grouffal {et~al.}(2025)Grouffal, Santerne, Bourrier,
+  {et~al.}}]{pairhipf}
+Grouffal, S., Santerne, A., Bourrier, V., {et~al.} 2025, \bibinfo{title}{{The
+  star HIP 41378 potentially misaligned with its cohort of long-period
+  planets},} A\&A, 701, A173, \dodoi{10.1051/0004-6361/202555487}
+
+% type= article
+\bibitem[{J. Hainmueller(2012)Hainmueller}]{hain}
+Hainmueller, J. 2012, \bibinfo{title}{Entropy Balancing for Causal Effects: A
+  Multivariate Reweighting Method to Produce Balanced Samples in Observational
+  Studies,} Political Analysis, 20, 25, \dodoi{10.1093/pan/mpr025}
+
+% type= article
+\bibitem[{C.~R. Harris {et~al.}(2020)Harris, Millman, van~der Walt,
+  {et~al.}}]{numpy}
+Harris, C.~R., Millman, K.~J., van~der Walt, S.~J., {et~al.} 2020,
+  \bibinfo{title}{Array programming with {NumPy},} Nature, 585, 357,
+  \dodoi{10.1038/s41586-020-2649-2}
+
+% type= article
+\bibitem[{J. Hern{\'a}ndez {et~al.}(2026)Hern{\'a}ndez, Lindegren, Klioner,
+  {et~al.}}]{epoch}
+Hern{\'a}ndez, J., Lindegren, L., Klioner, S., {et~al.} 2026,
+  \bibinfo{title}{{Gaia Data Release 4: The astrometric solution},} arXiv
+  e-prints.
+\newblock \doarXiv{2612.03167}
+
+% type= article
+\bibitem[{M.~E. Higgins \& K.~J. Bell(2023)Higgins \& Bell}]{higgins}
+Higgins, M.~E., \& Bell, K.~J. 2023, \bibinfo{title}{Localizing Sources of
+  Variability in Crowded {TESS} Photometry,} AJ, 165, 141,
+  \dodoi{10.3847/1538-3881/acb20c}
+
+% type= article
+\bibitem[{T. Hirano {et~al.}(2020)Hirano, Gaidos, Winn, {et~al.}}]{pairt1}
+Hirano, T., Gaidos, E., Winn, J.~N., {et~al.} 2020, \bibinfo{title}{{Evidence
+  for Spin--Orbit Alignment in the TRAPPIST-1 System},} ApJL, 890, L27,
+  \dodoi{10.3847/2041-8213/ab74dc}
+
+% type= article
+\bibitem[{T. Hirano {et~al.}(2012)Hirano, Narita, Sato, {et~al.}}]{pairkoiH}
+Hirano, T., Narita, N., Sato, B., {et~al.} 2012, \bibinfo{title}{{Planet-Planet
+  Eclipse and the Rossiter-McLaughlin Effect of a Multiple Transiting System:
+  Joint Analysis of the Subaru Spectroscopy and the Kepler Photometry},} ApJL,
+  759, L36, \dodoi{10.1088/2041-8205/759/2/l36}
+
+% type= article
+\bibitem[{M. Hjorth {et~al.}(2021)Hjorth, Albrecht, Hirano, {et~al.}}]{pairk2}
+Hjorth, M., Albrecht, S., Hirano, T., {et~al.} 2021, \bibinfo{title}{{A
+  backward-spinning star with two coplanar planets},} PNAS, 118, e2017418118,
+  \dodoi{10.1073/pnas.2017418118}
+
+% type= article
+\bibitem[{W. Hoeffding(1956)Hoeffding}]{hoeff56}
+Hoeffding, W. 1956, \bibinfo{title}{On the Distribution of the Number of
+  Successes in Independent Trials,} Annals of Mathematical Statistics, 27, 713,
+  \dodoi{10.1214/aoms/1177728178}
+
+% type= article
+\bibitem[{W. Hoeffding(1963)Hoeffding}]{hoeff63}
+Hoeffding, W. 1963, \bibinfo{title}{Probability Inequalities for Sums of
+  Bounded Random Variables,} Journal of the American Statistical Association,
+  58, 13, \dodoi{10.1080/01621459.1963.10500830}
+
+% type= article
+\bibitem[{B.~J. Hord {et~al.}(2021)Hord, Col{\'o}n, Kostov, {et~al.}}]{hord}
+Hord, B.~J., Col{\'o}n, K.~D., Kostov, V., {et~al.} 2021, \bibinfo{title}{A
+  Uniform Search for Nearby Planetary Companions to Hot Jupiters in {TESS} Data
+  Reveals Hot Jupiters Are Still Lonely,} AJ, 162, 263,
+  \dodoi{10.3847/1538-3881/ac2602}
+
+% type= article
+\bibitem[{J.~D. Hunter(2007)Hunter}]{mpl}
+Hunter, J.~D. 2007, \bibinfo{title}{{Matplotlib}: A 2D Graphics Environment,}
+  Comput. Sci. Eng., 9, 90, \dodoi{10.1109/MCSE.2007.55}
+
+% type= article
+\bibitem[{M.~C. Johnson {et~al.}(2022)Johnson, David, Petigura,
+  {et~al.}}]{pairv12b}
+Johnson, M.~C., David, T.~J., Petigura, E.~A., {et~al.} 2022,
+  \bibinfo{title}{{An Aligned Orbit for the Young Planet V1298 Tau b},} AJ,
+  163, 247, \dodoi{10.3847/1538-3881/ac6271}
+
+% type= article
+\bibitem[{H.~A. Knutson {et~al.}(2014)Knutson, Fulton, Montet,
+  {et~al.}}]{knutson}
+Knutson, H.~A., Fulton, B.~J., Montet, B.~T., {et~al.} 2014,
+  \bibinfo{title}{Friends of Hot Jupiters. I. A Radial Velocity Search for
+  Massive, Long-period Companions to Close-in Gas Giant Planets,} ApJ, 785,
+  126, \dodoi{10.1088/0004-637X/785/2/126}
+
+% type= article
+\bibitem[{D. Lai {et~al.}(2018)Lai, Anderson, \& Pu}]{lal}
+Lai, D., Anderson, K.~R., \& Pu, B. 2018, \bibinfo{title}{How do external
+  companions affect spin--orbit misalignment of hot Jupiters?} MNRAS, 475,
+  5231, \dodoi{10.1093/mnras/sty133}
+
+% type= article
+\bibitem[{C. Lammers {et~al.}(2026{\natexlab{a}})Lammers, Espinoza-Retamal, \&
+  Winn}]{lam}
+Lammers, C., Espinoza-Retamal, J.~I., \& Winn, J.~N. 2026{\natexlab{a}},
+  \bibinfo{title}{{An Excess of Gaia Giant Planets in Systems of Small Inner
+  Planets},} arXiv e-prints.
+\newblock \doarXiv{2612.15481}
+
+% type= article
+\bibitem[{C. Lammers {et~al.}(2026{\natexlab{b}})Lammers, Espinoza-Retamal, \&
+  Winn}]{lampairs}
+Lammers, C., Espinoza-Retamal, J.~I., \& Winn, J.~N. 2026{\natexlab{b}},
+  \bibinfo{title}{{Gaia DR4 Reveals the Coplanarity of Giant-Planet Pairs},}
+  arXiv e-prints.
+\newblock \doarXiv{2612.06296}
+
+% type= article
+\bibitem[{F. Li {et~al.}(2018)Li, Morgan, \& Zaslavsky}]{liweights}
+Li, F., Morgan, K.~L., \& Zaslavsky, A.~M. 2018, \bibinfo{title}{Balancing
+  Covariates via Propensity Score Weighting,} Journal of the American
+  Statistical Association, 113, 390, \dodoi{10.1080/01621459.2016.1260466}
+
+% type= article
+\bibitem[{Z. Lin {et~al.}(2026)Lin, Szab{\'o}, Zieli{\'n}ski,
+  {et~al.}}]{pairaum2}
+Lin, Z., Szab{\'o}, G.~M., Zieli{\'n}ski, K.~S., {et~al.} 2026,
+  \bibinfo{title}{{Spin--Orbit Geometry of AU Mic b and c from Back-to-back
+  Transits Observed Contemporaneously with Magellan PFS, LCOGT, and CHEOPS},}
+  ApJL, 1005, L25, \dodoi{10.3847/2041-8213/ae7725}
+
+% type= article
+\bibitem[{B. Liu {et~al.}(2015)Liu, Mu{\~n}oz, \& Lai}]{liu}
+Liu, B., Mu{\~n}oz, D.~J., \& Lai, D. 2015, \bibinfo{title}{Suppression of
+  extreme orbital evolution in triple systems with short-range forces,} MNRAS,
+  447, 747, \dodoi{10.1093/mnras/stu2396}
+
+% type= article
+\bibitem[{T. Lu {et~al.}(2026)Lu, Lammers, Winn, Armitage, \&
+  Espinoza-Retamal}]{lu26}
+Lu, T., Lammers, C., Winn, J.~N., Armitage, P.~J., \& Espinoza-Retamal, J.~I.
+  2026, \bibinfo{title}{{Planet-Planet Scattering Can Explain Gaia's Eccentric,
+  Near-Coplanar Giant Planet Pairs},} arXiv e-prints.
+\newblock \doarXiv{2612.27485}
+
+% type= article
+\bibitem[{A.~W. Mann {et~al.}(2020)Mann, Johnson, Vanderburg,
+  {et~al.}}]{pairm634}
+Mann, A.~W., Johnson, M.~C., Vanderburg, A., {et~al.} 2020,
+  \bibinfo{title}{{TESS Hunt for Young and Maturing Exoplanets (THYME). III. A
+  Two-planet System in the 400 Myr Ursa Major Group},} AJ, 160, 179,
+  \dodoi{10.3847/1538-3881/abae64}
+
+% type= article
+\bibitem[{P. Massart(1990)Massart}]{massart}
+Massart, P. 1990, \bibinfo{title}{{The Tight Constant in the
+  Dvoretzky--Kiefer--Wolfowitz Inequality},} Annals of Probability, 18, 1269,
+  \dodoi{10.1214/aop/1176990746}
+
+% type= article
+\bibitem[{K. Masuda(2026)Masuda}]{masuda}
+Masuda, K. 2026, \bibinfo{title}{{Mutual Orbital Inclinations between Cold
+  Jupiters and Inner Super-Earths from Gaia DR4},} arXiv e-prints.
+\newblock \doarXiv{2612.07913}
+
+% type= article
+\bibitem[{K. Masuda {et~al.}(2013)Masuda, Hirano, Taruya, {et~al.}}]{pairkoiM}
+Masuda, K., Hirano, T., Taruya, A., {et~al.} 2013,
+  \bibinfo{title}{{Characterization of the KOI-94 System with Transit Timing
+  Variation Analysis: Implication for the Planet-Planet Eclipse},} ApJ, 778,
+  185, \dodoi{10.1088/0004-637x/778/2/185}
+
+% type= article
+\bibitem[{R.~G. Newcombe(1998)Newcombe}]{newcombe}
+Newcombe, R.~G. 1998, \bibinfo{title}{Interval estimation for the difference
+  between independent proportions: comparison of eleven methods,} Stat. Med.,
+  17, 873
+
+% type= article
+\bibitem[{J. Neyman \& E.~S. Pearson(1933)Neyman \& Pearson}]{np}
+Neyman, J., \& Pearson, E.~S. 1933, \bibinfo{title}{{On the Problem of the Most
+  Efficient Tests of Statistical Hypotheses},} Philosophical Transactions of
+  the Royal Society A, 231, 289, \dodoi{10.1098/rsta.1933.0009}
+
+% type= article
+\bibitem[{D. Queloz {et~al.}(2010)Queloz, Anderson, Collier~Cameron,
+  {et~al.}}]{wasp8}
+Queloz, D., Anderson, D., Collier~Cameron, A., {et~al.} 2010,
+  \bibinfo{title}{{WASP-8b}: a retrograde transiting planet in a multiple
+  system,} A\&A, 517, L1, \dodoi{10.1051/0004-6361/201014768}
+
+% type= article
+\bibitem[{H. Rein \& S.-F. Liu(2012)Rein \& Liu}]{rein}
+Rein, H., \& Liu, S.-F. 2012, \bibinfo{title}{{REBOUND}: an open-source
+  multi-purpose N-body code for collisional dynamics,} A\&A, 537, A128,
+  \dodoi{10.1051/0004-6361/201118085}
+
+% type= article
+\bibitem[{H. Rein \& D. Tamayo(2015)Rein \& Tamayo}]{whfast}
+Rein, H., \& Tamayo, D. 2015, \bibinfo{title}{{WHFast}: a fast and unbiased
+  implementation of a symplectic Wisdom--Holman integrator for long-term
+  gravitational simulations,} MNRAS, 452, 376, \dodoi{10.1093/mnras/stv1257}
+
+% type= article
+\bibitem[{J. Sahlmann {et~al.}(2026)Sahlmann, Delisle, Holl, {et~al.}}]{sahl}
+Sahlmann, J., Delisle, J.-B., Holl, B., {et~al.} 2026, \bibinfo{title}{{Gaia
+  Data Release 4: Astrometric orbit determination for exoplanet discovery},}
+  arXiv e-prints.
+\newblock \doarXiv{2612.02820}
+
+% type= article
+\bibitem[{R. Sanchis-Ojeda \& J.~N. Winn(2011)Sanchis-Ojeda \& Winn}]{sanchis}
+Sanchis-Ojeda, R., \& Winn, J.~N. 2011, \bibinfo{title}{Starspots, Spin-Orbit
+  Misalignment, and Active Latitudes in the {HAT-P-11} Exoplanetary System,}
+  ApJ, 743, 61, \dodoi{10.1088/0004-637X/743/1/61}
+
+% type= article
+\bibitem[{C. Shariat {et~al.}(2026)Shariat, El-Badry, Wang, {et~al.}}]{shar}
+Shariat, C., El-Badry, K., Wang, S., {et~al.} 2026, \bibinfo{title}{{Stellar
+  companions sculpt hot Jupiter formation and spin-orbit evolution},} arXiv
+  e-prints.
+\newblock \doarXiv{2609.19249}
+
+% type= article
+\bibitem[{E.~R. Simpson {et~al.}(2023)Simpson, Fetherolf, Kane,
+  {et~al.}}]{simpson}
+Simpson, E.~R., Fetherolf, T., Kane, S.~R., {et~al.} 2023,
+  \bibinfo{title}{Variability of Known Exoplanet Host Stars Observed by
+  {TESS},} AJ, 166, 72, \dodoi{10.3847/1538-3881/acda26}
+
+% type= article
+\bibitem[{J. Southworth(2011)Southworth}]{south11}
+Southworth, J. 2011, \bibinfo{title}{Homogeneous studies of transiting
+  extrasolar planets. IV. Thirty systems with space-based light curves,} MNRAS,
+  417, 2166, \dodoi{10.1111/j.1365-2966.2011.19399.x}
+
+% type= article
+\bibitem[{J. Southworth(2026)Southworth}]{south}
+Southworth, J. 2026, \bibinfo{title}{{TEPCat: The Transiting Extrasolar Planet
+  Catalogue},} arXiv e-prints.
+\newblock \doarXiv{2602.23102}
+
+% type= article
+\bibitem[{K.~G. Stassun {et~al.}(2017)Stassun, Collins, \& Gaudi}]{stassun}
+Stassun, K.~G., Collins, K.~A., \& Gaudi, B.~S. 2017, \bibinfo{title}{Accurate
+  Empirical Radii and Masses of Planets and Their Host Stars with {Gaia}
+  Parallaxes,} AJ, 153, 136, \dodoi{10.3847/1538-3881/aa5df3}
+
+% type= article
+\bibitem[{S. Talts {et~al.}(2018)Talts, Betancourt, Simpson, Vehtari, \&
+  Gelman}]{sbc}
+Talts, S., Betancourt, M., Simpson, D., Vehtari, A., \& Gelman, A. 2018,
+  \bibinfo{title}{{Validating Bayesian Inference Algorithms with
+  Simulation-Based Calibration},} arXiv e-prints.
+\newblock \doarXiv{1804.06788}
+
+% type= article
+\bibitem[{H.-Y. Teng {et~al.}(2024)Teng, Dai, Howard, {et~al.}}]{pairt942}
+Teng, H.-Y., Dai, F., Howard, A.~W., {et~al.} 2024, \bibinfo{title}{{The
+  $\sim$50 Myr Old TOI-942c is Likely on an Aligned, Coplanar Orbit and Losing
+  Mass},} AJ, 168, 194, \dodoi{10.3847/1538-3881/ad7022}
+
+% type= article
+\bibitem[{S. Tremaine \& S. Dong(2012)Tremaine \& Dong}]{td}
+Tremaine, S., \& Dong, S. 2012, \bibinfo{title}{The Statistics of Multi-planet
+  Systems,} AJ, 143, 94, \dodoi{10.1088/0004-6256/143/4/94}
+
+% type= article
+\bibitem[{P. Virtanen {et~al.}(2020)Virtanen, Gommers, Oliphant,
+  {et~al.}}]{scipy}
+Virtanen, P., Gommers, R., Oliphant, T.~E., {et~al.} 2020,
+  \bibinfo{title}{{SciPy} 1.0: fundamental algorithms for scientific computing
+  in {Python},} Nature Methods, 17, 261, \dodoi{10.1038/s41592-019-0686-2}
+
+% type= article
+\bibitem[{M. V{\'i}tkov{\'a} {et~al.}(2025)V{\'i}tkov{\'a}, Brahm, Trifonov,
+  {et~al.}}]{vit}
+V{\'i}tkov{\'a}, M., Brahm, R., Trifonov, T., {et~al.} 2025,
+  \bibinfo{title}{{TOI-4504}: Exceptionally Large Transit Timing Variations
+  Induced by Two Resonant Warm Gas Giants,} ApJL, 978, L22,
+  \dodoi{10.3847/2041-8213/ad9a53}
+
+% type= article
+\bibitem[{X.-Y. Wang(2026)Wang}]{wang}
+Wang, X.-Y. 2026, \bibinfo{title}{{Stellar Obliquities from Giant Planets to
+  Stellar Companions in the Gaia DR4 Gold Sample},} arXiv e-prints.
+\newblock \doarXiv{2612.22891}
+
+% type= article
+\bibitem[{X.-Y. Wang {et~al.}(2026)Wang, Wang, \& Batygin}]{wwb}
+Wang, X.-Y., Wang, S., \& Batygin, K. 2026, \bibinfo{title}{Distinct
+  $e$--$\lambda$ Trends in Three Gas-giant Mass Regimes,} ApJL, 1008, L29,
+  \dodoi{10.3847/2041-8213/ae907d}
+
+% type= article
+\bibitem[{J.~N. Winn {et~al.}(2026)Winn, Lubin, Stef{\'a}nsson,
+  {et~al.}}]{winn}
+Winn, J.~N., Lubin, J., Stef{\'a}nsson, G., {et~al.} 2026,
+  \bibinfo{title}{{Does HD 3167 Have Planets with Perpendicular Orbits?},}
+  ApJL, 1010, L22, \dodoi{10.3847/2041-8213/aeab9d}
+
+% type= article
+\bibitem[{C.~P. Wirth {et~al.}(2021)Wirth, Zhou, Quinn, {et~al.}}]{pairt942b}
+Wirth, C.~P., Zhou, G., Quinn, S.~N., {et~al.} 2021, \bibinfo{title}{{TOI-942b:
+  A Prograde Neptune in a $\sim$ 60 Myr Old Multi-transiting System},} ApJL,
+  917, L34, \dodoi{10.3847/2041-8213/ac13a9}
+
+% type= article
+\bibitem[{G.-Y. Xiao {et~al.}(2026)Xiao, Teng, Huang, Feng, Lai, Dai, \&
+  Liu}]{xiao}
+Xiao, G.-Y., Teng, H.-Y., Huang, X., {et~al.} 2026, \bibinfo{title}{{Transiting
+  Planetary Systems with Distant Giant Companions Remain Moderately Coplanar},}
+  ApJL, 1009, L6, \dodoi{10.3847/2041-8213/aea15e}
+
+% type= article
+\bibitem[{J.~W. Xuan \& M.~C. Wyatt(2020)Xuan \& Wyatt}]{xuan}
+Xuan, J.~W., \& Wyatt, M.~C. 2020, \bibinfo{title}{Evidence for a high mutual
+  inclination between the cold Jupiter and transiting super Earth orbiting
+  $\pi$ Men,} MNRAS, 497, 2096, \dodoi{10.1093/mnras/staa2033}
+
+% type= article
+\bibitem[{S.~W. Yee {et~al.}(2018)Yee, Petigura, Fulton, {et~al.}}]{yee}
+Yee, S.~W., Petigura, E.~A., Fulton, B.~J., {et~al.} 2018,
+  \bibinfo{title}{{HAT-P-11}: Discovery of a Second Planet and a Clue to
+  Understanding Exoplanet Obliquities,} AJ, 155, 255,
+  \dodoi{10.3847/1538-3881/aabfec}
+
+% type= article
+\bibitem[{H. Yu {et~al.}(2025)Yu, Garai, Cretignier, {et~al.}}]{pairamy}
+Yu, H., Garai, Z., Cretignier, M., {et~al.} 2025, \bibinfo{title}{{A possible
+  misaligned orbit for the young planet AU Mic c},} MNRAS, 536, 2046,
+  \dodoi{10.1093/mnras/stae2655}
+
+\end{thebibliography}

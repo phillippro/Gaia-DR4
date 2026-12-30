@@ -1,0 +1,68 @@
+\section{Sensitivity to sample construction}\label{sampleapp}
+
+We froze the primary sample to keep the previous search and its denominator reproducible. This is an exploratory analysis. We had seen the target motion flags before designing the controls and additional tests. We recorded the matching rules before computing control motion outcomes. The catalogue audits, extended models and several sensitivity tests followed inspection of the results. The intervals refer to individual comparisons without adjustment for the number examined.
+
+\subsection{Planet names and angle choices}
+
+An audit of 20 additional labels in the TEPCat mirror identified four stars already represented by other names, nine cases without a qualifying planetary measurement, and seven additional systems. A later merged catalogue supplied WASP-23. We analyzed the eight as a separate extension, using 2,048 reference injections per host. The stars are IRAS~04125+2902, KELT-14, TOI-1355, WASP-109, WASP-111, WASP-134, TOI-3972 and WASP-23. TOI-1355 is HD~210058, with an uncertain planetary mass \citep{balk}. Four supplemental distances use inverse core parallax. None of the eight triggers the motion screen. Including them gives five flags among 77 high-angle hosts and 11 among 193 others. The $3$--$10\,\mj$ upper limit for the former becomes 0.324.
+
+We compared the adopted values with the 2026 December 28 merged \glink{https://www.stellarobliquity.com/stellarobliquity.csv}{SOCat table} \citep{wwb}. We require the same planet, allowing six explicit aliases, relative period discrepancy below 0.002 and the same angle precision cut. This prevents assigning an angle for a different planet in a multiple system. In particular the row for Kepler-89~d fails the period check. The merged preferred values give 258 usable pairs. One angle crosses the threshold. For TOI-1268~b, the mirror uses $40\dgr$, whereas the merged catalogue uses $14\dgr$. Multiple fits appear in \citet{dong}. Moving just this star gives $4/73$ and $12/189$ flags. A homogeneous set of 179 angles from \citet{wwb} changes 13 classifications. It gives $5/50$ and $8/129$ flags. At fixed membership the original angles instead yield $5/45$ and $8/134$. The larger change in the limit in \Tref{selectiontab} reflects which systems have homogeneous fits. We have not independently refitted all the obliquity measurements.
+
+For the nine joint planet pairs in \Sref{pairs}, the preferred SOCat angles give $\rho=0.000$ between $\alam$ and the published minimum tilt. Eight have homogeneous fits, with $\rho=-0.287$ (exact $p=0.487$) compared with $-0.024$ for the original angles on those same eight. Repeating the uncertainty calculation with these homogeneous angles gives a median of 0.000 and central 95\% range $[-0.500,0.643]$. For the 16 astrometric flags the preferred SOCat angles give a median of 0.168 and range $[-0.282,0.579]$. For these comparisons we use 50,000 realizations per set with the same random numbers for alternative measurements of each planet.
+
+\begin{table*}[t]
+\centering
+\caption{Alternative selections and measurements\label{selectiontab}}
+\small
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}lccrr@{}}
+\toprule
+& \multicolumn{2}{c}{Motion flags / hosts} & \multicolumn{2}{c}{High-angle $f_{95}$}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Selection & High & Lower & $1$--$10\,\mj$ & $3$--$10\,\mj$\\
+\midrule
+\input{selection_rows}
+\bottomrule
+\end{tabular}\par\vspace{5pt}
+\parbox{.9\textwidth}{\footnotesize\textit{Note.} One variable changes at a time relative to the primary comparison unless specified. The limits assume the reference log-uniform law on the stated mass interval with efficiencies held fixed. The weaker-tide subset excludes stars cooler than 6250 K hosting planets with $\minn\geq0.3\,\mj$ and $a/R_\star<11$. This cut only approximates a regime favorable to realignment.}
+\end{table*}
+
+\subsection{Control selection}\label{matchapp}
+
+For field matches the distance is the Euclidean norm of differences in $G$, $G_{\rm BP}-G_{\rm RP}$, log parallax, log matched-transit count, visibility periods and angular separation, divided respectively by $(0.32,0.14,0.21,0.18,6,4\dgr)$. Absolute maxima are $(0.60,0.23,0.35,0.28,9,8\dgr)$, or $(0.40,0.16,0.25,0.22,7,5\dgr)$ for the tight subset. We take natural logarithms. In each of five passes, we process candidate pairs in order of increasing distance and assign at most one additional control per target. We never reuse a control.
+
+For other transiting systems we select the shortest qualifying planet and require the same planet class. We scale differences in $G$, color, log parallax, log matched-transit count, temperature, log planet mass and log period by $(0.8,0.22,0.42,0.30,500\,{\rm K},1,0.85)$ and impose maxima $(1.5,0.40,0.85,0.65,900\,{\rm K},2.1,1.7)$. We minimize the sum of distances at maximum matching cardinality. Tight matches have norm below two. Of 247 original matches, two fail visit image cuts. We remove the pairs of TOI-2109 with KELT-14 (WASP-122) and WASP-45 with WASP-23 after finding obliquities for these controls, without rematching. We retain the initial assignments and outcomes in the electronic tables.
+
+\input{binaryapp}
+
+\section{Conservative bounds with uncertain population properties}\label{gridapp}
+
+\subsection{Common but unknown grid weights}
+
+Let $n_{ic}$ be the number of injections at star $i$ in cell $c$, and let $\widehat E_c$ be the sum of the per-star flag fractions. Conditional on the cell totals, each independent binary trial contributes at most $1/n_{ic}$ to the sum. For $J$ cells a simultaneous lower bound, with failure probability at most 0.01, is \citep{hoeff63}
+\begin{equation}
+ E_{\rm L}=\min_{c}\left[\widehat E_c-
+ \sqrt{\tfrac{1}{2}\ln(J/0.01)\sum_i n_{ic}^{-1}}\right].
+\end{equation}
+Each star draws from the same mixture, so the total expectation for incidence $f$ is at least $f E_{\rm L}$. For $k\leq f E_{\rm L}-1$ the lower tail of the Poisson-binomial count is bounded above by the binomial lower tail at the same mean \citep{hoeff56}, and hence by the tail with parameters $n$ and $f E_{\rm L}/n$. We exclude only values meeting this condition and having binomial tail below 0.04. The two error allowances sum to 0.05. The argument treats the resampling scheme and decision rule as fixed. It permits arbitrary cell weights common to all hosts in the comparison. It would fail if different stars could select separate mass and period cells.
+
+\subsection{Unequal occurrence probabilities}\label{varapp}
+
+Now fix the reference orbital law and allow arbitrary probabilities $f_i$ on the $n$ stars, with $\max f_i\leq\Gamma\min f_i$ if a finite ratio is specified. The independent signal count has mean $\mu=\sum_i f_i\eff_i$. The same binomial comparison gives an upper confidence limit $U$ on $\mu$. We take the larger of $k+1$ and the mean giving binomial lower tail 0.04, capped at $n$. For the true probability vector the chance that $\sum_i f_i\widehat\eff_i$ exceeds $\mu$ by more than $D=[\tfrac{1}{2}\ln(100)\sum_i n_i^{-1}]^{1/2}$ is at most 0.01. This uses independent injections with weights $f_i/n_i\leq1/n_i$, conditional on the numbers $n_i$ drawn per star in the mass range. Thus with at least 95\% coverage under the model, the true vector belongs to the set
+\begin{equation}
+  0\leq f_i\leq1,\qquad \sum_i f_i\widehat\eff_i\leq U+D .
+\end{equation}
+It suffices to cover that vector before projecting the set onto the mean. We maximize $\sum_i f_i/n$ subject to these linear constraints, adding $r\leq f_i\leq\Gamma r$ for an unknown $r\geq0$ when appropriate. We check both a direct allocation in order of increasing efficiency and the dual optimum against an independent linear solver. For 74 high-angle stars and $3$--$10\,\mj$, $U=10.464$ and $D=0.399$. With $\Gamma=2$, treating the estimated efficiencies as exact instead ($D=0$, tail 0.05) gives 0.463. These limits relax occurrence alone and are separate from the grid-weight test.
+
+\subsection{A different distribution of poles at each star}
+
+We keep the mass, period and eccentricity law. The six inclination intervals cover $0$--$180\dgr$, uniform in cosine within each, with uniform azimuth about the inner pole. For each isotropic trial we draw a uniform relative node and evaluate Equation~(\ref{poles}) at the archive transit inclination ($90\dgr$ for six missing values). Sorting by $\Phi$ leaves the absolute sky node random. We also admit the $3\dgr$ Rayleigh disk and fixed $70\dgr$ tilt simulations. The mixture can vary freely with stellar angle or any host property.
+
+At each star replace $\widehat\eff_i$ in the preceding constraint by the smallest empirical flag fraction over the components, and $n_i$ in $D$ by the smallest trial count. To see why this works, fix at each star a component of lowest \emph{true} efficiency. Its mean cannot exceed the host mixture's efficiency. Conditional on the trial counts of these fixed components the same concentration inequality applies. Taking the observed minima can only lower the constraint's left side and increase the allowance. The components at one star may share draws. For the $30\dgr$ calculation at high angle and $3$--$10\,\mj$, the sum of the minima is 25.34 and $D=1.62$. Reassigning the relative nodes 64 times gives common-rate bounds from 0.470 to 0.483. These experiments do not cover arbitrary variation within a bin.
+
+\input{modelapp}
+\input{orbitapp}
+\input{dynapp}
+\input{spinapp}
+\input{momentapp}
+\input{sharedapp}

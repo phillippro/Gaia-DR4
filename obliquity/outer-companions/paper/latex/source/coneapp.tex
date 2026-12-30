@@ -1,0 +1,57 @@
+\subsection{Angular condition for precession on a cone}\label{coneapp}
+
+Choose the sign of the outer axis that puts it within $90\dgr$ of the current inner pole. Both the spin and inner pole had the same direction initially in the restricted model of \Sref{conetest}. The distance of the present spin from this axis must equal the plane tilt $\phi$. More generally, allow the two distances to differ by at most $\delta$. A sum of bounds on the initial spin misalignment, motion of the spin and outer pole, and change in the opening angle gives such an allowance by the spherical triangle inequality.
+
+For a trial upper bound $t\geq\Dmin$ on $\phi$, the largest possible unsigned azimuth between the projected orbital poles is
+\begin{equation}
+ d(t)=\arccos\!\left[
+ \frac{\cos t-\cos\bar i\cos\bar o}{\sin\bar i\sin\bar o}
+ \right],
+\end{equation}
+with the argument clipped to $[-1,1]$. The maximum occurs for poles on the same side of the sky plane, by Equation~(\ref{poles}). The spin can lie anywhere on the half great circle at its measured azimuth. Let $v=\min(90\dgr,\max(0,\alam-d(t)))$. The smallest possible angular distance of the outer pole to that meridian is
+\begin{equation}
+ h(t)=\arcsin(\sin\bar o\sin v).
+\end{equation}
+For an azimuth gap below $90\dgr$ this follows by projecting onto the meridian plane. For larger gaps the nearest point is a line-of-sight pole, approached as a limit because the projected spin then vanishes.
+
+We require $h(t)\leq t+\delta$. We find the infimum by bisection since $h$ is nonincreasing. This is a geometric necessity, with no condition on how quickly the orbit precesses or whether it is stable. At $\bar i=\bar o=90\dgr$ and $\delta=0$ it gives $\alam/2$. For $t=35\dgr$ the smallest allowances at the central values are $46.2\dgr$ in WASP-8 and $20.6\dgr$ in HAT-P-11. In an isolated pair of orbits with constant angular momenta in magnitude and negligible spin torque, the outer pole moves by at most $2\arcsin(L/L_{\rm o})$ for $L<L_{\rm o}$, since its momentum vector can change by at most $2L$. The approximate present ratios $L_{\rm o}/L$ are 23 and 190, respectively. Recoil of the outer pole alone in this limit would be too small.
+
+We check the bounds using a separate search over 144,000 outer azimuths and both transit branches, maximizing the scalar product with a unit spin on its meridian. For allowances of 0, 10 and 30 degrees, the differences are below $0.003\dgr$ for all 12 joint and 16 astrometric central solutions. We propagate errors with independent two-sided normal quantiles matched to the reported 16th and 84th percentiles, truncating inclinations to $[0,180\dgr]$ and wrapping $\lambda$. We use 30,000 draws per joint fit, or the 8,192 fitted outer inclinations per astrometry-only signal, each with a new inner inclination and $\lambda$. These are conditional calculations on the same systems.
+
+\subsection{A test using position angles}\label{nodeapp}
+
+A measurement of the position angle of each projected orbit normal gives $\chi=\arccos|\cos D|$ even with a $180\dgr$ ambiguity in either direction. We seek the smallest $\chi$ consistent with the same precession model. Choose the sign of the outer pole so its projection lies within $90\dgr$ of the inner projection. At given $\chi$ the greatest possible angular distance of those poles occurs on opposite sides of the sky plane. Of the two possible signs of the projected offset, one puts the outer pole nearer to the stellar meridian. These independent choices give the maximum orbital distance $A$ and minimum spin distance $H$,
+\begin{align}
+ A(\chi)&=\arccos\!\left(\sin\bar i\sin\bar o\cos\chi-\cos\bar i\cos\bar o\right),\nonumber\\
+ H(\chi)&=\arcsin\!\left[\sin\bar o\sin\!\left(\min(90\dgr,\big|\alam-\chi\big|)\right)\right].
+\end{align}
+Flipping the outer pole complements both distances and preserves their absolute difference. The spin can attain any distance from $H$ up to at least $180\dgr-\bar o$, including pole-on limits. Since $A\leq180\dgr-\bar o$, we need $H\leq A+\delta$. We bisect on $[0,\min(90\dgr,\alam)]$, where $H$ decreases or stays constant and $A$ increases. This minimizes the projected angle independently of the earlier minimum in three dimensions. We check both line directions, offset signs and transit branches on a $0.001\dgr$ grid.
+
+For WASP-8, the central 95\% range of this lower bound is $66.9$--$72.2$ degrees at $\delta=0$. At $\delta=10\dgr$ the 2.5th percentiles for the three $\lambda$ choices of \citet{wasp8rm}, \citet{wasp8} and \citet{wwb} are $60.2$, $51.3$ and $60.8$ degrees. Thus even a future constraint of $\chi<50\dgr$ could discriminate against this history. A test must propagate the errors of the new measurement and any shared dependence on $\lambda$. For HAT-P-11, changing $\lambda$ from $96.0\dgr$ \citep{csiz} to $133.9\dgr$ \citep{dream} raises the central strict threshold on $\chi$ from $34.0\dgr$ to $46.9\dgr$. We fit neither a stellar inclination nor a common spin solution across these measurements.
+
+\begin{table*}[t]
+\centering
+\caption{Tests with the sky orientation of the inner orbit\label{nodetab}}
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}lrrrrrcrrr@{}}
+\toprule
+Inner planet & $\lambda$ & $\mout$ & $\Dmin$ & $\phi_0$ & $\chi_0$ & 95\% range & $\chi_{10}$ & $\alpha_{\rm in}$ & $B_{90}$ \\
+& (deg) & ($\mj$) & (deg) & (deg) & (deg) & of $\chi_0$ (deg) & (deg) & ($\mu$as) & \\
+\midrule
+\input{node_rows}
+\bottomrule
+\end{tabular}\par\vspace{5pt}
+\parbox{.97\textwidth}{\footnotesize\textit{Note.} Outer masses and median minimum tilts $\Dmin$ come from \citet{esp}. The precession model separately requires a plane tilt of at least $\phi_0$ and an acute projected axis separation of at least $\chi_0$ at the central inputs. The range propagates marginal errors in those inputs. The column $\chi_{10}$ allows $10\dgr$ of angular mismatch. All three thresholds condition on $\lambda$. The final columns give the estimated stellar reflex scale due to the inner planet and the maximum separation in noise units of templates differing by $90\dgr$ in its node, with the adopted noise floor.}
+\end{table*}
+
+\subsection{Can the inner reflex orbit supply the missing node?}\label{innernode}
+
+For a dark inner planet let $\alpha_{\rm in}$ be the reflex scale from Equation~(\ref{amp}) using its adopted mass and period. Centering the orbital ellipse removes a constant sky offset already free in Equation~(\ref{baseline}). Every projected vector from this center has length at most $\alpha_{\rm in}$, even for an eccentric orbit. Rotating the node by $\gamma$ therefore changes the vector by at most $2\alpha_{\rm in}|\sin(\gamma/2)|$. With independent Gaussian visit errors $\sigma_j$, define
+\begin{equation}
+ B=\alpha_{\rm in}\left[\sum_j (E_j^2+N_j^2)/\sigma_j^2\right]^{1/2}.
+\end{equation}
+The distance between the two model tracks in noise units after fitting sky offsets is at most $2B|\sin(\gamma/2)|$. This gives $B_{90}=\sqrt{2}B$ for a quarter turn (\Tref{nodetab}). Taking the derivative with respect to node in radians bounds the Fisher information by $B^2$. Fitting additional nuisance parameters cannot raise that information. We use every quality-accepted visit and hold the other orbital parameters fixed.
+
+With the adopted noise floor, 260 of 262 primary stars have $B<1$. The exceptions are HD~80606 and TIC~241249530. Among the nine joint pairs and the 16 flags the respective maxima are 0.602 and 0.380, or 0.915 and 0.633 without the floor. These are sensitivity bounds at nominal masses, including estimates and limits in the wider survey.

@@ -1,0 +1,33 @@
+\section{Two transiting planets with a common stellar reference}\label{sharedapp}
+
+If two planets transit the same star, we can measure both projected orbit directions relative to the stellar spin. Of 325 preferred SOCat entries with $\lambda$, 20 belong to nine stars with multiple measurements on distinct planets. We take the shortest and longest measured periods per star (\Tref{sharedtab}) and the archive transit inclinations. These stars are disjoint from the nine joint fits in \Sref{geometry}. Six meet our survey cuts. None of the pairs meets both period requirements for a companion in $\pwin$.
+
+\begin{table}[!ht]
+\centering
+\caption{Transit pairs and the two relative orientations\label{sharedtab}}
+\small
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{@{}lrrrrrl@{}}
+\toprule
+Planets & $P_2/P_1$ & $\lambda_1$ & $\lambda_2$ & $\Phi_+$ & $\Phi_-$ & Sources\\
+\midrule
+\input{shared_rows}
+\bottomrule
+\end{tabular}\par\vspace{4pt}
+\parbox{.96\linewidth}{\footnotesize\textit{Note.} All angles are in degrees. The last two angles are between angular momenta at the catalogue values. The rank test folds these angles into $[0,90\dgr]$. We use the positive value of $|\lambda_2|$ for TOI-942 in the first configuration.
+The sources of the stellar angles are (1) \citet{pairaum2}, (2) \citet{pairamy}, (3) \citet{pairgj}, (4) \citet{winn}, (5) \citet{bour}, (6) \citet{pairhipd}, (7) \citet{pairhipf}, (8) \citet{pairk2}, (9) \citet{pairtoi421}, (10) \citet{pairt942b}, (11) \citet{pairt942}, (12) \citet{pairt1}, (13) \citet{pairv12c} and (14) \citet{pairv12b}.}
+\end{table}
+
+For a rigidly rotating star with radial limb darkening, reflection across the projected stellar equator preserves the occulted velocities and intensities \citep[see][]{albrecht}. For one chord this replaces $(o,\lambda_2)$ by $(180\dgr-o,-\lambda_2)$. Reflecting both leaves $\Phi$ invariant. Taking the tabulated inclinations $i,o\leq90\dgr$ we therefore examine
+\begin{equation}
+ \cos\Phi_\eta=\eta\cos i\cos o+\sin i\sin o\cos(\lambda_1-\eta\lambda_2),
+ \qquad \eta=\pm1 .
+\end{equation}
+For HD~3167 the reflected solution has nearly opposite angular momenta but only $5.4\dgr$ between planes. The earlier $\lambda_1=-6.6\dgr$ gives plane angles of $77.7\dgr$ and $64.5\dgr$ \citep{bour,winn}. A short transit chord or weak spectroscopic signal can leave the angles uncertain. Spot crossings, a planet--planet eclipse or stability constraints could favor one configuration.
+
+At the central values, the Spearman correlation between $|\lambda_1|$ and $\phi$ is $0.050$ for all $\eta=+1$. It ranges from $-0.360$ to $0.276$ across all $2^9$ choices. In 40,000 trials we choose each reflection independently with probability $1/2$ and propagate independent errors as in Appendix~\ref{momentapp}, restricting transit inclinations to $[0,90\dgr]$. The median is 0.23 with central 95\% range $[-0.40,0.78]$. Adding HD~63433 b and c from PS gives $0.25$ and $[-0.35,0.77]$ \citep{pairm634,pairhd6}. These are sensitivity tests. The catalogue summaries lose modes for AU~Mic c and TOI-421 b. We use the individual TRAPPIST-1 measurements and exclude fits imposing a common angle \citep{pairt1,pairt1b}.
+
+Measurement error in $\lambda_1$ affects both ranks. In a control experiment we set each pair to be coplanar and edge-on, with both true projected angles equal to the tabulated $\lambda_1$. We add independent Gaussian errors with standard deviations given by the mean quoted widths. The median apparent correlation is 0.15 for known chord sides and 0.27 with random reflections. Using an independent repeat of $\lambda_1$ for the obliquity rank reduces these values to 0.02 and 0.13. The true tilts in this experiment have zero variance. A positive sample coefficient can arise entirely from measurement and geometry.
+
+A planet--planet eclipse offers an independent observable. For KOI-94 d and e, $|D|=1.15\dgr\pm0.55\dgr$ and the eclipse duration selects prograde orbits on the same side \citep{pairkoiH,pairkoiM}. The archive inclinations of $89.871\dgr$ and $89.760\dgr$ then give $\phi=1.16\dgr$ without using the measured $\lambda_{\rm d}=-6\dgr$. We keep this example separate.

@@ -1,0 +1,49 @@
+\section{Dynamical experiments and accuracy}\label{dynapp}
+
+\subsection{Rates and time selection}
+
+Let $M=M_\star$, $m=\minn$, $a$ be the inner semimajor axis, $n$ its mean motion and $b_{\rm o}=a_{\rm o}\sqrt{1-e_{\rm o}^2}$ the outer semiminor axis. The frequency unit and the spin precession coefficient from the inner planet are \citep{lal,anderson}
+\begin{align}
+ g &= \frac{3n}{4}\frac{\mout}{M+m}(a/b_{\rm o})^3,\nonumber\\
+ \alpha &= \frac{3k_q}{2k}\frac{m}{M}(R_\star/a)^3\Omega_\star .
+\end{align}
+The outer spin torque has coefficient $\alpha_{\rm o}$ with $m,a$ replaced by $\mout,b_{\rm o}$. We use $k=0.06$, $k_q=0.01$ and $S=kMR_\star^2\Omega_\star$. Let $L$ and $L_{\rm o}$ be the circular inner and actual outer angular momenta in Jacobi coordinates, $\eta=L/L_{\rm o}$, $Q=S/L$, and $\vect s,\vect l,\vect b$ the unit spin and orbit vectors. Define $\mathcal T(\vect x,\vect y)=(\vect x\cdot\vect y)\vect x\times\vect y$, $\vect U=\alpha\mathcal T(\vect s,\vect l)$, $\vect V=\alpha_{\rm o}\mathcal T(\vect s,\vect b)$, $\vect G=g\mathcal T(\vect l,\vect b)$. For a circular inner orbit we integrate
+\begin{align}
+ \dot{\vect s}&=\vect U+\vect V,\qquad
+ \dot{\vect l}=\vect G-Q\vect U, \nonumber\\
+ \dot{\vect b}&=-\eta(\vect G+Q\vect V).
+\end{align}
+
+We draw 1,024 configurations per host for the disk and circular experiments and require $a_{\rm o}(1-e_{\rm o})>4a$. One host, HIP~41378, has no support under this cut in the period window. We use a measured rotation period where available. Otherwise we adopt a lognormal centered on 20 days below 6250 K and five days elsewhere with natural-log scatter 0.35. We impose a minimum of 3.3 breakup periods. For the secular calculation we sample the evolution time uniformly from zero to the lesser of the reported age (3 Gyr if unavailable) and $12\pi/[g(1+\eta)+\alpha(1+Q)+\alpha_{\rm o}(1+Q\eta)]$. This finite interval samples fast precession and need not mix slower modes. One check triples it. Another varies the rotation rate by a factor $[u+(1-u)/9]^{-1/2}$ over fractional elapsed time $0\leq u\leq1$, starting at three times the final spin. This is a sensitivity test of spin braking.
+
+\subsection{Eccentricity excitation and survival}
+
+For each migration range we draw 8,192 trials per host. The initial inner eccentricity is 0.01 with random periapse. We draw starting radius $a_0$ uniformly in log from 0.2 to 1.5 au, restricting to $a_0>5a_{\rm f}$ and $4a_0<a_{\rm o}(1-e_{\rm o})$. Here $a_{\rm f}$ is the measured semimajor axis inferred from the period. We sample the allowed interval directly and weight by its fraction of the original log width. We discard configurations unable to reach the required angular momentum even under arbitrary vector reorientation. This follows by applying the triangle inequality to the total angular momentum, the outer momentum and the sum of the spin and possible inner momentum.
+
+For $\vect j=\sqrt{1-e^2}\vect l$ and eccentricity vector $\vect e$, the doubly averaged inner terms at quadrupole order are \citep{liu,asl}
+\begin{align}
+ \dot{\vect j}/g &= (\vect j\cdot\vect b)\vect j\times\vect b
+    -5(\vect e\cdot\vect b)\vect e\times\vect b,\nonumber\\
+ \dot{\vect e}/g &= (\vect j\cdot\vect b)\vect e\times\vect b
+    +2\vect j\times\vect e
+    -5(\vect e\cdot\vect b)\vect j\times\vect b .
+\end{align}
+We add spin precession from the inner planet scaled by $j^{-3}$, the opposite orbital torque, and stellar quadrupole apsidal terms. Additional periapse rates are $3nG(M+m)/(a_0 c^2j^2)$ for relativity and
+\begin{equation}
+ \dot\omega_{\rm tide}=\frac{15}{2}n k_2\frac{M}{m}
+   (R_p/a_0)^5\frac{1+1.5e^2+e^4/8}{j^{10}}
+\end{equation}
+for the planetary tidal bulge, with $k_2=0.37$. Here $j=|\vect j|$. We keep the outer eccentricity fixed.
+
+We stop at disruption, the first eccentricity peak, the stellar age or $12/g$, whichever comes first. At the peak we require $e_{\max}\geq0.8$,
+\begin{align}
+ \max[R_\star+R_p,2.7R_p(M/m)^{1/3}] &\leq a_0(1-e_{\max}) \nonumber\\
+                                  &<0.05\,{\rm au},
+\end{align}
+and $a_0(1-e_{\max}^2)$ within a factor of 1.5 of $a_{\rm f}$. We reset the inner orbit as described in \Sref{history} and use the remaining age as the upper age limit for the circular evolution. Of 2,146,304 trials in each period range, 690,438 and 976,427 reach the eccentric integrator. Of these, 261,936 and 244,852 disrupt and 126,320 and 180,959 pass the survival test. These are proposal counts before weighting. The octupole parameter $|(M-m)/(M+m)|(a_0/a_{\rm o})e_{\rm o}/(1-e_{\rm o}^2)$ exceeds 0.05 in a host-averaged 19\% of the shorter-period survivors on common support. Octupole evolution, repeated cycles, tidal disruption prescriptions and the instantaneous circularization approximation can all affect the predicted angles.
+
+\subsection{Projection and verification}
+
+We draw inner inclinations with a normal deviate scaled separately by the two quoted errors. We randomize the sign of $\cos i$ and the observer's azimuth about the inner pole. Where inclination is missing, $|\cos i|$ is uniform to the circular grazing limit. The angle-class weights use wrapped Gaussian errors. The effective number of histories for weights $v_j$ is $(\sum_j v_j)^2/\sum_j v_j^2$.
+
+The fourth-order Runge--Kutta integrator limits steps by the angular rates and bisects first peaks and disruption crossings. It recovers the test-particle quadrupole relation $e_{\max}^2=1-(5/3)\cos^2 I_0$ for the tested nearly circular, high-inclination orbits to $4.1\times10^{-8}$. In 2,500 experiments with finite angular momentum, halving the step changes the stopping eccentricity by at most $7.7\times10^{-7}$ with no change of stopping class. In the full migration integrations the largest final angular momentum defect in units of $L_{\rm o}$ is below $3\times10^{-15}$. In eight Newtonian checks at $a/a_{\rm o}=0.1$ using WHFast in REBOUND \citep{rein,whfast}, the differences after 10,611 inner revolutions are at most $0.117\dgr$ in pole direction and $2.3\times10^{-4}$ in eccentricity. These short tests at two inclinations validate a limiting case. They cannot check the full high-eccentricity approximation.

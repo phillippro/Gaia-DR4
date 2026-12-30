@@ -1,0 +1,25 @@
+\section{Conditioning on a single orbit and inferring a plane distribution}\label{orbitapp}
+
+\subsection{Astrometric likelihood for the 16 flags}
+
+We fit one dark Keplerian with independent priors uniform in $\log\pout$ from $\max(0.6\,{\rm yr},5\pin)$ to 40 yr, $\log\mout$ from 0.1 to $80\,\mj$ in mass, eccentricity from 0 to 0.85, $\cos o$ from $-1$ to 1 and the three phase and orientation angles over full cycles. We use the reflex scale in Equation~(\ref{amp}) and the nuisance model in Equation~(\ref{baseline}). Integrating the linear coefficients with flat priors and a common residual scale with a log-uniform prior gives a likelihood proportional to the weighted residual sum of squares raised to $-(n-7)/2$. The mass, eccentricity and period ceilings are prior choices. We use no outer radial velocities in these fits.
+
+Tempered sequential Monte Carlo adapts the inverse temperature to an incremental effective size of 62\% of the particles. We pool two runs with 4,096 particles each, systematic resampling, and 24 sweeps of differential-evolution and coordinate Metropolis proposals per step, doubled on the final step. We also run 1,024 and 2,048 particles as checks. Resampled particles share ancestors and multimodal long-period solutions can be missed. For the fixed-host rank calculation we take 30,000 independent selections from the stored draws, with the inner inclination and projected-angle errors included. Both these results and the orbital-pole model below condition on a detected sample, with an unknown discovery function for the joint radial-velocity sample. They are distinct from the forward likelihood for all 262 stars.
+
+Only six of the 16 have numerical estimates of the true stellar obliquity $\psi$ with two-sided errors in our compilation. Comparing those angles directly to the Gaia-only median $\Dmin$ gives $\rho=0.086$ (exact $p=0.919$). We use the estimates and references in the accompanying spin table, including the results of \citet{dream} for HAT-P-11 and \citet{benomar} for HAT-P-7. Drawing $\psi$ with the two quoted scales truncated to $[0,180\dgr]$ and repeating the orbit sampling gives a central 95\% range of $[-0.714,0.829]$. Different spin solutions for the same system are alternatives. Some of the six companions could be stellar.
+
+\subsection{Latent stellar spin and orbital poles}
+
+We use the pole model of \citet{esp} with an additional dependence on $\psi$. For spin angle $\psi$ we suppose the outer pole follows an equal mixture of Fisher distributions around the two signs of the inner pole, with concentration $\kappa$. Write $x=\cos o$, $y=\cos i$. Integrating out the difference of nodes gives a density relative to isotropic poles
+\begin{equation}
+ R(x,y;\kappa)=
+ \frac{\kappa\cosh(\kappa xy)}{\sinh\kappa}
+ I_0\!\left(\kappa\sqrt{(1-x^2)(1-y^2)}\right),
+\end{equation}
+where $I_0$ is the modified Bessel function. We average this ratio over the outer inclination draws or approximate published marginals, assuming the original fits used isotropic poles. For a constant concentration the 17 main systems of \citet{esp} give width $16.3^{+4.3}_{-3.2}$ degrees compared with their $16.4^{+4.4}_{-3.2}$ degrees. This validates one approximation on shared inputs.
+
+We use $\log\kappa^{-1/2}=a+\beta_\psi(\psi-30\dgr)/90\dgr$ with width in radians, a uniform prior in $a$ over $0.1\leq\kappa\leq10^4$ at $30\dgr$, and a standard normal prior on $\beta_\psi$. We clip concentrations to this range. We integrate over the measurement distribution of signed $\lambda$, the transiting inclination and the stellar inclination using Equation~(\ref{spin}). For the spin prior we fit an aligned Fisher component plus isotropic spins to 233 other stars with usable inclinations, excluding the union of the joint and motion samples. The fitted fraction and aligned width are 0.64 and $1.95\dgr$, held fixed in this test. This empirical distribution applies to selected stars. It does not include the uncertainty of the fitted hyperparameters. Isotropic spins alone reduce the nine-pair median correlation from 0.44 to 0.25.
+
+For a given $\kappa$ the cumulative distribution of $\phi$ is $1-\sinh(\kappa\cos\phi)/\sinh\kappa$. Integrating over the spin prior gives the marginal $F_\phi$. For each parameter pair we compute the implied population rank correlation as $12\,\mathbb E[F_\psi(\psi)F_\phi(\phi)]-3$. This quantity depends on the model for the unmeasured directions. Under equal weights on the two pole signs the rank correlation with the \emph{directed} angle $\Phi$ would vanish by symmetry. We use the acute plane angle throughout.
+
+\input{coneapp}

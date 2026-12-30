@@ -1,0 +1,96 @@
+\section{What the search can detect}\label{calib}
+
+\subsection{Experiments on the observed scans}
+
+We inject one dark companion at a time. In units of years, solar masses and parsecs, its stellar reflex semimajor axis in mas is
+\begin{equation}
+ \alpha=\frac{1000}{d}\mout
+ \left(\frac{\pout}{M_\star+\mout}\right)^{2/3}.
+ \label{amp}
+\end{equation}
+We solve Kepler's equation, project the reflex ellipse onto each scan and add the result to synthetic or measured residuals. In the reference experiment the distributions are uniform in log mass between 1 and $10\,\mj$ and in log period over the allowed part of $\pwin$. The five-period cut raises the lower endpoint at three high-angle stars. We draw eccentricity uniformly from 0 to 0.7, poles isotropically, and the node, argument of periapse and starting mean anomaly uniformly over a cycle.
+
+For each star we remove the seven-parameter fit. Where the star passes the score threshold, including annual peaks, we also subtract the fitted circular component. We resample the remaining standardized residuals with leverage correction and one independent random sign per observing block. After adding the trial signal we restore the fitted baseline for clipping. Each trial repeats clipping, nuisance fitting, frequency selection, noise calibration and the annual veto. Thresholds that depend only on the design can be reused when the retained visits are unchanged. The sign-resampling gate uses each trial's own residuals. We evaluate it only for trials that pass the other gates.
+
+We make 2,048 reference draws for every star (536,576 total). We define $\eff_i$ as the fraction yielding a motion flag, wherever the winning period lies after the veto. The mean across stars is 0.277. Requiring a peak in $\pwin$ gives 0.256. Requiring a period within 20\% of the injected period gives 0.251. These are three distinct outcomes. We include nonrecoveries in all three denominators.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{recovery.pdf}
+\caption{Sensitivity in the high-angle group. (a,b) Mean simulated flag percentages across stars with support in each cell. Period bins are logarithmic. At the shortest periods one lower-mass host has no support. (c) Individual efficiencies for the $1$--$10\,\mj$ distribution, including two longer-period inner giants. (d) The probability of at most the observed five flags at common incidence $f$ under each mass law. The intersections with 0.05 give individual conditional limits.}
+\label{recovery}
+\end{figure*}
+
+\subsection{Noise, curvature and period errors}\label{leakage}
+
+Without injected motion the mean flag rate is 0.037\% in the residual sign experiment. This is an internal check on a resampling scheme that also sets the detection threshold. Gaussian noise with 25\% or 50\% of its variance shared per block gives 0.47\% and 1.37\%, respectively. With thresholds fixed at the values measured on the original visits the latter rate rises to 4.60\%. In contrast, fixing the thresholds changes the reference companion recovery from 27.72\% to 27.53\%. The effect of recalibration depends on the noise law.
+
+We inject constant sky acceleration with uniform direction and log-uniform amplitude from 0.01 to $1\,{\rm mas\,yr}^{-2}$. The motion screen accepts 68.7\% of these trials, but only 0.59\% produce a peak in $\pwin$. For $1$--$10\,\mj$ companions shifted to 5.66--22.63 yr, 19.8\% trigger the screen and 4.6\% peak in $\pwin$. These tests show why even the restricted statistic cannot establish orbital membership.
+
+As an external check we simulate 1,024 orbits for each of 12 systems using the marginal mass, period, eccentricity and inclination summaries of \citet[][Table B2]{esp}. We randomize orbital phase, node and argument of periapse. HAT-P-11~c, with a period of 9.35 yr, triggers the screen in 93.8\% of trials and peaks inside $\pwin$ in 19.7\%. For WASP-8~c (8.38 yr), the fractions are 99.9\% and 4.6\%. KELT-6~c (3.54 yr, $3.96\,\mj$) triggers no flags in 1,024 trials. Its absence from the flags is therefore unsurprising. These checks approximate the published marginals independently and share astrometric data with the discovery studies. They supply no independent likelihood.
+
+\input{comparison}
+
+\section{Conditional limits on surviving giants}\label{limits}
+
+\subsection{A calculation using the count alone}
+
+Suppose each star independently hosts one member of the trial population with probability $f$ and none otherwise. We credit every flag to the trial population and assign zero flag probability to stars without one. Then $K$, the total number of flags, has generating polynomial
+\begin{equation}
+ G(z\mid f)=\prod_i [1-f\eff_i+f\eff_i z] .
+ \label{pgf}
+\end{equation}
+We sum coefficients through the observed count $k$ and solve $\Prb(K\leq k\mid f_{95})=0.05$. If the lower tail exceeds 0.05 at $f=1$, we report 1. Each limit applies to its specified population and sample. A separate bound on each group does not test a difference between them.
+
+This calculation tolerates unrelated flags in a specific sense. If contamination can only add flags at fixed companion status, omitting it makes the modeled count stochastically smaller and the upper limit conservative. A second signal can instead increase the residual scale, shift the winning peak into the annual veto, or change which visits are available. The bound is conditional on the recovered efficiencies, including the processing and follow-up that supplied the sample. We have no guarantee of conservatism under such suppression.
+
+\begin{table*}[t]
+\centering
+\caption{Expected flags and one-sided upper limits on common incidence\label{limitsTab}}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrr rrr rrr rrr@{}}
+\toprule
+ & & & \multicolumn{3}{c}{$1$--$10\,\mj$} & \multicolumn{3}{c}{$1$--$3\,\mj$} & \multicolumn{3}{c}{$3$--$10\,\mj$}\\
+\cmidrule(lr){4-6}\cmidrule(lr){7-9}\cmidrule(l){10-12}
+Sample & $n$ & $k$ & $E_1$ & $f_{95}$ & $f_{\rm MC}$ & $E_1$ & $f_{95}$ & $f_{\rm MC}$ & $E_1$ & $f_{95}$ & $f_{\rm MC}$\\
+\midrule
+\input{limit_rows}
+\bottomrule
+\end{tabular}\par\vspace{5pt}
+\parbox{.93\textwidth}{\footnotesize\textit{Note.} The endpoint is any nonannual motion flag. $E_1=\sum_i\eff_i$ is the expected count if each host retains one companion. $f_{\rm MC}$ additionally allows for uncertainty in the simulated efficiencies. A value of 1.00 means that universal occurrence remains allowed. The high- and lower-angle totals include two and 24 longer-period giants, respectively. Mass subranges condition on the same draws.}
+\end{table*}
+
+To allow for finite simulations we take one-sided exact binomial lower limits on each efficiency with tail area $0.01/n$, where $n$ is the number of hosts in the comparison. We then invert the count tail at 0.04. The union bound allocates at most 0.01 to overestimating any efficiency and 0.04 to the count test, conditional on the sampling model. This check covers Monte Carlo uncertainty, leaving orbit and noise assumptions fixed.
+
+\subsection{Where the constraint comes from}
+
+For the 74 high-angle systems, a universal $1$--$10\,\mj$ population predicts 19.84 flags, with a conditional Monte Carlo standard error of 0.06. We see five. The resulting upper limit is 0.486, increasing to 0.542 with the simulation allowance (\Tref{limitsTab}). Restricting the mass to $3$--$10\,\mj$ gives 29.79 expected flags and a limit of 0.328. At $f=0.25$, the probability of five or fewer flags is still 0.219. For $1$--$3\,\mj$ the limit is 0.956, and the simulation allowance extends to unity.
+
+The 25 lower-mass inner planets have a median host distance of 135 pc, compared with 254 pc for the 47 hot giants at large $\alam$. The two groups contribute 12.95 and 5.99 expected detections, respectively, for $1$--$10\,\mj$ (\Fref{recovery}). Even universal occurrence gives a probability of 0.095 of obtaining three or fewer flags among the hot giants. For $3$--$10\,\mj$ their limit is 0.647. The combined constraint therefore cannot be applied wholesale to hot-Jupiter migration.
+
+The separate in-window endpoint yields upper limits of 0.245 and 0.235 for $1$--$10\,\mj$ in the high- and lower-angle groups, respectively. It downweights acceleration by design and is sensitive to leakage across period boundaries. We retain the broader motion criterion for the primary result.
+
+\subsection{Using empirical efficiencies}\label{transfer}
+
+We repeat the count test using injections into comparison stars, keeping all 74 high-angle targets and their five flags. First, within each set we average the efficiencies of quiet controls, defined by an original score below the combined threshold before the annual veto. We impose no such cut on targets. We require the same injected period range and assign zero efficiency to targets without a qualifying analogue.
+
+For $3$--$10\,\mj$, 70 targets have quiet field matches. Replacing the target efficiencies with those of their matches reduces $E_1$ from 25.87 to 24.33 on these stars. The other four contributed 3.92 to the original expectation. The resulting limit is 0.399. Using quiet transit controls for 62 targets gives 0.350. For a second check we keep controls with existing signals but credit only trials returning a flag within 20\% of the injected period. We still count every observed target flag. This discounts unrelated peaks at the cost of real recoveries at aliases. The limits become 0.521 and 0.380, respectively.
+
+The corresponding bounds allowing for Monte Carlo error are 0.446 and 0.398 for the quiet controls, 0.586 and 0.435 for the period criterion. We use the one-cell version of Appendix~\ref{gridapp}, with each of $n_{ij}$ trials at control $j$ of target $i$ weighted by $1/(m_i n_{ij})$ for $m_i$ controls. Transfer assumes that the control responses estimate or underestimate target sensitivity. No simulation error budget ensures this.
+
+\subsection{Dependence on the companion distribution}
+
+Within the high-angle group, weighting the log-mass distribution by $1/\mout$ raises the $1$--$10\,\mj$ limit to 0.734. Increasing residual amplitudes by 25\% gives 0.595. Drawing nearly coplanar companions with a Rayleigh width of \degA{3} gives 0.551. Perturbing stellar masses and distances within the quoted uncertainties gives 0.479, and adding companions to cleaned, unshuffled residuals gives 0.479. Limiting the analysis to the 71 stars with the full period range yields 0.520. These alternatives make a precise claim about a majority of the systems unwarranted.
+
+The least sensitive hosts might be the most likely to retain a giant. We therefore allow the individual occurrence probabilities to differ by a factor of up to $\Gamma$, keeping the orbital law fixed. For $3$--$10\,\mj$ the conservative 95\% bounds on the mean of those probabilities, including simulation uncertainty, are 0.365, 0.497 and 0.607 for $\Gamma=1$, 2 and 3. Without a ratio restriction the bound is 0.733. For $\Gamma=2$ it is 0.409 in the lower-mass subset and 0.934 among high-angle hot giants. This calculation uses a bound on the count distribution (Appendix~\ref{varapp}), so even the common-probability case is slightly weaker than the direct inversion in \Tref{limitsTab}.
+
+The distribution of orbital poles could itself depend on obliquity. We let each star have its own weights on six $30\dgr$ intervals of directed mutual inclination, a thin disk and a $70\dgr$ cone (Appendix~\ref{varapp}). With the same conservative method the high-angle $3$--$10\,\mj$ bound rises from 0.365 to 0.477 for common occurrence and from 0.497 to 0.681 for $\Gamma=2$. Using $15\dgr$ intervals gives 0.592 and 0.850. Finer bins allow more distributions and contain fewer trials. Even with $30\dgr$ intervals the common-rate bound for the 47 high-angle hosts of hot giants reaches unity.
+
+We can also ask how many of the 74 stars could actually be occupied. At fixed number $J$ of occupied stars, the probability of observing at most five flags is maximized by assigning companions to the $J$ least sensitive stars. Replacing any of these stars with a more sensitive star can only increase the count in a coupling using the same uniform deviates. Inverting this worst-case tail for $3$--$10\,\mj$ leaves up to 52 of 74 occupied stars admissible, assuming the same orbital distribution on those stars. This is a limit on a fixed number of survivors under unknown placement. The common-incidence calculation answers a different question.
+
+\subsection{A limit for an unknown mass and period histogram}\label{histogram}
+
+We can relax the mass and period law while retaining a common distribution. For the 71 high-angle stars sensitive in principle to the full period window we allow arbitrary shared weights on the 12 cells of \Fref{recovery} above $3\,\mj$. The distributions within each cell remain uniform in log mass and log period and the eccentricity and orientation laws are unchanged. This permits all companions to lie in a single cell. It does not permit concentration at an arbitrary point inside a cell.
+
+The smallest expected number of flags at universal occurrence is 14.76, for $3$--$5\,\mj$ and 1.41--2 yr. Every mixture has an expectation at least this large at the estimated efficiencies. A simultaneous lower bound allowing for finite simulations is 13.26. Using the five observed flags and a conservative bound on the count distribution (Appendix~\ref{gridapp}) gives $f_{95}=0.788$ for the unknown histogram. For $7$--$10\,\mj$ alone with arbitrary weights on the four period bins the bound is 0.379. In the hot-giant subsample the $3$--$10\,\mj$ histogram test permits unity. Thus the tightest statement about a large fraction of high-angle systems requires some knowledge of the orbital distribution.

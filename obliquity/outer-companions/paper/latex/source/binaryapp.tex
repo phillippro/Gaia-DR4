@@ -1,0 +1,14 @@
+\subsection{Recovering published field orbits}\label{binaryapp}
+
+After scoring the field controls, we match them to the \glink{https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_non--single_stars/ssec_dm_nss_two_body_orbit.html}{Gaia two-body table}. We require a positive fitted parallax and both the orbital period and photocenter semimajor axis to exceed or equal ten times their reported uncertainties. We prefer joint astrometric and spectroscopic orbits, then \texttt{Orbital}, then \texttt{OrbitalAlternative}, keeping one per star. Of 116 qualifying orbits, 75 have periods in the search interval outside the annual veto. Of these 75, 54 have catalogue periods in $\pwin$ and 49 also peak there. Five of the other 21 peak in $\pwin$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{validation.pdf}
+\caption{Search results for matched field stars with well-measured Gaia orbits. (a) Periods in the search interval, excluding published annual periods. The blue band shows a 20\% tolerance about equality. One search peak falls in the annual veto. (b) Apparent offset from edge-on versus the catalogue offset for the 62 period matches. Dotted lines show the $20\dgr$ division used by the population model. Colors and symbols identify two ranges of catalogue eccentricity.}
+\label{fieldorbits}
+\end{figure*}
+
+For the 62 cases with a motion flag and period agreement within 20\%, we compare $\arcsin u$ with the catalogue offset from edge-on, $|90\dgr-o|$. Their rank correlation is 0.955 (\Fref{fieldorbits}). The two estimates fall on the same side of $20\dgr$ in 56 cases. Their median absolute difference is $0.86\dgr$ for the 24 orbits with eccentricity at most 0.3, rising to $5.28\dgr$ for the other 38. This tests the shape measurement in strong signals with accurate periods. Both estimates use Gaia astrometry and the comparison selects published orbital solutions.
+
+A large photocenter displacement provides a separate diagnostic. Define $\mathcal F=(a_0/\varpi)^3(\pout/{\rm yr})^{-2}M_\odot$, using the tabulated angular semimajor axis and parallax in the same units. For a secondary whose share of the light is no greater than its share of the mass, Kepler's law gives $\mathcal F\leq M_2^3/(M_1+M_2)^2\leq M_2$. Of the 75 searchable stars, 38 have nominal $\mathcal F\geq0.02\,M_\odot$, including seven above $0.08\,M_\odot$. All 38 trigger motion flags, 27 in $\pwin$. Four of the seven also peak in $\pwin$. Catalogue errors, light ratios and ambiguous periods preclude treating this diagnostic as a mass classification.
