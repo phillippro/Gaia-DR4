@@ -12,6 +12,7 @@ The [joint exomoon search](evidence-survey/README.md) compares motion of the hos
 
 | Question | Where to look |
 |---|---|
+| What can the current results support in a paper? | [A&A article outline](exomoon-paper/README.md) · [Structured abstract](exomoon-paper/abstract.tex) · [Mass limits and spectral tests](exomoon-paper/output/pdf/diagnostics.pdf) |
 | Does Gaia constrain a planet around HD 206893 A? | [Fit with 56 absolute positions of A](host-test-gaia/README.md) · [What simultaneous measurements can separate](evidence-survey/HOST_SUM.md) |
 | How common could massive satellites be? | [Occurrence pilot](evidence-survey/population/README.md) · [Sample selection](evidence-survey/population/input/sample.csv) · [Conditional bounds](evidence-survey/population/results/population.csv) |
 | Which observations could test the candidates? | [Three draft ESO programmes](evidence-survey/observing-proposals/README.md) · [Planning guide](evidence-survey/observing-proposals/output/pdf/guide.pdf) · [CD−35 2722 B](evidence-survey/observing-proposals/output/pdf/cd.pdf) · [HD 206893 pilot](evidence-survey/observing-proposals/output/pdf/pilot.pdf) · [HD 206893 monitoring](evidence-survey/observing-proposals/output/pdf/monitor.pdf) |
