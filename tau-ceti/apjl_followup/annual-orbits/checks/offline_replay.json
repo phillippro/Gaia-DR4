@@ -1,15 +1,15 @@
 {
   "date": "2026-12-30",
-  "protocol": "Two-stage offline replay using a separate analysis directory with no existing results except the fixed CCD coverage ledger. SHA-256 equality was checked on each regenerated file.",
-  "input_definition": "The visit archive, parent tables, case data, and coverage ledger are inputs. The ledger is not counted among the regenerated files. No new archive queries were made.",
+  "protocol": "Offline replay in a separate working directory. Started without existing science results except for the input coverage ledger. Checked SHA-256 equality of all regenerated tables, numerical summaries and figures.",
+  "input_definition": "Bundled visits, catalog extracts, case data and CCD coverage ledger. No network calls or new raw measurements.",
   "steps": [
-    "Ran the offline analysis driver through the uniform sample, visit projections, fixed-track checks, case studies, annual geometry, Keplerian injections and paired search summary, with three injection workers.",
-    "After repairing an import for JSON output, reran targets.py and completed validate.py, check_width.py with three workers and uniform/figures.py. The final scripts in both copies have identical hashes."
+    "Regenerated the uniform sample, geometry, fitted scales, paired search, 2,445,312 injected orbits, width checks and figures with three workers for the injection runs.",
+    "Ran the conditional sign simulation separately in that same directory using its regenerated bright-star sample and comparison medians. The current driver includes this step."
   ],
-  "scope": "Comparison of the 49 inputs, 59 regenerated tables and four vector figures before publication. See verification.json for the public manuscript and numerical checks. Raw packet retrieval and the typeset Letter are outside this byte comparison.",
+  "scope": "Offline comparison of 49 inputs, 61 regenerated analysis files and four vector figures. Raw packet retrieval and typesetting are outside this comparison. See verification.json for the public manuscript checks.",
   "byte_identical": {
     "uniform/results": 45,
-    "extension/results": 14,
+    "extension/results": 16,
     "source/figures": 4
   },
   "differences": [],
@@ -65,24 +65,6 @@
     "uniform/results/coverage.tsv": "ddbb0ea6c1954491886e29d02570f4f45dc7cd9544c656bf64cfa908f7442240"
   },
   "rebuilt_outputs": {
-    "extension/results/contrasts.tsv": "7a21b00bd485e06f32007e7ebdb41c2457f56a782ebb88af6bd3fb92d0bd0648",
-    "extension/results/geometry.json": "42612f3df912ddc0fa909010e87cc34243b2190e5c15ea7e75398fc12b800c68",
-    "extension/results/geometry_stars.tsv": "f765637e6e1c5bb02864215ed54b921777806b2f67b53bd348fbfff70d1a827f",
-    "extension/results/inclinations.tsv": "db9ee1fb068d6c9ade67168322cc07f7ae007ccbf4e6cdcdd806ac7f8b9e755a",
-    "extension/results/observed.tsv": "655134e21e5d27bd5415b08bfd0a67e64b035c22c23e00ccb6fa8b7b2d8e9051",
-    "extension/results/recovered.tsv": "d38f648a3e8547e79c43e6bd71958a41e549aa787bac0aacca386d54ce08b563",
-    "extension/results/regions.tsv": "5c5fb9d2cc8ca6439895753cf9e4eec153dba7542ed5a31c156df8a0f4b481b6",
-    "extension/results/search.tsv": "936d949740c783221fc9064e5b7c8985c19fca814d2a56cf93a41ddd6b9de508",
-    "extension/results/tail_stars.tsv": "6a2500ce928e0399437b534ebfed815afb921a6cdd4fcdd7b18f7059b4837068",
-    "extension/results/tail_summary.tsv": "034d06dbe11c9afe81b5150dbcaa8478abcf48817202d37294378e7cae6fe94f",
-    "extension/results/target_scales.json": "032a5ff3a1cb0f9c86b8132f708e62debb520ce42ffab69a017b0a1c0518dc79",
-    "extension/results/target_scales.tsv": "190acb1f5808c77b8253bcb947e50a1aec52a3900402b7edfa158bc84bfb5730",
-    "extension/results/tau_budget.json": "7bb104ae0ddfeecec9cbcb53147bcd7d32627090702cdf015d55da7acd285dd4",
-    "extension/results/validation.json": "042bbef943bc7f311556f808a9c594f3b50e9ea008eb3bbac076edb0c8caa2fa",
-    "source/figures/geometry.pdf": "918290698d61ff74b414881792ee417ad08d57bd8e6f71b6b0b18d18890d257f",
-    "source/figures/joint.pdf": "80384bcf50468961a78d831db69d4d8cee2bc16e474cebc7306f1f4974153644",
-    "source/figures/recovery.pdf": "a6e6d2a77962d2d8f085c3b593fe69337c494261e36e7bfb8f97550d785b1268",
-    "source/figures/sample.pdf": "6e364a9a46e3008d7a3813dfd79669f658741d0aa21ca69daa54dc59aa6073e7",
     "uniform/results/attrition_bounds.tsv": "baa582f653cd35c592c0c462d8c37de975ae6db7a8539c3c115495f4d89d422b",
     "uniform/results/bright31.tsv": "118f75e4bdcf6aa2222caeb8d350fe401c9c54e024da60b6954d5f971ed22edb",
     "uniform/results/cache_overlap.tsv": "437ad93f5e89b10fb54bc8f5418279b46f70bf0b6c70457e99c577117e45a73c",
@@ -127,17 +109,39 @@
     "uniform/results/totals.json": "63311d26fbaec53d0c686004cb41a4213ecf9fcf3fc06b43fd844ee4c85c2ffc",
     "uniform/results/track_checks.json": "6aee6350d54ee9e3d566f8ec1ee153164b6baa3b007dfc9dd89d0fe090e46061",
     "uniform/results/track_checks.tsv": "b22dbf630339d81ec50f9d1602bb75c8d8ba24658ba22155fbe32c0c374cd757",
-    "uniform/results/worked_example.json": "681740269dc11b4057d58a8f8d15284ca3770a0676a232ba4c490dd0043db7dd"
+    "uniform/results/worked_example.json": "681740269dc11b4057d58a8f8d15284ca3770a0676a232ba4c490dd0043db7dd",
+    "extension/results/contrasts.tsv": "7a21b00bd485e06f32007e7ebdb41c2457f56a782ebb88af6bd3fb92d0bd0648",
+    "extension/results/geometry.json": "42612f3df912ddc0fa909010e87cc34243b2190e5c15ea7e75398fc12b800c68",
+    "extension/results/geometry_stars.tsv": "f765637e6e1c5bb02864215ed54b921777806b2f67b53bd348fbfff70d1a827f",
+    "extension/results/inclinations.tsv": "db9ee1fb068d6c9ade67168322cc07f7ae007ccbf4e6cdcdd806ac7f8b9e755a",
+    "extension/results/observed.tsv": "655134e21e5d27bd5415b08bfd0a67e64b035c22c23e00ccb6fa8b7b2d8e9051",
+    "extension/results/recovered.tsv": "d38f648a3e8547e79c43e6bd71958a41e549aa787bac0aacca386d54ce08b563",
+    "extension/results/regions.tsv": "5c5fb9d2cc8ca6439895753cf9e4eec153dba7542ed5a31c156df8a0f4b481b6",
+    "extension/results/search.tsv": "936d949740c783221fc9064e5b7c8985c19fca814d2a56cf93a41ddd6b9de508",
+    "extension/results/sign_selection.json": "9e1e84ddd240dee85327424a1d4776dae5d08b23592fa25f952098bafaadff62",
+    "extension/results/sign_trials.tsv": "bdfd5aa783a80ecb63914777ce77c40a0df41271789877b12c79e1c5a2b6b138",
+    "extension/results/tail_stars.tsv": "6a2500ce928e0399437b534ebfed815afb921a6cdd4fcdd7b18f7059b4837068",
+    "extension/results/tail_summary.tsv": "034d06dbe11c9afe81b5150dbcaa8478abcf48817202d37294378e7cae6fe94f",
+    "extension/results/target_scales.json": "032a5ff3a1cb0f9c86b8132f708e62debb520ce42ffab69a017b0a1c0518dc79",
+    "extension/results/target_scales.tsv": "190acb1f5808c77b8253bcb947e50a1aec52a3900402b7edfa158bc84bfb5730",
+    "extension/results/tau_budget.json": "7bb104ae0ddfeecec9cbcb53147bcd7d32627090702cdf015d55da7acd285dd4",
+    "extension/results/validation.json": "042bbef943bc7f311556f808a9c594f3b50e9ea008eb3bbac076edb0c8caa2fa",
+    "source/figures/geometry.pdf": "918290698d61ff74b414881792ee417ad08d57bd8e6f71b6b0b18d18890d257f",
+    "source/figures/joint.pdf": "80384bcf50468961a78d831db69d4d8cee2bc16e474cebc7306f1f4974153644",
+    "source/figures/recovery.pdf": "a6e6d2a77962d2d8f085c3b593fe69337c494261e36e7bfb8f97550d785b1268",
+    "source/figures/sample.pdf": "2b3d922cd44b6bf7788224459c14c53ab7a65088d195952a320d79c8064f7fa8"
   },
   "plan_provenance": {
     "note": "The public plans omit editorial context and references to unpublished review files. The selection, fitting and injection procedures are unchanged. Original hashes are retained for provenance.",
     "original_sha256": {
       "uniform/Design.md": "e39a095df96535e17000c3c7a594af002ec004de2ef856058b9ddd721b33a152",
-      "extension/Protocol.md": "6af429dda7c38d963862f360c618a3a96f72ff7810ba24188fc9909e504e3ca2"
+      "extension/Protocol.md": "6af429dda7c38d963862f360c618a3a96f72ff7810ba24188fc9909e504e3ca2",
+      "extension/Selection_plan.md": "b0a7d5423f2554895cf9462605cea36547ed68f9a0fa3db37b2d1ce00afc45cb"
     },
     "public_sha256": {
       "uniform/Design.md": "a10061e71a3406130fbb4fb1911d0c4434356855c685ad69eed26c075bea5b3a",
-      "extension/Protocol.md": "52b4457fb64615acc3edf82647e02719c9d9881c0cfdb48aeba6abbf35101e43"
+      "extension/Protocol.md": "52b4457fb64615acc3edf82647e02719c9d9881c0cfdb48aeba6abbf35101e43",
+      "extension/Selection_plan.md": "b0a7d5423f2554895cf9462605cea36547ed68f9a0fa3db37b2d1ce00afc45cb"
     }
   },
   "programs_unchanged_since_replay": {
@@ -145,9 +149,11 @@
     "community/published.py": "07e823372fcc859d31dd85e2c0444a28b49bd5206b7757cb592d12f4cf7ad650",
     "community/test_gaia_al.py": "84b034db31e18effc20fe3338d6418051b8579423a20b7ab09bc3b60256833ee",
     "community/worked_example.py": "ea94d5740cbf9d7273673b5bd257170adfaae801a0673bc3638e221c63b948d1",
+    "extension/Selection_plan.sha256": "d9396f95a2a6e8f16423d4bdc68c6404e8940fb4a79267d668d82b183a1bff09",
     "extension/Width_check.sha256": "28ab35864573ce96a09e9ac3b2c50a22813c741cb87d607f2fd6c8183cb1d51f",
     "extension/check_width.py": "b991fa7a02c17dc41f961e115870b83973f7eb9847f74b8997ab5278044c4959",
     "extension/geometry.py": "b9ab065baf4816c7ef97bb6e427df7b4bb17406cc7535c78bbc3d830105c9068",
+    "extension/sign_selection.py": "977b578d53b18e2de425d40f80a4bf3ecc2ad51513925af49b874d2089d1f21e",
     "extension/summarize_search.py": "942486bb6329891cd514676847859dcb9ae39ec8637f9a261bf3d69747c0d0d9",
     "extension/targets.py": "42e14c143c26e9d79eccbdef4f6c42c69dd8aaf2f3bacec7d7bc521f8a75663f",
     "extension/validate.py": "b290cc6a7af81d073e50cce0253576ec8d043876b773fb8debcf0b721371943a",
@@ -157,7 +163,7 @@
     "uniform/counts.py": "06773a33201689aa5495a4053612ab327505b46077dc04a1815528d55e8fcc25",
     "uniform/epoch_replay.py": "6a9dbe8520ed14a574adee91415442b37736e3af170614dc4bea8aedfe8ddc13",
     "uniform/fields.py": "99d71b9a6232e92d8255a065ccad0098ba7d567ae897507b8785722e231b2082",
-    "uniform/figures.py": "14fd6af632abb2705cfb81fb0ab3c90be4262058cdb132d1b255347b244d36e8",
+    "uniform/figures.py": "085f19d0596ce057fd2782b62fbce4ac0ff6409f44705d2ebbb909609c9d911e",
     "uniform/gradient.py": "2e6db64b46639425b13649715b6419302af124dc05dd0e80c0348328992f80db",
     "uniform/letter_table.py": "434a3e8003e085aea3ac17cfc142df59e2b55bb87335481e51b0f7d234136675",
     "uniform/measure.py": "042bbd4b7bff45c6f67d05543b85beada870e9809962b10d0b679cfadc15e24e",

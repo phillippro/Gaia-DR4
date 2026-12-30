@@ -79,6 +79,7 @@ def main():
         run("extension/targets.py")
         run("extension/validate.py")
         run("extension/check_width.py", "--jobs", str(opts.jobs))
+        run("extension/sign_selection.py")
         run("uniform/figures.py")
     if opts.analysis_only:
         return
@@ -86,6 +87,7 @@ def main():
         run("checks/count_words.py")
         run("build.py")
     run("community/test_gaia_al.py")
+    run("community/quickstart.py", "--self-test")
     run("checks/verify.py")
 
 

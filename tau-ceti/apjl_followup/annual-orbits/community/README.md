@@ -1,6 +1,10 @@
 # Testing an along-scan offset in an orbit search
 
-Run the examples from the revision root. These programs use Python and NumPy. The measurements stay on your computer.
+**[Download the offline starter kit](https://raw.githubusercontent.com/phillippro/Gaia-DR4/main/tau-ceti/apjl_followup/annual-orbits/output/Gaia_AL_quickstart.zip)** · [Quickstart instructions](Quickstart.md) · [Read Section 7.1 of the Letter](../output/pdf/Letter.pdf) · [Prepare your visits](#prepare-another-target)
+
+Run `python3 community/quickstart.py` in the unpacked folder with Python and NumPy for the 59 measured visits of τ Ceti. Add `--demo-dir example` to write a simulated two-gate example in a new folder. The ZIP contains both examples and `gaia_al.py`. The commands below that use other scripts or catalog tables require the [full analysis directory](../README.md#reproduce-locally).
+
+For real targets, compare the no-orbit and orbit fits with identical nuisance terms. Apply an external calibration only when its predictive scatter has been validated independently. Keep the off-diagonal covariance in both fits.
 
 ## Start with one star
 

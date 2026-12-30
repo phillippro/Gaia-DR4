@@ -10,6 +10,7 @@ python3 -B extension/summarize_search.py
 python3 -B extension/targets.py
 python3 -B extension/validate.py
 python3 -B extension/check_width.py --jobs 2
+python3 -B extension/sign_selection.py
 python3 -B uniform/figures.py
 ```
 
@@ -54,3 +55,7 @@ For an independent Gaussian offset of mean m and width w, subtract m and add w²
 - `target_scales.tsv` is a secondary check on the 31 bright central orbits, HD 33564 and the separate τ Ceti example. Each uses the appropriate out-of-region field estimate. The formal standard error assumes fixed shape and the supplied covariance. The full-bin subtraction in Section 4 and the region-specific predictions in Section 5 intentionally use different training subsets.
 - `validation.json` records independent checks of the orbit solver, holdouts, direct least squares after Cholesky whitening, and the fixed-shape information formula. Two visit counts per bin, nine periods, seven models and eight series give 9,072 direct comparisons. The large numerical sample does not substitute for physical validation.
 - `tail_stars.tsv` and `tail_summary.tsv` record the follow-up in [Width_check.md](Width_check.md). The two additional fits repeat the central draws and all cutoff calculations. Coverage here tests the distribution of measured offsets on held-out stars. It is separate from a detection probability or calibration of the true latent instrumental error.
+
+## Directional selection test
+
+The 31 bright central orbits supply the scan times for a separate retrospective test with a [recorded design](Selection_plan.md). [Selection.md](Selection.md) records the observed counts, the conditional selection procedure and the denominators. Each of three backgrounds is reused under three offset assumptions. Read [sign_trials.tsv](results/sign_trials.tsv) for the counts per star and [sign_selection.json](results/sign_selection.json) for the pooled and equally weighted fractions. These simulations use different stars and answer a different question from the 1,592-star recovery experiment.

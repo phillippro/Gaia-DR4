@@ -4,11 +4,13 @@
 
 ## Annual orbits in Gaia DR4 · 30 December 2026
 
-**[Revision 3 of the Letter](apjl_followup/annual-orbits/output/pdf/Letter.pdf)** · [Editable TeX](apjl_followup/annual-orbits/output/Letter_TeX.zip) · [Analysis and data](apjl_followup/annual-orbits/) · [Test an orbit](apjl_followup/annual-orbits/community/) · [中文摘要](apjl_followup/annual-orbits/README.md#中文摘要)
+**[Revision 4 of the Letter](apjl_followup/annual-orbits/output/pdf/Letter.pdf)** · [Editable TeX](apjl_followup/annual-orbits/output/Letter_TeX.zip) · [Analysis and data](apjl_followup/annual-orbits/) · [Observer guide](apjl_followup/annual-orbits/community/) · [中文摘要](apjl_followup/annual-orbits/README.md#中文摘要)
 
-A constant error along Gaia’s changing scan direction can look like a one-year orbit even after fitting parallax. Among 31 published orbits with G < 4 and periods of 310–410 days, 29 have the sign predicted from comparison stars. At 4 ≤ G < 5 the comparison median changes sign and the orbits split 9–9. The sign alone cannot tell us how much to subtract from one star.
+A half turn on the sky reverses the displacement of an orbit while preserving its period. For 29 of 31 bright stars with G < 4 and periods of 310–410 days, the observed displacement has the sign predicted by other stars’ along-scan offsets. The agreement is strongest for the least precise orbits. At 4 ≤ G < 5, the median offset reverses and the orbits split 9–9. [Figure 2](apjl_followup/annual-orbits/source/figures/sample.pdf) and the [selection test](apjl_followup/annual-orbits/extension/Selection.md) explain the limits of this result.
 
-The revision uses the same selection rules across nine magnitude bins, with 1,592 comparison stars and 3,123 orbit stars. It includes 2,445,312 injected orbits, a weighted test of signal loss, and joint Gaia, Hipparcos and radial velocity fits for τ Ceti and HD 33564. The reported 385.2-day orbit of τ Ceti is separate from the long-period imaging hypothesis.
+**[Download the Python starter kit](https://raw.githubusercontent.com/phillippro/Gaia-DR4/main/tau-ceti/apjl_followup/annual-orbits/output/Gaia_AL_quickstart.zip)** · [Run the examples](apjl_followup/annual-orbits/community/Quickstart.md). Section 7.1 explains how to compare the same orbit with and without a free offset and propagate uncertainty in a validated calibration. The examples use 59 measured visits of τ Ceti and a separate simulated two-gate calibration.
+
+The analysis uses 1,592 comparison stars, 3,123 orbital solutions and 2,445,312 injected orbits. Joint Gaia, Hipparcos and radial velocity fits disfavor a dark companion on the reported 385.2-day orbit of τ Ceti. The long-period imaging hypothesis is a separate question.
 
 ## 300–450 day planet candidates
 
@@ -50,9 +52,9 @@ The calculator runs entirely in the browser. For offline use, download [the stan
 
 Hipparcos、Gaia 和视向速度的联合搜索在约 16 年处出现一个弱峰。10,000 次无伴星模拟中有 2,871 次达到或超过这一水平。计算器假设这颗行星存在，分别给出进入视场和同时满足亮度要求的轨道比例。即使观测几何条件最有利，假设行星大小和反射光谱与海王星相同，Roman 在 100 小时内的最高模拟信噪比也只有 1.38。宽视场模式的实际表现仍待在轨验证。
 
-**2026 年 12 月 30 日 · [第三版论文](apjl_followup/annual-orbits/output/pdf/Letter.pdf) · [中文摘要与复现步骤](apjl_followup/annual-orbits/README.md#中文摘要) · [逐星检验程序](apjl_followup/annual-orbits/community/)**
+**2026 年 12 月 30 日 · [第四版论文](apjl_followup/annual-orbits/output/pdf/Letter.pdf) · [中文摘要与复现步骤](apjl_followup/annual-orbits/README.md#中文摘要) · [逐星检验程序](apjl_followup/annual-orbits/community/)**
 
-第三版统一了九个星等区间的筛选规则。G < 4 的 31 个近周年轨道中，29 个轨道的位移符号符合参照星给出的预期，但单颗恒星的偏移量仍很难准确预测。新分析同时检验了沿扫描零点对轨道信号的影响和 244.5 万次注入的周期恢复情况。
+在 G < 4 的 31 个近周年轨道中，29 个轨道的位移符号符合参照星给出的预期。第四版新增了轨道精度分组和选择效应模拟。第 7.1 节给出逐历元拟合、信号损失评估和定标误差传播步骤。可[下载示例程序](https://raw.githubusercontent.com/phillippro/Gaia-DR4/main/tau-ceti/apjl_followup/annual-orbits/output/Gaia_AL_quickstart.zip)，用鲸鱼座 τ 星的 59 次实测观测复核结果，再用独立的双门控模拟数据练习导出校正值及完整协方差。
 
 **2026 年 12 月 28 日 · [论文修订稿](apjl_followup/Letter.pdf) · [新增样本和证据](apjl_followup/across_G/output/pdf/Evidence.pdf) · [联合拟合与补充检验](apjl_followup/Evidence.pdf) · [沿扫描方向偏差的成因](apjl_followup/mechanism/paper/Origin.pdf) · [中文摘要](apjl_followup/README.md#中文摘要)**
 

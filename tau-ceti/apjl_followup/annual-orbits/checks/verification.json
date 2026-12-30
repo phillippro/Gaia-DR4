@@ -111,17 +111,130 @@
       "protocol_sha256": "176a93b11ddefa0d11c64bcded8221d3f92dc84be2ce35682028a532247a432c"
     }
   },
+  "conditional_sign_control": {
+    "observed": {
+      "year": {
+        "all": [
+          29,
+          31
+        ],
+        "lower": [
+          26,
+          26
+        ],
+        "higher": [
+          3,
+          5
+        ],
+        "median_Q": 1.960046642418915
+      },
+      "adjacent": {
+        "all": [
+          6,
+          8
+        ],
+        "lower": [
+          0,
+          0
+        ],
+        "higher": [
+          6,
+          8
+        ],
+        "median_Q": 27.800014353806482
+      }
+    },
+    "design_sha256": "b0a7d5423f2554895cf9462605cea36547ed68f9a0fa3db37b2d1ce00afc45cb",
+    "trials_per_scenario": 126976,
+    "selected_near_year": {
+      "block": {
+        "zero": {
+          "k": 32,
+          "n": 66,
+          "fraction": 0.48484848484848486,
+          "contributing": 6,
+          "mean_per_cadence": 0.26907814407814407
+        },
+        "training": {
+          "k": 40304,
+          "n": 40304,
+          "fraction": 1.0,
+          "contributing": 26,
+          "mean_per_cadence": 1.0
+        },
+        "reversed": {
+          "k": 0,
+          "n": 40460,
+          "fraction": 0.0,
+          "contributing": 26,
+          "mean_per_cadence": 0.0
+        }
+      },
+      "gaussian": {
+        "zero": {
+          "k": 4934,
+          "n": 9915,
+          "fraction": 0.4976298537569339,
+          "contributing": 31,
+          "mean_per_cadence": 0.4929749362380445
+        },
+        "training": {
+          "k": 61770,
+          "n": 62161,
+          "fraction": 0.9937098824021493,
+          "contributing": 31,
+          "mean_per_cadence": 0.9874128691846066
+        },
+        "reversed": {
+          "k": 372,
+          "n": 62252,
+          "fraction": 0.0059757116237229325,
+          "contributing": 31,
+          "mean_per_cadence": 0.012993197434729912
+        }
+      },
+      "block_orbit": {
+        "zero": {
+          "k": 10892,
+          "n": 21774,
+          "fraction": 0.5002296316708,
+          "contributing": 31,
+          "mean_per_cadence": 0.4992542499865553
+        },
+        "training": {
+          "k": 53252,
+          "n": 56228,
+          "fraction": 0.9470726328519599,
+          "contributing": 31,
+          "mean_per_cadence": 0.8917275834573063
+        },
+        "reversed": {
+          "k": 2936,
+          "n": 56166,
+          "fraction": 0.0522736174910088,
+          "contributing": 31,
+          "mean_per_cadence": 0.10677363041998991
+        }
+      }
+    }
+  },
   "manuscript": {
     "Letter.pdf": {
       "pages": 8,
-      "sha256": "0d60f22bff395f0f06e7616cc0b67641040cb1606834f5252a316ced1786b85e"
+      "sha256": "0b150297a5770124f7243aa3f73deea016e78f8284fb7090aba8448aa628c60f"
     },
-    "TeX_sha256": "c07b0d9bc82840d9e928b682c6d8df71fc573608eba4e209d136f7d163473a88",
+    "reader_links": [
+      "https://github.com/phillippro/Gaia-DR4/blob/d5b198484a9f91e3e66389aba5374dd37648b3ef/tau-ceti/apjl_followup/annual-orbits/community/gaia_al.py",
+      "https://github.com/phillippro/Gaia-DR4/blob/main/tau-ceti/apjl_followup/annual-orbits/community/README.md",
+      "https://github.com/phillippro/Gaia-DR4/blob/main/tau-ceti/apjl_followup/annual-orbits/community/README.md#allow-uncertainty-in-a-predicted-al-constant",
+      "https://github.com/phillippro/Gaia-DR4/blob/main/tau-ceti/apjl_followup/annual-orbits/community/README.md#prepare-another-target"
+    ],
+    "TeX_sha256": "9eef7035f6b69d9c93eddf93a44acd40fcdc07328e6221f7bc518600d2927edf",
     "cited_references": 17,
-    "black_panel_labels": 15,
-    "abstract_words": 205,
-    "body_text": 2686,
-    "inclusive": 3463
+    "black_panel_labels": 16,
+    "abstract_words": 209,
+    "body_text": 2674,
+    "inclusive": 3443
   },
   "versions": {
     "python": "3.9.0",

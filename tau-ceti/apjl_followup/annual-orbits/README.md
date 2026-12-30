@@ -1,8 +1,23 @@
-# Along-scan offsets and apparent one-year orbits of bright stars in Gaia DR4
+# Along-scan Offsets Predict the Sign of Annual Orbital Displacements in Bright Gaia DR4 Stars
 
-ApJL working draft · Revision 3 · 30 December 2026 · [中文摘要](#中文摘要)
+ApJL working draft · Revision 4 · 30 December 2026 · [中文摘要](#中文摘要)
 
-**How much of a one-year orbit can a constant error along the scan explain?** At G < 4, 29 of 31 near-year orbits point in the direction predicted from other stars. The size of the offset for an individual star is much less certain. This study uses one set of nine magnitude bins and common coverage cuts for 1,592 comparison stars and 3,123 published orbital solutions. The [earlier magnitude study](../across_G/) and [97-host study](../../annual-candidates/) use different samples.
+**[Read the Letter](output/pdf/Letter.pdf)** · [Download the starter ZIP](https://raw.githubusercontent.com/phillippro/Gaia-DR4/main/tau-ceti/apjl_followup/annual-orbits/output/Gaia_AL_quickstart.zip) · [Use your own data](community/README.md#prepare-another-target) · [Inspect the selection test](extension/Selection.md)
+
+A constant along-scan offset can imitate an annual orbit even after parallax is fitted. A half turn leaves the period and shape unchanged but reverses every displacement. For 29 of 31 orbits with G < 4 and periods of 310–410 days, offsets measured in other stars predict the observed sign. How much to subtract from one star remains uncertain.
+
+The sample contains 1,592 comparison stars and 3,123 orbital solutions selected using nine common magnitude bins and the same coverage cuts. The [earlier magnitude study](../across_G/) and [97-host study](../../annual-candidates/) use different samples.
+
+## Try the method
+
+Unpack [the starter ZIP](https://raw.githubusercontent.com/phillippro/Gaia-DR4/main/tau-ceti/apjl_followup/annual-orbits/output/Gaia_AL_quickstart.zip) and run the following commands inside `Gaia_AL_quickstart` with Python 3 and NumPy. No archive login or repository clone is needed.
+
+```bash
+python3 community/quickstart.py
+python3 community/quickstart.py --demo-dir example
+```
+
+The first command fits the 59 observed visits of τ Ceti. The second also writes a new folder of simulated two-gate data, a calibration, fit statistics and the full adjusted covariance. See [the instructions](community/Quickstart.md) and Section 7.1. For a real target, begin with paired fits and test any calibration on independent data. Keep the induced covariance in both hypotheses. The example offset is specific to the test.
 
 ## Start here
 
@@ -13,6 +28,7 @@ ApJL working draft · Revision 3 · 30 December 2026 · [中文摘要](#中文�
 | [TeX package](output/Letter_TeX.zip) | The seven files used in the three-pass PDF build |
 | [Abstract](output/Abstract.txt) | Plain Unicode text |
 | [Observer guide](community/README.md) | Runnable τ Ceti example, weighted cosine, six matched models and propagation of prediction errors |
+| [Selection control](extension/Selection.md) | Precision split, observing schedules, simulated peaks and limits of the experiment |
 | [New experiments](extension/README.md) | Inclination, annual motion, full period searches, prior widths, seeds and output definitions |
 | [Recovery by magnitude](extension/results/search.tsv) | Thresholds, trigger counts and paired tests of injected orbits |
 | [Bright orbits](uniform/results/bright31.tsv) | One row per published 310–410 day orbit below G = 4 |
@@ -27,6 +43,8 @@ This working draft has no byline. The manuscript includes acknowledgments and a 
 **Two uses of the same scans.** At the 59 visits of τ Ceti, a circular orbit with free orientation at 385.2 days can fit 93.3% of the residual power of a constant offset. In the reverse calculation a free offset absorbs 57.7% of the residual power in the specified K26 orbit. The two percentages have different denominators. The first optimizes four coefficients and the second only one. Both calculations refit the five astrometric parameters with the same measurement weights.
 
 **Two directional predictions.** At G < 4, 29 of the 31 central orbits have the predicted displacement sign, 27 have the predicted sense of circulation and 25 satisfy both. Only two of eight adjacent-period orbits satisfy both. All use the same measured elements. A parallax-like ellipse and its rotation have the same inclination in the ideal model. The inclination alone cannot attribute a signal to the AL constant.
+
+**Orbital precision and selection.** In [Figure 2d](source/figures/sample.pdf), Q is the fitted semimajor axis divided by its formal uncertainty. Here, all 26 bright central orbits with Q < 5 agree with the prediction, compared with three of five with Q ≥ 5. All eight adjacent-period orbits have Q ≥ 5. A half turn on the sky preserves Q and changes the sign. The split is exploratory. In a separate circular search with randomly oriented orbits and resampled residuals, the fractions of selected central peaks with positive signs are 50.0% at zero offset, 94.7% at the comparison prediction and 5.2% at its negative. These are conditional simulations. They cannot determine the fraction of real companions in the catalog.
 
 **Uncertainty in the offset.** We paired 2,445,312 injected signals across seven fits on 1,592 comparison stars. Training excludes the test star’s sky region. For the 151,040 central injections at G < 4, the primary empirical cut yields 11.58% recovery with a free offset, 14.81% with a Gaussian prior centered on the training median and 14.63% with the same width centered on zero. The gain over a free offset falls to 0.02 percentage point at the stricter cut. At G ≥ 4 the five-parameter fit gives the highest recovery of the four models in Figure 3 in every bin at the primary cut.
 
@@ -81,14 +99,14 @@ python3 -B reproduce.py --jobs 3
 The final command runs the full analysis, typesetting and checks.
 
 - `build.py` writes the TeX package, unpacks it in a temporary directory, and compiles it three times with shell escape disabled. The TeX ZIP also builds independently by running `pdflatex Letter.tex` three times.
-- `--verify-only` runs the community tests and checks the samples, measurements, inclination, projections, fitted amplitudes, search accounting, reported numbers, figures, the Letter PDF and TeX archive against existing results. It does not run TeX.
+- `--verify-only` runs the community tests and both starter examples, then checks the samples, measurements, inclination, projections, fitted amplitudes, search accounting, reported numbers, figures, the Letter PDF and TeX archive against existing results. It does not run TeX.
 - `--paper-only` first recounts words and rebuilds the Letter PDF. It then runs the same verification. The checks refer to this text and these scientific results. Review the matching checks if you change the findings or prose.
-- `--analysis-only` regenerates the selection, measurements, alternative fits, projections, recovery experiments, cases and vector figures. The prose stays in `source/Letter.tex`.
+- `--analysis-only` regenerates the selection, measurements, alternative fits, projections, recovery experiments, selection simulations, cases and vector figures. The prose stays in `source/Letter.tex`.
 - The `--jobs` option controls only the injection runs. The default uses two processes. Use `--jobs 1` for serial execution. BLAS threads are limited to one per process by the driver.
 
 We used Python 3.9, NumPy, SciPy, Matplotlib, PyERFA and PyMuPDF. The versions are in [verification.json](checks/verification.json). The Letter needs pdfLaTeX with the AASTeX dependencies, `booktabs` and `bm`. The class is included. TeXcount supplies the [local word estimates](checks/word_counts.json). The local ExoFit cross-check is optional.
 
-The [published file hashes](SHA256SUMS) refer to the checked-in files. A rebuild can change PDF dates and archive metadata. The [replay record](checks/offline_replay.json) covers an independent regeneration of all 59 analysis files and four figures. The public plans omit editorial context. The record retains the original hashes for provenance.
+The [published file hashes](SHA256SUMS) refer to the checked-in files. A rebuild can change PDF dates and archive metadata. The [replay record](checks/offline_replay.json) covers an independent regeneration of all 61 analysis files and four figures. The public plans omit editorial context. The record retains the original hashes for provenance.
 
 ## Selection and denominators
 
@@ -171,6 +189,10 @@ The two source tables give different input parallaxes for 2,388 of the 4,715 ret
 
 这项研究用统一的九个星等分箱和观测覆盖条件，比较了 1,592 颗参照星与 3,123 个已公布的 Gaia DR4 轨道解。对于 G < 4 且周期在 310 至 410 天的 31 个轨道，29 个轨道的位移符号与参照星的负沿扫描偏移一致，27 个轨道的绕行方向符合几何预期，25 个同时满足这两个条件。
 
+图 2d 按轨道半长轴与其形式误差之比 Q 比较位移符号。在 G < 4 的近周年轨道中，Q < 5 的 26 个全部符合预期，Q ≥ 5 的 5 个中有 3 个符合预期。相邻周期区间没有 Q < 5 的对照星。采用随机取向的注入轨道时，在模拟搜索筛选出的近周年峰中，无偏移、加入参照星预测偏移和反转偏移符号三种情形下，符合原预测方向的比例分别为 50.0%、94.7% 和 5.2%。[模拟](extension/Selection.md)检验了偏移机制，不能据此估计星表中的假阳性率。
+
 以鲸鱼座 τ 星为例，允许自由选择轨道姿态和相位时，385.2 天圆轨道可以拟合恒定沿扫描偏移剩余功率的 93.3%。反过来，增加一个自由零点只能吸收已公布轨道剩余功率的 57.7%。两者都先拟合五个天测参数，分母不同。独立视向速度观测也不支持已公布轨道所对应的暗伴星解释。
 
 建议同时报告加入沿扫描零点前后的结果。在独立恒星上验证校正及其不确定度，并用同样宽度的零均值先验作对照。不能把高重叠程度直接当作轨道虚假的概率。详见[论文](output/pdf/Letter.pdf)、[算法及示例](community/README.md)和[注入恢复检验](extension/README.md)。
+
+**复现第 7.1 节。** [下载离线示例](https://raw.githubusercontent.com/phillippro/Gaia-DR4/main/tau-ceti/apjl_followup/annual-orbits/output/Gaia_AL_quickstart.zip)，解压后进入 `Gaia_AL_quickstart`，运行 `python3 community/quickstart.py`。若要检查双门控模拟数据的校正值和完整协方差，可运行 `python3 community/quickstart.py --demo-dir example`。请勿将模拟先验套用到实测目标。

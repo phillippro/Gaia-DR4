@@ -1,8 +1,10 @@
-# Along-scan offsets and apparent one-year orbits of bright stars in Gaia DR4
+# Along-scan Offsets Predict the Sign of Annual Orbital Displacements in Bright Gaia DR4 Stars
 
-**30 December 2026 · [Current Letter](annual-orbits/output/pdf/Letter.pdf) · [TeX](annual-orbits/output/Letter_TeX.zip) · [Data and code](annual-orbits/) · [Observer guide](annual-orbits/community/) · [中文摘要](annual-orbits/README.md#中文摘要)**
+**30 December 2026 · [Revision 4 of the Letter](annual-orbits/output/pdf/Letter.pdf) · [TeX](annual-orbits/output/Letter_TeX.zip) · [Data and code](annual-orbits/) · [Observer guide](annual-orbits/community/) · [中文摘要](annual-orbits/README.md#中文摘要)**
 
-Revision 3 uses nine common magnitude bins, a disjoint comparison sample and the same visit cuts across all tests. It explains why the parallax fit can leave an annual signal and tests how a fitted offset affects recovery. See [the new analysis](annual-orbits/) for the 29/31 sign result at G < 4, the 385.2-day example and the paired injection tests.
+The offset measured in a separate comparison sample predicts the displacement sign of 29 of 31 bright near-year orbits. [Figure 2d](annual-orbits/source/figures/sample.pdf) shows how the result depends on orbital precision. The [selection simulations](annual-orbits/extension/Selection.md) compare zero, predicted and sign-reversed offsets at the same 31 observing schedules. They test a mechanism and cannot classify individual companions.
+
+**Apply Section 7.1.** [Download the Python and NumPy examples](https://raw.githubusercontent.com/phillippro/Gaia-DR4/main/tau-ceti/apjl_followup/annual-orbits/output/Gaia_AL_quickstart.zip) and [follow the short guide](annual-orbits/community/Quickstart.md). First compare matched fits for τ Ceti, then try a simulated two-gate export. Use an external offset only after checking prediction errors on independent stars.
 
 ## Earlier study of 28 December 2026
 
@@ -73,7 +75,7 @@ To check the [analysis archive](Reproduce.md#checking-the-revision) with Python 
 
 ## 中文摘要
 
-[12 月 30 日第三版及统一样本的分析](annual-orbits/README.md#中文摘要)。以下保留 12 月 28 日版本的结果。
+[12 月 30 日第四版、选择效应检验与校正方法](annual-orbits/README.md#中文摘要)。以下保留 12 月 28 日版本的结果。
 
 [修订稿](Letter.pdf) · [新增样本分析](across_G/output/pdf/Evidence.pdf) · [仪器效应研究](mechanism/paper/Origin.pdf)
 

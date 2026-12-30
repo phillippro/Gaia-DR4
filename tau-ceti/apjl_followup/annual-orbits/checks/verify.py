@@ -487,7 +487,7 @@ def extension_checks():
     """Verify both designs, study boundaries, mathematical invariants and fold summaries."""
     folder = ROOT / "extension"
     ext = folder / "results"
-    for s in ("Protocol", "Width_check"):
+    for s in ("Protocol", "Width_check", "Selection_plan"):
         assert digest(folder / (s + ".md")) == (folder / (s + ".sha256")).read_text().split()[0]
     g = json_data(ext / "geometry.json")
     y = unique(ext / "geometry_stars.tsv")
@@ -672,6 +672,95 @@ def extension_checks():
     return result
 
 
+def sign_check():
+    """Reconstruct the precision split, held-out priors and conditional simulation fractions."""
+    folder = ROOT / "extension"
+    p = folder / "results"
+    w = json_data(p / "sign_selection.json")
+    assert w["design_sha256"] == digest(folder / "Selection_plan.md")
+    assert w["per_cadence"] == 4096 and w["seed"] == 2026123004
+    obs = w["observed"]
+    raw = unique(OUT / "roster.tsv")
+    bright, neighbors = {}, {}
+    for v in read(OUT / "orbits.tsv"):
+        if float(v["G"]) >= 4:
+            continue
+        sid = v["source_id"]
+        q = float(raw[sid]["semi_major_axis"]) / float(raw[sid]["semi_major_axis_error"])
+        near(q, v["q"])
+        (bright if 310 <= float(v["period"]) < 410 else neighbors)[sid] = (q, float(v["C"]))
+    for label, data in [("year", bright), ("adjacent", neighbors)]:
+        near(statistics.median(q for q, c in data.values()), obs[label]["median_Q"])
+        for tag in ["all", "lower", "higher"]:
+            z = [c for q, c in data.values() if tag == "all" or (q < 5) == (tag == "lower")]
+            assert [sum(c > 0 for c in z), len(z)] == obs[label][tag]
+    assert obs["year"]["lower"] == [26, 26] and obs["year"]["higher"] == [3, 5]
+    assert obs["adjacent"]["higher"] == [6, 8] and obs["adjacent"]["all"] == [6, 8]
+    ref = {(r["band"],r["omitted_region"]):float(r["training_median"])
+           for r in read(OUT / "region_folds.tsv")}
+    z = list(read(p / "sign_trials.tsv"))
+    assert {r["source_id"] for r in z} == set(bright)
+    assert len(z) == len({(r["source_id"], r["background"], r["arm"]) for r in z}) == 31*9
+    for r in z:
+        sid = r["source_id"]
+        assert int(r["region"]) == (int(sid) >> 59)
+        assert raw[sid]["band"] == r["band"]
+        m = ref[r["band"],r["region"]]
+        assert m < 0
+        near(r["offset_uas"], {"zero":0., "training":m, "reversed":-m}[r["arm"]])
+        assert int(r["trials"]) == 4096
+        for suf in ("", "_positive"):
+            assert 0 <= int(r["year"+suf]) <= int(r["symmetric"+suf]) <= int(r["peaks"+suf]) <= 4096
+            assert int(r["low"+suf])+int(r["high"+suf]) == int(r["year"+suf])
+            assert sum(int(r[k+suf]) for k in ("short","year","long")) <= 4096
+    for b, v in w["simulations"].items():
+        for bg, u in v.items():
+            for arm, h in u.items():
+                a = [r for r in z if (b == "<4" or r["band"] == b)
+                     and r["background"] == bg and r["arm"] == arm]
+                assert len(a) == {"<4":31,"<3":14,"3-4":17}[b]
+                assert h["trials"] == 4096 * len(a)
+                for tag in ("peaks", "symmetric", "year", "low", "high", "short", "long"):
+                    counts = [(int(r[tag+"_positive"]), int(r[tag])) for r in a]
+                    assert all(0<=k<=n for k,n in counts)
+                    s = h[tag]
+                    assert sum(k for k,n in counts) == s["k"]
+                    assert sum(n for k,n in counts) == s["n"]
+                    rates = [k/n for k,n in counts if n]
+                    assert len(rates) == s["contributing"]
+                    if rates:
+                        near(statistics.mean(rates),s["mean_per_cadence"])
+                        near(s["k"]/s["n"],s["fraction"])
+                    else:
+                        assert s["mean_per_cadence"] is None and s["fraction"] is None
+    all_bright = w["simulations"]["<4"]
+    for case, k, n, nstar in [("block",32,66,6), ("gaussian",4934,9915,31)]:
+        sim = all_bright[case]["zero"]["year"]
+        assert (sim["k"],sim["n"],sim["contributing"]) == (k,n,nstar)
+    assert max(int(r["year"]) for r in z if r["arm"] == "zero" and r["background"] == "block") == 52
+    assert [round(100 * all_bright["block_orbit"][j]["year"]["fraction"], 1)
+            for j in ("zero", "training", "reversed")] == [50.,94.7,5.2]
+    return dict(observed=obs, design_sha256=w["design_sha256"],
+                trials_per_scenario=31*4096,
+                selected_near_year={bg:{arm:h["year"] for arm,h in vals.items()}
+                                    for bg,vals in all_bright.items()})
+
+
+def guide_links(pdf, tex):
+    root = "https://github.com/phillippro/Gaia-DR4/blob/"
+    folder = "/tau-ceti/apjl_followup/annual-orbits/community/"
+    guide = root+"main"+folder+"README.md"
+    code = root+"d5b198484a9f91e3e66389aba5374dd37648b3ef"+folder+"gaia_al.py"
+    anchors = ("allow-uncertainty-in-a-predicted-al-constant", "prepare-another-target")
+    expected = {code, guide, *(guide+"#"+s for s in anchors)}
+    with fitz.open(pdf) as doc:
+        urls = {l["uri"] for p in doc for l in p.get_links() if l.get("uri", "").startswith(root)}
+        assert urls == expected, urls
+        title = re.search(r"^\\title\{(.+?)\}",tex,re.M).group(1)
+        assert doc.metadata["title"] == title
+    return sorted(urls)
+
+
 def pdf_test(pdf, pages=None):
     with fitz.open(pdf) as doc:
         if pages:
@@ -736,6 +825,14 @@ def manuscript_test(proof, path, total, check):
         assert k not in tex, k
     for k in (
         "weighted cosine",
+        "A Second Annual Ellipse in Gaia DR4",
+        r"\label{sec:mitigate}",
+        "Practical mitigation of along-scan offsets in epoch astrometry",
+        "Fit the offset jointly.", "Propagate calibration uncertainty.",
+        "Measure signal loss.", "Test the search.",
+        "26 central orbits", "three of five", "4,096", "32 of 66",
+        "4,934", "9,915", r"50.0\%", r"94.7\%", r"5.2\%",
+        r"\Sigma'=\Sigma+ZVZ^{\mathsf T}",
         "0.759",
         r"57.7\%",
         "$-88.3$",
@@ -796,7 +893,7 @@ def manuscript_test(proof, path, total, check):
     files = {"Letter.tex", "authors.tex", "aastex702.cls"}
     for name, letters in (
         ("geometry", "abcd"),
-        ("sample", "abc"),
+        ("sample", "abcd"),
         ("recovery", "ab"),
         ("joint", "abcdef"),
     ):
@@ -835,9 +932,10 @@ def manuscript_test(proof, path, total, check):
     pdf = proof / "output/pdf/Letter.pdf"
     result = {
         "Letter.pdf": pdf_test(pdf),
+        "reader_links": guide_links(pdf, tex),
         "TeX_sha256": digest(tmp),
         "cited_references": len(refs),
-        "black_panel_labels": 15,
+        "black_panel_labels": 16,
         "abstract_words": counts["abstract_plain_whitespace"],
         "body_text": counts["body_texcount_text"],
         "inclusive": counts["body_inclusive_plus_title"],
@@ -891,6 +989,7 @@ def main():
         "bright_absolute_change_percent": model_check(),
         "case_studies": case_test(),
         "extension": extension_checks(),
+        "conditional_sign_control": sign_check(),
         "manuscript": manuscript_test(ROOT, OUT, totals, checks),
         "versions": {
             "python": sys.version.split()[0],

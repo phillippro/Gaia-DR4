@@ -1,0 +1,1467 @@
+{
+  "design_sha256": "b0a7d5423f2554895cf9462605cea36547ed68f9a0fa3db37b2d1ce00afc45cb",
+  "seed": 2026123004,
+  "per_cadence": 4096,
+  "observed": {
+    "year": {
+      "all": [
+        29,
+        31
+      ],
+      "lower": [
+        26,
+        26
+      ],
+      "higher": [
+        3,
+        5
+      ],
+      "median_Q": 1.960046642418915
+    },
+    "adjacent": {
+      "all": [
+        6,
+        8
+      ],
+      "lower": [
+        0,
+        0
+      ],
+      "higher": [
+        6,
+        8
+      ],
+      "median_Q": 27.800014353806482
+    }
+  },
+  "simulations": {
+    "<4": {
+      "block": {
+        "zero": {
+          "trials": 126976,
+          "peaks": {
+            "k": 15324,
+            "n": 30740,
+            "fraction": 0.4985035783994795,
+            "contributing": 31,
+            "mean_per_cadence": 0.4982989753079928
+          },
+          "symmetric": {
+            "k": 33,
+            "n": 67,
+            "fraction": 0.4925373134328358,
+            "contributing": 6,
+            "mean_per_cadence": 0.280982905982906
+          },
+          "year": {
+            "k": 32,
+            "n": 66,
+            "fraction": 0.48484848484848486,
+            "contributing": 6,
+            "mean_per_cadence": 0.26907814407814407
+          },
+          "low": {
+            "k": 31,
+            "n": 65,
+            "fraction": 0.47692307692307695,
+            "contributing": 6,
+            "mean_per_cadence": 0.26750700280112044
+          },
+          "high": {
+            "k": 1,
+            "n": 1,
+            "fraction": 1.0,
+            "contributing": 1,
+            "mean_per_cadence": 1.0
+          },
+          "short": {
+            "k": 60,
+            "n": 140,
+            "fraction": 0.42857142857142855,
+            "contributing": 8,
+            "mean_per_cadence": 0.2676290833870621
+          },
+          "long": {
+            "k": 20,
+            "n": 40,
+            "fraction": 0.5,
+            "contributing": 6,
+            "mean_per_cadence": 0.41954022988505746
+          }
+        },
+        "training": {
+          "trials": 126976,
+          "peaks": {
+            "k": 110567,
+            "n": 110623,
+            "fraction": 0.999493776158665,
+            "contributing": 31,
+            "mean_per_cadence": 0.9991200981526673
+          },
+          "symmetric": {
+            "k": 49909,
+            "n": 49909,
+            "fraction": 1.0,
+            "contributing": 26,
+            "mean_per_cadence": 1.0
+          },
+          "year": {
+            "k": 40304,
+            "n": 40304,
+            "fraction": 1.0,
+            "contributing": 26,
+            "mean_per_cadence": 1.0
+          },
+          "low": {
+            "k": 33707,
+            "n": 33707,
+            "fraction": 1.0,
+            "contributing": 26,
+            "mean_per_cadence": 1.0
+          },
+          "high": {
+            "k": 6597,
+            "n": 6597,
+            "fraction": 1.0,
+            "contributing": 18,
+            "mean_per_cadence": 1.0
+          },
+          "short": {
+            "k": 97,
+            "n": 97,
+            "fraction": 1.0,
+            "contributing": 5,
+            "mean_per_cadence": 1.0
+          },
+          "long": {
+            "k": 6,
+            "n": 6,
+            "fraction": 1.0,
+            "contributing": 3,
+            "mean_per_cadence": 1.0
+          }
+        },
+        "reversed": {
+          "trials": 126976,
+          "peaks": {
+            "k": 55,
+            "n": 110686,
+            "fraction": 0.0004969011437760873,
+            "contributing": 31,
+            "mean_per_cadence": 0.0009199863464672369
+          },
+          "symmetric": {
+            "k": 0,
+            "n": 50077,
+            "fraction": 0.0,
+            "contributing": 27,
+            "mean_per_cadence": 0.0
+          },
+          "year": {
+            "k": 0,
+            "n": 40460,
+            "fraction": 0.0,
+            "contributing": 26,
+            "mean_per_cadence": 0.0
+          },
+          "low": {
+            "k": 0,
+            "n": 33861,
+            "fraction": 0.0,
+            "contributing": 26,
+            "mean_per_cadence": 0.0
+          },
+          "high": {
+            "k": 0,
+            "n": 6599,
+            "fraction": 0.0,
+            "contributing": 19,
+            "mean_per_cadence": 0.0
+          },
+          "short": {
+            "k": 0,
+            "n": 95,
+            "fraction": 0.0,
+            "contributing": 4,
+            "mean_per_cadence": 0.0
+          },
+          "long": {
+            "k": 0,
+            "n": 4,
+            "fraction": 0.0,
+            "contributing": 2,
+            "mean_per_cadence": 0.0
+          }
+        }
+      },
+      "gaussian": {
+        "zero": {
+          "trials": 126976,
+          "peaks": {
+            "k": 17917,
+            "n": 35815,
+            "fraction": 0.5002652519893899,
+            "contributing": 31,
+            "mean_per_cadence": 0.5002865261779225
+          },
+          "symmetric": {
+            "k": 5745,
+            "n": 11498,
+            "fraction": 0.499652113411028,
+            "contributing": 31,
+            "mean_per_cadence": 0.493405773607537
+          },
+          "year": {
+            "k": 4934,
+            "n": 9915,
+            "fraction": 0.4976298537569339,
+            "contributing": 31,
+            "mean_per_cadence": 0.4929749362380445
+          },
+          "low": {
+            "k": 4262,
+            "n": 8515,
+            "fraction": 0.5005284791544333,
+            "contributing": 31,
+            "mean_per_cadence": 0.49507788342558845
+          },
+          "high": {
+            "k": 672,
+            "n": 1400,
+            "fraction": 0.48,
+            "contributing": 31,
+            "mean_per_cadence": 0.4824189589320085
+          },
+          "short": {
+            "k": 10154,
+            "n": 20337,
+            "fraction": 0.4992870138171805,
+            "contributing": 31,
+            "mean_per_cadence": 0.4954421995016451
+          },
+          "long": {
+            "k": 3102,
+            "n": 6217,
+            "fraction": 0.49895447965256556,
+            "contributing": 31,
+            "mean_per_cadence": 0.5021825176479963
+          }
+        },
+        "training": {
+          "trials": 126976,
+          "peaks": {
+            "k": 94880,
+            "n": 95970,
+            "fraction": 0.9886422840470981,
+            "contributing": 31,
+            "mean_per_cadence": 0.9821923130378799
+          },
+          "symmetric": {
+            "k": 74206,
+            "n": 74650,
+            "fraction": 0.9940522438044206,
+            "contributing": 31,
+            "mean_per_cadence": 0.9878253391387604
+          },
+          "year": {
+            "k": 61770,
+            "n": 62161,
+            "fraction": 0.9937098824021493,
+            "contributing": 31,
+            "mean_per_cadence": 0.9874128691846066
+          },
+          "low": {
+            "k": 47285,
+            "n": 47616,
+            "fraction": 0.9930485551075269,
+            "contributing": 31,
+            "mean_per_cadence": 0.9874007569728053
+          },
+          "high": {
+            "k": 14485,
+            "n": 14545,
+            "fraction": 0.9958748710897215,
+            "contributing": 31,
+            "mean_per_cadence": 0.986172367451886
+          },
+          "short": {
+            "k": 7090,
+            "n": 9183,
+            "fraction": 0.7720788413372536,
+            "contributing": 22,
+            "mean_per_cadence": 0.8306916827024352
+          },
+          "long": {
+            "k": 2737,
+            "n": 3225,
+            "fraction": 0.8486821705426356,
+            "contributing": 21,
+            "mean_per_cadence": 0.8855938496650667
+          }
+        },
+        "reversed": {
+          "trials": 126976,
+          "peaks": {
+            "k": 1130,
+            "n": 96298,
+            "fraction": 0.011734407775862427,
+            "contributing": 31,
+            "mean_per_cadence": 0.018283518139686063
+          },
+          "symmetric": {
+            "k": 434,
+            "n": 74970,
+            "fraction": 0.005788982259570495,
+            "contributing": 31,
+            "mean_per_cadence": 0.012536814269497189
+          },
+          "year": {
+            "k": 372,
+            "n": 62252,
+            "fraction": 0.0059757116237229325,
+            "contributing": 31,
+            "mean_per_cadence": 0.012993197434729912
+          },
+          "low": {
+            "k": 318,
+            "n": 47732,
+            "fraction": 0.006662197268080114,
+            "contributing": 31,
+            "mean_per_cadence": 0.013027869948898653
+          },
+          "high": {
+            "k": 54,
+            "n": 14520,
+            "fraction": 0.00371900826446281,
+            "contributing": 31,
+            "mean_per_cadence": 0.017399479940385414
+          },
+          "short": {
+            "k": 2055,
+            "n": 9159,
+            "fraction": 0.2243694726498526,
+            "contributing": 20,
+            "mean_per_cadence": 0.1795977904475758
+          },
+          "long": {
+            "k": 487,
+            "n": 3078,
+            "fraction": 0.15821962313190382,
+            "contributing": 22,
+            "mean_per_cadence": 0.11556873340457642
+          }
+        }
+      },
+      "block_orbit": {
+        "zero": {
+          "trials": 126976,
+          "peaks": {
+            "k": 20097,
+            "n": 40073,
+            "fraction": 0.5015097447158935,
+            "contributing": 31,
+            "mean_per_cadence": 0.5013637028732092
+          },
+          "symmetric": {
+            "k": 11405,
+            "n": 22795,
+            "fraction": 0.500329019521825,
+            "contributing": 31,
+            "mean_per_cadence": 0.49943439158252584
+          },
+          "year": {
+            "k": 10892,
+            "n": 21774,
+            "fraction": 0.5002296316708,
+            "contributing": 31,
+            "mean_per_cadence": 0.4992542499865553
+          },
+          "low": {
+            "k": 6279,
+            "n": 12550,
+            "fraction": 0.5003187250996016,
+            "contributing": 31,
+            "mean_per_cadence": 0.5005778121487792
+          },
+          "high": {
+            "k": 4613,
+            "n": 9224,
+            "fraction": 0.5001084128360798,
+            "contributing": 31,
+            "mean_per_cadence": 0.5012393592152704
+          },
+          "short": {
+            "k": 12444,
+            "n": 25166,
+            "fraction": 0.49447667487880476,
+            "contributing": 31,
+            "mean_per_cadence": 0.49454010935642556
+          },
+          "long": {
+            "k": 12483,
+            "n": 25161,
+            "fraction": 0.49612495528794565,
+            "contributing": 31,
+            "mean_per_cadence": 0.49602812970306204
+          }
+        },
+        "training": {
+          "trials": 126976,
+          "peaks": {
+            "k": 81350,
+            "n": 86027,
+            "fraction": 0.9456333476699176,
+            "contributing": 31,
+            "mean_per_cadence": 0.9154915691480476
+          },
+          "symmetric": {
+            "k": 61906,
+            "n": 64984,
+            "fraction": 0.9526344946448356,
+            "contributing": 31,
+            "mean_per_cadence": 0.8929247123411753
+          },
+          "year": {
+            "k": 53252,
+            "n": 56228,
+            "fraction": 0.9470726328519599,
+            "contributing": 31,
+            "mean_per_cadence": 0.8917275834573063
+          },
+          "low": {
+            "k": 36803,
+            "n": 38403,
+            "fraction": 0.9583365882873733,
+            "contributing": 31,
+            "mean_per_cadence": 0.8987263094645582
+          },
+          "high": {
+            "k": 16449,
+            "n": 17825,
+            "fraction": 0.922805049088359,
+            "contributing": 31,
+            "mean_per_cadence": 0.8879863563826736
+          },
+          "short": {
+            "k": 9533,
+            "n": 14728,
+            "fraction": 0.647270505160239,
+            "contributing": 31,
+            "mean_per_cadence": 0.7491181084797927
+          },
+          "long": {
+            "k": 9231,
+            "n": 14071,
+            "fraction": 0.6560301328974486,
+            "contributing": 31,
+            "mean_per_cadence": 0.73490125471836
+          }
+        },
+        "reversed": {
+          "trials": 126976,
+          "peaks": {
+            "k": 4638,
+            "n": 85948,
+            "fraction": 0.0539628612649509,
+            "contributing": 31,
+            "mean_per_cadence": 0.08429528389108569
+          },
+          "symmetric": {
+            "k": 3036,
+            "n": 65047,
+            "fraction": 0.04667394345627008,
+            "contributing": 31,
+            "mean_per_cadence": 0.1056415113503552
+          },
+          "year": {
+            "k": 2936,
+            "n": 56166,
+            "fraction": 0.0522736174910088,
+            "contributing": 31,
+            "mean_per_cadence": 0.10677363041998991
+          },
+          "low": {
+            "k": 1593,
+            "n": 38440,
+            "fraction": 0.041441207075962536,
+            "contributing": 31,
+            "mean_per_cadence": 0.10157604690608757
+          },
+          "high": {
+            "k": 1343,
+            "n": 17726,
+            "fraction": 0.07576441385535372,
+            "contributing": 31,
+            "mean_per_cadence": 0.11117895602517222
+          },
+          "short": {
+            "k": 5152,
+            "n": 14855,
+            "fraction": 0.34681925277684283,
+            "contributing": 31,
+            "mean_per_cadence": 0.25411181094529245
+          },
+          "long": {
+            "k": 4775,
+            "n": 14016,
+            "fraction": 0.3406820776255708,
+            "contributing": 31,
+            "mean_per_cadence": 0.2740674100902514
+          }
+        }
+      }
+    },
+    "<3": {
+      "block": {
+        "zero": {
+          "trials": 57344,
+          "peaks": {
+            "k": 7082,
+            "n": 14365,
+            "fraction": 0.4930038287504351,
+            "contributing": 14,
+            "mean_per_cadence": 0.49301715949327374
+          },
+          "symmetric": {
+            "k": 33,
+            "n": 66,
+            "fraction": 0.5,
+            "contributing": 5,
+            "mean_per_cadence": 0.3371794871794872
+          },
+          "year": {
+            "k": 32,
+            "n": 65,
+            "fraction": 0.49230769230769234,
+            "contributing": 5,
+            "mean_per_cadence": 0.3228937728937729
+          },
+          "low": {
+            "k": 31,
+            "n": 64,
+            "fraction": 0.484375,
+            "contributing": 5,
+            "mean_per_cadence": 0.3210084033613445
+          },
+          "high": {
+            "k": 1,
+            "n": 1,
+            "fraction": 1.0,
+            "contributing": 1,
+            "mean_per_cadence": 1.0
+          },
+          "short": {
+            "k": 60,
+            "n": 138,
+            "fraction": 0.43478260869565216,
+            "contributing": 6,
+            "mean_per_cadence": 0.35683877784941614
+          },
+          "long": {
+            "k": 20,
+            "n": 40,
+            "fraction": 0.5,
+            "contributing": 6,
+            "mean_per_cadence": 0.41954022988505746
+          }
+        },
+        "training": {
+          "trials": 57344,
+          "peaks": {
+            "k": 57263,
+            "n": 57263,
+            "fraction": 1.0,
+            "contributing": 14,
+            "mean_per_cadence": 1.0
+          },
+          "symmetric": {
+            "k": 47436,
+            "n": 47436,
+            "fraction": 1.0,
+            "contributing": 14,
+            "mean_per_cadence": 1.0
+          },
+          "year": {
+            "k": 38058,
+            "n": 38058,
+            "fraction": 1.0,
+            "contributing": 14,
+            "mean_per_cadence": 1.0
+          },
+          "low": {
+            "k": 31471,
+            "n": 31471,
+            "fraction": 1.0,
+            "contributing": 14,
+            "mean_per_cadence": 1.0
+          },
+          "high": {
+            "k": 6587,
+            "n": 6587,
+            "fraction": 1.0,
+            "contributing": 14,
+            "mean_per_cadence": 1.0
+          },
+          "short": {
+            "k": 62,
+            "n": 62,
+            "fraction": 1.0,
+            "contributing": 1,
+            "mean_per_cadence": 1.0
+          },
+          "long": {
+            "k": 0,
+            "n": 0,
+            "fraction": null,
+            "contributing": 0,
+            "mean_per_cadence": null
+          }
+        },
+        "reversed": {
+          "trials": 57344,
+          "peaks": {
+            "k": 0,
+            "n": 57259,
+            "fraction": 0.0,
+            "contributing": 14,
+            "mean_per_cadence": 0.0
+          },
+          "symmetric": {
+            "k": 0,
+            "n": 47562,
+            "fraction": 0.0,
+            "contributing": 14,
+            "mean_per_cadence": 0.0
+          },
+          "year": {
+            "k": 0,
+            "n": 38118,
+            "fraction": 0.0,
+            "contributing": 14,
+            "mean_per_cadence": 0.0
+          },
+          "low": {
+            "k": 0,
+            "n": 31530,
+            "fraction": 0.0,
+            "contributing": 14,
+            "mean_per_cadence": 0.0
+          },
+          "high": {
+            "k": 0,
+            "n": 6588,
+            "fraction": 0.0,
+            "contributing": 14,
+            "mean_per_cadence": 0.0
+          },
+          "short": {
+            "k": 0,
+            "n": 68,
+            "fraction": 0.0,
+            "contributing": 1,
+            "mean_per_cadence": 0.0
+          },
+          "long": {
+            "k": 0,
+            "n": 0,
+            "fraction": null,
+            "contributing": 0,
+            "mean_per_cadence": null
+          }
+        }
+      },
+      "gaussian": {
+        "zero": {
+          "trials": 57344,
+          "peaks": {
+            "k": 7958,
+            "n": 15768,
+            "fraction": 0.5046930492135971,
+            "contributing": 14,
+            "mean_per_cadence": 0.5044994753495498
+          },
+          "symmetric": {
+            "k": 2263,
+            "n": 4463,
+            "fraction": 0.5070580327134214,
+            "contributing": 14,
+            "mean_per_cadence": 0.49762960238841847
+          },
+          "year": {
+            "k": 1885,
+            "n": 3756,
+            "fraction": 0.501863684771033,
+            "contributing": 14,
+            "mean_per_cadence": 0.4955608413379612
+          },
+          "low": {
+            "k": 1668,
+            "n": 3317,
+            "fraction": 0.5028640337654507,
+            "contributing": 14,
+            "mean_per_cadence": 0.49763005506920116
+          },
+          "high": {
+            "k": 217,
+            "n": 439,
+            "fraction": 0.49430523917995445,
+            "contributing": 14,
+            "mean_per_cadence": 0.4465482670312436
+          },
+          "short": {
+            "k": 4393,
+            "n": 8687,
+            "fraction": 0.5056981696788304,
+            "contributing": 14,
+            "mean_per_cadence": 0.5037998809987331
+          },
+          "long": {
+            "k": 1311,
+            "n": 2603,
+            "fraction": 0.5036496350364964,
+            "contributing": 14,
+            "mean_per_cadence": 0.5088793595010822
+          }
+        },
+        "training": {
+          "trials": 57344,
+          "peaks": {
+            "k": 57033,
+            "n": 57033,
+            "fraction": 1.0,
+            "contributing": 14,
+            "mean_per_cadence": 1.0
+          },
+          "symmetric": {
+            "k": 52525,
+            "n": 52525,
+            "fraction": 1.0,
+            "contributing": 14,
+            "mean_per_cadence": 1.0
+          },
+          "year": {
+            "k": 42653,
+            "n": 42653,
+            "fraction": 1.0,
+            "contributing": 14,
+            "mean_per_cadence": 1.0
+          },
+          "low": {
+            "k": 31466,
+            "n": 31466,
+            "fraction": 1.0,
+            "contributing": 14,
+            "mean_per_cadence": 1.0
+          },
+          "high": {
+            "k": 11187,
+            "n": 11187,
+            "fraction": 1.0,
+            "contributing": 14,
+            "mean_per_cadence": 1.0
+          },
+          "short": {
+            "k": 177,
+            "n": 178,
+            "fraction": 0.9943820224719101,
+            "contributing": 5,
+            "mean_per_cadence": 0.9988372093023254
+          },
+          "long": {
+            "k": 80,
+            "n": 80,
+            "fraction": 1.0,
+            "contributing": 4,
+            "mean_per_cadence": 1.0
+          }
+        },
+        "reversed": {
+          "trials": 57344,
+          "peaks": {
+            "k": 0,
+            "n": 57052,
+            "fraction": 0.0,
+            "contributing": 14,
+            "mean_per_cadence": 0.0
+          },
+          "symmetric": {
+            "k": 0,
+            "n": 52549,
+            "fraction": 0.0,
+            "contributing": 14,
+            "mean_per_cadence": 0.0
+          },
+          "year": {
+            "k": 0,
+            "n": 42386,
+            "fraction": 0.0,
+            "contributing": 14,
+            "mean_per_cadence": 0.0
+          },
+          "low": {
+            "k": 0,
+            "n": 31219,
+            "fraction": 0.0,
+            "contributing": 14,
+            "mean_per_cadence": 0.0
+          },
+          "high": {
+            "k": 0,
+            "n": 11167,
+            "fraction": 0.0,
+            "contributing": 14,
+            "mean_per_cadence": 0.0
+          },
+          "short": {
+            "k": 0,
+            "n": 156,
+            "fraction": 0.0,
+            "contributing": 3,
+            "mean_per_cadence": 0.0
+          },
+          "long": {
+            "k": 1,
+            "n": 87,
+            "fraction": 0.011494252873563218,
+            "contributing": 5,
+            "mean_per_cadence": 0.0027777777777777775
+          }
+        }
+      },
+      "block_orbit": {
+        "zero": {
+          "trials": 57344,
+          "peaks": {
+            "k": 8868,
+            "n": 17694,
+            "fraction": 0.5011868429976263,
+            "contributing": 14,
+            "mean_per_cadence": 0.5012823623522059
+          },
+          "symmetric": {
+            "k": 4941,
+            "n": 9883,
+            "fraction": 0.4999494080744713,
+            "contributing": 14,
+            "mean_per_cadence": 0.4987010743818789
+          },
+          "year": {
+            "k": 4641,
+            "n": 9302,
+            "fraction": 0.49892496237368306,
+            "contributing": 14,
+            "mean_per_cadence": 0.49743294519676723
+          },
+          "low": {
+            "k": 2913,
+            "n": 5802,
+            "fraction": 0.5020682523267839,
+            "contributing": 14,
+            "mean_per_cadence": 0.5019798279671749
+          },
+          "high": {
+            "k": 1728,
+            "n": 3500,
+            "fraction": 0.4937142857142857,
+            "contributing": 14,
+            "mean_per_cadence": 0.49082615765627124
+          },
+          "short": {
+            "k": 5511,
+            "n": 11115,
+            "fraction": 0.49581646423751685,
+            "contributing": 14,
+            "mean_per_cadence": 0.49580320747379786
+          },
+          "long": {
+            "k": 5500,
+            "n": 11090,
+            "fraction": 0.49594229035166815,
+            "contributing": 14,
+            "mean_per_cadence": 0.4950945476368308
+          }
+        },
+        "training": {
+          "trials": 57344,
+          "peaks": {
+            "k": 55010,
+            "n": 55068,
+            "fraction": 0.998946756737125,
+            "contributing": 14,
+            "mean_per_cadence": 0.9988802585780722
+          },
+          "symmetric": {
+            "k": 48743,
+            "n": 48762,
+            "fraction": 0.9996103523235306,
+            "contributing": 14,
+            "mean_per_cadence": 0.999557372632221
+          },
+          "year": {
+            "k": 40653,
+            "n": 40670,
+            "fraction": 0.9995820014752889,
+            "contributing": 14,
+            "mean_per_cadence": 0.9995397338868833
+          },
+          "low": {
+            "k": 29537,
+            "n": 29551,
+            "fraction": 0.9995262427667423,
+            "contributing": 14,
+            "mean_per_cadence": 0.9994916365219447
+          },
+          "high": {
+            "k": 11116,
+            "n": 11119,
+            "fraction": 0.9997301915639896,
+            "contributing": 14,
+            "mean_per_cadence": 0.9997355369714371
+          },
+          "short": {
+            "k": 958,
+            "n": 1083,
+            "fraction": 0.8845798707294552,
+            "contributing": 14,
+            "mean_per_cadence": 0.8935361602654701
+          },
+          "long": {
+            "k": 791,
+            "n": 854,
+            "fraction": 0.9262295081967213,
+            "contributing": 14,
+            "mean_per_cadence": 0.8510554666821585
+          }
+        },
+        "reversed": {
+          "trials": 57344,
+          "peaks": {
+            "k": 36,
+            "n": 55053,
+            "fraction": 0.0006539153179663233,
+            "contributing": 14,
+            "mean_per_cadence": 0.0006899138685505674
+          },
+          "symmetric": {
+            "k": 15,
+            "n": 48792,
+            "fraction": 0.0003074274471224791,
+            "contributing": 14,
+            "mean_per_cadence": 0.0003471087601768114
+          },
+          "year": {
+            "k": 14,
+            "n": 40602,
+            "fraction": 0.0003448106004630314,
+            "contributing": 14,
+            "mean_per_cadence": 0.00040951608917061253
+          },
+          "low": {
+            "k": 12,
+            "n": 29608,
+            "fraction": 0.00040529586598216696,
+            "contributing": 14,
+            "mean_per_cadence": 0.0004813271041737895
+          },
+          "high": {
+            "k": 2,
+            "n": 10994,
+            "fraction": 0.00018191740949608878,
+            "contributing": 14,
+            "mean_per_cadence": 0.00028262812812205495
+          },
+          "short": {
+            "k": 150,
+            "n": 1086,
+            "fraction": 0.13812154696132597,
+            "contributing": 14,
+            "mean_per_cadence": 0.1243573315854594
+          },
+          "long": {
+            "k": 71,
+            "n": 859,
+            "fraction": 0.08265424912689173,
+            "contributing": 14,
+            "mean_per_cadence": 0.17273669308170542
+          }
+        }
+      }
+    },
+    "3-4": {
+      "block": {
+        "zero": {
+          "trials": 69632,
+          "peaks": {
+            "k": 8242,
+            "n": 16375,
+            "fraction": 0.5033282442748092,
+            "contributing": 17,
+            "mean_per_cadence": 0.5026487059789378
+          },
+          "symmetric": {
+            "k": 0,
+            "n": 1,
+            "fraction": 0.0,
+            "contributing": 1,
+            "mean_per_cadence": 0.0
+          },
+          "year": {
+            "k": 0,
+            "n": 1,
+            "fraction": 0.0,
+            "contributing": 1,
+            "mean_per_cadence": 0.0
+          },
+          "low": {
+            "k": 0,
+            "n": 1,
+            "fraction": 0.0,
+            "contributing": 1,
+            "mean_per_cadence": 0.0
+          },
+          "high": {
+            "k": 0,
+            "n": 0,
+            "fraction": null,
+            "contributing": 0,
+            "mean_per_cadence": null
+          },
+          "short": {
+            "k": 0,
+            "n": 2,
+            "fraction": 0.0,
+            "contributing": 2,
+            "mean_per_cadence": 0.0
+          },
+          "long": {
+            "k": 0,
+            "n": 0,
+            "fraction": null,
+            "contributing": 0,
+            "mean_per_cadence": null
+          }
+        },
+        "training": {
+          "trials": 69632,
+          "peaks": {
+            "k": 53304,
+            "n": 53360,
+            "fraction": 0.9989505247376311,
+            "contributing": 17,
+            "mean_per_cadence": 0.9983954731019229
+          },
+          "symmetric": {
+            "k": 2473,
+            "n": 2473,
+            "fraction": 1.0,
+            "contributing": 12,
+            "mean_per_cadence": 1.0
+          },
+          "year": {
+            "k": 2246,
+            "n": 2246,
+            "fraction": 1.0,
+            "contributing": 12,
+            "mean_per_cadence": 1.0
+          },
+          "low": {
+            "k": 2236,
+            "n": 2236,
+            "fraction": 1.0,
+            "contributing": 12,
+            "mean_per_cadence": 1.0
+          },
+          "high": {
+            "k": 10,
+            "n": 10,
+            "fraction": 1.0,
+            "contributing": 4,
+            "mean_per_cadence": 1.0
+          },
+          "short": {
+            "k": 35,
+            "n": 35,
+            "fraction": 1.0,
+            "contributing": 4,
+            "mean_per_cadence": 1.0
+          },
+          "long": {
+            "k": 6,
+            "n": 6,
+            "fraction": 1.0,
+            "contributing": 3,
+            "mean_per_cadence": 1.0
+          }
+        },
+        "reversed": {
+          "trials": 69632,
+          "peaks": {
+            "k": 55,
+            "n": 53427,
+            "fraction": 0.0010294420424130121,
+            "contributing": 17,
+            "mean_per_cadence": 0.0016776221612049612
+          },
+          "symmetric": {
+            "k": 0,
+            "n": 2515,
+            "fraction": 0.0,
+            "contributing": 13,
+            "mean_per_cadence": 0.0
+          },
+          "year": {
+            "k": 0,
+            "n": 2342,
+            "fraction": 0.0,
+            "contributing": 12,
+            "mean_per_cadence": 0.0
+          },
+          "low": {
+            "k": 0,
+            "n": 2331,
+            "fraction": 0.0,
+            "contributing": 12,
+            "mean_per_cadence": 0.0
+          },
+          "high": {
+            "k": 0,
+            "n": 11,
+            "fraction": 0.0,
+            "contributing": 5,
+            "mean_per_cadence": 0.0
+          },
+          "short": {
+            "k": 0,
+            "n": 27,
+            "fraction": 0.0,
+            "contributing": 3,
+            "mean_per_cadence": 0.0
+          },
+          "long": {
+            "k": 0,
+            "n": 4,
+            "fraction": 0.0,
+            "contributing": 2,
+            "mean_per_cadence": 0.0
+          }
+        }
+      },
+      "gaussian": {
+        "zero": {
+          "trials": 69632,
+          "peaks": {
+            "k": 9959,
+            "n": 20047,
+            "fraction": 0.49678256098169304,
+            "contributing": 17,
+            "mean_per_cadence": 0.4968170386248177
+          },
+          "symmetric": {
+            "k": 3482,
+            "n": 7035,
+            "fraction": 0.494953802416489,
+            "contributing": 17,
+            "mean_per_cadence": 0.489927326376223
+          },
+          "year": {
+            "k": 3049,
+            "n": 6159,
+            "fraction": 0.4950478973859393,
+            "contributing": 17,
+            "mean_per_cadence": 0.49084536733223083
+          },
+          "low": {
+            "k": 2594,
+            "n": 5198,
+            "fraction": 0.4990380915736822,
+            "contributing": 17,
+            "mean_per_cadence": 0.4929760950132013
+          },
+          "high": {
+            "k": 455,
+            "n": 961,
+            "fraction": 0.47346514047866806,
+            "contributing": 17,
+            "mean_per_cadence": 0.5119595287326384
+          },
+          "short": {
+            "k": 5761,
+            "n": 11650,
+            "fraction": 0.4945064377682403,
+            "contributing": 17,
+            "mean_per_cadence": 0.4885594029746314
+          },
+          "long": {
+            "k": 1791,
+            "n": 3614,
+            "fraction": 0.4955727725511898,
+            "contributing": 17,
+            "mean_per_cadence": 0.49666747141604306
+          }
+        },
+        "training": {
+          "trials": 69632,
+          "peaks": {
+            "k": 37847,
+            "n": 38937,
+            "fraction": 0.9720060610730153,
+            "contributing": 17,
+            "mean_per_cadence": 0.9675271590690753
+          },
+          "symmetric": {
+            "k": 21681,
+            "n": 22125,
+            "fraction": 0.9799322033898306,
+            "contributing": 17,
+            "mean_per_cadence": 0.977799147841269
+          },
+          "year": {
+            "k": 19117,
+            "n": 19508,
+            "fraction": 0.9799569407422596,
+            "contributing": 17,
+            "mean_per_cadence": 0.9770469967484
+          },
+          "low": {
+            "k": 15819,
+            "n": 16150,
+            "fraction": 0.9795046439628483,
+            "contributing": 17,
+            "mean_per_cadence": 0.9770249097739393
+          },
+          "high": {
+            "k": 3298,
+            "n": 3358,
+            "fraction": 0.9821322215604527,
+            "contributing": 17,
+            "mean_per_cadence": 0.9747849053534393
+          },
+          "short": {
+            "k": 6913,
+            "n": 9005,
+            "fraction": 0.7676846196557469,
+            "contributing": 17,
+            "mean_per_cadence": 0.7812371160554086
+          },
+          "long": {
+            "k": 2657,
+            "n": 3145,
+            "fraction": 0.8448330683624802,
+            "contributing": 17,
+            "mean_per_cadence": 0.8586747554686118
+          }
+        },
+        "reversed": {
+          "trials": 69632,
+          "peaks": {
+            "k": 1130,
+            "n": 39246,
+            "fraction": 0.028792743209499056,
+            "contributing": 17,
+            "mean_per_cadence": 0.03334053307825106
+          },
+          "symmetric": {
+            "k": 434,
+            "n": 22421,
+            "fraction": 0.01935685295035904,
+            "contributing": 17,
+            "mean_per_cadence": 0.022861249550259578
+          },
+          "year": {
+            "k": 372,
+            "n": 19866,
+            "fraction": 0.018725460585925703,
+            "contributing": 17,
+            "mean_per_cadence": 0.023693477675095716
+          },
+          "low": {
+            "k": 318,
+            "n": 16513,
+            "fraction": 0.01925755465390904,
+            "contributing": 17,
+            "mean_per_cadence": 0.02375670402446225
+          },
+          "high": {
+            "k": 54,
+            "n": 3353,
+            "fraction": 0.016104980614375188,
+            "contributing": 17,
+            "mean_per_cadence": 0.03172846342070282
+          },
+          "short": {
+            "k": 2055,
+            "n": 9003,
+            "fraction": 0.22825724758413862,
+            "contributing": 17,
+            "mean_per_cadence": 0.21129151817361858
+          },
+          "long": {
+            "k": 486,
+            "n": 2991,
+            "fraction": 0.1624874623871615,
+            "contributing": 17,
+            "mean_per_cadence": 0.1487425438830466
+          }
+        }
+      },
+      "block_orbit": {
+        "zero": {
+          "trials": 69632,
+          "peaks": {
+            "k": 11229,
+            "n": 22379,
+            "fraction": 0.5017650475892578,
+            "contributing": 17,
+            "mean_per_cadence": 0.501430689184624
+          },
+          "symmetric": {
+            "k": 6464,
+            "n": 12912,
+            "fraction": 0.5006195786864932,
+            "contributing": 17,
+            "mean_per_cadence": 0.5000382998654118
+          },
+          "year": {
+            "k": 6251,
+            "n": 12472,
+            "fraction": 0.5012026940346376,
+            "contributing": 17,
+            "mean_per_cadence": 0.5007541480487339
+          },
+          "low": {
+            "k": 3366,
+            "n": 6748,
+            "fraction": 0.498814463544754,
+            "contributing": 17,
+            "mean_per_cadence": 0.4994232108865708
+          },
+          "high": {
+            "k": 2885,
+            "n": 5724,
+            "fraction": 0.5040181691125087,
+            "contributing": 17,
+            "mean_per_cadence": 0.5098149369697405
+          },
+          "short": {
+            "k": 6933,
+            "n": 14051,
+            "fraction": 0.4934168386591702,
+            "contributing": 17,
+            "mean_per_cadence": 0.493499910906825
+          },
+          "long": {
+            "k": 6983,
+            "n": 14071,
+            "fraction": 0.49626892189609834,
+            "contributing": 17,
+            "mean_per_cadence": 0.4967969619928996
+          }
+        },
+        "training": {
+          "trials": 69632,
+          "peaks": {
+            "k": 26340,
+            "n": 30959,
+            "fraction": 0.8508026745049905,
+            "contributing": 17,
+            "mean_per_cadence": 0.8468185307939099
+          },
+          "symmetric": {
+            "k": 13163,
+            "n": 16222,
+            "fraction": 0.8114289236838861,
+            "contributing": 17,
+            "mean_per_cadence": 0.8051095803367849
+          },
+          "year": {
+            "k": 12599,
+            "n": 15558,
+            "fraction": 0.8098084586707803,
+            "contributing": 17,
+            "mean_per_cadence": 0.8029411066329486
+          },
+          "low": {
+            "k": 7266,
+            "n": 8852,
+            "fraction": 0.8208314505196566,
+            "contributing": 17,
+            "mean_per_cadence": 0.8157430989467105
+          },
+          "high": {
+            "k": 5333,
+            "n": 6706,
+            "fraction": 0.7952579779302118,
+            "contributing": 17,
+            "mean_per_cadence": 0.7959576194272215
+          },
+          "short": {
+            "k": 8575,
+            "n": 13645,
+            "fraction": 0.6284353242946135,
+            "contributing": 17,
+            "mean_per_cadence": 0.6301855952445292
+          },
+          "long": {
+            "k": 8440,
+            "n": 13217,
+            "fraction": 0.6385715366573352,
+            "contributing": 17,
+            "mean_per_cadence": 0.6392448448658201
+          }
+        },
+        "reversed": {
+          "trials": 69632,
+          "peaks": {
+            "k": 4602,
+            "n": 30895,
+            "fraction": 0.14895614177051303,
+            "contributing": 17,
+            "mean_per_cadence": 0.15314676508611466
+          },
+          "symmetric": {
+            "k": 3021,
+            "n": 16255,
+            "fraction": 0.1858505075361427,
+            "contributing": 17,
+            "mean_per_cadence": 0.1923545487775609
+          },
+          "year": {
+            "k": 2922,
+            "n": 15564,
+            "fraction": 0.1877409406322282,
+            "contributing": 17,
+            "mean_per_cadence": 0.19436760692772345
+          },
+          "low": {
+            "k": 1581,
+            "n": 8832,
+            "fraction": 0.17900815217391305,
+            "contributing": 17,
+            "mean_per_cadence": 0.1848305220370754
+          },
+          "high": {
+            "k": 1341,
+            "n": 6732,
+            "fraction": 0.19919786096256684,
+            "contributing": 17,
+            "mean_per_cadence": 0.20250534370509587
+          },
+          "short": {
+            "k": 5002,
+            "n": 13769,
+            "fraction": 0.363279831505556,
+            "contributing": 17,
+            "mean_per_cadence": 0.3609684410063314
+          },
+          "long": {
+            "k": 4704,
+            "n": 13157,
+            "fraction": 0.3575283119252109,
+            "contributing": 17,
+            "mean_per_cadence": 0.3575162358619951
+          }
+        }
+      }
+    }
+  }
+}

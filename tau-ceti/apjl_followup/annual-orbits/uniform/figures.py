@@ -306,16 +306,16 @@ def outcome(path):
     shifts = [r for r in read(path / "changes.tsv") if r["interval"] == "year"]
     assert [r["band"] for r in fields] == LABELS
     bands = np.arange(len(LABELS))
-    fig = plt.figure(figsize=(7.14, 5.72))
+    fig = plt.figure(figsize=(7.14, 6.38))
     axes = [
         fig.add_axes((0.139, y, 0.84, h))
-        for y, h in [(0.675, 0.26), (0.392, 0.235), (0.102, 0.236)]
+        for y, h in [(0.754, 0.187), (0.545, 0.178), (0.333, 0.177)]
     ]
     a, b, c = axes
     for ax in axes:
         ax.set_xlim(-0.48, 8.48)
         ax.set_xticks(bands)
-        ax.set_xticklabels([bin_label(q) for q in LABELS], fontsize=8.5)
+        ax.set_xticklabels([bin_label(q) for q in LABELS], fontsize=8.1)
         ax.grid(axis="y", zorder=0)
         ax.axvspan(-0.5, 1.5, facecolor="#EDF5F9", lw=0, zorder=-2)
         ax.axvline(3.5, ls=(0, (2, 3)), color=LIGHT, lw=0.8)
@@ -356,7 +356,7 @@ def outcome(path):
     c.set_yticklabels(["0.01", "0.1", "1", "10", "100"])
     c.minorticks_off()
     c.set_ylabel("Absolute change (%)", labelpad=3)
-    c.set_xlabel(r"Apparent magnitude $G$ (mag)", labelpad=5)
+    c.set_xlabel(r"Apparent magnitude $G$ (mag)", labelpad=2.0)
     symbols = {
         "main": ("o", BLUE, BLUE, 0.115, "Main run"),
         "supp": ("s", RUST, "white", -0.115, "Supplementary run"),
@@ -409,13 +409,44 @@ def outcome(path):
         handles=handles,
         ncol=3,
         loc="upper center",
-        bbox_to_anchor=(0.55, 1.003),
+        bbox_to_anchor=(0.55, 1.006),
         fontsize=8.6,
         handletextpad=0.15,
         columnspacing=2.2,
         frameon=False,
     )
-    for letter, y in zip("abc", [0.949, 0.642, 0.351]):
+    # Separate horizontal scale for precision. The entire fourth panel
+    # comes from the supplementary run, irrespective of period.
+    d = fig.add_axes((0.139, 0.071, 0.84, 0.170))
+    rows = [r for r in read(path / "orbits.tsv") if float(r["G"]) < 4]
+    assert len(rows) == 39 and all(r["run"] == "supp" for r in rows)
+    d.set_xscale("log")
+    d.set_xlim(.48, 128)
+    d.set_xticks([.5, 1, 2, 5, 10, 20, 50, 100])
+    d.set_xticklabels(["0.5", "1", "2", "5", "10", "20", "50", "100"])
+    d.minorticks_off()
+    d.set_ylim(-1.16, 1.16)
+    d.set_yticks([-1, -.5, 0, .5, 1])
+    d.set_yticklabels(["−1", "−0.5", "0", "0.5", "1"])
+    d.set_xlabel(r"$Q =$ semimajor axis / formal uncertainty", labelpad=2.2)
+    d.set_ylabel(r"Signed cosine $C_W$", labelpad=3)
+    d.grid(axis="y")
+    d.axhline(0, color="#646A6F", lw=0.85, ls=(0, (3, 2)))
+    d.axvline(5, ls=(0, (2, 3)), lw=1.1, color="#687C8C")
+    for central, marker, edge, face, label in [
+        (True, "o", "#923511", RUST, "310–410 days"),
+        (False, "^", "#354656", "white", "Adjacent intervals"),
+    ]:
+        subset = [r for r in rows if (r["interval"] == "year") == central]
+        assert len(subset) == (31 if central else 8)
+        d.scatter(col(subset, "q"), col(subset, "C"), marker=marker,
+                  edgecolor=edge, facecolor=face, s=19 if central else 24,
+                  lw=.54 if central else 1.05, zorder=3, label=label)
+    d.legend(loc="lower left", frameon=False, fontsize=7.7,
+             handlelength=1.0, handletextpad=0.3, labelspacing=0.20, borderaxespad=.16)
+    d.text(.992, .962, r"$G<4$", fontsize=8.5, color=INK, va="top", ha="right",
+           transform=d.transAxes)
+    for letter, y in zip("abcd", [0.954, 0.733, 0.52, .250]):
         tag(fig, 0.009, y, letter)
     return fig
 

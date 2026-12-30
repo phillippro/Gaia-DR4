@@ -11,3 +11,4 @@ requests.tsv
 !source/figures/*.pdf
 !output/pdf/Letter.pdf
 !output/Letter_TeX.zip
+!output/Gaia_AL_quickstart.zip

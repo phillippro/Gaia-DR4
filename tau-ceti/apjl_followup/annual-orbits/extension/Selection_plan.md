@@ -1,0 +1,19 @@
+# Can selection alone favor the predicted sign?
+
+30 December 2026. This is a retrospective check for revision 4. The 29 of 31 signs and the split at a formal semimajor-axis ratio of five were already known. Record the choices below before examining the simulations. Do not change the sample or optimize the cuts on these results.
+
+## Question and statistic
+
+Condition on the 31 published G < 4 scan patterns with 310 ≤ P < 410 days, their visit uncertainties, sky coordinates, grouping and single-source catalog parallaxes. Fix the prediction from the disjoint comparison sample. The training median in the same magnitude bin, leaving out the target's sky region, is negative. Measure the fraction with positive weighted cosine among selected peaks in the central interval. Pool accepted simulations and also give each contributing cadence equal weight. Report each bright magnitude bin separately, the exploratory split by fitted semimajor axis divided by its formal uncertainty Q at five, and the two neighboring period intervals. Keep the actual counts of stars separate from counts of simulated peaks.
+
+## Synthetic data
+
+Remove the five sky columns, one constant and one fitted amplitude of the published track from each measured time series. Draw 4,096 realizations per star by independently multiplying the residuals of each seven-day-gap group by a random sign. Retain relative errors and all within-group structure, with one square-root N/(N−7) scale adjustment. This noise model has zero mean by construction and need not capture shared calibration, longer correlations, nonrandom missing visits or skewness. Use seed 2026123004 with source ID as the second seed component.
+
+Run each realization at zero offset, with the held-out median added, and with that median reversed. Refit all sky terms, including parallax. Two additional backgrounds check sensitivity. The first uses Gaussian errors with within-group correlation 0.5 at the observed residual scale. The second adds a randomly oriented Keplerian signal to the original group resampling, with period uniform over 210–510 days, eccentricity uniform over 0–0.6, random phase and equal representation of the four relative amplitudes from the original experiment. This last control has real motion and no preferred direction. It is distinct from the noise null.
+
+## Approximate selection
+
+Use the circular grid and weights of the Letter. Fit four orbital columns with the five sky terms. Count the period as a fifth added parameter. Compare the optimum with nonorbital sky fits including optional acceleration, jerk and/or third scan-angle harmonics using a profiled common variance and BIC. Check period stability after adding the third harmonic. Apply analogues of the published filters in [Sahlmann et al., Sections 4.1–4.4](https://arxiv.org/pdf/2612.02820#page=6). Require parallax significance above two, Q above 0.5, frequency difference below 0.0015 per day, mass function below 0.5 solar masses and an improvement in BIC. Check availability of 21 visibility periods using visit times and four-day gaps. Compute formal errors by linearizing the circular fit including period and the full sky design. These are simulation diagnostics, not catalog errors.
+
+The zero-offset arm checks residual sign preference after the search and cuts. A sign-symmetric search has no directional preference on symmetric noise. Parallax and mass cuts can break this symmetry. Compare with and without these cuts. The shifted arms illustrate a mechanism and make no prediction about the true sizes of individual offsets. Do not interpret the simulations as statistical significance for the catalog, a measurement of its false-positive fraction, or a replication of its pipeline. Missing epoch masks, original preprocessing, source selection, a wider period grid, eccentric solutions, competing orbital families, jitter and instrumental correlations preclude that interpretation.
