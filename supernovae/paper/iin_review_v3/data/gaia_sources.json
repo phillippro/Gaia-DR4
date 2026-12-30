@@ -1,0 +1,30 @@
+{
+  "raw/moran.pdf": {
+    "url": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/303299708/aa44565_22.pdf",
+    "sha256": "ce7574933af50378657b0f44b59e1095a487080aad0c6702b6b99c77419dec86"
+  },
+  "raw/tartaglia.tsv": {
+    "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/A%2bA/635/A39&-out.max=unlimited",
+    "sha256": "0b847ea65931223fca9173c1bde44423c313657938e22c21c85308dcbcf69e0e"
+  },
+  "xp/2421760195100133632.xml": {
+    "url": "https://gea.esac.esa.int/data-server/data?ID=Gaia+DR4+2421760195100133632&RETRIEVAL_TYPE=EPOCH_SPECTRUM_XP&DATA_STRUCTURE=DATAMODEL_GAIA&FORMAT=votable&VALID_DATA=false&RELEASE=Gaia+DR4",
+    "sha256": "9ea264f00da4968dcd28fe177297f14e5eccbbd52b2c38f6ad5cc37bc1bcf93a"
+  },
+  "xp/2421760195100133632_phot.xml": {
+    "url": "https://gea.esac.esa.int/data-server/data?ID=Gaia+DR4+2421760195100133632&RETRIEVAL_TYPE=EPOCH_PHOTOMETRY&DATA_STRUCTURE=DATAMODEL_GAIA&FORMAT=votable&VALID_DATA=false&RELEASE=Gaia+DR4",
+    "sha256": "848e784a4ea204a97030133661ada39c12f8e12a59dc4a68b27ff2ae5adba0f9"
+  },
+  "xp/1496996424227576192.xml": {
+    "url": "https://gea.esac.esa.int/data-server/data?ID=Gaia+DR4+1496996424227576192&RETRIEVAL_TYPE=EPOCH_SPECTRUM_XP&DATA_STRUCTURE=DATAMODEL_GAIA&FORMAT=votable&VALID_DATA=false&RELEASE=Gaia+DR4",
+    "sha256": "ef6b46c74d8e031d9dd46dd294f5f0eb04d187960a6f14873d267c6b6ad4f4b5"
+  },
+  "xp/1496996424227576192_phot.xml": {
+    "url": "https://gea.esac.esa.int/data-server/data?ID=Gaia+DR4+1496996424227576192&RETRIEVAL_TYPE=EPOCH_PHOTOMETRY&DATA_STRUCTURE=DATAMODEL_GAIA&FORMAT=votable&VALID_DATA=false&RELEASE=Gaia+DR4",
+    "sha256": "a1186ad47079988a0f719602d69b495f1d6de77e257d08ff2111f80c9c4fddc8"
+  },
+  "calibrations.h5": {
+    "url": "https://anonftp.cosmos.esa.int/pub/GAIA_PUBLIC_DATA/Gaia_DR4/gaia-dr4-gaiaxpy.zip",
+    "sha256": "7b88933b282d72bba8dbb8b90aa59cf9ec43a36e3e3e92285cf0cf88840b0523"
+  }
+}

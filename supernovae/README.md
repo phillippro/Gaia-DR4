@@ -14,20 +14,22 @@ The Letter is an author-review draft. The earlier [discussion](paper/PAPER1_DISC
 
 ## Paper 2 · SN 2015da and SN 2017hcc
 
-**[Read the current Letter · Discussion draft v2](paper/iin_review_v2/output/pdf/SN2015da_SN2017hcc_ApJL_review_v2.pdf)** · [Editable LaTeX project](paper/iin_review_v2/output/pdf/SN2015da_SN2017hcc_v2_source.zip) · [Analysis, data and verification](paper/iin_review_v2/)
+**[Read the current Letter · Discussion draft v3](paper/iin_review_v3/output/pdf/SN2015da_SN2017hcc_ApJL_review_v3.pdf)** · [Editable LaTeX project](paper/iin_review_v3/output/pdf/SN2015da_SN2017hcc_v3_source.zip) · [Guide to the revisions](paper/iin_review_v3/REVISIONS.md)
 
-*How Fast Can a Dust Echo Brighten?* uses simultaneous Gaia G and RP measurements to separate the Hα blend from the rest of the optical decline. During the W1 rise in SN 2015da (days 351–518), the blend accounts for 12.2 ± 3.8% of that decline. Both events became bluer. The paper derives a timing limit for complete spherical shells and a color limit for arbitrary geometry under stated grain and heating assumptions.
+[Browse the data, code and verification guide](paper/iin_review_v3/) · [Download the complete analysis package (21 MB)](paper/iin_review_v3/output/SN2015da_SN2017hcc_v3_analysis.zip)
 
-An asymmetric echo can reproduce the two infrared bands with or without substantial compact emission. The examples impose the compact fraction. Dust masses depend strongly on the late measurements and their error model.
+*How Fast Can a Dust Echo Brighten?* compares simultaneous Gaia G photometry and RP spectra with NEOWISE light curves. During the W1 rise in SN 2015da, the Hα blend grew more prominent as its absolute flux fell. It accounts for 12.2 ± 3.8% of the G decline in the reference fit. Substituting published ground-based line luminosities gives 29.8%. Both estimates place most of the fading outside the blend.
 
-**中文摘要**　新版用 Gaia 同次过境的光谱和测光分离 Hα 混合线与其余光学辐射。SN 2015da 在 W1 增亮期间，Hα 混合线只占 G 波段总降幅的 12.2 ± 3.8%。球壳回声的增亮速率和延迟光的颜色分别约束尘埃几何及其受热。现有双波段红外数据允许多种尘埃分布。
+The Letter derives a limit on how fast complete spherical dust shells can brighten once the grains start to cool. Its application depends on heating, calibration and the choice of dates. Figure 4 shows how a patchy echo can reproduce the infrared data alone or with a substantial contribution from compact dust. The 40% compact contribution to the measured W1 flux near day 518 is an input to the second example.
 
-From this directory, check the distributed results with standard Python.
+**中文摘要**　Gaia 同次过境的测光和光谱显示，SN 2015da 在 W1 增亮期间，Hα 混合线的绝对通量下降，但它在 G 波段中的占比上升。参考模型估计该混合线占 G 波段总降幅的 12.2 ± 3.8%，代入已发表的地面光谱测量后为 29.8%。两种估计均表明，大部分光学衰减来自混合线以外的辐射。新版推导了球壳回声的增亮上限，并比较了非均匀尘埃回声单独供能和叠加内区尘埃辐射两种情形。
+
+From the `supernovae` directory, check the published measurements and model results with standard Python 3.
 
 ```sh
-cd paper/iin_review_v2
-python -B check.py
-python -B verify.py
+cd paper/iin_review_v3
+python3 -B check.py
+python3 -B verify.py
 ```
 
 ### SN 2015da power sources
@@ -38,7 +40,7 @@ In 177 fits, interaction with surrounding gas explains more of the light curves 
 
 **中文摘要**　SN 2015da 的光变支持持续的星周物质相互作用。激波辐射效率随时间改变，或星周物质的密度分布连续变化，都能产生相同的加热历史。现有拟合无法确定是否存在分离的壳层，也低估了早期 W1 的增亮幅度。
 
-The [previous combined Letter](paper/iin_combined/) and [earlier optical Letter](paper/iin/) remain available for comparison.
+Earlier versions include [discussion draft v2](paper/iin_review_v2/), the [combined Letter](paper/iin_combined/) and the [optical Letter](paper/iin/).
 
 ## Reproduce Paper 1
 
