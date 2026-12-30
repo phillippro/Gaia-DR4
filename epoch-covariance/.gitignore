@@ -1,0 +1,4 @@
+input/
+rerun/
+__pycache__/
+.venv/

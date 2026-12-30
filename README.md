@@ -1,6 +1,6 @@
 # Gaia DR4 研究项目 · Research projects
 
-共 **52 个课题**，每个目录均提供代码和说明。点击目录名查看各课题的使用说明。代码包含先导分析、模拟和后随观测工具。各项目的观测数据、运行环境及验证程度不同，解读结果前请核对相应说明。
+共 **53 个课题**，每个目录均提供代码和说明。点击目录名查看各课题的使用说明。代码包含先导分析、模拟和后随观测工具。各项目的观测数据、运行环境及验证程度不同，解读结果前请核对相应说明。
 
 ## 学生如何开始
 
@@ -36,6 +36,7 @@
 
 | 课题 | 研究问题与方法 | 报告 |
 | --- | --- | --- |
+| [同视场残差协方差 · Epoch covariance](epoch-covariance/) | 在麦哲伦云两个天区，利用 1,219 颗恒星的 85,319 次配对过境测量时空协方差。跨天区验证中，沿扫描方向天测与 G 带测光的残差 RMS 分别下降 1.82% 和 2.45%。 | [英文报告](epoch-covariance/Gaia_DR4_Self_Supervised_Calibration.pdf) · [协方差表](epoch-covariance/results/covariance.csv) · [验证结果](epoch-covariance/results/performance.csv) |
 | [星际天体搜寻 · Interstellar objects](interstellar-objects/) | 复核 1,957 组未识别源并回溯 1I、2I。8 组优先短弧完成逐 CCD 检查，6 组强烈支持拆分，保留 1 次过境继续追查。 | [中文报告](interstellar-objects/phase2/Gaia_DR4_ISO_CN.pdf) · [逐过境结果](interstellar-objects/phase2/results/Gaia_ISO_8_sources.csv) · [Codex 入门](interstellar-objects/START_HERE.md) |
 | [小行星掩星 · Stellar occultations](stellar-occultations/dr4/) | 实测筛选 1,045,761 次小行星过境，并对 30 颗小行星回算扫描。三次标称几何相交尚无可靠掩星证据。含逐 CCD 复核、空间错位对照和 150 万次条件注入。 | [中文实测报告](stellar-occultations/Gaia_DR4_Occultations_v3.pdf) |
 | [巴纳德星 · Barnard’s Star](barnards-star/) | 结合 Gaia 天测、Hipparcos 和历史视向速度，研究恒星运动拟合对冷行星信号的影响。比较相关噪声模型，并用圆轨道注入恢复评估灵敏度。 | [中文研究指南](barnards-star/Barnard_Star_Gaia_DR4_CN.pdf) |
