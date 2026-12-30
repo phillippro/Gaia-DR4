@@ -2,6 +2,12 @@
 
 [项目总表](../README.md) · [中文研究报告](study.pdf) · [复算指南](survey/) · [逐源表](survey/results/catalogue.csv) · [逐解筛选表](survey/results/vetting.csv)
 
+## Gaia DR4 中子星候选双星的自透镜检验
+
+[中文报告](ns/Gaia_DR4_NS_Self_Lensing_CN.pdf) · [分析与复算](ns/) · [845 个系统](ns/results/systems.csv) · [逐历元轨道](ns/results/epoch_fit.csv) · [TIC 119830871 天语窗口](ns/tic/results/nights.csv)
+
+2026 年 12 月 30 日。在暗伴星质量为 1.2–2.5 个太阳质量的候选样本中，尚无确证的中子星自透镜事件。150 个系统有足够的 Gaia 径向速度用于本次联合重拟合。TIC 52869343 的地面增亮超过模型预期，需独立验证。TIC 119830871 可优先安排 2027 年 8 月 17 日晚测光。
+
 ## TIC 63082902 的 HST 与天语观测
 
 [模拟与档案查询](pair/mass_radius/observing/) · [两年观测日历](pair/mass_radius/observing/results/TIC63082902_Windows_2027_2028.csv) · [联合判别功效](pair/mass_radius/observing/results/combined.csv)

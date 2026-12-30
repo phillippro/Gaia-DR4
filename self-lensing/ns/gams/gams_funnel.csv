@@ -1,0 +1,10 @@
+status,D1,m2_ge_144,n,n_in_nss,n_in_oo
+flag_M,False,False,542,0,9
+flag_M,False,True,1008,0,2
+included,False,False,88,88,79
+included,False,True,32,32,27
+included,True,False,205,204,200
+included,True,True,75,75,75
+m1_limits,False,True,3,0,0
+orbit_quality,False,False,130,0,38
+orbit_quality,False,True,407,0,62
