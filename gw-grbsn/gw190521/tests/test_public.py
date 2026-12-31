@@ -1,4 +1,5 @@
 """Standalone checks for the published inputs, receipt reader and Letter."""
+from contextlib import redirect_stdout
 import csv
 import hashlib
 import io
@@ -6,16 +7,20 @@ from pathlib import Path
 import re
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 from urllib.error import URLError
 import zipfile
 
+import numpy as np
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'src'))
 import fetch_data as fetch
-import package_latex
 import check_models
+import importance
+import package_latex
 import restore_models as models
 
 
@@ -119,6 +124,52 @@ class Receipts(unittest.TestCase):
             else:
                 with self.assertRaises(ValueError):
                     fetch.verify_block(path,block)
+
+
+class CurveRecovery(unittest.TestCase):
+    def test_solver_startup_and_resume(self):
+        # Distinct labels let us trace the order without loading a lens solver.
+        x = np.arange(256*7,dtype=float).reshape(256,7)
+        chosen = np.arange(130)
+        scores = np.zeros(256)
+        nodes = SimpleNamespace(t=np.arange(3.),collapse=lambda v:v.copy())
+        calls = []
+
+        def curves(draws,times,tol):
+            calls.append(draws.copy())
+            return np.full((len(draws),len(times)),2.)
+
+        def run():
+            importance.fine(901,x,scores,scores,scores,np.ones_like(scores),chosen)
+
+        with tempfile.TemporaryDirectory() as tmp, redirect_stdout(io.StringIO()), \
+             patch.object(importance,'ROOT',Path(tmp)), patch.object(importance,'RES',Path(tmp)), \
+             patch.object(importance,'Event'), patch.object(importance,'Nodes',return_value=nodes), \
+             patch.object(importance,'gap_grid',return_value=np.arange(2.)), \
+             patch.object(importance,'Binary') as pilot, \
+             patch.object(importance,'physical',side_effect=lambda u,wide:u), \
+             patch.object(importance,'mag',side_effect=curves):
+            folder = Path(tmp)/'tmp/importance_901'
+            folder.mkdir(parents=True)
+            (folder/'fine_0.npz').write_bytes(b'obsolete cold-start data')
+            run()
+            pilot.return_value.values.assert_called_once()
+            np.testing.assert_array_equal(pilot.return_value.values.call_args.args[0],x[-16:])
+            np.testing.assert_array_equal(np.vstack(calls),x[chosen])
+            with np.load(Path(tmp)/'importance_901.npz') as results:
+                np.testing.assert_array_equal(results['baseline'],np.ones((130,3)))
+                np.testing.assert_array_equal(results['gap'],np.ones((130,2)))
+            calls.clear()
+            pilot.reset_mock()
+            run()
+            self.assertFalse(calls)
+            pilot.assert_not_called()
+            (folder/'fine_warm16_128.npz').unlink()
+            run()
+            pilot.assert_not_called()
+            self.assertEqual(len(calls),2)
+            np.testing.assert_array_equal(calls[0],x[chosen[112:128]])
+            np.testing.assert_array_equal(calls[1],x[chosen[128:]])
 
 
 class Publication(unittest.TestCase):

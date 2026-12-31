@@ -174,14 +174,14 @@ details p { margin:10px 0;max-width:91ch }
 </section>
 </div>
 <footer>
-<p class="muted">Private research calculation &nbsp; · &nbsp; ZTF19abanrhr &nbsp; · &nbsp; 30 December 2026</p>
+<p class="muted">Unrefereed working draft &nbsp; · &nbsp; ZTF19abanrhr &nbsp; · &nbsp; 30 December 2026</p>
 <details>
 <summary>Physics, assumptions and data</summary>
 <p>The cap applies to an arbitrary map of thermal or diluted blackbody emission behind an isolated lens in one plane, with no external convergence or shear. It ignores extinction to maximize the signal. Strong lines and nonthermal sources require a separate test.</p>
 <p>For this quasar, z = 0.4384858 and D<sub>s</sub> = 1206.1005 Mpc. The host approximation takes D<sub>l</sub> = D<sub>s</sub>. At fixed geometry the cap scales as (M D<sub>ls</sub>)<sup>3/4</sup> L<sup>1/4</sup>. The calculator uses the ZTF r response, the Einstein area in the source plane, the Rayleigh–Jeans inequality and the 4/3 moment of excess magnification. The single lens uses Equation (7), the unrestricted binary uses Appendix A and the compact source uses Appendix C of the accompanying Letter.</p>
 <p>The mass is free here. The plot imposes no crossing time or velocity. The wide binary assumes 0.94 ≤ q ≤ 1 and 2.45 ≤ s ≤ 2.57, with all of the magnified thermal source inside the selected disk. Increasing the total mass also increases the physical size represented by a fixed ρ.</p>
 <p>The main estimate compares four peak images on days 40–52 with 59 reference images on days −40 to +15, using half-open intervals and balancing fields. The error includes noise and a model for quasar variability. Alternative measurements share those images. The ribbon propagates only the indicated error on the rise. No statistical uncertainty is assigned to the thermal ceiling. The comparison luminosity of 10⁴⁸ erg/s is illustrative. No merger association is inferred.</p>
-<p>See the review archive for the individual exposures, spectrum, Gaia predictions, citations, and details of the observing-condition and comparison-star checks. The standalone Python program <code>src/limit.py</code> also permits other passbands and distances.</p>
+<p>The <code>gw-grbsn/gw190521</code> directory in <code>phillippro/Gaia-DR4</code> on GitHub contains the reduced measurements, Gaia predictions, references and instructions for retrieving the images and spectrum. See <code>METHODS.md</code> for the observing conditions and comparison stars. The standalone Python program <code>src/limit.py</code> also permits other passbands and distances.</p>
 </details>
 </footer>
 </main>

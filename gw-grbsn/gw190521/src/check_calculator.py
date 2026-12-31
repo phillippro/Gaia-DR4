@@ -53,7 +53,9 @@ class Markup(HTMLParser):
 
 def parse(path=PATH):
     doc = Markup()
-    doc.feed(path.read_text(encoding='utf8'))
+    html = path.read_text(encoding='utf8')
+    assert 'Unrefereed working draft' in html and 'gw-grbsn/gw190521' in html
+    doc.feed(html)
     doc.close()
     assert set(doc.scripts)=={'thermal-model','thermal-view'}
     js = doc.scripts['thermal-view']

@@ -174,20 +174,37 @@ def fine(seed, x, o, tr, jt, prob, chosen):
     path.mkdir(exist_ok=True, parents=True)
     grid=gap_grid(ev)
     times=np.r_[ref.t,grid]
+    def evaluate(draws):
+        params=physical(draws,True)
+        values=mag(params,times,.00015)
+        bad=(values.min(axis=1)<.999)|(~np.isfinite(values).all(axis=1))
+        if bad.any():values[bad]=mag(params[bad],times,.000005)
+        assert values.min()>.999 and np.isfinite(values).all()
+        return values
+
+    # The native solver carries numerical state between trajectories. In the
+    # full calculation the pilot precedes the first fine draw. Replay its tail
+    # even when restoring from saved scores. These warm-up values never enter
+    # the selection, weights or likelihood. Do not reuse cold-start caches.
     parts=[]
+    ready=False
     for j in range(0,len(chosen),64):
         u=x[chosen[j:j+64]]
-        target=path/f'fine_{j}.npz'
+        target=path/f'fine_warm16_{j}.npz'
         if target.exists():
             with np.load(target) as b:
                 assert np.allclose(b['x'],u,atol=1.e-13,rtol=1.e-12)
                 v=b['curve']
+            ready=False
         else:
-            pp=physical(u,True)
-            v=mag(pp,times,.00015)
-            bad=(v.min(axis=1)<.999)|(~np.isfinite(v).all(axis=1))
-            if bad.any():v[bad]=mag(pp[bad],times,.000005)
-            assert v.min()>.999 and np.isfinite(v).all()
+            if not ready:
+                if j==0:
+                    Binary(ev,1,.002,True).values(x[-16:])
+                else:
+                    # Recover the preceding solver state after a cached block.
+                    evaluate(x[chosen[j-16:j]])
+                ready=True
+            v=evaluate(u)
             tmp=target.with_suffix('.cache.npz')
             np.savez_compressed(tmp,x=u,curve=v)
             tmp.replace(target)
