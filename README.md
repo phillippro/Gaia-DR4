@@ -1,6 +1,6 @@
 # Gaia DR4 研究项目 · Research projects
 
-共 **54 个课题**，每个目录均提供代码和说明。点击目录名查看各课题的使用说明。代码包含先导分析、模拟和后随观测工具。各项目的观测数据、运行环境及验证程度不同，解读结果前请核对相应说明。
+共 **55 个课题**，各目录提供代码、报告或阶段性说明。点击目录名查看各课题的使用说明。代码包含先导分析、模拟和后随观测工具。各项目的观测数据、运行环境及验证程度不同，解读结果前请核对相应说明。
 
 ## 学生如何开始
 
@@ -97,6 +97,7 @@
 
 | 课题目录 | 研究内容 | 材料 |
 |---|---|---|
+| [solar-rv-activity](solar-rv-activity/) | 太阳光谱活动噪声消除：散布改善、微弱信号保留检验与独立恒星迁移限制（配套研究） | [当前结论](solar-rv-activity/CONCLUSIONS.md) · [后续任务](solar-rv-activity/PROVENANCE.md) |
 | [au-mic](au-mic/) | AU Mic 的 TESS 耀斑光回声及多波段验证（配套研究） | [报告](au-mic/au-mic-flare-echoes/AU_Mic_TESS_Echo_CN.pdf) |
 | [flares](flares/) | 耀斑期间的光心偏移与未分辨伴星检验 | [中文研究简报](flares/study.pdf) · [复验说明](flares/) |
 
