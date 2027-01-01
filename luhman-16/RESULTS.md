@@ -2,7 +2,7 @@
 
 **23 December 2026 · Observational pilot with conditional simulations**
 
-> **Updated mass limits** &nbsp; [The full injection study](refit/README.md) refits the binary, shared Gaia covariance, jitter and outlier probabilities in each simulated data set. Use [its mass and recovery tables](refit/results/limits.tsv) for the quantitative constraints. The pilot below records the earlier fixed-weight experiment.
+> **1 January 2027 update.** Use the [two-filter study](two_filter/README.md) for the 214.48-day test. It refits the binary, separate HST frames and noise for every injection and excludes the benchmark around either host under the tested assumptions. The [single-filter study](refit/README.md) covers 16 periods. The pilot below records the earlier fixed-weight experiment.
 
 Gaia DR4 and HST show **no compelling signal at 214.48 days** on either component. The largest peak over 10–400 days occurs at 28.30 days. It falls below both simulated 1% global thresholds. The sensitivity tests leave room for a companion of 0.1793 Jupiter masses at 214.48 days.
 

@@ -1,0 +1,4648 @@
+{
+  "target_d": 214.48,
+  "mass_mj": 0.179275,
+  "min_power": 0.15865525393145707,
+  "bootstrap": 2000,
+  "configs": {
+    "joint": {
+      "benchmark_mj": 0.179275,
+      "block": {
+        "benchmark": 200,
+        "eccentric": 200,
+        "grid": 40,
+        "holdout": 200,
+        "null": 200
+      },
+      "config": {},
+      "counts": {
+        "benchmark": 20000,
+        "eccentric": 10000,
+        "grid": 4000,
+        "holdout": 5000,
+        "null": 20000
+      },
+      "inputs": {
+        "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b",
+        "joint.npz": "700359c172d7ecbac272b91e1cf17f5039144fbf4d57a555fbc33c483bfefa53"
+      },
+      "keep": 8,
+      "masses": [
+        0.03,
+        0.05,
+        0.06,
+        0.07,
+        0.08,
+        0.085,
+        0.09,
+        0.095,
+        0.1,
+        0.105,
+        0.11,
+        0.115,
+        0.12,
+        0.125,
+        0.13,
+        0.135,
+        0.14,
+        0.145,
+        0.15,
+        0.155,
+        0.16,
+        0.165,
+        0.17,
+        0.179275,
+        0.185,
+        0.19,
+        0.2,
+        0.21,
+        0.22,
+        0.23,
+        0.24,
+        0.25,
+        0.26,
+        0.27,
+        0.28,
+        0.29,
+        0.3,
+        0.32,
+        0.35,
+        0.4,
+        0.45,
+        0.55
+      ],
+      "period_d": 214.48,
+      "seed": 1620270101,
+      "source": {
+        "../refit/core.hpp": "f718ab897534e3252fd827a05671899db22f48787121d227e1bfddca385663c3",
+        "../refit/fitter.py": "6b022b742f41a060fec2b4c686c53d690913d20633ab0cb3b76af0425ba9b331",
+        "../refit/scan.hpp": "66f074196c2ecccffd318d5ad621f888aa3cbeae73d92a317a75ed48df20561f",
+        "../refit/simulate.py": "b6f96a45cd23a549361d5fe7079f2e936c4a0da0d61ae96d5cda2abb433c3288",
+        "joint.cpp": "56b3436821aff43427ec7ddc9d21c26502bced3776e2d21f66f3d8d816462e68",
+        "joint.hpp": "ac996a983c99f153d4c10ed1f6afe266663fe567c03935bd0cba98fb21fcfcba",
+        "model.py": "ec9d35841188787e8eb737fa27dfde977d96ea98a877b034c556b960e8fdd006",
+        "run.py": "02d6c2195c83b51928695c5ffde607fedf38e8c9e583a72c55b83e84a4ae162b",
+        "search.hpp": "a201e813e03330629b185cf93273b0d164c981247d0e492e0ac78cd3231d871d"
+      },
+      "stages": {
+        "benchmark": 3,
+        "eccentric": 4,
+        "grid": 1,
+        "holdout": 2,
+        "null": 0
+      },
+      "variant": "joint"
+    },
+    "independent": {
+      "benchmark_mj": 0.179275,
+      "block": {
+        "benchmark": 200,
+        "eccentric": 200,
+        "grid": 40,
+        "holdout": 200,
+        "null": 200
+      },
+      "config": {
+        "shared": false
+      },
+      "counts": {
+        "benchmark": 10000,
+        "grid": 1600,
+        "holdout": 2000,
+        "null": 8000
+      },
+      "inputs": {
+        "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b",
+        "joint.npz": "700359c172d7ecbac272b91e1cf17f5039144fbf4d57a555fbc33c483bfefa53"
+      },
+      "keep": 8,
+      "masses": [
+        0.03,
+        0.05,
+        0.06,
+        0.07,
+        0.08,
+        0.09,
+        0.1,
+        0.11,
+        0.12,
+        0.13,
+        0.14,
+        0.15,
+        0.16,
+        0.17,
+        0.179275,
+        0.19,
+        0.2,
+        0.21,
+        0.22,
+        0.23,
+        0.24,
+        0.25,
+        0.26,
+        0.28,
+        0.3,
+        0.32,
+        0.35,
+        0.4,
+        0.45,
+        0.55
+      ],
+      "period_d": 214.48,
+      "seed": 1620270101,
+      "source": {
+        "../refit/core.hpp": "f718ab897534e3252fd827a05671899db22f48787121d227e1bfddca385663c3",
+        "../refit/fitter.py": "6b022b742f41a060fec2b4c686c53d690913d20633ab0cb3b76af0425ba9b331",
+        "../refit/scan.hpp": "66f074196c2ecccffd318d5ad621f888aa3cbeae73d92a317a75ed48df20561f",
+        "../refit/simulate.py": "b6f96a45cd23a549361d5fe7079f2e936c4a0da0d61ae96d5cda2abb433c3288",
+        "joint.cpp": "56b3436821aff43427ec7ddc9d21c26502bced3776e2d21f66f3d8d816462e68",
+        "joint.hpp": "ac996a983c99f153d4c10ed1f6afe266663fe567c03935bd0cba98fb21fcfcba",
+        "model.py": "ec9d35841188787e8eb737fa27dfde977d96ea98a877b034c556b960e8fdd006",
+        "run.py": "02d6c2195c83b51928695c5ffde607fedf38e8c9e583a72c55b83e84a4ae162b",
+        "search.hpp": "a201e813e03330629b185cf93273b0d164c981247d0e492e0ac78cd3231d871d"
+      },
+      "stages": {
+        "benchmark": 3,
+        "eccentric": 4,
+        "grid": 1,
+        "holdout": 2,
+        "null": 0
+      },
+      "variant": "independent"
+    },
+    "drift": {
+      "benchmark_mj": 0.179275,
+      "block": {
+        "benchmark": 200,
+        "eccentric": 200,
+        "grid": 40,
+        "holdout": 200,
+        "null": 200
+      },
+      "config": {
+        "drift": true
+      },
+      "counts": {
+        "benchmark": 10000,
+        "grid": 1600,
+        "holdout": 2000,
+        "null": 8000
+      },
+      "inputs": {
+        "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b",
+        "joint.npz": "700359c172d7ecbac272b91e1cf17f5039144fbf4d57a555fbc33c483bfefa53"
+      },
+      "keep": 8,
+      "masses": [
+        0.03,
+        0.05,
+        0.06,
+        0.07,
+        0.08,
+        0.09,
+        0.1,
+        0.11,
+        0.12,
+        0.13,
+        0.14,
+        0.15,
+        0.16,
+        0.17,
+        0.179275,
+        0.19,
+        0.2,
+        0.21,
+        0.22,
+        0.23,
+        0.24,
+        0.25,
+        0.26,
+        0.28,
+        0.3,
+        0.32,
+        0.35,
+        0.4,
+        0.45,
+        0.55
+      ],
+      "period_d": 214.48,
+      "seed": 1620270101,
+      "source": {
+        "../refit/core.hpp": "f718ab897534e3252fd827a05671899db22f48787121d227e1bfddca385663c3",
+        "../refit/fitter.py": "6b022b742f41a060fec2b4c686c53d690913d20633ab0cb3b76af0425ba9b331",
+        "../refit/scan.hpp": "66f074196c2ecccffd318d5ad621f888aa3cbeae73d92a317a75ed48df20561f",
+        "../refit/simulate.py": "b6f96a45cd23a549361d5fe7079f2e936c4a0da0d61ae96d5cda2abb433c3288",
+        "joint.cpp": "56b3436821aff43427ec7ddc9d21c26502bced3776e2d21f66f3d8d816462e68",
+        "joint.hpp": "ac996a983c99f153d4c10ed1f6afe266663fe567c03935bd0cba98fb21fcfcba",
+        "model.py": "ec9d35841188787e8eb737fa27dfde977d96ea98a877b034c556b960e8fdd006",
+        "run.py": "02d6c2195c83b51928695c5ffde607fedf38e8c9e583a72c55b83e84a4ae162b",
+        "search.hpp": "a201e813e03330629b185cf93273b0d164c981247d0e492e0ac78cd3231d871d"
+      },
+      "stages": {
+        "benchmark": 3,
+        "eccentric": 4,
+        "grid": 1,
+        "holdout": 2,
+        "null": 0
+      },
+      "variant": "drift"
+    },
+    "rho50": {
+      "benchmark_mj": 0.179275,
+      "block": {
+        "benchmark": 200,
+        "eccentric": 200,
+        "grid": 40,
+        "holdout": 200,
+        "null": 200
+      },
+      "config": {
+        "rho": 0.5
+      },
+      "counts": {
+        "benchmark": 10000,
+        "grid": 1600,
+        "holdout": 2000,
+        "null": 8000
+      },
+      "inputs": {
+        "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b",
+        "joint.npz": "700359c172d7ecbac272b91e1cf17f5039144fbf4d57a555fbc33c483bfefa53"
+      },
+      "keep": 8,
+      "masses": [
+        0.03,
+        0.05,
+        0.06,
+        0.07,
+        0.08,
+        0.09,
+        0.1,
+        0.11,
+        0.12,
+        0.13,
+        0.14,
+        0.15,
+        0.16,
+        0.17,
+        0.179275,
+        0.19,
+        0.2,
+        0.21,
+        0.22,
+        0.23,
+        0.24,
+        0.25,
+        0.26,
+        0.28,
+        0.3,
+        0.32,
+        0.35,
+        0.4,
+        0.45,
+        0.55
+      ],
+      "period_d": 214.48,
+      "seed": 1620270101,
+      "source": {
+        "../refit/core.hpp": "f718ab897534e3252fd827a05671899db22f48787121d227e1bfddca385663c3",
+        "../refit/fitter.py": "6b022b742f41a060fec2b4c686c53d690913d20633ab0cb3b76af0425ba9b331",
+        "../refit/scan.hpp": "66f074196c2ecccffd318d5ad621f888aa3cbeae73d92a317a75ed48df20561f",
+        "../refit/simulate.py": "b6f96a45cd23a549361d5fe7079f2e936c4a0da0d61ae96d5cda2abb433c3288",
+        "joint.cpp": "56b3436821aff43427ec7ddc9d21c26502bced3776e2d21f66f3d8d816462e68",
+        "joint.hpp": "ac996a983c99f153d4c10ed1f6afe266663fe567c03935bd0cba98fb21fcfcba",
+        "model.py": "ec9d35841188787e8eb737fa27dfde977d96ea98a877b034c556b960e8fdd006",
+        "run.py": "02d6c2195c83b51928695c5ffde607fedf38e8c9e583a72c55b83e84a4ae162b",
+        "search.hpp": "a201e813e03330629b185cf93273b0d164c981247d0e492e0ac78cd3231d871d"
+      },
+      "stages": {
+        "benchmark": 3,
+        "eccentric": 4,
+        "grid": 1,
+        "holdout": 2,
+        "null": 0
+      },
+      "variant": "rho50"
+    },
+    "clean": {
+      "benchmark_mj": 0.179275,
+      "block": {
+        "benchmark": 200,
+        "eccentric": 200,
+        "grid": 40,
+        "holdout": 200,
+        "null": 200
+      },
+      "config": {
+        "clean": true
+      },
+      "counts": {
+        "benchmark": 10000,
+        "grid": 1600,
+        "holdout": 2000,
+        "null": 8000
+      },
+      "inputs": {
+        "clean.npz": "35875f01a6f3a3baae13094e51a7fcfd7c426faf114a6ec037c3975dc02ee7a3",
+        "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b"
+      },
+      "keep": 8,
+      "masses": [
+        0.03,
+        0.05,
+        0.06,
+        0.07,
+        0.08,
+        0.09,
+        0.1,
+        0.11,
+        0.12,
+        0.13,
+        0.14,
+        0.15,
+        0.16,
+        0.17,
+        0.179275,
+        0.19,
+        0.2,
+        0.21,
+        0.22,
+        0.23,
+        0.24,
+        0.25,
+        0.26,
+        0.28,
+        0.3,
+        0.32,
+        0.35,
+        0.4,
+        0.45,
+        0.55
+      ],
+      "period_d": 214.48,
+      "seed": 1620270101,
+      "source": {
+        "../refit/core.hpp": "f718ab897534e3252fd827a05671899db22f48787121d227e1bfddca385663c3",
+        "../refit/fitter.py": "6b022b742f41a060fec2b4c686c53d690913d20633ab0cb3b76af0425ba9b331",
+        "../refit/scan.hpp": "66f074196c2ecccffd318d5ad621f888aa3cbeae73d92a317a75ed48df20561f",
+        "../refit/simulate.py": "b6f96a45cd23a549361d5fe7079f2e936c4a0da0d61ae96d5cda2abb433c3288",
+        "joint.cpp": "56b3436821aff43427ec7ddc9d21c26502bced3776e2d21f66f3d8d816462e68",
+        "joint.hpp": "ac996a983c99f153d4c10ed1f6afe266663fe567c03935bd0cba98fb21fcfcba",
+        "model.py": "ec9d35841188787e8eb737fa27dfde977d96ea98a877b034c556b960e8fdd006",
+        "run.py": "02d6c2195c83b51928695c5ffde607fedf38e8c9e583a72c55b83e84a4ae162b",
+        "search.hpp": "a201e813e03330629b185cf93273b0d164c981247d0e492e0ac78cd3231d871d"
+      },
+      "stages": {
+        "benchmark": 3,
+        "eccentric": 4,
+        "grid": 1,
+        "holdout": 2,
+        "null": 0
+      },
+      "variant": "clean"
+    },
+    "combined": {
+      "benchmark_mj": 0.179275,
+      "block": {
+        "benchmark": 200,
+        "eccentric": 200,
+        "grid": 40,
+        "holdout": 200,
+        "null": 200
+      },
+      "config": {
+        "drift": true,
+        "rho": 0.5
+      },
+      "counts": {
+        "benchmark": 10000,
+        "eccentric": 10000,
+        "grid": 1600,
+        "holdout": 2000,
+        "null": 8000
+      },
+      "inputs": {
+        "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b",
+        "joint.npz": "700359c172d7ecbac272b91e1cf17f5039144fbf4d57a555fbc33c483bfefa53"
+      },
+      "keep": 8,
+      "masses": [
+        0.03,
+        0.05,
+        0.06,
+        0.07,
+        0.08,
+        0.09,
+        0.1,
+        0.11,
+        0.12,
+        0.13,
+        0.14,
+        0.15,
+        0.16,
+        0.17,
+        0.179275,
+        0.19,
+        0.2,
+        0.21,
+        0.22,
+        0.23,
+        0.24,
+        0.25,
+        0.26,
+        0.28,
+        0.3,
+        0.32,
+        0.35,
+        0.4,
+        0.45,
+        0.55
+      ],
+      "period_d": 214.48,
+      "seed": 1620270101,
+      "source": {
+        "../refit/core.hpp": "f718ab897534e3252fd827a05671899db22f48787121d227e1bfddca385663c3",
+        "../refit/fitter.py": "6b022b742f41a060fec2b4c686c53d690913d20633ab0cb3b76af0425ba9b331",
+        "../refit/scan.hpp": "66f074196c2ecccffd318d5ad621f888aa3cbeae73d92a317a75ed48df20561f",
+        "../refit/simulate.py": "b6f96a45cd23a549361d5fe7079f2e936c4a0da0d61ae96d5cda2abb433c3288",
+        "joint.cpp": "56b3436821aff43427ec7ddc9d21c26502bced3776e2d21f66f3d8d816462e68",
+        "joint.hpp": "ac996a983c99f153d4c10ed1f6afe266663fe567c03935bd0cba98fb21fcfcba",
+        "model.py": "ec9d35841188787e8eb737fa27dfde977d96ea98a877b034c556b960e8fdd006",
+        "run.py": "02d6c2195c83b51928695c5ffde607fedf38e8c9e583a72c55b83e84a4ae162b",
+        "search.hpp": "a201e813e03330629b185cf93273b0d164c981247d0e492e0ac78cd3231d871d"
+      },
+      "stages": {
+        "benchmark": 3,
+        "eccentric": 4,
+        "grid": 1,
+        "holdout": 2,
+        "null": 0
+      },
+      "variant": "combined"
+    },
+    "omit01": {
+      "benchmark_mj": 0.179275,
+      "block": {
+        "benchmark": 200,
+        "eccentric": 200,
+        "grid": 40,
+        "holdout": 200,
+        "null": 200
+      },
+      "config": {
+        "omit": [
+          0
+        ]
+      },
+      "counts": {
+        "benchmark": 4000,
+        "holdout": 1000,
+        "null": 3000
+      },
+      "inputs": {
+        "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b",
+        "joint.npz": "700359c172d7ecbac272b91e1cf17f5039144fbf4d57a555fbc33c483bfefa53"
+      },
+      "keep": 8,
+      "masses": [],
+      "period_d": 214.48,
+      "seed": 1620270101,
+      "source": {
+        "../refit/core.hpp": "f718ab897534e3252fd827a05671899db22f48787121d227e1bfddca385663c3",
+        "../refit/fitter.py": "6b022b742f41a060fec2b4c686c53d690913d20633ab0cb3b76af0425ba9b331",
+        "../refit/scan.hpp": "66f074196c2ecccffd318d5ad621f888aa3cbeae73d92a317a75ed48df20561f",
+        "../refit/simulate.py": "b6f96a45cd23a549361d5fe7079f2e936c4a0da0d61ae96d5cda2abb433c3288",
+        "joint.cpp": "56b3436821aff43427ec7ddc9d21c26502bced3776e2d21f66f3d8d816462e68",
+        "joint.hpp": "ac996a983c99f153d4c10ed1f6afe266663fe567c03935bd0cba98fb21fcfcba",
+        "model.py": "ec9d35841188787e8eb737fa27dfde977d96ea98a877b034c556b960e8fdd006",
+        "run.py": "02d6c2195c83b51928695c5ffde607fedf38e8c9e583a72c55b83e84a4ae162b",
+        "search.hpp": "a201e813e03330629b185cf93273b0d164c981247d0e492e0ac78cd3231d871d"
+      },
+      "stages": {
+        "benchmark": 3,
+        "eccentric": 4,
+        "grid": 1,
+        "holdout": 2,
+        "null": 0
+      },
+      "variant": "omit01"
+    },
+    "omit02": {
+      "benchmark_mj": 0.179275,
+      "block": {
+        "benchmark": 200,
+        "eccentric": 200,
+        "grid": 40,
+        "holdout": 200,
+        "null": 200
+      },
+      "config": {
+        "omit": [
+          1
+        ]
+      },
+      "counts": {
+        "benchmark": 4000,
+        "holdout": 1000,
+        "null": 3000
+      },
+      "inputs": {
+        "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b",
+        "joint.npz": "700359c172d7ecbac272b91e1cf17f5039144fbf4d57a555fbc33c483bfefa53"
+      },
+      "keep": 8,
+      "masses": [],
+      "period_d": 214.48,
+      "seed": 1620270101,
+      "source": {
+        "../refit/core.hpp": "f718ab897534e3252fd827a05671899db22f48787121d227e1bfddca385663c3",
+        "../refit/fitter.py": "6b022b742f41a060fec2b4c686c53d690913d20633ab0cb3b76af0425ba9b331",
+        "../refit/scan.hpp": "66f074196c2ecccffd318d5ad621f888aa3cbeae73d92a317a75ed48df20561f",
+        "../refit/simulate.py": "b6f96a45cd23a549361d5fe7079f2e936c4a0da0d61ae96d5cda2abb433c3288",
+        "joint.cpp": "56b3436821aff43427ec7ddc9d21c26502bced3776e2d21f66f3d8d816462e68",
+        "joint.hpp": "ac996a983c99f153d4c10ed1f6afe266663fe567c03935bd0cba98fb21fcfcba",
+        "model.py": "ec9d35841188787e8eb737fa27dfde977d96ea98a877b034c556b960e8fdd006",
+        "run.py": "02d6c2195c83b51928695c5ffde607fedf38e8c9e583a72c55b83e84a4ae162b",
+        "search.hpp": "a201e813e03330629b185cf93273b0d164c981247d0e492e0ac78cd3231d871d"
+      },
+      "stages": {
+        "benchmark": 3,
+        "eccentric": 4,
+        "grid": 1,
+        "holdout": 2,
+        "null": 0
+      },
+      "variant": "omit02"
+    },
+    "omit03": {
+      "benchmark_mj": 0.179275,
+      "block": {
+        "benchmark": 200,
+        "eccentric": 200,
+        "grid": 40,
+        "holdout": 200,
+        "null": 200
+      },
+      "config": {
+        "omit": [
+          2
+        ]
+      },
+      "counts": {
+        "benchmark": 4000,
+        "holdout": 1000,
+        "null": 3000
+      },
+      "inputs": {
+        "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b",
+        "joint.npz": "700359c172d7ecbac272b91e1cf17f5039144fbf4d57a555fbc33c483bfefa53"
+      },
+      "keep": 8,
+      "masses": [],
+      "period_d": 214.48,
+      "seed": 1620270101,
+      "source": {
+        "../refit/core.hpp": "f718ab897534e3252fd827a05671899db22f48787121d227e1bfddca385663c3",
+        "../refit/fitter.py": "6b022b742f41a060fec2b4c686c53d690913d20633ab0cb3b76af0425ba9b331",
+        "../refit/scan.hpp": "66f074196c2ecccffd318d5ad621f888aa3cbeae73d92a317a75ed48df20561f",
+        "../refit/simulate.py": "b6f96a45cd23a549361d5fe7079f2e936c4a0da0d61ae96d5cda2abb433c3288",
+        "joint.cpp": "56b3436821aff43427ec7ddc9d21c26502bced3776e2d21f66f3d8d816462e68",
+        "joint.hpp": "ac996a983c99f153d4c10ed1f6afe266663fe567c03935bd0cba98fb21fcfcba",
+        "model.py": "ec9d35841188787e8eb737fa27dfde977d96ea98a877b034c556b960e8fdd006",
+        "run.py": "02d6c2195c83b51928695c5ffde607fedf38e8c9e583a72c55b83e84a4ae162b",
+        "search.hpp": "a201e813e03330629b185cf93273b0d164c981247d0e492e0ac78cd3231d871d"
+      },
+      "stages": {
+        "benchmark": 3,
+        "eccentric": 4,
+        "grid": 1,
+        "holdout": 2,
+        "null": 0
+      },
+      "variant": "omit03"
+    },
+    "omit04": {
+      "benchmark_mj": 0.179275,
+      "block": {
+        "benchmark": 200,
+        "eccentric": 200,
+        "grid": 40,
+        "holdout": 200,
+        "null": 200
+      },
+      "config": {
+        "omit": [
+          3
+        ]
+      },
+      "counts": {
+        "benchmark": 4000,
+        "holdout": 1000,
+        "null": 3000
+      },
+      "inputs": {
+        "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b",
+        "joint.npz": "700359c172d7ecbac272b91e1cf17f5039144fbf4d57a555fbc33c483bfefa53"
+      },
+      "keep": 8,
+      "masses": [],
+      "period_d": 214.48,
+      "seed": 1620270101,
+      "source": {
+        "../refit/core.hpp": "f718ab897534e3252fd827a05671899db22f48787121d227e1bfddca385663c3",
+        "../refit/fitter.py": "6b022b742f41a060fec2b4c686c53d690913d20633ab0cb3b76af0425ba9b331",
+        "../refit/scan.hpp": "66f074196c2ecccffd318d5ad621f888aa3cbeae73d92a317a75ed48df20561f",
+        "../refit/simulate.py": "b6f96a45cd23a549361d5fe7079f2e936c4a0da0d61ae96d5cda2abb433c3288",
+        "joint.cpp": "56b3436821aff43427ec7ddc9d21c26502bced3776e2d21f66f3d8d816462e68",
+        "joint.hpp": "ac996a983c99f153d4c10ed1f6afe266663fe567c03935bd0cba98fb21fcfcba",
+        "model.py": "ec9d35841188787e8eb737fa27dfde977d96ea98a877b034c556b960e8fdd006",
+        "run.py": "02d6c2195c83b51928695c5ffde607fedf38e8c9e583a72c55b83e84a4ae162b",
+        "search.hpp": "a201e813e03330629b185cf93273b0d164c981247d0e492e0ac78cd3231d871d"
+      },
+      "stages": {
+        "benchmark": 3,
+        "eccentric": 4,
+        "grid": 1,
+        "holdout": 2,
+        "null": 0
+      },
+      "variant": "omit04"
+    },
+    "omit05": {
+      "benchmark_mj": 0.179275,
+      "block": {
+        "benchmark": 200,
+        "eccentric": 200,
+        "grid": 40,
+        "holdout": 200,
+        "null": 200
+      },
+      "config": {
+        "omit": [
+          4
+        ]
+      },
+      "counts": {
+        "benchmark": 4000,
+        "holdout": 1000,
+        "null": 3000
+      },
+      "inputs": {
+        "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b",
+        "joint.npz": "700359c172d7ecbac272b91e1cf17f5039144fbf4d57a555fbc33c483bfefa53"
+      },
+      "keep": 8,
+      "masses": [],
+      "period_d": 214.48,
+      "seed": 1620270101,
+      "source": {
+        "../refit/core.hpp": "f718ab897534e3252fd827a05671899db22f48787121d227e1bfddca385663c3",
+        "../refit/fitter.py": "6b022b742f41a060fec2b4c686c53d690913d20633ab0cb3b76af0425ba9b331",
+        "../refit/scan.hpp": "66f074196c2ecccffd318d5ad621f888aa3cbeae73d92a317a75ed48df20561f",
+        "../refit/simulate.py": "b6f96a45cd23a549361d5fe7079f2e936c4a0da0d61ae96d5cda2abb433c3288",
+        "joint.cpp": "56b3436821aff43427ec7ddc9d21c26502bced3776e2d21f66f3d8d816462e68",
+        "joint.hpp": "ac996a983c99f153d4c10ed1f6afe266663fe567c03935bd0cba98fb21fcfcba",
+        "model.py": "ec9d35841188787e8eb737fa27dfde977d96ea98a877b034c556b960e8fdd006",
+        "run.py": "02d6c2195c83b51928695c5ffde607fedf38e8c9e583a72c55b83e84a4ae162b",
+        "search.hpp": "a201e813e03330629b185cf93273b0d164c981247d0e492e0ac78cd3231d871d"
+      },
+      "stages": {
+        "benchmark": 3,
+        "eccentric": 4,
+        "grid": 1,
+        "holdout": 2,
+        "null": 0
+      },
+      "variant": "omit05"
+    },
+    "omit06": {
+      "benchmark_mj": 0.179275,
+      "block": {
+        "benchmark": 200,
+        "eccentric": 200,
+        "grid": 40,
+        "holdout": 200,
+        "null": 200
+      },
+      "config": {
+        "omit": [
+          5
+        ]
+      },
+      "counts": {
+        "benchmark": 4000,
+        "holdout": 1000,
+        "null": 3000
+      },
+      "inputs": {
+        "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b",
+        "joint.npz": "700359c172d7ecbac272b91e1cf17f5039144fbf4d57a555fbc33c483bfefa53"
+      },
+      "keep": 8,
+      "masses": [],
+      "period_d": 214.48,
+      "seed": 1620270101,
+      "source": {
+        "../refit/core.hpp": "f718ab897534e3252fd827a05671899db22f48787121d227e1bfddca385663c3",
+        "../refit/fitter.py": "6b022b742f41a060fec2b4c686c53d690913d20633ab0cb3b76af0425ba9b331",
+        "../refit/scan.hpp": "66f074196c2ecccffd318d5ad621f888aa3cbeae73d92a317a75ed48df20561f",
+        "../refit/simulate.py": "b6f96a45cd23a549361d5fe7079f2e936c4a0da0d61ae96d5cda2abb433c3288",
+        "joint.cpp": "56b3436821aff43427ec7ddc9d21c26502bced3776e2d21f66f3d8d816462e68",
+        "joint.hpp": "ac996a983c99f153d4c10ed1f6afe266663fe567c03935bd0cba98fb21fcfcba",
+        "model.py": "ec9d35841188787e8eb737fa27dfde977d96ea98a877b034c556b960e8fdd006",
+        "run.py": "02d6c2195c83b51928695c5ffde607fedf38e8c9e583a72c55b83e84a4ae162b",
+        "search.hpp": "a201e813e03330629b185cf93273b0d164c981247d0e492e0ac78cd3231d871d"
+      },
+      "stages": {
+        "benchmark": 3,
+        "eccentric": 4,
+        "grid": 1,
+        "holdout": 2,
+        "null": 0
+      },
+      "variant": "omit06"
+    },
+    "omit07": {
+      "benchmark_mj": 0.179275,
+      "block": {
+        "benchmark": 200,
+        "eccentric": 200,
+        "grid": 40,
+        "holdout": 200,
+        "null": 200
+      },
+      "config": {
+        "omit": [
+          6
+        ]
+      },
+      "counts": {
+        "benchmark": 4000,
+        "holdout": 1000,
+        "null": 3000
+      },
+      "inputs": {
+        "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b",
+        "joint.npz": "700359c172d7ecbac272b91e1cf17f5039144fbf4d57a555fbc33c483bfefa53"
+      },
+      "keep": 8,
+      "masses": [],
+      "period_d": 214.48,
+      "seed": 1620270101,
+      "source": {
+        "../refit/core.hpp": "f718ab897534e3252fd827a05671899db22f48787121d227e1bfddca385663c3",
+        "../refit/fitter.py": "6b022b742f41a060fec2b4c686c53d690913d20633ab0cb3b76af0425ba9b331",
+        "../refit/scan.hpp": "66f074196c2ecccffd318d5ad621f888aa3cbeae73d92a317a75ed48df20561f",
+        "../refit/simulate.py": "b6f96a45cd23a549361d5fe7079f2e936c4a0da0d61ae96d5cda2abb433c3288",
+        "joint.cpp": "56b3436821aff43427ec7ddc9d21c26502bced3776e2d21f66f3d8d816462e68",
+        "joint.hpp": "ac996a983c99f153d4c10ed1f6afe266663fe567c03935bd0cba98fb21fcfcba",
+        "model.py": "ec9d35841188787e8eb737fa27dfde977d96ea98a877b034c556b960e8fdd006",
+        "run.py": "02d6c2195c83b51928695c5ffde607fedf38e8c9e583a72c55b83e84a4ae162b",
+        "search.hpp": "a201e813e03330629b185cf93273b0d164c981247d0e492e0ac78cd3231d871d"
+      },
+      "stages": {
+        "benchmark": 3,
+        "eccentric": 4,
+        "grid": 1,
+        "holdout": 2,
+        "null": 0
+      },
+      "variant": "omit07"
+    },
+    "omit08": {
+      "benchmark_mj": 0.179275,
+      "block": {
+        "benchmark": 200,
+        "eccentric": 200,
+        "grid": 40,
+        "holdout": 200,
+        "null": 200
+      },
+      "config": {
+        "omit": [
+          7
+        ]
+      },
+      "counts": {
+        "benchmark": 4000,
+        "holdout": 1000,
+        "null": 3000
+      },
+      "inputs": {
+        "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b",
+        "joint.npz": "700359c172d7ecbac272b91e1cf17f5039144fbf4d57a555fbc33c483bfefa53"
+      },
+      "keep": 8,
+      "masses": [],
+      "period_d": 214.48,
+      "seed": 1620270101,
+      "source": {
+        "../refit/core.hpp": "f718ab897534e3252fd827a05671899db22f48787121d227e1bfddca385663c3",
+        "../refit/fitter.py": "6b022b742f41a060fec2b4c686c53d690913d20633ab0cb3b76af0425ba9b331",
+        "../refit/scan.hpp": "66f074196c2ecccffd318d5ad621f888aa3cbeae73d92a317a75ed48df20561f",
+        "../refit/simulate.py": "b6f96a45cd23a549361d5fe7079f2e936c4a0da0d61ae96d5cda2abb433c3288",
+        "joint.cpp": "56b3436821aff43427ec7ddc9d21c26502bced3776e2d21f66f3d8d816462e68",
+        "joint.hpp": "ac996a983c99f153d4c10ed1f6afe266663fe567c03935bd0cba98fb21fcfcba",
+        "model.py": "ec9d35841188787e8eb737fa27dfde977d96ea98a877b034c556b960e8fdd006",
+        "run.py": "02d6c2195c83b51928695c5ffde607fedf38e8c9e583a72c55b83e84a4ae162b",
+        "search.hpp": "a201e813e03330629b185cf93273b0d164c981247d0e492e0ac78cd3231d871d"
+      },
+      "stages": {
+        "benchmark": 3,
+        "eccentric": 4,
+        "grid": 1,
+        "holdout": 2,
+        "null": 0
+      },
+      "variant": "omit08"
+    },
+    "omit09": {
+      "benchmark_mj": 0.179275,
+      "block": {
+        "benchmark": 200,
+        "eccentric": 200,
+        "grid": 40,
+        "holdout": 200,
+        "null": 200
+      },
+      "config": {
+        "omit": [
+          8
+        ]
+      },
+      "counts": {
+        "benchmark": 4000,
+        "holdout": 1000,
+        "null": 3000
+      },
+      "inputs": {
+        "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b",
+        "joint.npz": "700359c172d7ecbac272b91e1cf17f5039144fbf4d57a555fbc33c483bfefa53"
+      },
+      "keep": 8,
+      "masses": [],
+      "period_d": 214.48,
+      "seed": 1620270101,
+      "source": {
+        "../refit/core.hpp": "f718ab897534e3252fd827a05671899db22f48787121d227e1bfddca385663c3",
+        "../refit/fitter.py": "6b022b742f41a060fec2b4c686c53d690913d20633ab0cb3b76af0425ba9b331",
+        "../refit/scan.hpp": "66f074196c2ecccffd318d5ad621f888aa3cbeae73d92a317a75ed48df20561f",
+        "../refit/simulate.py": "b6f96a45cd23a549361d5fe7079f2e936c4a0da0d61ae96d5cda2abb433c3288",
+        "joint.cpp": "56b3436821aff43427ec7ddc9d21c26502bced3776e2d21f66f3d8d816462e68",
+        "joint.hpp": "ac996a983c99f153d4c10ed1f6afe266663fe567c03935bd0cba98fb21fcfcba",
+        "model.py": "ec9d35841188787e8eb737fa27dfde977d96ea98a877b034c556b960e8fdd006",
+        "run.py": "02d6c2195c83b51928695c5ffde607fedf38e8c9e583a72c55b83e84a4ae162b",
+        "search.hpp": "a201e813e03330629b185cf93273b0d164c981247d0e492e0ac78cd3231d871d"
+      },
+      "stages": {
+        "benchmark": 3,
+        "eccentric": 4,
+        "grid": 1,
+        "holdout": 2,
+        "null": 0
+      },
+      "variant": "omit09"
+    },
+    "omit10": {
+      "benchmark_mj": 0.179275,
+      "block": {
+        "benchmark": 200,
+        "eccentric": 200,
+        "grid": 40,
+        "holdout": 200,
+        "null": 200
+      },
+      "config": {
+        "omit": [
+          9
+        ]
+      },
+      "counts": {
+        "benchmark": 4000,
+        "holdout": 1000,
+        "null": 3000
+      },
+      "inputs": {
+        "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b",
+        "joint.npz": "700359c172d7ecbac272b91e1cf17f5039144fbf4d57a555fbc33c483bfefa53"
+      },
+      "keep": 8,
+      "masses": [],
+      "period_d": 214.48,
+      "seed": 1620270101,
+      "source": {
+        "../refit/core.hpp": "f718ab897534e3252fd827a05671899db22f48787121d227e1bfddca385663c3",
+        "../refit/fitter.py": "6b022b742f41a060fec2b4c686c53d690913d20633ab0cb3b76af0425ba9b331",
+        "../refit/scan.hpp": "66f074196c2ecccffd318d5ad621f888aa3cbeae73d92a317a75ed48df20561f",
+        "../refit/simulate.py": "b6f96a45cd23a549361d5fe7079f2e936c4a0da0d61ae96d5cda2abb433c3288",
+        "joint.cpp": "56b3436821aff43427ec7ddc9d21c26502bced3776e2d21f66f3d8d816462e68",
+        "joint.hpp": "ac996a983c99f153d4c10ed1f6afe266663fe567c03935bd0cba98fb21fcfcba",
+        "model.py": "ec9d35841188787e8eb737fa27dfde977d96ea98a877b034c556b960e8fdd006",
+        "run.py": "02d6c2195c83b51928695c5ffde607fedf38e8c9e583a72c55b83e84a4ae162b",
+        "search.hpp": "a201e813e03330629b185cf93273b0d164c981247d0e492e0ac78cd3231d871d"
+      },
+      "stages": {
+        "benchmark": 3,
+        "eccentric": 4,
+        "grid": 1,
+        "holdout": 2,
+        "null": 0
+      },
+      "variant": "omit10"
+    },
+    "omit11": {
+      "benchmark_mj": 0.179275,
+      "block": {
+        "benchmark": 200,
+        "eccentric": 200,
+        "grid": 40,
+        "holdout": 200,
+        "null": 200
+      },
+      "config": {
+        "omit": [
+          10
+        ]
+      },
+      "counts": {
+        "benchmark": 4000,
+        "holdout": 1000,
+        "null": 3000
+      },
+      "inputs": {
+        "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b",
+        "joint.npz": "700359c172d7ecbac272b91e1cf17f5039144fbf4d57a555fbc33c483bfefa53"
+      },
+      "keep": 8,
+      "masses": [],
+      "period_d": 214.48,
+      "seed": 1620270101,
+      "source": {
+        "../refit/core.hpp": "f718ab897534e3252fd827a05671899db22f48787121d227e1bfddca385663c3",
+        "../refit/fitter.py": "6b022b742f41a060fec2b4c686c53d690913d20633ab0cb3b76af0425ba9b331",
+        "../refit/scan.hpp": "66f074196c2ecccffd318d5ad621f888aa3cbeae73d92a317a75ed48df20561f",
+        "../refit/simulate.py": "b6f96a45cd23a549361d5fe7079f2e936c4a0da0d61ae96d5cda2abb433c3288",
+        "joint.cpp": "56b3436821aff43427ec7ddc9d21c26502bced3776e2d21f66f3d8d816462e68",
+        "joint.hpp": "ac996a983c99f153d4c10ed1f6afe266663fe567c03935bd0cba98fb21fcfcba",
+        "model.py": "ec9d35841188787e8eb737fa27dfde977d96ea98a877b034c556b960e8fdd006",
+        "run.py": "02d6c2195c83b51928695c5ffde607fedf38e8c9e583a72c55b83e84a4ae162b",
+        "search.hpp": "a201e813e03330629b185cf93273b0d164c981247d0e492e0ac78cd3231d871d"
+      },
+      "stages": {
+        "benchmark": 3,
+        "eccentric": 4,
+        "grid": 1,
+        "holdout": 2,
+        "null": 0
+      },
+      "variant": "omit11"
+    },
+    "omit12": {
+      "benchmark_mj": 0.179275,
+      "block": {
+        "benchmark": 200,
+        "eccentric": 200,
+        "grid": 40,
+        "holdout": 200,
+        "null": 200
+      },
+      "config": {
+        "omit": [
+          11
+        ]
+      },
+      "counts": {
+        "benchmark": 4000,
+        "holdout": 1000,
+        "null": 3000
+      },
+      "inputs": {
+        "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b",
+        "joint.npz": "700359c172d7ecbac272b91e1cf17f5039144fbf4d57a555fbc33c483bfefa53"
+      },
+      "keep": 8,
+      "masses": [],
+      "period_d": 214.48,
+      "seed": 1620270101,
+      "source": {
+        "../refit/core.hpp": "f718ab897534e3252fd827a05671899db22f48787121d227e1bfddca385663c3",
+        "../refit/fitter.py": "6b022b742f41a060fec2b4c686c53d690913d20633ab0cb3b76af0425ba9b331",
+        "../refit/scan.hpp": "66f074196c2ecccffd318d5ad621f888aa3cbeae73d92a317a75ed48df20561f",
+        "../refit/simulate.py": "b6f96a45cd23a549361d5fe7079f2e936c4a0da0d61ae96d5cda2abb433c3288",
+        "joint.cpp": "56b3436821aff43427ec7ddc9d21c26502bced3776e2d21f66f3d8d816462e68",
+        "joint.hpp": "ac996a983c99f153d4c10ed1f6afe266663fe567c03935bd0cba98fb21fcfcba",
+        "model.py": "ec9d35841188787e8eb737fa27dfde977d96ea98a877b034c556b960e8fdd006",
+        "run.py": "02d6c2195c83b51928695c5ffde607fedf38e8c9e583a72c55b83e84a4ae162b",
+        "search.hpp": "a201e813e03330629b185cf93273b0d164c981247d0e492e0ac78cd3231d871d"
+      },
+      "stages": {
+        "benchmark": 3,
+        "eccentric": 4,
+        "grid": 1,
+        "holdout": 2,
+        "null": 0
+      },
+      "variant": "omit12"
+    }
+  },
+  "fits": {
+    "joint": {
+      "A": {
+        "alpha_mas": [
+          0.5796283022817172,
+          0.656971123600493
+        ],
+        "log_likelihood": -299.24531980328976,
+        "mass_mj": [
+          35.03833429142526,
+          29.036776714602635
+        ],
+        "noise_mas": {
+          "F606W": 0.2734735344010415,
+          "F814W": 0.0,
+          "gaia_A": 0.45365777238330285,
+          "gaia_B": 0.2526463357517069,
+          "gaia_shared": 0.8074857280549591,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.4142602556180778,
+          "F606W_n": -0.540918867943875,
+          "F814W_e": -0.4460199710008736,
+          "F814W_n": -0.08402469211334948,
+          "P_yr": 26.192094425948724,
+          "X_e": 631.8675434298704,
+          "X_n": -1087.5577292232454,
+          "Y_e": 955.7459746381968,
+          "Y_n": -796.8314247789898,
+          "east": 84.69164758122287,
+          "ecc": 0.33807486079191873,
+          "north": -210.94354029827844,
+          "plx": 501.37004315917767,
+          "pm_e": -2768.844816717438,
+          "pm_n": 359.41890087202347,
+          "q": 0.828714529437795,
+          "tp_rel": 0.5077079866021603
+        },
+        "wave": [
+          0.07759776183648438,
+          -0.14377112218833618,
+          -0.013152267305543969,
+          0.09672807205798797
+        ]
+      },
+      "B": {
+        "alpha_mas": [
+          0.5791523838875361,
+          0.6561641754313302
+        ],
+        "log_likelihood": -299.5261460916337,
+        "mass_mj": [
+          35.07898249004165,
+          29.08824281063894
+        ],
+        "noise_mas": {
+          "F606W": 0.2657017501746197,
+          "F814W": 0.0,
+          "gaia_A": 0.4309105368665481,
+          "gaia_B": 0.365088858486906,
+          "gaia_shared": 0.8238267233028066,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.3480247157853027,
+          "F606W_n": -0.41573758391291893,
+          "F814W_e": -0.37907802276007496,
+          "F814W_n": 0.04227389348590138,
+          "P_yr": 26.14051938439147,
+          "X_e": 632.8181276596664,
+          "X_n": -1087.6043013801393,
+          "Y_e": 954.0696778381928,
+          "Y_n": -794.5221721894181,
+          "east": 84.68727411914787,
+          "ecc": 0.33712688670505414,
+          "north": -211.04418578467917,
+          "plx": 501.3457491780463,
+          "pm_e": -2768.7717130021288,
+          "pm_n": 359.3994548177176,
+          "q": 0.8292213954294886,
+          "tp_rel": 0.5115791532918433
+        },
+        "wave": [
+          -0.06426689328206359,
+          0.14762125309348695,
+          0.05123749505635614,
+          -0.05217902303978455
+        ]
+      },
+      "fixed": [
+        3.4292640015802363,
+        2.8676114248924023
+      ],
+      "input_sha": {
+        "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b",
+        "joint.npz": "700359c172d7ecbac272b91e1cf17f5039144fbf4d57a555fbc33c483bfefa53"
+      },
+      "max_leverage": 0.3236653592605892,
+      "n_gaia": 155,
+      "n_visits": 12,
+      "null": {
+        "alpha_mas": [
+          0.5789008894411873,
+          0.656101573145673
+        ],
+        "log_likelihood": -300.9599518040799,
+        "mass_mj": [
+          35.10289760313849,
+          29.093279137558092
+        ],
+        "noise_mas": {
+          "F606W": 0.28158760469447736,
+          "F814W": 0.0,
+          "gaia_A": 0.45101447310700143,
+          "gaia_B": 0.3013303464890133,
+          "gaia_shared": 0.8125538282283334,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.48788137013913974,
+          "F606W_n": -0.4500654380223622,
+          "F814W_e": -0.5087283432147965,
+          "F814W_n": 0.0007434101985955944,
+          "P_yr": 26.060117730530454,
+          "X_e": 631.0877447282472,
+          "X_n": -1084.937305340111,
+          "Y_e": 952.7617595238156,
+          "Y_n": -793.7067697955603,
+          "east": 84.68122118324207,
+          "ecc": 0.3357397883211077,
+          "north": -210.9682458574965,
+          "plx": 501.35577891330564,
+          "pm_e": -2768.825598371434,
+          "pm_n": 359.4229861280266,
+          "q": 0.8287999317457176,
+          "tp_rel": 0.5107088005082792
+        },
+        "wave": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "peak_days": 45.906058387266796,
+      "peak_gain": 16.343934624932103,
+      "peak_host": "B",
+      "span_days": 1965.5402812787956,
+      "winner": {
+        "alpha_mas": [
+          0.5766505833126254,
+          0.654090198328467
+        ],
+        "log_likelihood": -292.7879844916138,
+        "mass_mj": [
+          35.31330205326453,
+          29.23149120810333
+        ],
+        "noise_mas": {
+          "F606W": 0.2175781173131391,
+          "F814W": 0.0,
+          "gaia_A": 0.4184361141777518,
+          "gaia_B": 0.0,
+          "gaia_shared": 0.8306278593419185,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.9131093678317348,
+          "F606W_n": -0.36795673743017077,
+          "F814W_e": -0.9402202442783425,
+          "F814W_n": 0.07788881849820525,
+          "P_yr": 25.80892980914338,
+          "X_e": 634.3138456357364,
+          "X_n": -1084.3699860566715,
+          "Y_e": 944.6127854374881,
+          "Y_n": -783.6175111472453,
+          "east": 84.54535645398673,
+          "ecc": 0.33132959730606165,
+          "north": -210.90209705424706,
+          "plx": 501.4005261993372,
+          "pm_e": -2768.9328581659165,
+          "pm_n": 359.55622262259834,
+          "q": 0.8277756400127139,
+          "tp_rel": 0.5263427492620232
+        },
+        "wave": [
+          0.43273809834051324,
+          0.4620009376589347,
+          0.04920016565181402,
+          0.3588270241585975
+        ]
+      },
+      "gaia_sequences": 46,
+      "n_pairs": 70,
+      "n_ccd": 1360,
+      "n_exposures": 36,
+      "maximum_days_between_filters": 0.020088750073853134
+    },
+    "independent": {
+      "A": {
+        "alpha_mas": [
+          0.579628296458841,
+          0.6569711114076193
+        ],
+        "log_likelihood": -299.24531981066076,
+        "mass_mj": [
+          35.038334770552254,
+          29.036777482462213
+        ],
+        "noise_mas": {
+          "F606W": 0.27347335844747217,
+          "F814W": 0.0,
+          "gaia_A": 0.453657115477716,
+          "gaia_B": 0.2526500352371276,
+          "gaia_shared": 0.8074860442457246,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.41425859762302436,
+          "F606W_n": -0.5409162914509107,
+          "F814W_e": -0.44601831062629205,
+          "F814W_n": -0.08402207904857342,
+          "P_yr": 26.19209397219499,
+          "X_e": 631.8675628683037,
+          "X_n": -1087.5577406092284,
+          "Y_e": 955.7459551227072,
+          "Y_n": -796.8313937377974,
+          "east": 84.69164766056291,
+          "ecc": 0.338074852034637,
+          "north": -210.94354248391258,
+          "plx": 501.3700426930858,
+          "pm_e": -2768.8448154102643,
+          "pm_n": 359.418900495899,
+          "q": 0.8287145400204917,
+          "tp_rel": 0.5077080465088524
+        },
+        "wave": [
+          0.07759762066790504,
+          -0.14377128102523692,
+          -0.013152447915630918,
+          0.09672773133018464
+        ]
+      },
+      "B": {
+        "alpha_mas": [
+          0.5791523830554967,
+          0.6561641736012263
+        ],
+        "log_likelihood": -299.5261460929031,
+        "mass_mj": [
+          35.07898255706186,
+          29.088242925223874
+        ],
+        "noise_mas": {
+          "F606W": 0.26570173007993864,
+          "F814W": 0.0,
+          "gaia_A": 0.4309104297626458,
+          "gaia_B": 0.3650892235031248,
+          "gaia_shared": 0.8238267728211801,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.34802444627062273,
+          "F606W_n": -0.41573711974182354,
+          "F814W_e": -0.37907775303559377,
+          "F814W_n": 0.042274363293100164,
+          "P_yr": 26.140519317916635,
+          "X_e": 632.8181304182161,
+          "X_n": -1087.6043029491193,
+          "Y_e": 954.0696750844651,
+          "Y_n": -794.5221675964594,
+          "east": 84.68727413870089,
+          "ecc": 0.3371268854418493,
+          "north": -211.04418613942204,
+          "plx": 501.3457490963524,
+          "pm_e": -2768.771712787085,
+          "pm_n": 359.39945477279554,
+          "q": 0.8292213971117023,
+          "tp_rel": 0.5115791617401642
+        },
+        "wave": [
+          -0.06426686454594384,
+          0.14762129658113243,
+          0.051237540494438426,
+          -0.052178962799648905
+        ]
+      },
+      "fixed": [
+        3.429263986810497,
+        2.8676114223258082
+      ],
+      "input_sha": {
+        "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b",
+        "joint.npz": "700359c172d7ecbac272b91e1cf17f5039144fbf4d57a555fbc33c483bfefa53"
+      },
+      "max_leverage": 0.32366536040823485,
+      "n_gaia": 155,
+      "n_visits": 12,
+      "null": {
+        "alpha_mas": [
+          0.5789008895459014,
+          0.6561015734469108
+        ],
+        "log_likelihood": -300.959951804066,
+        "mass_mj": [
+          35.102897595216156,
+          29.093279118849306
+        ],
+        "noise_mas": {
+          "F606W": 0.2815876079917285,
+          "F814W": 0.0,
+          "gaia_A": 0.4510144941630744,
+          "gaia_B": 0.3013302648149521,
+          "gaia_shared": 0.8125538185261543,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.4878814120766707,
+          "F606W_n": -0.4500655121807622,
+          "F814W_e": -0.5087283855793506,
+          "F814W_n": 0.0007433348801176345,
+          "P_yr": 26.06011774095522,
+          "X_e": 631.0877444023546,
+          "X_n": -1084.9373051631117,
+          "Y_e": 952.761759911438,
+          "Y_n": -793.7067704397866,
+          "east": 84.68122117789915,
+          "ecc": 0.3357397885184374,
+          "north": -210.96824578692113,
+          "plx": 501.3557789285593,
+          "pm_e": -2768.8255984142897,
+          "pm_n": 359.4229861399585,
+          "q": 0.8287999313997987,
+          "tp_rel": 0.5107087993839151
+        },
+        "wave": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "peak_days": 45.906058393464455,
+      "peak_gain": 16.3439346114709,
+      "peak_host": "B",
+      "span_days": 1965.5402812787956,
+      "winner": {
+        "alpha_mas": [
+          0.5766505812803475,
+          0.6540901901476137
+        ],
+        "log_likelihood": -292.78798449833056,
+        "mass_mj": [
+          35.3133022072711,
+          29.231491729463563
+        ],
+        "noise_mas": {
+          "F606W": 0.21757793149011348,
+          "F814W": 0.0,
+          "gaia_A": 0.41843599624437683,
+          "gaia_B": 0.0,
+          "gaia_shared": 0.8306281787894759,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.913108167376181,
+          "F606W_n": -0.3679547670445443,
+          "F814W_e": -0.9402190285858,
+          "F814W_n": 0.07789081347528407,
+          "P_yr": 25.80892953594782,
+          "X_e": 634.313854047723,
+          "X_n": -1084.3699893899216,
+          "Y_e": 944.6127756888328,
+          "Y_n": -783.6174951264553,
+          "east": 84.54535683051958,
+          "ecc": 0.3313295916206865,
+          "north": -210.90209908851133,
+          "plx": 501.40052589004983,
+          "pm_e": -2768.9328568678,
+          "pm_n": 359.5562220185448,
+          "q": 0.8277756511665092,
+          "tp_rel": 0.5263427791455632
+        },
+        "wave": [
+          0.43273761840755226,
+          0.46200090891239926,
+          0.04919963065208827,
+          0.3588272117884042
+        ]
+      },
+      "gaia_sequences": 46,
+      "n_pairs": 70,
+      "n_ccd": 1360,
+      "n_exposures": 36,
+      "maximum_days_between_filters": 0.020088750073853134
+    },
+    "drift": {
+      "A": {
+        "alpha_mas": [
+          0.5819806033943129,
+          0.6595617412012471
+        ],
+        "log_likelihood": -295.4195502228724,
+        "mass_mj": [
+          34.827878579525816,
+          28.86732911588377
+        ],
+        "noise_mas": {
+          "F606W": 0.2594702666526422,
+          "F814W": 0.0,
+          "gaia_A": 0.4667187047108002,
+          "gaia_B": 0.1454088997361324,
+          "gaia_shared": 0.8072542392830949,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_de": 0.38750264598025325,
+          "F606W_dn": 0.4670378523310757,
+          "F606W_e": -0.7175565232388731,
+          "F606W_n": -0.8627980684411196,
+          "F814W_de": 0.7012341788379487,
+          "F814W_dn": 0.10605352315000717,
+          "F814W_e": -0.7476861748532913,
+          "F814W_n": -0.3980929235960089,
+          "P_yr": 26.167631430941096,
+          "X_e": 618.2420833045054,
+          "X_n": -1076.3619915286924,
+          "Y_e": 960.9630954720191,
+          "Y_n": -806.8276975696589,
+          "east": 84.70555609899075,
+          "ecc": 0.33782265554867663,
+          "north": -210.95099858019242,
+          "plx": 501.38694517581644,
+          "pm_e": -2768.8397393551113,
+          "pm_n": 359.37440318358506,
+          "q": 0.8288569471714519,
+          "tp_rel": 0.48123549881116734
+        },
+        "wave": [
+          0.055016250407433284,
+          -0.17838809349334142,
+          -0.013935186492339201,
+          0.07613868395845234
+        ]
+      },
+      "B": {
+        "alpha_mas": [
+          0.5819128025056369,
+          0.6594523596383941
+        ],
+        "log_likelihood": -295.68196405805105,
+        "mass_mj": [
+          34.833344816847195,
+          28.873997010492733
+        ],
+        "noise_mas": {
+          "F606W": 0.256718663679305,
+          "F814W": 0.0,
+          "gaia_A": 0.46644026043028225,
+          "gaia_B": 0.1609361394488403,
+          "gaia_shared": 0.8110095869861081,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_de": 0.39106285942462055,
+          "F606W_dn": 0.48828865493944634,
+          "F606W_e": -0.7244520746332207,
+          "F606W_n": -0.8677371095747817,
+          "F814W_de": 0.7050204766862012,
+          "F814W_dn": 0.12868933953841333,
+          "F814W_e": -0.7537731142561594,
+          "F814W_n": -0.40338583441548587,
+          "P_yr": 26.15544091948537,
+          "X_e": 618.115051316083,
+          "X_n": -1076.0644017243271,
+          "Y_e": 960.7187271314641,
+          "Y_n": -806.606034126557,
+          "east": 84.68928141717456,
+          "ecc": 0.3376040863828473,
+          "north": -210.9647074200066,
+          "plx": 501.3809877894299,
+          "pm_e": -2768.821770697637,
+          "pm_n": 359.3670976789737,
+          "q": 0.828918301194199,
+          "tp_rel": 0.48139616986187406
+        },
+        "wave": [
+          -0.04879550751235724,
+          0.17086526053887907,
+          0.03617341844940016,
+          -0.04728483827275793
+        ]
+      },
+      "fixed": [
+        3.8262164247961437,
+        3.30138875443879
+      ],
+      "input_sha": {
+        "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b",
+        "joint.npz": "700359c172d7ecbac272b91e1cf17f5039144fbf4d57a555fbc33c483bfefa53"
+      },
+      "max_leverage": 0.5289585516909658,
+      "n_gaia": 155,
+      "n_visits": 12,
+      "null": {
+        "alpha_mas": [
+          0.5817595326749222,
+          0.6593511093648012
+        ],
+        "log_likelihood": -297.33265843527045,
+        "mass_mj": [
+          34.84703942240519,
+          28.880588415619073
+        ],
+        "noise_mas": {
+          "F606W": 0.2691214709743858,
+          "F814W": 0.0,
+          "gaia_A": 0.4712712407113945,
+          "gaia_B": 0.14247358958515696,
+          "gaia_shared": 0.8078114392701127,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_de": 0.33510833767890935,
+          "F606W_dn": 0.5189629325390108,
+          "F606W_e": -0.8186935194610777,
+          "F606W_n": -0.8604223629540808,
+          "F814W_de": 0.6517020981516413,
+          "F814W_dn": 0.15828351803377702,
+          "F814W_e": -0.8379167217108433,
+          "F814W_n": -0.4007918887123275,
+          "P_yr": 26.101767467631273,
+          "X_e": 616.9006998348505,
+          "X_n": -1074.2826639025388,
+          "Y_e": 959.8743105561355,
+          "Y_n": -806.0520041760215,
+          "east": 84.69012078982362,
+          "ecc": 0.3367059765687062,
+          "north": -210.94413041239014,
+          "plx": 501.38029675651245,
+          "pm_e": -2768.840359657966,
+          "pm_n": 359.3828670270656,
+          "q": 0.8287816954989313,
+          "tp_rel": 0.4805935579869892
+        },
+        "wave": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "peak_days": 45.920727986462445,
+      "peak_gain": 16.048735660838133,
+      "peak_host": "B",
+      "span_days": 1965.5402812787956,
+      "winner": {
+        "alpha_mas": [
+          0.5789212933159363,
+          0.6565229971589968
+        ],
+        "log_likelihood": -289.3082906048514,
+        "mass_mj": [
+          35.10704429568672,
+          29.070241354994895
+        ],
+        "noise_mas": {
+          "F606W": 0.2028173105481341,
+          "F814W": 0.0,
+          "gaia_A": 0.4149318004670853,
+          "gaia_B": 0.0,
+          "gaia_shared": 0.814949951653857,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_de": 0.28069930815299676,
+          "F606W_dn": 0.4343521512541752,
+          "F606W_e": -1.1641280404210748,
+          "F606W_n": -0.7100977344787114,
+          "F814W_de": 0.598575833309237,
+          "F814W_dn": 0.0718174847023037,
+          "F814W_e": -1.1884700875221317,
+          "F814W_n": -0.25745147304989024,
+          "P_yr": 25.82133919532811,
+          "X_e": 622.3105084006177,
+          "X_n": -1074.9561595623072,
+          "Y_e": 950.233347751588,
+          "Y_n": -793.6661795093287,
+          "east": 84.57765483803277,
+          "ecc": 0.33167812797090557,
+          "north": -210.91957769501698,
+          "plx": 501.4129335736254,
+          "pm_e": -2768.9186241411508,
+          "pm_n": 359.48709839508996,
+          "q": 0.8280458220906535,
+          "tp_rel": 0.5014581874754547
+        },
+        "wave": [
+          0.38557256524285644,
+          0.42801452953390035,
+          0.0025307998662082213,
+          0.3626968738062041
+        ]
+      },
+      "gaia_sequences": 46,
+      "n_pairs": 70,
+      "n_ccd": 1360,
+      "n_exposures": 36,
+      "maximum_days_between_filters": 0.020088750073853134
+    },
+    "rho50": {
+      "A": {
+        "alpha_mas": [
+          0.5804048835765825,
+          0.6578254322839048
+        ],
+        "log_likelihood": -301.25451083205127,
+        "mass_mj": [
+          34.96873291887922,
+          28.98080824546482
+        ],
+        "noise_mas": {
+          "F606W": 0.34001011125535624,
+          "F814W": 0.0,
+          "gaia_A": 0.4556612580144108,
+          "gaia_B": 0.2096334292587009,
+          "gaia_shared": 0.8056502835981747,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.4730556214217232,
+          "F606W_n": -0.62030160059524,
+          "F814W_e": -0.4983003387874816,
+          "F814W_n": -0.17016245187072573,
+          "P_yr": 26.285332429212243,
+          "X_e": 631.1155720698354,
+          "X_n": -1088.3491154405672,
+          "Y_e": 958.3548954084064,
+          "Y_n": -800.0735271432657,
+          "east": 84.69507440306595,
+          "ecc": 0.33971313133754644,
+          "north": -210.94740262247407,
+          "plx": 501.3767054739914,
+          "pm_e": -2768.8436822675612,
+          "pm_n": 359.4037347624362,
+          "q": 0.828763464569756,
+          "tp_rel": 0.5030481958037322
+        },
+        "wave": [
+          0.09040071336092537,
+          -0.1248833617898462,
+          -0.0010038910517542762,
+          0.12806459342173085
+        ]
+      },
+      "B": {
+        "alpha_mas": [
+          0.580060279914236,
+          0.6574151898979063
+        ],
+        "log_likelihood": -301.63088635664883,
+        "mass_mj": [
+          34.99926766285553,
+          29.007416260599804
+        ],
+        "noise_mas": {
+          "F606W": 0.3376801438096716,
+          "F814W": 0.0,
+          "gaia_A": 0.4606697837281539,
+          "gaia_B": 0.220033147246826,
+          "gaia_shared": 0.8110493567999483,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.4686517942051238,
+          "F606W_n": -0.5949902907100664,
+          "F814W_e": -0.49323843660101135,
+          "F814W_n": -0.14512038373543798,
+          "P_yr": 26.242150980242794,
+          "X_e": 631.4216168843208,
+          "X_n": -1087.9182692338238,
+          "Y_e": 957.1522676674491,
+          "Y_n": -798.6357721181103,
+          "east": 84.68678945756866,
+          "ecc": 0.3389379950554619,
+          "north": -210.9515145361579,
+          "plx": 501.3706760044705,
+          "pm_e": -2768.827184192779,
+          "pm_n": 359.40448334149977,
+          "q": 0.8288006634888868,
+          "tp_rel": 0.5051732939252032
+        },
+        "wave": [
+          -0.0817615215288781,
+          0.1158491619405658,
+          0.03508202921945038,
+          -0.09080121399332489
+        ]
+      },
+      "fixed": [
+        3.0022009424731095,
+        2.2494498932779834
+      ],
+      "input_sha": {
+        "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b",
+        "joint.npz": "700359c172d7ecbac272b91e1cf17f5039144fbf4d57a555fbc33c483bfefa53"
+      },
+      "max_leverage": 0.30798552809800467,
+      "n_gaia": 155,
+      "n_visits": 12,
+      "null": {
+        "alpha_mas": [
+          0.5794996711037391,
+          0.6567968663760226
+        ],
+        "log_likelihood": -302.7556113032878,
+        "mass_mj": [
+          35.04918312166629,
+          29.04765535429722
+        ],
+        "noise_mas": {
+          "F606W": 0.3406523639614735,
+          "F814W": 0.0,
+          "gaia_A": 0.459096748589375,
+          "gaia_B": 0.26750028595486725,
+          "gaia_shared": 0.8094711824964077,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.5280855854835314,
+          "F606W_n": -0.5060531762787179,
+          "F814W_e": -0.5457923826248218,
+          "F814W_n": -0.06079990447380783,
+          "P_yr": 26.146076681900478,
+          "X_e": 630.9909805489317,
+          "X_n": -1086.1386805989764,
+          "Y_e": 954.9102962982637,
+          "Y_n": -796.2364061011842,
+          "east": 84.68319656159045,
+          "ecc": 0.3372448177150033,
+          "north": -210.95769791620972,
+          "plx": 501.36224271050946,
+          "pm_e": -2768.8327106047113,
+          "pm_n": 359.41574073466825,
+          "q": 0.8287683982095688,
+          "tp_rel": 0.507632181266448
+        },
+        "wave": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "peak_days": 45.97001262195243,
+      "peak_gain": 14.17651345047318,
+      "peak_host": "B",
+      "span_days": 1965.5402812787956,
+      "winner": {
+        "alpha_mas": [
+          0.5773992853518948,
+          0.6548691738989874
+        ],
+        "log_likelihood": -295.66735457805123,
+        "mass_mj": [
+          35.24554584231738,
+          29.180100426580065
+        ],
+        "noise_mas": {
+          "F606W": 0.30994481599372026,
+          "F814W": 0.0,
+          "gaia_A": 0.4204860958571221,
+          "gaia_B": 0.0,
+          "gaia_shared": 0.8209056830787921,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.9885979165425988,
+          "F606W_n": -0.4725494208926886,
+          "F814W_e": -1.0134055830348152,
+          "F814W_n": -0.032708594776278514,
+          "P_yr": 25.884610519616924,
+          "X_e": 633.0030779438038,
+          "X_n": -1084.4485355773775,
+          "Y_e": 947.1635944873796,
+          "Y_n": -786.898441031045,
+          "east": 84.56585158030322,
+          "ecc": 0.33265684338073725,
+          "north": -210.9297374379574,
+          "plx": 501.4091244507913,
+          "pm_e": -2768.917993356265,
+          "pm_n": 359.52950230236536,
+          "q": 0.827908881227912,
+          "tp_rel": 0.521061968166742
+        },
+        "wave": [
+          0.43409158340780396,
+          0.5269753217055009,
+          0.080524851256891,
+          0.40508023136123866
+        ]
+      },
+      "gaia_sequences": 46,
+      "n_pairs": 70,
+      "n_ccd": 1360,
+      "n_exposures": 36,
+      "maximum_days_between_filters": 0.020088750073853134
+    },
+    "clean": {
+      "A": {
+        "alpha_mas": [
+          0.5794324359044559,
+          0.6565312264095875
+        ],
+        "log_likelihood": -166.26880738949626,
+        "mass_mj": [
+          35.05297620297914,
+          29.063373390285108
+        ],
+        "noise_mas": {
+          "F606W": 0.27070750720839903,
+          "F814W": 0.0,
+          "gaia_A": 0.6193695182331412,
+          "gaia_B": 0.0,
+          "gaia_shared": 0.2522939523709878,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.5822430423057376,
+          "F606W_n": -0.4211727599091113,
+          "F814W_e": -0.6107326420943618,
+          "F814W_n": 0.034285753077918646,
+          "P_yr": 26.12078183413033,
+          "X_e": 630.7862777453295,
+          "X_n": -1085.2649433677973,
+          "Y_e": 954.5856442859376,
+          "Y_n": -795.6667662891563,
+          "east": 84.55600940457889,
+          "ecc": 0.3370629183196677,
+          "north": -211.16261370183915,
+          "plx": 501.3402405632113,
+          "pm_e": -2768.7000200521143,
+          "pm_n": 359.550041327194,
+          "q": 0.8291271252400823,
+          "tp_rel": 0.5062215611258236
+        },
+        "wave": [
+          0.03173994082993656,
+          -0.1971570032418946,
+          -0.010470004212815744,
+          0.07908234739281145
+        ]
+      },
+      "B": {
+        "alpha_mas": [
+          0.5789415300508222,
+          0.6560844027275629
+        ],
+        "log_likelihood": -166.94077051333088,
+        "mass_mj": [
+          35.098752279191494,
+          29.094048936217344
+        ],
+        "noise_mas": {
+          "F606W": 0.2693502982621298,
+          "F814W": 0.0,
+          "gaia_A": 0.6211965006521115,
+          "gaia_B": 0.0,
+          "gaia_shared": 0.2684383514557586,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.6324807744717119,
+          "F606W_n": -0.4392023530633615,
+          "F814W_e": -0.6582994772538265,
+          "F814W_n": 0.016005112678575142,
+          "P_yr": 26.027668883417917,
+          "X_e": 630.1256266388198,
+          "X_n": -1083.2530179958342,
+          "Y_e": 952.5347468580811,
+          "Y_n": -793.6552857800204,
+          "east": 84.57475283052351,
+          "ecc": 0.33539696898568705,
+          "north": -211.09740230106578,
+          "plx": 501.35150178549964,
+          "pm_e": -2768.71965104563,
+          "pm_n": 359.54688077820066,
+          "q": 0.828919749191937,
+          "tp_rel": 0.5081105388085386
+        },
+        "wave": [
+          -0.06677564279152684,
+          0.1318711347441569,
+          0.05761998354052567,
+          -0.042433402604277116
+        ]
+      },
+      "fixed": [
+        4.030679464031778,
+        2.686753216362547
+      ],
+      "input_sha": {
+        "clean.npz": "35875f01a6f3a3baae13094e51a7fcfd7c426faf114a6ec037c3975dc02ee7a3",
+        "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b"
+      },
+      "max_leverage": 0.40737552932697985,
+      "n_gaia": 106,
+      "n_visits": 12,
+      "null": {
+        "alpha_mas": [
+          0.578871283486891,
+          0.6560380748370496
+        ],
+        "log_likelihood": -168.28414712151215,
+        "mass_mj": [
+          35.103927101545246,
+          29.096124366106487
+        ],
+        "noise_mas": {
+          "F606W": 0.28192550757301843,
+          "F814W": 0.0,
+          "gaia_A": 0.6290839278064279,
+          "gaia_B": 0.0,
+          "gaia_shared": 0.25347125942343834,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.6368993907635261,
+          "F606W_n": -0.3247635797058773,
+          "F814W_e": -0.653176547322289,
+          "F814W_n": 0.12488570696195965,
+          "P_yr": 25.98023352755778,
+          "X_e": 628.5756168327516,
+          "X_n": -1081.4296767523379,
+          "Y_e": 952.0462089936384,
+          "Y_n": -793.3537825924402,
+          "east": 84.55297999162798,
+          "ecc": 0.3345721144406429,
+          "north": -211.11169043946703,
+          "plx": 501.3399407098522,
+          "pm_e": -2768.7216030968298,
+          "pm_n": 359.56700814911704,
+          "q": 0.8288566769734915,
+          "tp_rel": 0.506768011697578
+        },
+        "wave": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "peak_days": 16.514953445035008,
+      "peak_gain": 13.323104799101998,
+      "peak_host": "A",
+      "span_days": 1965.5402812787956,
+      "winner": {
+        "alpha_mas": [
+          0.5801415428904513,
+          0.6575994716151305
+        ],
+        "log_likelihood": -161.62259472196115,
+        "mass_mj": [
+          34.993466138731556,
+          28.996509822853326
+        ],
+        "noise_mas": {
+          "F606W": 0.11875994829691171,
+          "F814W": 0.0,
+          "gaia_A": 0.5909064581052877,
+          "gaia_B": 0.0,
+          "gaia_shared": 0.2644156565511592,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.9483360562980054,
+          "F606W_n": -0.44494608665320834,
+          "F814W_e": -0.967431449970969,
+          "F814W_n": 0.008826529837483518,
+          "P_yr": 26.030357453909094,
+          "X_e": 624.383691410198,
+          "X_n": -1078.6884582090213,
+          "Y_e": 955.0732371969073,
+          "Y_n": -798.0218240196995,
+          "east": 84.50704516784226,
+          "ecc": 0.33542768789734123,
+          "north": -211.09782429886596,
+          "plx": 501.3855005079763,
+          "pm_e": -2768.730891271812,
+          "pm_n": 359.5790149766868,
+          "q": 0.8286263986510138,
+          "tp_rel": 0.49675569029836636
+        },
+        "wave": [
+          0.39444585531267323,
+          -0.08114083465342206,
+          0.353403314144472,
+          0.016726563981716867
+        ]
+      },
+      "gaia_sequences": 32,
+      "n_pairs": 47,
+      "n_ccd": 923,
+      "n_exposures": 36,
+      "maximum_days_between_filters": 0.020088750073853134
+    },
+    "combined": {
+      "A": {
+        "alpha_mas": [
+          0.5819585724233116,
+          0.6595278102348081
+        ],
+        "log_likelihood": -297.0361508212675,
+        "mass_mj": [
+          34.8300421806334,
+          28.86971094164088
+        ],
+        "noise_mas": {
+          "F606W": 0.3154943137083542,
+          "F814W": 0.0,
+          "gaia_A": 0.4613834498113966,
+          "gaia_B": 0.12992082781256548,
+          "gaia_shared": 0.8076559593641076,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_de": 0.41167702196866446,
+          "F606W_dn": 0.467658156178763,
+          "F606W_e": -0.740859243290703,
+          "F606W_n": -0.9078537283138918,
+          "F814W_de": 0.7388831960941463,
+          "F814W_dn": 0.1127789744502019,
+          "F814W_e": -0.7680145054279351,
+          "F814W_n": -0.4471092940531656,
+          "P_yr": 26.127822878740307,
+          "X_e": 616.8934657204251,
+          "X_n": -1074.6677552936553,
+          "Y_e": 960.5662515628896,
+          "Y_n": -806.8044747925537,
+          "east": 84.70542727157057,
+          "ecc": 0.3371619788316095,
+          "north": -210.95346591588478,
+          "plx": 501.38872908992954,
+          "pm_e": -2768.838642107973,
+          "pm_n": 359.3707768862282,
+          "q": 0.8288738437903284,
+          "tp_rel": 0.4797416955335381
+        },
+        "wave": [
+          0.06331965312292627,
+          -0.16805752282733669,
+          -0.0036254534356979324,
+          0.10314321177395457
+        ]
+      },
+      "B": {
+        "alpha_mas": [
+          0.5819035897433078,
+          0.6594607760409333
+        ],
+        "log_likelihood": -297.3607415903882,
+        "mass_mj": [
+          34.8343714162509,
+          28.87360950615303
+        ],
+        "noise_mas": {
+          "F606W": 0.31315647204241676,
+          "F814W": 0.0,
+          "gaia_A": 0.4650839013235332,
+          "gaia_B": 0.13658205492398198,
+          "gaia_shared": 0.8117885794567439,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_de": 0.416928095121238,
+          "F606W_dn": 0.4983175417475375,
+          "F606W_e": -0.7506048848550114,
+          "F606W_n": -0.9160555096887595,
+          "F814W_de": 0.7444419532351313,
+          "F814W_dn": 0.14505435919200796,
+          "F814W_e": -0.777076523330577,
+          "F814W_n": -0.4556875921377887,
+          "P_yr": 26.116783143312574,
+          "X_e": 616.6762452759931,
+          "X_n": -1074.3145050961195,
+          "Y_e": 960.3880786515826,
+          "Y_n": -806.6855141246939,
+          "east": 84.68924199249612,
+          "ecc": 0.33696513876874257,
+          "north": -210.95688979938228,
+          "plx": 501.38290083912466,
+          "pm_e": -2768.8253179234025,
+          "pm_n": 359.3691815219463,
+          "q": 0.8288827480516251,
+          "tp_rel": 0.4796803819954973
+        },
+        "wave": [
+          -0.05491264902439934,
+          0.15861665228632965,
+          0.032750655921472985,
+          -0.06665138274153905
+        ]
+      },
+      "fixed": [
+        3.1804381074712182,
+        2.531256569229754
+      ],
+      "input_sha": {
+        "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b",
+        "joint.npz": "700359c172d7ecbac272b91e1cf17f5039144fbf4d57a555fbc33c483bfefa53"
+      },
+      "max_leverage": 0.5432370296517763,
+      "n_gaia": 155,
+      "n_visits": 12,
+      "null": {
+        "alpha_mas": [
+          0.5818216049102675,
+          0.6594265517179589
+        ],
+        "log_likelihood": -298.6263698750031,
+        "mass_mj": [
+          34.841574879753495,
+          28.875725084115615
+        ],
+        "noise_mas": {
+          "F606W": 0.3154847634027929,
+          "F814W": 0.0,
+          "gaia_A": 0.471586641672821,
+          "gaia_B": 0.1346913291443925,
+          "gaia_shared": 0.8077972224905224,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_de": 0.3624210631089259,
+          "F606W_dn": 0.5425576688772312,
+          "F606W_e": -0.8363449088530425,
+          "F606W_n": -0.8987284344246296,
+          "F814W_de": 0.6910584949658478,
+          "F814W_dn": 0.18857488461812433,
+          "F814W_e": -0.8556439628568608,
+          "F814W_n": -0.4419125369122592,
+          "P_yr": 26.081210547595386,
+          "X_e": 615.7506605713347,
+          "X_n": -1073.0463376187088,
+          "Y_e": 959.8631289677531,
+          "Y_n": -806.397829585994,
+          "east": 84.68979188343447,
+          "ecc": 0.33637526198081275,
+          "north": -210.94199171636853,
+          "plx": 501.38136976530296,
+          "pm_e": -2768.841562420841,
+          "pm_n": 359.3826149048969,
+          "q": 0.8287720972364929,
+          "tp_rel": 0.4788935473011559
+        },
+        "wave": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "peak_days": 45.97649113195298,
+      "peak_gain": 13.782975968471192,
+      "peak_host": "B",
+      "span_days": 1965.5402812787956,
+      "winner": {
+        "alpha_mas": [
+          0.5788743003638869,
+          0.6563305261290464
+        ],
+        "log_likelihood": -291.7348818907675,
+        "mass_mj": [
+          35.11138246284403,
+          29.08308197205825
+        ],
+        "noise_mas": {
+          "F606W": 0.2794585953658678,
+          "F814W": 0.0,
+          "gaia_A": 0.4131819396447168,
+          "gaia_B": 0.0,
+          "gaia_shared": 0.8140994564716726,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_de": 0.3019913097597506,
+          "F606W_dn": 0.43927028220627556,
+          "F606W_e": -1.184142376097757,
+          "F606W_n": -0.7555688457415782,
+          "F814W_de": 0.6324031973796256,
+          "F814W_dn": 0.08576808590906917,
+          "F814W_e": -1.210022479177952,
+          "F814W_n": -0.3054631697856722,
+          "P_yr": 25.767481270968478,
+          "X_e": 620.6437975209733,
+          "X_n": -1072.7909710176598,
+          "Y_e": 949.7198244496313,
+          "Y_n": -793.5179017794535,
+          "east": 84.59670646854708,
+          "ecc": 0.3306947227166386,
+          "north": -210.97418643879612,
+          "plx": 501.41353432672594,
+          "pm_e": -2768.8866323655307,
+          "pm_n": 359.46212956254044,
+          "q": 0.8283092243045367,
+          "tp_rel": 0.4999240531731945
+        },
+        "wave": [
+          0.37680054679333075,
+          0.4774558931975116,
+          0.02023728424205428,
+          0.41675657572678093
+        ]
+      },
+      "gaia_sequences": 46,
+      "n_pairs": 70,
+      "n_ccd": 1360,
+      "n_exposures": 36,
+      "maximum_days_between_filters": 0.020088750073853134
+    },
+    "omit01": {
+      "A": {
+        "alpha_mas": [
+          0.5797994287871502,
+          0.6571542292811181
+        ],
+        "log_likelihood": -299.536319070429,
+        "mass_mj": [
+          35.02292533599308,
+          29.024726236812675
+        ],
+        "noise_mas": {
+          "F606W": 0.2925516472418666,
+          "F814W": 0.0,
+          "gaia_A": 0.45394884631766796,
+          "gaia_B": 0.24666437882583012,
+          "gaia_shared": 0.8070916627589699,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.44769381425495164,
+          "F606W_n": -0.55516207229896,
+          "F814W_e": -0.4394775330111364,
+          "F814W_n": -0.10029478123790145,
+          "P_yr": 26.225326903709824,
+          "X_e": 632.1732911409321,
+          "X_n": -1088.2982428815042,
+          "Y_e": 956.4274880575069,
+          "Y_n": -797.530865757339,
+          "east": 84.6925669540079,
+          "ecc": 0.33865085719917287,
+          "north": -210.9464273573367,
+          "plx": 501.3710178452705,
+          "pm_e": -2768.8433577198343,
+          "pm_n": 359.415305564074,
+          "q": 0.8287350630583662,
+          "tp_rel": 0.5072061303784519
+        },
+        "wave": [
+          0.08083446283122951,
+          -0.13738255603136665,
+          -0.009687666928102247,
+          0.1037937096008296
+        ]
+      },
+      "B": {
+        "alpha_mas": [
+          0.5795294220282246,
+          0.6567185019066271
+        ],
+        "log_likelihood": -299.84200721453163,
+        "mass_mj": [
+          35.046142718373,
+          29.05257168791049
+        ],
+        "noise_mas": {
+          "F606W": 0.28823582383488083,
+          "F814W": 0.0,
+          "gaia_A": 0.4485838331434157,
+          "gaia_B": 0.2992441013062487,
+          "gaia_shared": 0.8160473870076739,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.42219635297475666,
+          "F606W_n": -0.4960120372040709,
+          "F814W_e": -0.41321420421347266,
+          "F814W_n": -0.041149980629140444,
+          "P_yr": 26.196908589917026,
+          "X_e": 632.7344738448993,
+          "X_n": -1088.331851003673,
+          "Y_e": 955.4819553045406,
+          "Y_n": -796.2551558469663,
+          "east": 84.68599857886008,
+          "ecc": 0.33812339676259273,
+          "north": -210.99208965335797,
+          "plx": 501.35898586218707,
+          "pm_e": -2768.8033598375337,
+          "pm_n": 359.40374731488066,
+          "q": 0.8289805791574212,
+          "tp_rel": 0.509417999743153
+        },
+        "wave": [
+          -0.07136091315099265,
+          0.1350873734406698,
+          0.04343911190518562,
+          -0.06548539030650702
+        ]
+      },
+      "fixed": [
+        3.344791813786401,
+        2.7334155255811083
+      ],
+      "input_sha": {
+        "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b",
+        "joint.npz": "700359c172d7ecbac272b91e1cf17f5039144fbf4d57a555fbc33c483bfefa53"
+      },
+      "max_leverage": 0.33319595345007796,
+      "n_gaia": 155,
+      "n_visits": 11,
+      "null": {
+        "alpha_mas": [
+          0.5791387812744676,
+          0.6563633149512487
+        ],
+        "log_likelihood": -301.2087149773222,
+        "mass_mj": [
+          35.081394561681506,
+          29.075980664472866
+        ],
+        "noise_mas": {
+          "F606W": 0.3005906993994045,
+          "F814W": 0.0,
+          "gaia_A": 0.45326960403263883,
+          "gaia_B": 0.2957506606831336,
+          "gaia_shared": 0.811944197980109,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.5178805347828136,
+          "F606W_n": -0.45897050130583855,
+          "F814W_e": -0.4985147086372276,
+          "F814W_n": -0.010980447179545902,
+          "P_yr": 26.106321067400103,
+          "X_e": 631.4997386042361,
+          "X_n": -1085.964177714739,
+          "Y_e": 953.7207440683344,
+          "Y_n": -794.6832194857308,
+          "east": 84.68257799185443,
+          "ecc": 0.3365463504282409,
+          "north": -210.96973078504837,
+          "plx": 501.3569552923776,
+          "pm_e": -2768.824980701484,
+          "pm_n": 359.4197553268757,
+          "q": 0.8288148469511473,
+          "tp_rel": 0.5099871097272641
+        },
+        "wave": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "peak_days": 45.902821340475626,
+      "peak_gain": 15.949375386969905,
+      "peak_host": "B",
+      "span_days": 1921.4765212788443,
+      "winner": {
+        "alpha_mas": [
+          0.5769797236979908,
+          0.6545177980975804
+        ],
+        "log_likelihood": -293.23402728383724,
+        "mass_mj": [
+          35.28347048370909,
+          29.203165644743446
+        ],
+        "noise_mas": {
+          "F606W": 0.24159429926136464,
+          "F814W": 0.0,
+          "gaia_A": 0.4196263642076288,
+          "gaia_B": 0.0,
+          "gaia_shared": 0.8271148480310042,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.9484690176020081,
+          "F606W_n": -0.3981885431768787,
+          "F814W_e": -0.9367585474098677,
+          "F814W_n": 0.042254074429831985,
+          "P_yr": 25.84744574265282,
+          "X_e": 633.8161080254303,
+          "X_n": -1084.5782609167886,
+          "Y_e": 945.7907483248936,
+          "Y_n": -785.1106647575119,
+          "east": 84.54130322166111,
+          "ecc": 0.33204568064181483,
+          "north": -210.88315140288591,
+          "plx": 501.4041361288093,
+          "pm_e": -2768.9456183201337,
+          "pm_n": 359.56043242713395,
+          "q": 0.827672710319893,
+          "tp_rel": 0.5239248267267556
+        },
+        "wave": [
+          0.4404305613851465,
+          0.46411112569620777,
+          0.055048226114877176,
+          0.36038127543609544
+        ]
+      },
+      "gaia_sequences": 46,
+      "n_pairs": 70,
+      "n_ccd": 1360,
+      "n_exposures": 33,
+      "maximum_days_between_filters": 0.020088750073853134
+    },
+    "omit02": {
+      "A": {
+        "alpha_mas": [
+          0.5794480118572393,
+          0.6566086070313422
+        ],
+        "log_likelihood": -298.1037673515703,
+        "mass_mj": [
+          35.0528848912237,
+          29.059331908543466
+        ],
+        "noise_mas": {
+          "F606W": 0.2709378548385211,
+          "F814W": 0.0,
+          "gaia_A": 0.4297066169453362,
+          "gaia_B": 0.34203262718947147,
+          "gaia_shared": 0.8183412415592487,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.4230613838878227,
+          "F606W_n": -0.4666311189966803,
+          "F814W_e": -0.41667659988699246,
+          "F814W_n": -0.021480446390752455,
+          "P_yr": 26.223327323796394,
+          "X_e": 634.125165008709,
+          "X_n": -1089.8648033553827,
+          "Y_e": 955.5198983947132,
+          "Y_n": -795.8511031553877,
+          "east": 84.68983430357177,
+          "ecc": 0.33855868704009767,
+          "north": -211.0140979535962,
+          "plx": 501.35284661599337,
+          "pm_e": -2768.8021329201915,
+          "pm_n": 359.4186074497434,
+          "q": 0.8290139883984028,
+          "tp_rel": 0.5113923975149612
+        },
+        "wave": [
+          0.027090606932601218,
+          -0.11511782138526931,
+          -0.051823184928605444,
+          0.11439581995982756
+        ]
+      },
+      "B": {
+        "alpha_mas": [
+          0.5789678768050617,
+          0.65577033974563
+        ],
+        "log_likelihood": -298.2201806708384,
+        "mass_mj": [
+          35.09400832012223,
+          29.113004151448855
+        ],
+        "noise_mas": {
+          "F606W": 0.262964164712037,
+          "F814W": 0.0,
+          "gaia_A": 0.4094321320632047,
+          "gaia_B": 0.42484184280201887,
+          "gaia_shared": 0.8333709507588966,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.35566602869736424,
+          "F606W_n": -0.34084576747785883,
+          "F814W_e": -0.34834370060643527,
+          "F814W_n": 0.10617561716278566,
+          "P_yr": 26.171959656179812,
+          "X_e": 635.202738914669,
+          "X_n": -1090.0076387986503,
+          "Y_e": 953.7922945443353,
+          "Y_n": -793.4382617663042,
+          "east": 84.69561347380089,
+          "ecc": 0.33761797499885265,
+          "north": -211.11186841921764,
+          "plx": 501.3291392370033,
+          "pm_e": -2768.7290253873903,
+          "pm_n": 359.38821965823894,
+          "q": 0.8295719282301538,
+          "tp_rel": 0.515501107907546
+        },
+        "wave": [
+          -0.0082949371431621,
+          0.11940570176141571,
+          0.09731646614050814,
+          -0.07184591440342047
+        ]
+      },
+      "fixed": [
+        2.522022981752343,
+        2.28919634321619
+      ],
+      "input_sha": {
+        "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b",
+        "joint.npz": "700359c172d7ecbac272b91e1cf17f5039144fbf4d57a555fbc33c483bfefa53"
+      },
+      "max_leverage": 0.4146448142282311,
+      "n_gaia": 155,
+      "n_visits": 11,
+      "null": {
+        "alpha_mas": [
+          0.578985089745135,
+          0.6559822451696531
+        ],
+        "log_likelihood": -299.36477884244647,
+        "mass_mj": [
+          35.09350846316296,
+          29.09978170565673
+        ],
+        "noise_mas": {
+          "F606W": 0.27416561079474794,
+          "F814W": 0.0,
+          "gaia_A": 0.4313728213600158,
+          "gaia_B": 0.3762828746241513,
+          "gaia_shared": 0.8227319401375772,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.4776891861856226,
+          "F606W_n": -0.3441847666506528,
+          "F814W_e": -0.4623296848458493,
+          "F814W_n": 0.0919371451334052,
+          "P_yr": 26.139394342993924,
+          "X_e": 633.7628654113117,
+          "X_n": -1088.3353810447393,
+          "Y_e": 953.5517417141169,
+          "Y_n": -793.7129328593808,
+          "east": 84.68978878989495,
+          "ecc": 0.33707282566510555,
+          "north": -211.05054470173133,
+          "plx": 501.3392833833125,
+          "pm_e": -2768.7757178416236,
+          "pm_n": 359.4084909803136,
+          "q": 0.8292069667586032,
+          "tp_rel": 0.5136156501291601
+        },
+        "wave": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "peak_days": 17.727927768844943,
+      "peak_gain": 18.507552715435736,
+      "peak_host": "B",
+      "span_days": 1965.5402812787956,
+      "winner": {
+        "alpha_mas": [
+          0.5769732919456426,
+          0.6535394271194745
+        ],
+        "log_likelihood": -290.1110024847286,
+        "mass_mj": [
+          35.27704545881109,
+          29.262948321308723
+        ],
+        "noise_mas": {
+          "F606W": 0.0,
+          "F814W": 0.0933107785517239,
+          "gaia_A": 0.37125832646453233,
+          "gaia_B": 0.39281446022715205,
+          "gaia_shared": 0.8482559534181988,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.2951722034243857,
+          "F606W_n": -0.04342761803716123,
+          "F814W_e": -0.26564883365005787,
+          "F814W_n": 0.40282361689489854,
+          "P_yr": 25.982270245706246,
+          "X_e": 640.0865975117789,
+          "X_n": -1090.9359425922755,
+          "Y_e": 946.729867241051,
+          "Y_n": -784.1033281827321,
+          "east": 84.6813849863122,
+          "ecc": 0.33408543469449165,
+          "north": -211.1134602514883,
+          "plx": 501.33767610806524,
+          "pm_e": -2768.7396740106733,
+          "pm_n": 359.412030296814,
+          "q": 0.8295181169714362,
+          "tp_rel": 0.5325353129408535
+        },
+        "wave": [
+          0.2642465818385321,
+          0.11306016851934451,
+          0.34841051680508806,
+          -0.2125907295338147
+        ]
+      },
+      "gaia_sequences": 46,
+      "n_pairs": 70,
+      "n_ccd": 1360,
+      "n_exposures": 33,
+      "maximum_days_between_filters": 0.020088750073853134
+    },
+    "omit03": {
+      "A": {
+        "alpha_mas": [
+          0.5794347575960834,
+          0.6567316180107527
+        ],
+        "log_likelihood": -298.3179657777907,
+        "mass_mj": [
+          35.055495520564655,
+          29.052334529438074
+        ],
+        "noise_mas": {
+          "F606W": 0.27367384681060186,
+          "F814W": 0.0,
+          "gaia_A": 0.45097004229759813,
+          "gaia_B": 0.2750878264257248,
+          "gaia_shared": 0.8093818576901797,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.4253733028131518,
+          "F606W_n": -0.5332908235383796,
+          "F814W_e": -0.4055732966314011,
+          "F814W_n": -0.0349732822972675,
+          "P_yr": 26.17419744920687,
+          "X_e": 632.2899679714652,
+          "X_n": -1087.632583548048,
+          "Y_e": 955.1177597105018,
+          "Y_n": -795.9754359057886,
+          "east": 84.69156711609732,
+          "ecc": 0.3377453767027268,
+          "north": -210.95261636449393,
+          "plx": 501.3662706165398,
+          "pm_e": -2768.8389160897777,
+          "pm_n": 359.42029113407017,
+          "q": 0.8287526420043062,
+          "tp_rel": 0.5092207360384253
+        },
+        "wave": [
+          0.07577828756795621,
+          -0.14640991419237406,
+          -0.015811759841138317,
+          0.08182278832892922
+        ]
+      },
+      "B": {
+        "alpha_mas": [
+          0.5783860437616601,
+          0.6551275691838665
+        ],
+        "log_likelihood": -298.4057102244704,
+        "mass_mj": [
+          35.146609581125894,
+          29.155556203721485
+        ],
+        "noise_mas": {
+          "F606W": 0.2467896680760407,
+          "F814W": 0.0,
+          "gaia_A": 0.40735084070080907,
+          "gaia_B": 0.45129164890074897,
+          "gaia_shared": 0.8333815013631819,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.2846191193067997,
+          "F606W_n": -0.2774837382050734,
+          "F814W_e": -0.2646610602255275,
+          "F814W_n": 0.2231665048986344,
+          "P_yr": 26.06970368165736,
+          "X_e": 634.5886426278229,
+          "X_n": -1088.0122976564423,
+          "Y_e": 951.5494965888604,
+          "Y_n": -790.9900479578897,
+          "east": 84.6866233765944,
+          "ecc": 0.3358215116266449,
+          "north": -211.11878472220755,
+          "plx": 501.3256513462358,
+          "pm_e": -2768.7280044711083,
+          "pm_n": 359.3980854440963,
+          "q": 0.8295410724162233,
+          "tp_rel": 0.5178046959029148
+        },
+        "wave": [
+          -0.05635090433697486,
+          0.17458183155563398,
+          0.06539258368651077,
+          0.007632259308081157
+        ]
+      },
+      "fixed": [
+        2.716123586838876,
+        2.540634693479433
+      ],
+      "input_sha": {
+        "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b",
+        "joint.npz": "700359c172d7ecbac272b91e1cf17f5039144fbf4d57a555fbc33c483bfefa53"
+      },
+      "max_leverage": 0.3497778997891609,
+      "n_gaia": 155,
+      "n_visits": 11,
+      "null": {
+        "alpha_mas": [
+          0.5788261794959226,
+          0.6559656677100142
+        ],
+        "log_likelihood": -299.6760275712101,
+        "mass_mj": [
+          35.10927943527436,
+          29.101977460065473
+        ],
+        "noise_mas": {
+          "F606W": 0.28309488874847155,
+          "F814W": 0.0,
+          "gaia_A": 0.44483127534162387,
+          "gaia_B": 0.3201525990344323,
+          "gaia_shared": 0.8152794431160287,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.49726057793575307,
+          "F606W_n": -0.4524345514469549,
+          "F814W_e": -0.46602663041936737,
+          "F814W_n": 0.04028342070805723,
+          "P_yr": 26.04707937660074,
+          "X_e": 631.1230546353534,
+          "X_n": -1084.7697991164132,
+          "Y_e": 952.4211453610782,
+          "Y_n": -793.2822860766726,
+          "east": 84.68301995699653,
+          "ecc": 0.3354857629694362,
+          "north": -210.98788613086944,
+          "plx": 501.35183236870677,
+          "pm_e": -2768.8138107935565,
+          "pm_n": 359.4187368136759,
+          "q": 0.8288970303055169,
+          "tp_rel": 0.5113305022003534
+        },
+        "wave": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "peak_days": 14.656350602639908,
+      "peak_gain": 16.55241152454107,
+      "peak_host": "B",
+      "span_days": 1965.5402812787956,
+      "winner": {
+        "alpha_mas": [
+          0.577715702356509,
+          0.6545768936976921
+        ],
+        "log_likelihood": -291.3998218089396,
+        "mass_mj": [
+          35.20809200388114,
+          29.192597675441565
+        ],
+        "noise_mas": {
+          "F606W": 0.12258158267444708,
+          "F814W": 0.0,
+          "gaia_A": 0.36997475066437574,
+          "gaia_B": 0.3283750346423767,
+          "gaia_shared": 0.8510144145351416,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.2570557850349732,
+          "F606W_n": -0.08746567612231518,
+          "F814W_e": -0.20558000756514574,
+          "F814W_n": 0.4294339165212478,
+          "P_yr": 25.98033557092484,
+          "X_e": 635.1121406246596,
+          "X_n": -1087.1631542317627,
+          "Y_e": 949.0956158031062,
+          "Y_n": -787.7185465360195,
+          "east": 84.63660772611834,
+          "ecc": 0.33421459987662633,
+          "north": -211.08546427462431,
+          "plx": 501.3284244751763,
+          "pm_e": -2768.7472699070763,
+          "pm_n": 359.4713316927251,
+          "q": 0.8291445521166991,
+          "tp_rel": 0.5222433875563475
+        },
+        "wave": [
+          0.025026070991122133,
+          -0.341274765637622,
+          0.00023128751792938053,
+          -0.3293416472517105
+        ]
+      },
+      "gaia_sequences": 46,
+      "n_pairs": 70,
+      "n_ccd": 1360,
+      "n_exposures": 33,
+      "maximum_days_between_filters": 0.0200887499908049
+    },
+    "omit04": {
+      "A": {
+        "alpha_mas": [
+          0.5800361757155081,
+          0.657485173032786
+        ],
+        "log_likelihood": -295.98925184340834,
+        "mass_mj": [
+          35.00162622547688,
+          29.0029315949226
+        ],
+        "noise_mas": {
+          "F606W": 0.214610371199154,
+          "F814W": 0.0,
+          "gaia_A": 0.4505466018044301,
+          "gaia_B": 0.2287851769660493,
+          "gaia_shared": 0.8080901101063156,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.4286818283972287,
+          "F606W_n": -0.5441956165166761,
+          "F814W_e": -0.5067580924746613,
+          "F814W_n": -0.1453291095552437,
+          "P_yr": 26.204087899058383,
+          "X_e": 630.0084382762191,
+          "X_n": -1086.2254665060968,
+          "Y_e": 956.8412385310761,
+          "Y_n": -798.648402452097,
+          "east": 84.6811938451058,
+          "ecc": 0.3382979338175942,
+          "north": -210.9334991834493,
+          "plx": 501.37236508537444,
+          "pm_e": -2768.8521604731864,
+          "pm_n": 359.4277214608502,
+          "q": 0.8286166879244036,
+          "tp_rel": 0.5035788482824164
+        },
+        "wave": [
+          0.02810806010417148,
+          -0.10265355725405195,
+          -0.06381621548464629,
+          0.13358631578294586
+        ]
+      },
+      "B": {
+        "alpha_mas": [
+          0.579769351050745,
+          0.6570246864204528
+        ],
+        "log_likelihood": -296.19903943409344,
+        "mass_mj": [
+          35.02500119805155,
+          29.03277223037363
+        ],
+        "noise_mas": {
+          "F606W": 0.20969540694462369,
+          "F814W": 0.0,
+          "gaia_A": 0.4518162485883946,
+          "gaia_B": 0.25766757246408406,
+          "gaia_shared": 0.8142264685609557,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.4115856283094655,
+          "F606W_n": -0.5068454317873721,
+          "F814W_e": -0.488709134801258,
+          "F814W_n": -0.10762599538620003,
+          "P_yr": 26.16574764375096,
+          "X_e": 630.3388947700133,
+          "X_n": -1085.9094475468546,
+          "Y_e": 955.7502939039719,
+          "Y_n": -797.2960352372736,
+          "east": 84.68912167869213,
+          "ecc": 0.3376072121731394,
+          "north": -210.96940147698137,
+          "plx": 501.36481879454595,
+          "pm_e": -2768.8149485493623,
+          "pm_n": 359.39918566820086,
+          "q": 0.828915667017557,
+          "tp_rel": 0.5056094426477074
+        },
+        "wave": [
+          -0.020304665023535024,
+          0.09755844256898731,
+          0.09122157603834749,
+          -0.1034500683274451
+        ]
+      },
+      "fixed": [
+        3.090321532657981,
+        2.6707463512877894
+      ],
+      "input_sha": {
+        "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b",
+        "joint.npz": "700359c172d7ecbac272b91e1cf17f5039144fbf4d57a555fbc33c483bfefa53"
+      },
+      "max_leverage": 0.3602550223141817,
+      "n_gaia": 155,
+      "n_visits": 11,
+      "null": {
+        "alpha_mas": [
+          0.5791634452941717,
+          0.6564136331996889
+        ],
+        "log_likelihood": -297.53441260973733,
+        "mass_mj": [
+          35.07942768602491,
+          29.07286456212541
+        ],
+        "noise_mas": {
+          "F606W": 0.22153419169129698,
+          "F814W": 0.0,
+          "gaia_A": 0.4538208551589631,
+          "gaia_B": 0.27918261396962074,
+          "gaia_shared": 0.8112433176037331,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.4622898168867913,
+          "F606W_n": -0.4135202155303361,
+          "F814W_e": -0.5322860161262377,
+          "F814W_n": -0.025095487665487026,
+          "P_yr": 26.059657282695905,
+          "X_e": 629.7098124370738,
+          "X_n": -1083.8114960060889,
+          "Y_e": 953.3437456444315,
+          "Y_n": -794.7791170315451,
+          "east": 84.68165590922682,
+          "ecc": 0.3357229687615973,
+          "north": -210.9606008632194,
+          "plx": 501.35956640562966,
+          "pm_e": -2768.8308595977737,
+          "pm_n": 359.4181387194133,
+          "q": 0.8287724880331382,
+          "tp_rel": 0.5080338304892321
+        },
+        "wave": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "peak_days": 12.651289270062872,
+      "peak_gain": 17.81172317698781,
+      "peak_host": "A",
+      "span_days": 1965.5402812787956,
+      "winner": {
+        "alpha_mas": [
+          0.5782486211432868,
+          0.6553537842609161
+        ],
+        "log_likelihood": -288.6285510212434,
+        "mass_mj": [
+          35.16398403938773,
+          29.144476961864218
+        ],
+        "noise_mas": {
+          "F606W": 0.0,
+          "F814W": 0.12241883022383818,
+          "gaia_A": 0.3368697854712622,
+          "gaia_B": 0.17374343298413397,
+          "gaia_shared": 0.821312219475419,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.6164399292141314,
+          "F606W_n": -0.6040265311845471,
+          "F814W_e": -0.6662206996698372,
+          "F814W_n": -0.19907958949204657,
+          "P_yr": 25.839444286446867,
+          "X_e": 627.0621465527397,
+          "X_n": -1078.093182746217,
+          "Y_e": 948.8945897865839,
+          "Y_n": -791.0238430189304,
+          "east": 84.66810260866116,
+          "ecc": 0.33184425431668746,
+          "north": -211.00987960968507,
+          "plx": 501.3717028355068,
+          "pm_e": -2768.8324018542753,
+          "pm_n": 359.39301610262794,
+          "q": 0.8288161241689519,
+          "tp_rel": 0.5099801143796444
+        },
+        "wave": [
+          -0.03228299504874142,
+          0.2996299938672668,
+          0.24514327550326706,
+          0.15839927182327618
+        ]
+      },
+      "gaia_sequences": 46,
+      "n_pairs": 70,
+      "n_ccd": 1360,
+      "n_exposures": 33,
+      "maximum_days_between_filters": 0.020088750073853134
+    },
+    "omit05": {
+      "A": {
+        "alpha_mas": [
+          0.5800468992740763,
+          0.6573379661067313
+        ],
+        "log_likelihood": -299.1141668543826,
+        "mass_mj": [
+          35.000395157735646,
+          29.012458808960453
+        ],
+        "noise_mas": {
+          "F606W": 0.2749243560612753,
+          "F814W": 0.0,
+          "gaia_A": 0.457850981433665,
+          "gaia_B": 0.2774333981242535,
+          "gaia_shared": 0.8085622721903656,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.33701993093318133,
+          "F606W_n": -0.5079457433975318,
+          "F814W_e": -0.3951474867021533,
+          "F814W_n": -0.06425043012717907,
+          "P_yr": 26.28055644402465,
+          "X_e": 633.0282659329293,
+          "X_n": -1089.8483691007748,
+          "Y_e": 957.4266551569806,
+          "Y_n": -798.3480467108302,
+          "east": 84.70464383463647,
+          "ecc": 0.3395704586637752,
+          "north": -210.9760869999957,
+          "plx": 501.36987795261564,
+          "pm_e": -2768.8261393948223,
+          "pm_n": 359.4029363297924,
+          "q": 0.828918035873896,
+          "tp_rel": 0.5072575380441762
+        },
+        "wave": [
+          0.058954709858676645,
+          -0.2102859093479171,
+          -0.014490581130521957,
+          0.0963877369996873
+        ]
+      },
+      "B": {
+        "alpha_mas": [
+          0.5793621901939354,
+          0.656183292656053
+        ],
+        "log_likelihood": -299.32015816008874,
+        "mass_mj": [
+          35.05807041546645,
+          29.085429424725266
+        ],
+        "noise_mas": {
+          "F606W": 0.2613035210727154,
+          "F814W": 0.0,
+          "gaia_A": 0.4105819322612422,
+          "gaia_B": 0.4414432053932524,
+          "gaia_shared": 0.8332339934588265,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.2232684091295678,
+          "F606W_n": -0.2990433549479268,
+          "F814W_e": -0.2800950299357337,
+          "F814W_n": 0.14899462756450116,
+          "P_yr": 26.213790239127594,
+          "X_e": 634.5198378542647,
+          "X_n": -1090.1496163249415,
+          "Y_e": 955.1577239333202,
+          "Y_n": -795.1093022588722,
+          "east": 84.69058074061196,
+          "ecc": 0.3383421537859979,
+          "north": -211.13046016403945,
+          "plx": 501.32802789144324,
+          "pm_e": -2768.720771583794,
+          "pm_n": 359.3796507861859,
+          "q": 0.8296357751593123,
+          "tp_rel": 0.5128239452241851
+        },
+        "wave": [
+          -0.03831821592017089,
+          0.23039580511458457,
+          0.06348917642690226,
+          -0.02812631572709359
+        ]
+      },
+      "fixed": [
+        4.150585395257963,
+        3.7386027838456357
+      ],
+      "input_sha": {
+        "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b",
+        "joint.npz": "700359c172d7ecbac272b91e1cf17f5039144fbf4d57a555fbc33c483bfefa53"
+      },
+      "max_leverage": 0.34291682998870465,
+      "n_gaia": 155,
+      "n_visits": 11,
+      "null": {
+        "alpha_mas": [
+          0.5790630436762693,
+          0.6563161270386105
+        ],
+        "log_likelihood": -301.18945955201156,
+        "mass_mj": [
+          35.08853843186439,
+          29.079332806938197
+        ],
+        "noise_mas": {
+          "F606W": 0.29734034347010263,
+          "F814W": 0.0,
+          "gaia_A": 0.4557192908471708,
+          "gaia_B": 0.2820391649709632,
+          "gaia_shared": 0.8104665547736128,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.4820906297251762,
+          "F606W_n": -0.4671936345578556,
+          "F814W_e": -0.5337005766057019,
+          "F814W_n": -0.027887604179600206,
+          "P_yr": 26.078468743371232,
+          "X_e": 630.8392959918906,
+          "X_n": -1085.0043082501547,
+          "Y_e": 953.3196792453492,
+          "Y_n": -794.4463448024812,
+          "east": 84.68071558220306,
+          "ecc": 0.3360720177124877,
+          "north": -210.9554267429594,
+          "plx": 501.3594417189561,
+          "pm_e": -2768.833501651775,
+          "pm_n": 359.4231369260523,
+          "q": 0.8287416377688404,
+          "tp_rel": 0.509549348913203
+        },
+        "wave": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "peak_days": 45.95691575255726,
+      "peak_gain": 17.30131437341288,
+      "peak_host": "B",
+      "span_days": 1965.5402812787956,
+      "winner": {
+        "alpha_mas": [
+          0.5769770816869291,
+          0.6544971425269943
+        ],
+        "log_likelihood": -292.5388023653051,
+        "mass_mj": [
+          35.2841156441309,
+          29.2048815199585
+        ],
+        "noise_mas": {
+          "F606W": 0.2314916331515093,
+          "F814W": 0.0,
+          "gaia_A": 0.4197090732829592,
+          "gaia_B": 0.0,
+          "gaia_shared": 0.8224058685474732,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.9441557838553299,
+          "F606W_n": -0.4379089409635744,
+          "F814W_e": -0.9961437522956833,
+          "F814W_n": -0.0023902860499967755,
+          "P_yr": 25.82475194479476,
+          "X_e": 632.911542935075,
+          "X_n": -1083.5073940738268,
+          "Y_e": 945.6962760335388,
+          "Y_n": -785.2337679144412,
+          "east": 84.54987589305148,
+          "ecc": 0.3316069835018156,
+          "north": -210.90415538541936,
+          "plx": 501.40795227140825,
+          "pm_e": -2768.9356254857566,
+          "pm_n": 359.5524366475335,
+          "q": 0.8277062067960995,
+          "tp_rel": 0.5229227521521479
+        },
+        "wave": [
+          0.4439046845431318,
+          0.5346930029030991,
+          0.1038932195951076,
+          0.4180571510347932
+        ]
+      },
+      "gaia_sequences": 46,
+      "n_pairs": 70,
+      "n_ccd": 1360,
+      "n_exposures": 33,
+      "maximum_days_between_filters": 0.020088750073853134
+    },
+    "omit06": {
+      "A": {
+        "alpha_mas": [
+          0.5800683479005304,
+          0.6574790124392034
+        ],
+        "log_likelihood": -298.87191294061654,
+        "mass_mj": [
+          34.99864083611337,
+          29.00327832372391
+        ],
+        "noise_mas": {
+          "F606W": 0.2952455669466953,
+          "F814W": 0.0,
+          "gaia_A": 0.45335673698796075,
+          "gaia_B": 0.23555839895041344,
+          "gaia_shared": 0.8087398917914532,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.42903636758931285,
+          "F606W_n": -0.5634704477582229,
+          "F814W_e": -0.4382553629109753,
+          "F814W_n": -0.10747907276767843,
+          "P_yr": 26.257299759714186,
+          "X_e": 631.8878711878981,
+          "X_n": -1088.5384522106474,
+          "Y_e": 957.3181202537359,
+          "Y_n": -798.6461962064594,
+          "east": 84.6888458219088,
+          "ecc": 0.339175128129704,
+          "north": -210.94120995269233,
+          "plx": 501.37166313670156,
+          "pm_e": -2768.8474173751456,
+          "pm_n": 359.41452490484045,
+          "q": 0.8286972759752677,
+          "tp_rel": 0.5057110509614399
+        },
+        "wave": [
+          0.12892224678177108,
+          -0.12768127361888199,
+          -0.020639996552660588,
+          0.09980035688920777
+        ]
+      },
+      "B": {
+        "alpha_mas": [
+          0.5796597919638896,
+          0.6567981495580294
+        ],
+        "log_likelihood": -299.1438621563466,
+        "mass_mj": [
+          35.034415377643874,
+          29.04736613298382
+        ],
+        "noise_mas": {
+          "F606W": 0.2881943139734476,
+          "F814W": 0.0,
+          "gaia_A": 0.44521859994094753,
+          "gaia_B": 0.3045563420000793,
+          "gaia_shared": 0.8180064368698976,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.39321474717859256,
+          "F606W_n": -0.49470007217035394,
+          "F814W_e": -0.4018607399872182,
+          "F814W_n": -0.0388583935995857,
+          "P_yr": 26.207298240904993,
+          "X_e": 632.6508833347799,
+          "X_n": -1088.4100724360096,
+          "Y_e": 955.751549379976,
+          "Y_n": -796.5976203703314,
+          "east": 84.69180875136445,
+          "ecc": 0.3382648223834549,
+          "north": -211.0114783370347,
+          "plx": 501.3598942370183,
+          "pm_e": -2768.789946962551,
+          "pm_n": 359.39205480898676,
+          "q": 0.8291094861973778,
+          "tp_rel": 0.5090784844007633
+        },
+        "wave": [
+          -0.11605919625879457,
+          0.12730532840627728,
+          0.06575784904745204,
+          -0.05707407270935829
+        ]
+      },
+      "fixed": [
+        3.9051629054177965,
+        3.3612644739577036
+      ],
+      "input_sha": {
+        "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b",
+        "joint.npz": "700359c172d7ecbac272b91e1cf17f5039144fbf4d57a555fbc33c483bfefa53"
+      },
+      "max_leverage": 0.33815644098918857,
+      "n_gaia": 155,
+      "n_visits": 11,
+      "null": {
+        "alpha_mas": [
+          0.5792787984412717,
+          0.6564963430052119
+        ],
+        "log_likelihood": -300.82449439332544,
+        "mass_mj": [
+          35.06865982759431,
+          29.067130002044234
+        ],
+        "noise_mas": {
+          "F606W": 0.30297518270878276,
+          "F814W": 0.0,
+          "gaia_A": 0.4522136376871904,
+          "gaia_B": 0.2961450101287641,
+          "gaia_shared": 0.8125172537297272,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.4943933379677037,
+          "F606W_n": -0.4632225256486943,
+          "F814W_e": -0.4930091336057564,
+          "F814W_n": -0.013965807249372478,
+          "P_yr": 26.125311958716747,
+          "X_e": 631.5125571317554,
+          "X_n": -1086.26026877622,
+          "Y_e": 954.1711944775632,
+          "Y_n": -795.197976407747,
+          "east": 84.68440858879983,
+          "ecc": 0.33685972257931823,
+          "north": -210.97792575647887,
+          "plx": 501.3568004601628,
+          "pm_e": -2768.8203194123603,
+          "pm_n": 359.4143602474589,
+          "q": 0.8288634394626144,
+          "tp_rel": 0.5094620312357002
+        },
+        "wave": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "peak_days": 11.195728016051028,
+      "peak_gain": 17.131404443393762,
+      "peak_host": "B",
+      "span_days": 1965.5402812787956,
+      "winner": {
+        "alpha_mas": [
+          0.5773498622350862,
+          0.6538611387335634
+        ],
+        "log_likelihood": -292.25879217162856,
+        "mass_mj": [
+          35.23107036514193,
+          29.231839660273494
+        ],
+        "noise_mas": {
+          "F606W": 0.1957428613668524,
+          "F814W": 0.0,
+          "gaia_A": 0.3322063757156316,
+          "gaia_B": 0.31957883829561456,
+          "gaia_shared": 0.8592293777033226,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.3738614728475763,
+          "F606W_n": -0.20144420255295067,
+          "F814W_e": -0.36383451503314024,
+          "F814W_n": 0.26521153958026045,
+          "P_yr": 26.041064607190066,
+          "X_e": 637.8452116108164,
+          "X_n": -1089.787552402436,
+          "Y_e": 949.4278557706759,
+          "Y_n": -787.856437036061,
+          "east": 84.76330767621819,
+          "ecc": 0.33524155042774706,
+          "north": -211.1130792487213,
+          "plx": 501.2289210815792,
+          "pm_e": -2768.7037102242057,
+          "pm_n": 359.387416460524,
+          "q": 0.8297176145177766,
+          "tp_rel": 0.5249673036543221
+        },
+        "wave": [
+          -0.659075547962175,
+          0.30626966602163236,
+          -0.3889529345539942,
+          0.262527122866285
+        ]
+      },
+      "gaia_sequences": 46,
+      "n_pairs": 70,
+      "n_ccd": 1360,
+      "n_exposures": 33,
+      "maximum_days_between_filters": 0.020088750073853134
+    },
+    "omit07": {
+      "A": {
+        "alpha_mas": [
+          0.5798480403332555,
+          0.6571911070861369
+        ],
+        "log_likelihood": -298.801403255168,
+        "mass_mj": [
+          35.018422418824045,
+          29.022201344275132
+        ],
+        "noise_mas": {
+          "F606W": 0.2828409176142994,
+          "F814W": 0.0,
+          "gaia_A": 0.4530879166424258,
+          "gaia_B": 0.2512902664853453,
+          "gaia_shared": 0.8076423720773687,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.4034356421267208,
+          "F606W_n": -0.5150760701411248,
+          "F814W_e": -0.4648862620481157,
+          "F814W_n": -0.12316256402138756,
+          "P_yr": 26.227343364997346,
+          "X_e": 632.0277752496445,
+          "X_n": -1088.2177944216928,
+          "Y_e": 956.5287264456757,
+          "Y_n": -797.6922729947933,
+          "east": 84.69298030392487,
+          "ecc": 0.3386769926993952,
+          "north": -210.95282767046726,
+          "plx": 501.3700749033699,
+          "pm_e": -2768.8392618149146,
+          "pm_n": 359.4125529070562,
+          "q": 0.8287695258560344,
+          "tp_rel": 0.5069001833681037
+        },
+        "wave": [
+          0.0682787625163867,
+          -0.12869410495949665,
+          -0.010333193000472855,
+          0.09530633432565813
+        ]
+      },
+      "B": {
+        "alpha_mas": [
+          0.5794845795075029,
+          0.6566357522513858
+        ],
+        "log_likelihood": -299.07371279443885,
+        "mass_mj": [
+          35.04990013839708,
+          29.05780615778177
+        ],
+        "noise_mas": {
+          "F606W": 0.27799272359959426,
+          "F814W": 0.0,
+          "gaia_A": 0.44500442692219744,
+          "gaia_B": 0.312635514966245,
+          "gaia_shared": 0.8174038739505973,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.37112492394783025,
+          "F606W_n": -0.4459227527635424,
+          "F814W_e": -0.43187024782358646,
+          "F814W_n": -0.05386504753572546,
+          "P_yr": 26.186546587259432,
+          "X_e": 632.6569643050896,
+          "X_n": -1088.125159352597,
+          "Y_e": 955.2474991790286,
+          "Y_n": -796.0053422450378,
+          "east": 84.6868278502682,
+          "ecc": 0.337930161296171,
+          "north": -211.00496088689957,
+          "plx": 501.3560235305928,
+          "pm_e": -2768.796621137098,
+          "pm_n": 359.4010214341351,
+          "q": 0.8290410541269706,
+          "tp_rel": 0.5096805081036099
+        },
+        "wave": [
+          -0.05768405652004417,
+          0.126233267749463,
+          0.041803515483995815,
+          -0.056264539759575696
+        ]
+      },
+      "fixed": [
+        2.581696251608605,
+        2.037077173066905
+      ],
+      "input_sha": {
+        "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b",
+        "joint.npz": "700359c172d7ecbac272b91e1cf17f5039144fbf4d57a555fbc33c483bfefa53"
+      },
+      "max_leverage": 0.33340422729855124,
+      "n_gaia": 155,
+      "n_visits": 11,
+      "null": {
+        "alpha_mas": [
+          0.5792989319078786,
+          0.656503137635074
+        ],
+        "log_likelihood": -300.0922513809723,
+        "mass_mj": [
+          35.066728408841435,
+          29.066593186179272
+        ],
+        "noise_mas": {
+          "F606W": 0.2888034567420924,
+          "F814W": 0.0,
+          "gaia_A": 0.45108694124589666,
+          "gaia_B": 0.301178349200425,
+          "gaia_shared": 0.8131268392085028,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.4582743461143342,
+          "F606W_n": -0.42384547073890605,
+          "F814W_e": -0.5088073565934761,
+          "F814W_n": -0.03789868595119129,
+          "P_yr": 26.133542400128007,
+          "X_e": 631.7248853500844,
+          "X_n": -1086.562287853178,
+          "Y_e": 954.2788119808201,
+          "Y_n": -795.2524662953795,
+          "east": 84.68520484745365,
+          "ecc": 0.33699882441913415,
+          "north": -210.9837245588497,
+          "plx": 501.3558165860605,
+          "pm_e": -2768.816813003026,
+          "pm_n": 359.41283794176263,
+          "q": 0.8288937835116281,
+          "tp_rel": 0.5096314003964537
+        },
+        "wave": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "peak_days": 22.650916894359206,
+      "peak_gain": 19.46400178391457,
+      "peak_host": "B",
+      "span_days": 1965.5402812787956,
+      "winner": {
+        "alpha_mas": [
+          0.5791062440136191,
+          0.6551092171497535
+        ],
+        "log_likelihood": -290.360250489015,
+        "mass_mj": [
+          35.07850176904331,
+          29.1546507075545
+        ],
+        "noise_mas": {
+          "F606W": 0.0,
+          "F814W": 0.0,
+          "gaia_A": 0.43512240078941317,
+          "gaia_B": 0.13343965448439438,
+          "gaia_shared": 0.8214322014908387,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.6329120149705817,
+          "F606W_n": -0.3422228440611784,
+          "F814W_e": -0.6825161884024712,
+          "F814W_n": 0.05664103547459046,
+          "P_yr": 26.08184988171685,
+          "X_e": 632.4117551361439,
+          "X_n": -1086.2076533381291,
+          "Y_e": 952.8510819234882,
+          "Y_n": -793.280846350574,
+          "east": 84.82623170519284,
+          "ecc": 0.3358635774137028,
+          "north": -211.36142802844242,
+          "plx": 501.3012280707742,
+          "pm_e": -2768.572420705428,
+          "pm_n": 359.26149061858564,
+          "q": 0.8311258815872065,
+          "tp_rel": 0.5132407328820446
+        },
+        "wave": [
+          0.24560468060423413,
+          -0.278155577696502,
+          0.404180040801504,
+          -0.12712180870104253
+        ]
+      },
+      "gaia_sequences": 46,
+      "n_pairs": 70,
+      "n_ccd": 1360,
+      "n_exposures": 33,
+      "maximum_days_between_filters": 0.020088750073853134
+    },
+    "omit08": {
+      "A": {
+        "alpha_mas": [
+          0.5795407126593634,
+          0.6569448542994847
+        ],
+        "log_likelihood": -297.4419641036744,
+        "mass_mj": [
+          35.04672198639552,
+          29.038886304911152
+        ],
+        "noise_mas": {
+          "F606W": 0.2525610977356012,
+          "F814W": 0.0,
+          "gaia_A": 0.45183720945065825,
+          "gaia_B": 0.19875080440040047,
+          "gaia_shared": 0.8062738021426845,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.5114939632859986,
+          "F606W_n": -0.6134934160357214,
+          "F814W_e": -0.4983550999483147,
+          "F814W_n": -0.11881136362730259,
+          "P_yr": 26.11036742845616,
+          "X_e": 629.2602763014756,
+          "X_n": -1084.2196359954678,
+          "Y_e": 954.8870348164306,
+          "Y_n": -796.609079540032,
+          "east": 84.68565420770055,
+          "ecc": 0.33670505924645777,
+          "north": -210.91598237851133,
+          "plx": 501.37427818662775,
+          "pm_e": -2768.8615960063676,
+          "pm_n": 359.4204158556321,
+          "q": 0.8285763877198987,
+          "tp_rel": 0.5050285053397243
+        },
+        "wave": [
+          0.14174022132968866,
+          -0.09304488912919824,
+          0.020492012993982588,
+          0.11744565439805159
+        ]
+      },
+      "B": {
+        "alpha_mas": [
+          0.5791610366274554,
+          0.6565315188792665
+        ],
+        "log_likelihood": -297.8304444172496,
+        "mass_mj": [
+          35.08095366195806,
+          29.06611752460644
+        ],
+        "noise_mas": {
+          "F606W": 0.2502313935619839,
+          "F814W": 0.0,
+          "gaia_A": 0.46130702222273434,
+          "gaia_B": 0.18679180244669466,
+          "gaia_shared": 0.8100963137363099,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.5138461915270884,
+          "F606W_n": -0.5959451382526015,
+          "F814W_e": -0.49964769207419685,
+          "F814W_n": -0.10152150064481086,
+          "P_yr": 26.058270868489387,
+          "X_e": 629.4064432129865,
+          "X_n": -1083.5134006979777,
+          "Y_e": 953.5310211617474,
+          "Y_n": -795.0586898581149,
+          "east": 84.68020399523951,
+          "ecc": 0.33577247448034153,
+          "north": -210.90846782213887,
+          "plx": 501.37202077530225,
+          "pm_e": -2768.8517865788576,
+          "pm_n": 359.4308305036259,
+          "q": 0.8285441098520039,
+          "tp_rel": 0.5071060395257065
+        },
+        "wave": [
+          -0.13858718859438449,
+          0.08202171403240302,
+          0.010980925485330851,
+          -0.08566530965276181
+        ]
+      },
+      "fixed": [
+        3.9889300563498864,
+        3.2119694291994847
+      ],
+      "input_sha": {
+        "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b",
+        "joint.npz": "700359c172d7ecbac272b91e1cf17f5039144fbf4d57a555fbc33c483bfefa53"
+      },
+      "max_leverage": 0.3212394644144579,
+      "n_gaia": 155,
+      "n_visits": 11,
+      "null": {
+        "alpha_mas": [
+          0.5786497649934869,
+          0.6558525462325012
+        ],
+        "log_likelihood": -299.43642913184937,
+        "mass_mj": [
+          35.12573906025247,
+          29.109840707427136
+        ],
+        "noise_mas": {
+          "F606W": 0.26353985800076607,
+          "F814W": 0.0,
+          "gaia_A": 0.4510141768476668,
+          "gaia_B": 0.30146738600046397,
+          "gaia_shared": 0.8122643549674777,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.5305075502858266,
+          "F606W_n": -0.47209601534865736,
+          "F814W_e": -0.5055962180666111,
+          "F814W_n": 0.016826277941705468,
+          "P_yr": 26.001849667145347,
+          "X_e": 630.234892353628,
+          "X_n": -1083.3770528383202,
+          "Y_e": 951.7172907958901,
+          "Y_n": -792.7325935261981,
+          "east": 84.6783356941807,
+          "ecc": 0.33473829509795183,
+          "north": -210.95720247354183,
+          "plx": 501.3556634027668,
+          "pm_e": -2768.8320022070943,
+          "pm_n": 359.43025424769934,
+          "q": 0.8287324761336395,
+          "tp_rel": 0.5108803616786294
+        },
+        "wave": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "peak_days": 45.8942030323774,
+      "peak_gain": 15.304298373434222,
+      "peak_host": "B",
+      "span_days": 1965.5402812787956,
+      "winner": {
+        "alpha_mas": [
+          0.576452989722722,
+          0.6538794506327221
+        ],
+        "log_likelihood": -291.78427994513225,
+        "mass_mj": [
+          35.33136503408924,
+          29.24554554849904
+        ],
+        "noise_mas": {
+          "F606W": 0.20519325593551488,
+          "F814W": 0.0,
+          "gaia_A": 0.418892923537085,
+          "gaia_B": 0.0,
+          "gaia_shared": 0.8307027760648017,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.9416657818980684,
+          "F606W_n": -0.3811399450531259,
+          "F814W_e": -0.9236820554607041,
+          "F814W_n": 0.1019139768939311,
+          "P_yr": 25.76393105803343,
+          "X_e": 633.7365155183707,
+          "X_n": -1083.2140734950385,
+          "Y_e": 943.7411472956921,
+          "Y_n": -782.8003936570765,
+          "east": 84.54526902149915,
+          "ecc": 0.3305446796659641,
+          "north": -210.8926827749168,
+          "plx": 501.3996241695268,
+          "pm_e": -2768.939362539382,
+          "pm_n": 359.5585907848478,
+          "q": 0.8277502304335446,
+          "tp_rel": 0.5266666837700164
+        },
+        "wave": [
+          0.4344917581470496,
+          0.42476488413793706,
+          0.0445350331474576,
+          0.35004649165498075
+        ]
+      },
+      "gaia_sequences": 46,
+      "n_pairs": 70,
+      "n_ccd": 1360,
+      "n_exposures": 33,
+      "maximum_days_between_filters": 0.020088750073853134
+    },
+    "omit09": {
+      "A": {
+        "alpha_mas": [
+          0.5796138662793199,
+          0.6569428699338122
+        ],
+        "log_likelihood": -297.0255665488073,
+        "mass_mj": [
+          35.039630257277544,
+          29.038639129776588
+        ],
+        "noise_mas": {
+          "F606W": 0.27597187682779106,
+          "F814W": 0.0,
+          "gaia_A": 0.45283396749536015,
+          "gaia_B": 0.2523468036408868,
+          "gaia_shared": 0.8073941682963443,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.3913992581890139,
+          "F606W_n": -0.5338465723783076,
+          "F814W_e": -0.5055311414677783,
+          "F814W_n": -0.08637650420697529,
+          "P_yr": 26.179291262540605,
+          "X_e": 631.5201719609324,
+          "X_n": -1087.0833520551994,
+          "Y_e": 955.5769111798841,
+          "Y_n": -796.7459303977862,
+          "east": 84.69223561259173,
+          "ecc": 0.3378518281518629,
+          "north": -210.94712919116088,
+          "plx": 501.36991865412375,
+          "pm_e": -2768.842425695641,
+          "pm_n": 359.41640205661423,
+          "q": 0.8287370305154809,
+          "tp_rel": 0.5074519335882561
+        },
+        "wave": [
+          0.06355217742248025,
+          -0.1346422905448591,
+          -0.008240870476192482,
+          0.09455815693470909
+        ]
+      },
+      "B": {
+        "alpha_mas": [
+          0.5792268588948429,
+          0.6563470541912623
+        ],
+        "log_likelihood": -297.30186664755485,
+        "mass_mj": [
+          35.073040927006396,
+          29.07676921481382
+        ],
+        "noise_mas": {
+          "F606W": 0.27069464812265936,
+          "F814W": 0.0,
+          "gaia_A": 0.44153837067114604,
+          "gaia_B": 0.32432309615163213,
+          "gaia_shared": 0.8185762421177648,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.3544322774056198,
+          "F606W_n": -0.45564619367966286,
+          "F814W_e": -0.4677172692648706,
+          "F814W_n": -0.00764964202214779,
+          "P_yr": 26.135677327714216,
+          "X_e": 632.1605904063247,
+          "X_n": -1086.9650641839453,
+          "Y_e": 954.2240986061692,
+          "Y_n": -794.9586661439323,
+          "east": 84.68470280343278,
+          "ecc": 0.33705304898824734,
+          "north": -211.00620952255665,
+          "plx": 501.3535990437788,
+          "pm_e": -2768.795639711291,
+          "pm_n": 359.40501185158615,
+          "q": 0.8290347356913834,
+          "tp_rel": 0.5103636673483041
+        },
+        "wave": [
+          -0.05215278684134261,
+          0.13349736141803228,
+          0.042265240125921914,
+          -0.05654276322259262
+        ]
+      },
+      "fixed": [
+        2.511988304483907,
+        1.959388106988854
+      ],
+      "input_sha": {
+        "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b",
+        "joint.npz": "700359c172d7ecbac272b91e1cf17f5039144fbf4d57a555fbc33c483bfefa53"
+      },
+      "max_leverage": 0.33138357752156694,
+      "n_gaia": 155,
+      "n_visits": 11,
+      "null": {
+        "alpha_mas": [
+          0.5788356980061994,
+          0.6560466483237958
+        ],
+        "log_likelihood": -298.2815607010493,
+        "mass_mj": [
+          35.10896381273492,
+          29.097045367826333
+        ],
+        "noise_mas": {
+          "F606W": 0.28850568101902957,
+          "F814W": 0.0,
+          "gaia_A": 0.4514129651377415,
+          "gaia_B": 0.2938745128374037,
+          "gaia_shared": 0.8120270367051383,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.47549175896167895,
+          "F606W_n": -0.4451495418042974,
+          "F814W_e": -0.5823706607959905,
+          "F814W_n": -0.0031889911650548387,
+          "P_yr": 26.031071940074092,
+          "X_e": 630.3830342026494,
+          "X_n": -1083.91861072881,
+          "Y_e": 952.3513572296895,
+          "Y_n": -793.4555084179115,
+          "east": 84.68018232842964,
+          "ecc": 0.33522794967507835,
+          "north": -210.96130265622125,
+          "plx": 501.35707212317874,
+          "pm_e": -2768.8298951128813,
+          "pm_n": 359.4239512483857,
+          "q": 0.8287640023506501,
+          "tp_rel": 0.5102899448356487
+        },
+        "wave": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "peak_days": 45.90094147207639,
+      "peak_gain": 17.653558115891315,
+      "peak_host": "B",
+      "span_days": 1965.5402812787956,
+      "winner": {
+        "alpha_mas": [
+          0.5759089308538697,
+          0.6527812848414736
+        ],
+        "log_likelihood": -289.4547816431036,
+        "mass_mj": [
+          35.379220145036896,
+          29.317533734579197
+        ],
+        "noise_mas": {
+          "F606W": 0.20082029455284364,
+          "F814W": 0.0,
+          "gaia_A": 0.38676312421381753,
+          "gaia_B": 0.18742196445475418,
+          "gaia_shared": 0.8479628641477126,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.8578973601446921,
+          "F606W_n": -0.16812800029391112,
+          "F814W_e": -0.9664348474427031,
+          "F814W_n": 0.2783001098184811,
+          "P_yr": 25.700030067497362,
+          "X_e": 635.1987118278374,
+          "X_n": -1083.4298473039116,
+          "Y_e": 941.4437316018239,
+          "Y_n": -779.7555815260935,
+          "east": 84.57691551379435,
+          "ecc": 0.3292754416078289,
+          "north": -211.05434941606455,
+          "plx": 501.37862392951104,
+          "pm_e": -2768.843458730679,
+          "pm_n": 359.49971490201295,
+          "q": 0.8286653469011512,
+          "tp_rel": 0.5323556082227137
+        },
+        "wave": [
+          0.4370316198037833,
+          0.4335341129706601,
+          -0.05472811056810155,
+          0.38760166921491385
+        ]
+      },
+      "gaia_sequences": 46,
+      "n_pairs": 70,
+      "n_ccd": 1360,
+      "n_exposures": 33,
+      "maximum_days_between_filters": 0.020088750073853134
+    },
+    "omit10": {
+      "A": {
+        "alpha_mas": [
+          0.5791667185457636,
+          0.6563188169156692
+        ],
+        "log_likelihood": -297.4038802110642,
+        "mass_mj": [
+          35.07971492600395,
+          29.079649515676213
+        ],
+        "noise_mas": {
+          "F606W": 0.2504587653662628,
+          "F814W": 0.0,
+          "gaia_A": 0.44296888718524846,
+          "gaia_B": 0.2896193549321571,
+          "gaia_shared": 0.8099936793062289,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.40195902912174164,
+          "F606W_n": -0.40913372102442636,
+          "F814W_e": -0.39193048146210824,
+          "F814W_n": 0.013414403414925497,
+          "P_yr": 26.136213687078946,
+          "X_e": 632.6533643173221,
+          "X_n": -1087.351630901408,
+          "Y_e": 954.01343312769,
+          "Y_n": -794.6034897448527,
+          "east": 84.70177736820473,
+          "ecc": 0.337062483243654,
+          "north": -210.9845405595671,
+          "plx": 501.3651367921011,
+          "pm_e": -2768.819528686038,
+          "pm_n": 359.4008192118749,
+          "q": 0.8289591171711603,
+          "tp_rel": 0.5112973051009821
+        },
+        "wave": [
+          0.07914918862448253,
+          -0.14666511261773593,
+          0.034611074004245866,
+          0.10598982953924248
+        ]
+      },
+      "B": {
+        "alpha_mas": [
+          0.5786546274818873,
+          0.6555430991976432
+        ],
+        "log_likelihood": -297.8178250002575,
+        "mass_mj": [
+          35.12305464777277,
+          29.128595870700526
+        ],
+        "noise_mas": {
+          "F606W": 0.24217055457387826,
+          "F814W": 0.0,
+          "gaia_A": 0.4143244479649361,
+          "gaia_B": 0.40545103800811066,
+          "gaia_shared": 0.830428558852544,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.3268616025695076,
+          "F606W_n": -0.26399005622012656,
+          "F814W_e": -0.31599256374311957,
+          "F814W_n": 0.16016094785088913,
+          "P_yr": 26.087409061357658,
+          "X_e": 633.6214166397918,
+          "X_n": -1087.469088905354,
+          "Y_e": 952.4043482560501,
+          "Y_n": -792.326628979233,
+          "east": 84.68512368639895,
+          "ecc": 0.3361562319219584,
+          "north": -211.07640606930593,
+          "plx": 501.33433245148905,
+          "pm_e": -2768.7538389206748,
+          "pm_n": 359.4041913510737,
+          "q": 0.8293297995522617,
+          "tp_rel": 0.5151468711796756
+        },
+        "wave": [
+          -0.06283646881404509,
+          0.15388158625585266,
+          0.004812448428508593,
+          -0.059140555638739066
+        ]
+      },
+      "fixed": [
+        3.760850467239834,
+        2.932960888853131
+      ],
+      "input_sha": {
+        "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b",
+        "joint.npz": "700359c172d7ecbac272b91e1cf17f5039144fbf4d57a555fbc33c483bfefa53"
+      },
+      "max_leverage": 0.3208350519207325,
+      "n_gaia": 155,
+      "n_visits": 11,
+      "null": {
+        "alpha_mas": [
+          0.5782373808304929,
+          0.6551337952983494
+        ],
+        "log_likelihood": -299.2843054446841,
+        "mass_mj": [
+          35.16111198356838,
+          29.15592618664569
+        ],
+        "noise_mas": {
+          "F606W": 0.25778633501380177,
+          "F814W": 0.0,
+          "gaia_A": 0.42090746508025007,
+          "gaia_B": 0.39502092263014715,
+          "gaia_shared": 0.825794433901479,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.44264028247594717,
+          "F606W_n": -0.2482666235532089,
+          "F814W_e": -0.4193195175832271,
+          "F814W_n": 0.1702854014030254,
+          "P_yr": 25.98369989755612,
+          "X_e": 632.1664873620228,
+          "X_n": -1084.6980995773736,
+          "Y_e": 950.4022558628424,
+          "Y_n": -790.5752348599993,
+          "east": 84.68680457985886,
+          "ecc": 0.33433385022049,
+          "north": -211.05533197232498,
+          "plx": 501.33465701237617,
+          "pm_e": -2768.772088522037,
+          "pm_n": 359.41517866694056,
+          "q": 0.8292094459433178,
+          "tp_rel": 0.5157341202276495
+        },
+        "wave": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "peak_days": 10.799462130281563,
+      "peak_gain": 16.815876852043516,
+      "peak_host": "B",
+      "span_days": 1965.5402812787956,
+      "winner": {
+        "alpha_mas": [
+          0.5748287392441779,
+          0.6511871603198223
+        ],
+        "log_likelihood": -290.87636701866234,
+        "mass_mj": [
+          35.47491092009813,
+          29.421870522980747
+        ],
+        "noise_mas": {
+          "F606W": 0.0,
+          "F814W": 0.17284929586753045,
+          "gaia_A": 0.42637570789534374,
+          "gaia_B": 0.31403880449565585,
+          "gaia_shared": 0.8204733247375582,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.016708914978749365,
+          "F606W_n": 0.2480032867208533,
+          "F814W_e": 0.01628305967981615,
+          "F814W_n": 0.6653263972100649,
+          "P_yr": 25.73188576791815,
+          "X_e": 642.5351181744246,
+          "X_n": -1089.1833495595242,
+          "Y_e": 939.3267681117832,
+          "Y_n": -774.9682456854113,
+          "east": 84.6549350823368,
+          "ecc": 0.3295921394477834,
+          "north": -211.1173026968023,
+          "plx": 501.3401797402134,
+          "pm_e": -2768.7292326310308,
+          "pm_n": 359.4450112385716,
+          "q": 0.8293712305366758,
+          "tp_rel": 0.5463807657352543
+        },
+        "wave": [
+          -0.40541355994723316,
+          0.243914229927041,
+          -0.16152856077730762,
+          0.2789511815095819
+        ]
+      },
+      "gaia_sequences": 46,
+      "n_pairs": 70,
+      "n_ccd": 1360,
+      "n_exposures": 33,
+      "maximum_days_between_filters": 0.020088750073853134
+    },
+    "omit11": {
+      "A": {
+        "alpha_mas": [
+          0.580008480575192,
+          0.6574114835087774
+        ],
+        "log_likelihood": -297.94698935715473,
+        "mass_mj": [
+          35.00444579301194,
+          29.008067183179705
+        ],
+        "noise_mas": {
+          "F606W": 0.28851102754843244,
+          "F814W": 0.0,
+          "gaia_A": 0.45682805884252525,
+          "gaia_B": 0.2168109960909929,
+          "gaia_shared": 0.8064240499728815,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.47362936092520885,
+          "F606W_n": -0.5993575256455315,
+          "F814W_e": -0.5173984551302432,
+          "F814W_n": -0.1251343797068019,
+          "P_yr": 26.20468663830682,
+          "X_e": 630.3057966107614,
+          "X_n": -1086.4881176700019,
+          "Y_e": 956.7315619901754,
+          "Y_n": -798.4261271866177,
+          "east": 84.69391936810592,
+          "ecc": 0.3383030904334678,
+          "north": -210.9350738229886,
+          "plx": 501.37534975708746,
+          "pm_e": -2768.850677206282,
+          "pm_n": 359.4098933060571,
+          "q": 0.8286966562678928,
+          "tp_rel": 0.5041808835332965
+        },
+        "wave": [
+          0.11792570775921773,
+          -0.14967881072316394,
+          0.0019644168196980756,
+          0.10095245700084507
+        ]
+      },
+      "B": {
+        "alpha_mas": [
+          0.579670059234159,
+          0.6569758191356924
+        ],
+        "log_likelihood": -298.310095706516,
+        "mass_mj": [
+          35.03442377749979,
+          29.0363621794335
+        ],
+        "noise_mas": {
+          "F606W": 0.28496819503109616,
+          "F814W": 0.0,
+          "gaia_A": 0.45689193087574276,
+          "gaia_B": 0.24094505840602348,
+          "gaia_shared": 0.8121733692527323,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.46469677407804877,
+          "F606W_n": -0.5699699390097003,
+          "F814W_e": -0.5078959670651693,
+          "F814W_n": -0.09641788829511103,
+          "P_yr": 26.162843094480813,
+          "X_e": 630.6766086970832,
+          "X_n": -1086.1339868182672,
+          "Y_e": 955.5335914382003,
+          "Y_n": -796.9704688959193,
+          "east": 84.68318259127896,
+          "ecc": 0.33754663266823315,
+          "north": -210.95459264439063,
+          "plx": 501.36885475293263,
+          "pm_e": -2768.825578866532,
+          "pm_n": 359.407808305289,
+          "q": 0.8287951976558999,
+          "tp_rel": 0.506402972231787
+        },
+        "wave": [
+          -0.11004241486029799,
+          0.142833065908358,
+          0.027648249319844935,
+          -0.06989284155246081
+        ]
+      },
+      "fixed": [
+        4.183966028800228,
+        3.4577533300777077
+      ],
+      "input_sha": {
+        "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b",
+        "joint.npz": "700359c172d7ecbac272b91e1cf17f5039144fbf4d57a555fbc33c483bfefa53"
+      },
+      "max_leverage": 0.3373136871637716,
+      "n_gaia": 155,
+      "n_visits": 11,
+      "null": {
+        "alpha_mas": [
+          0.5792288404062296,
+          0.6565141840065126
+        ],
+        "log_likelihood": -300.03897237155485,
+        "mass_mj": [
+          35.07372377892448,
+          29.066381788894272
+        ],
+        "noise_mas": {
+          "F606W": 0.2990608678649194,
+          "F814W": 0.0,
+          "gaia_A": 0.4575287312501352,
+          "gaia_B": 0.2680112436818559,
+          "gaia_shared": 0.809669785391574,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.5395754897781129,
+          "F606W_n": -0.5178200367271679,
+          "F814W_e": -0.5739461980714818,
+          "F814W_n": -0.04921742918867372,
+          "P_yr": 26.080176862745688,
+          "X_e": 630.0215180306787,
+          "X_n": -1084.369046898832,
+          "Y_e": 953.7159275491185,
+          "Y_n": -795.1415689419638,
+          "east": 84.68092125530967,
+          "ecc": 0.3361023474380486,
+          "north": -210.95033742325649,
+          "plx": 501.36182153239776,
+          "pm_e": -2768.8369192063547,
+          "pm_n": 359.4206151599237,
+          "q": 0.8287224354079,
+          "tp_rel": 0.5078771896211152
+        },
+        "wave": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "peak_days": 45.933418978099255,
+      "peak_gain": 15.824922699827653,
+      "peak_host": "B",
+      "span_days": 1965.5402812787956,
+      "winner": {
+        "alpha_mas": [
+          0.5770458432174043,
+          0.6544568620038872
+        ],
+        "log_likelihood": -292.126511021641,
+        "mass_mj": [
+          35.27732736019816,
+          29.20717898426986
+        ],
+        "noise_mas": {
+          "F606W": 0.23635449164785943,
+          "F814W": 0.0,
+          "gaia_A": 0.4199178522024382,
+          "gaia_B": 0.0,
+          "gaia_shared": 0.826116343412356,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.933517175677766,
+          "F606W_n": -0.4333665930188809,
+          "F814W_e": -0.9755961371805106,
+          "F814W_n": 0.029629151560745307,
+          "P_yr": 25.83007716121559,
+          "X_e": 632.9658949866817,
+          "X_n": -1083.5784794296853,
+          "Y_e": 945.8148865638675,
+          "Y_n": -785.3544760247831,
+          "east": 84.56066831631843,
+          "ecc": 0.3316902964057377,
+          "north": -210.92586247874993,
+          "plx": 501.40338775913915,
+          "pm_e": -2768.9150342201715,
+          "pm_n": 359.53227382168086,
+          "q": 0.8279306050044772,
+          "tp_rel": 0.5228902451326781
+        },
+        "wave": [
+          0.39742760089580603,
+          0.4820682564113162,
+          0.04400493309921074,
+          0.369730156526468
+        ]
+      },
+      "gaia_sequences": 46,
+      "n_pairs": 70,
+      "n_ccd": 1360,
+      "n_exposures": 33,
+      "maximum_days_between_filters": 0.020088750073853134
+    },
+    "omit12": {
+      "A": {
+        "alpha_mas": [
+          0.5800690134090992,
+          0.657512561012251
+        ],
+        "log_likelihood": -295.6681642369034,
+        "mass_mj": [
+          34.99914527007882,
+          29.00152648102327
+        ],
+        "noise_mas": {
+          "F606W": 0.23472777624174898,
+          "F814W": 0.0,
+          "gaia_A": 0.46331125051037936,
+          "gaia_B": 0.205364078369265,
+          "gaia_shared": 0.804053205885185,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.4577474601282927,
+          "F606W_n": -0.7298767852652936,
+          "F814W_e": -0.5225728192472164,
+          "F814W_n": -0.16936817936538573,
+          "P_yr": 26.22252026855948,
+          "X_e": 630.4377047855493,
+          "X_n": -1086.8745208944588,
+          "Y_e": 957.1039387147717,
+          "Y_n": -798.8896801039798,
+          "east": 84.69262404037714,
+          "ecc": 0.3386607842214345,
+          "north": -210.92351470883136,
+          "plx": 501.37705585042846,
+          "pm_e": -2768.8563929455686,
+          "pm_n": 359.4169025287482,
+          "q": 0.8286352782968391,
+          "tp_rel": 0.503649997099891
+        },
+        "wave": [
+          0.0794877872311997,
+          -0.14902997034616608,
+          -0.01350431802152648,
+          0.08907367221869461
+        ]
+      },
+      "B": {
+        "alpha_mas": [
+          0.5797793132097961,
+          0.6571381659127178
+        ],
+        "log_likelihood": -295.9491083927179,
+        "mass_mj": [
+          35.02481293325188,
+          29.02584425740359
+        ],
+        "noise_mas": {
+          "F606W": 0.23111175382166535,
+          "F814W": 0.0,
+          "gaia_A": 0.4648064030460719,
+          "gaia_B": 0.22000118063625082,
+          "gaia_shared": 0.8082936217121635,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.45308830411720413,
+          "F606W_n": -0.7134995519229477,
+          "F814W_e": -0.517070829064052,
+          "F814W_n": -0.1531365099085801,
+          "P_yr": 26.183895370996115,
+          "X_e": 630.6502076216815,
+          "X_n": -1086.4413052984257,
+          "Y_e": 956.0568667368398,
+          "Y_n": -797.6556511940109,
+          "east": 84.68200950494501,
+          "ecc": 0.337971175500404,
+          "north": -210.93879665469987,
+          "plx": 501.3716370894601,
+          "pm_e": -2768.8353477098767,
+          "pm_n": 359.4111611021694,
+          "q": 0.8287223207364234,
+          "tp_rel": 0.505406835367322
+        },
+        "wave": [
+          -0.07395167354297222,
+          0.14196338700440236,
+          0.03838209662785404,
+          -0.060666957247431146
+        ]
+      },
+      "fixed": [
+        3.6058411801161583,
+        3.0439528684871675
+      ],
+      "input_sha": {
+        "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b",
+        "joint.npz": "700359c172d7ecbac272b91e1cf17f5039144fbf4d57a555fbc33c483bfefa53"
+      },
+      "max_leverage": 0.3306201256971749,
+      "n_gaia": 155,
+      "n_visits": 11,
+      "null": {
+        "alpha_mas": [
+          0.579323111037724,
+          0.6566970382670645
+        ],
+        "log_likelihood": -297.4710848269615,
+        "mass_mj": [
+          35.06581094451508,
+          29.054779370318727
+        ],
+        "noise_mas": {
+          "F606W": 0.24376766670700295,
+          "F814W": 0.0,
+          "gaia_A": 0.4665113343121761,
+          "gaia_B": 0.23173094629787752,
+          "gaia_shared": 0.8055841441196763,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.5326433172013376,
+          "F606W_n": -0.6769544877351497,
+          "F814W_e": -0.5851314029955845,
+          "F814W_n": -0.12369850122498666,
+          "P_yr": 26.085212523488327,
+          "X_e": 629.4446382392414,
+          "X_n": -1083.9865241807674,
+          "Y_e": 954.0960737238313,
+          "Y_n": -795.8260636087427,
+          "east": 84.67849928136411,
+          "ecc": 0.3362634536151366,
+          "north": -210.92072426398184,
+          "plx": 501.36799729886764,
+          "pm_e": -2768.8540853058917,
+          "pm_n": 359.4278702975392,
+          "q": 0.8285785666355284,
+          "tp_rel": 0.5062542083960194
+        },
+        "wave": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "peak_days": 11.196465474323132,
+      "peak_gain": 20.598369475355753,
+      "peak_host": "B",
+      "span_days": 1965.5402812787956,
+      "winner": {
+        "alpha_mas": [
+          0.5777402360512364,
+          0.6544185383179008
+        ],
+        "log_likelihood": -287.1719000892836,
+        "mass_mj": [
+          35.19660565968352,
+          29.19552666102935
+        ],
+        "noise_mas": {
+          "F606W": 0.0,
+          "F814W": 0.0,
+          "gaia_A": 0.35104140154983404,
+          "gaia_B": 0.2794698590510648,
+          "gaia_shared": 0.8529751480331067,
+          "hst_shared": 0.0
+        },
+        "parameters": {
+          "F606W_e": -0.48528654392219717,
+          "F606W_n": -0.5354085038105438,
+          "F814W_e": -0.5216891269703097,
+          "F814W_n": 0.04008843061811807,
+          "P_yr": 25.9398282503241,
+          "X_e": 631.4992934666362,
+          "X_n": -1083.3295016727789,
+          "Y_e": 949.7306475381911,
+          "Y_n": -790.1120601111345,
+          "east": 84.7464101154256,
+          "ecc": 0.3337054600031501,
+          "north": -211.07167747999065,
+          "plx": 501.24066756784697,
+          "pm_e": -2768.732661472054,
+          "pm_n": 359.40310631339946,
+          "q": 0.8294983596805133,
+          "tp_rel": 0.5149260289951995
+        },
+        "wave": [
+          -0.5502371097747837,
+          0.31915232930848086,
+          -0.43433752101731093,
+          0.33921664625087095
+        ]
+      },
+      "gaia_sequences": 46,
+      "n_pairs": 70,
+      "n_ccd": 1360,
+      "n_exposures": 33,
+      "maximum_days_between_filters": 0.020088750073853134
+    }
+  },
+  "injections": 2184000,
+  "nulls": 246000,
+  "profiles": 48570000
+}

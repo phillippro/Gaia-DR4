@@ -1,0 +1,17 @@
+group	test	host	comparisons	total	variant	law	case	tail_count	n	rate	upper95	simultaneous_upper95
+circular	target	A	12	304	independent	grouped		0	10000	0.0	0.0002995283598	0.0008708965
+circular	blind	A	12	304	rho50	grouped		29	10000	0.0029	0.003952012539	0.0053656432
+eccentric	target	A	4	304	combined	mixture		6	10000	0.0006	0.001183893647	0.0020592953
+eccentric	blind	A	4	304	combined	grouped		83	10000	0.0083	0.009953917254	0.0120708093
+circular	target	B	12	304	independent	grouped		0	10000	0.0	0.0002995283598	0.0008708965
+circular	blind	B	12	304	rho50	mixture		3	10000	0.0003	0.000775181379	0.0015298144
+eccentric	target	B	4	304	joint	grouped		0	10000	0.0	0.0002995283598	0.0008708965
+eccentric	blind	B	4	304	joint	mixture		20	10000	0.002	0.002904884869	0.004147758
+omissions	target	A	24	304	omit05	grouped		2	4000	0.0005	0.001573103449	0.0033333352
+omissions	blind	A	24	304	omit12	mixture		50	4000	0.0125	0.01579544115	0.0200933564
+omissions	target	B	24	304	omit01	grouped		0	4000	0.0	0.000748652688	0.0021758195
+omissions	blind	B	24	304	omit12	mixture		13	4000	0.00325	0.005162188683	0.007861105
+stress	target	A	36	304	rho50	mixture	weak_axis	4	5000	0.0008	0.001829760508	0.0034251949
+stress	target	B	36	304	drift	grouped	profile_axis	5	5000	0.001	0.002101447978	0.0037764918
+direct	likelihood_ratio	A	36	304	clean	grouped	profile_axis	37	3000	0.012333333333333333	0.01619353775	0.0212974387
+direct	likelihood_ratio	B	36	304	drift	grouped	profile_axis	17	3000	0.005666666666666667	0.008487698776	0.0123936368

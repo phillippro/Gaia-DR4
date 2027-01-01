@@ -2,6 +2,8 @@
 
 **Gaia DR4 and HST F814W · 23 December 2026**
 
+> **1 January 2027 update.** The [joint F814W and F606W study](../two_filter/README.md) supersedes the single-filter assessment at 214.48 days. It excludes the 0.179275 Jupiter-mass benchmark on either host under the tested models. This page retains the original 16-period curves and single-filter comparisons.
+
 [Mass curves](results/limits.tsv) · [Recovery counts](results/recovery.tsv) · [Methods](METHODS.md) · [Reproduction](REPRODUCE.md) · [Earlier fit](../RESULTS.md)
 
 At **214.48 days**, the conditional 95% upper limits for a single circular companion are **0.149–0.173 Jupiter masses around A** and **0.131–0.152 around B**. These ranges span two noise models. The masses required to **recover the correct host and period in 95% of blind searches** are higher, at **0.238–0.296 for A** and **0.218–0.257 for B**.
