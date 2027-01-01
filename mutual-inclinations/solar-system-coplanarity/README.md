@@ -1,8 +1,16 @@
-# Solar System Coplanarity Audit & Three-Level Research Plan
+# Solar System coplanarity
+
+[**Eccentricity and alignment in 82 detected pairs**](eccentricity/) asks whether eccentricity predicts mutual inclination and how Jupiter and Saturn compare. The analysis includes joint orbit likelihood grids, numerical tests and a downloadable interactive comparison. Both model families leave the alignment-only classification uncertain. [Methods](eccentricity/METHODS.md) · [Data](eccentricity/DATA.md)
+
+[**Earlier comparison of 44 hosts**](analysis/) examines the evidence for a separate low-inclination population using published constraints. [中文报告](analysis/REPORT_CN.md)
+
+[最新研究](eccentricity/)以 82 个系统的联合轨道拟合为基础，比较木星与土星的互倾角和总角动量亏损。下文保留早期审计和研究方案，样本与模型均有区别。
+
+## Original audit and three-level research plan
 
 基于 `phillippro/Gaia-DR4`（`main` 分支）中 `mutual-inclinations/` 目录的技术审计、2025–2026 年 12 月最新 Gaia DR4 文献综合，以及从木星–土星共面性（L1）扩展至完整太阳系三层级架构（L1–L3）的联合检验方案。
 
-A ready-to-commit companion package for `phillippro/Gaia-DR4` summarizing the verified read-only audit of `mutual-inclinations/`, a literature matrix of verified 2020–December 2026 mutual-inclination studies, and a three-level (L1/L2/L3) Solar System uniqueness test roadmap.
+The original audit reviews `mutual-inclinations/`, compares published studies and sets out a three-level (L1/L2/L3) Solar System research plan. Results and proposed steps below describe that earlier stage.
 
 ## Directory Structure
 
@@ -23,7 +31,7 @@ A ready-to-commit companion package for `phillippro/Gaia-DR4` summarizing the ve
 - **5 pc injection test (`base`, `n = 2,048`)**: `90/2,048` tilted detections (`4.39%`) vs. `91/2,048` flat controls (`4.44%`), SNR-limited by the ~5.5 yr DR4 baseline; positive controls (`÷100` / `÷1000` errors) recover `47.3%` and `97.9%` (`1.2545°` median vs. true `1.2519°`).
 - **Solar System three-level benchmark (`solar_elements.csv`)**: L1 Jupiter–Saturn = `1.252°`; L2 Venus–EMB = `3.395°`, Mars–EMB = `1.850°`, Venus–Mars = `1.941°`, Mercury–EMB = `7.005°`; L3 offset from invariable plane = `0.326°` (Jupiter), `0.932°` (Saturn), `1.578°` (EMB), `1.679°` (Mars), `2.195°` (Venus), `6.344°` (Mercury).
 
-## Next Implementation Steps
+## Original proposed next steps
 
 1. Replace quantile reconstructions with joint `(i₁, Ω₁, i₂, Ω₂)` MCMC / nested-sampling posteriors (e.g., uniform `Octofitter` refits with `Student-t` outlier handling).
 2. Add end-to-end injection-recovery completeness `p(det | Δi, P₁, P₂, e₁, e₂, M₁, M₂, d)` across the full Z26 70-host parent sample and transiting + DR4 cross-matches.

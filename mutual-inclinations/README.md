@@ -6,6 +6,10 @@
 
 ## How unusual is the Jupiter-Saturn alignment?
 
+[**Eccentricity and mutual inclination in 82 detected pairs**](solar-system-coplanarity/eccentricity/) uses joint RV, Gaia DR4 and Hipparcos orbit constraints. It compares the Jupiter–Saturn tilt with total orbital excitation. Both angular models leave the alignment frequency uncertain at the 5% threshold. [Methods](solar-system-coplanarity/eccentricity/METHODS.md) · [Host intervals](solar-system-coplanarity/eccentricity/tables/orbit_posteriors.csv) · [Offline viewer](solar-system-coplanarity/eccentricity/output/Solar-comparison.html)
+
+### Earlier comparisons of published distributions
+
 The fraction of **selected giant-planet pairs** with mutual inclination at most 1.25° depends strongly on the population family. Evaluating three published curves at their central parameters gives 16.87%, 6.64% and 0.84%. These are derived values. At 15° the corresponding fractions are 77.93%, 68.27% and 70.29%. None describes the fraction of all stars with eight Solar System analogues.
 
 Even on the same 44 hosts, the half-normal yields 5.92% and the Fisher family yields 0.75%. A double Rayleigh gives a median of 1.99% with a conditional 95% interval of 0.62% to 27.44%. Changing its width prior to log-uniform moves the median to 10.76%. There is no calibrated rarity estimate at 1.25°.

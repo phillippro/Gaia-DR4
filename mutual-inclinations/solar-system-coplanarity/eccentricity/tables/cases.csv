@@ -1,0 +1,13 @@
+case,group,n,n_rv,n_gaia,hip,states,points,replicates,pilot,sample,predictor,prior,sd,matched,trigger,replica,shape
+checked,primary,82,9592,6425,59,64,262144,8,16384,checked82,maximum,shared,1.0,False,0.0,,"(95, 513, 129)"
+checked_catalogue,primary,62,7140,5052,41,64,98304,6,8192,checked62,maximum,shared,1.0,False,0.0,,"(95, 513, 129)"
+checked_mass,primary,70,8159,5608,49,64,98304,6,8192,checked70,maximum,shared,1.0,False,0.0,,"(95, 513, 129)"
+checked_same,primary,62,7140,5052,41,64,32768,4,4096,checkedSame62,maximum,shared,1.0,False,0.0,,"(95, 513, 129)"
+checked_forecast,primary,15,3221,1068,13,64,32768,4,4096,checked15,maximum,shared,1.0,False,0.0,,"(95, 513, 129)"
+checked_published,literature,46,5271,3584,41,64,98304,6,8192,checked46,maximum,shared,1.0,False,0.0,,"(95, 513, 129)"
+checked_parent,literature,68,7707,5331,57,64,32768,4,4096,checked68,maximum,shared,1.0,False,0.0,,"(95, 513, 129)"
+checked_prior_half,slope,82,9592,6425,59,64,32768,4,4096,checked82,maximum,shared,0.5,False,0.0,,"(95, 513, 129)"
+checked_prior_double,slope,82,9592,6425,59,64,32768,4,4096,checked82,maximum,shared,2.0,False,0.0,,"(95, 513, 129)"
+checked_matched,angular,82,9592,6425,59,64,98304,6,8192,checked82,maximum,shared,1.0,True,0.0,,"(95, 513, 129)"
+checked_matched_catalogue,angular,62,7140,5052,41,64,98304,6,8192,checked62,maximum,shared,1.0,True,0.0,,"(95, 513, 129)"
+checked_matched_mass,angular,70,8159,5608,49,64,98304,6,8192,checked70,maximum,shared,1.0,True,0.0,,"(95, 513, 129)"

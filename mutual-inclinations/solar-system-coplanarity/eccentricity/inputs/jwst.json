@@ -1,0 +1,21 @@
+{
+  "host": "HD145675",
+  "companion": "c",
+  "instrument": "JWST/NIRCam F444W",
+  "citation": "Bardalez Gagliuffi, Balmer et al. (2025), ApJL, 10.3847/2041-8213/ade30f",
+  "source": "https://arxiv.org/pdf/2506.09201",
+  "where": "Page 4 and Figure 1 of the preprint, Table 1 for the stellar mass prior",
+  "mjd": 60449.0,
+  "sep_mas": 1115.0,
+  "sep_error_mas": 5.0,
+  "pa_deg": 225.84,
+  "pa_error_deg": 0.26,
+  "rho": -0.5,
+  "pa_origin": "north through east",
+  "approx_east_mas": -800.0,
+  "approx_north_mas": -777.0,
+  "mstar": 0.98,
+  "mstar_sigma": 0.04,
+  "mstar_unit": "solar masses",
+  "note": "Use the correlated separation and position angle. The rounded Cartesian offsets check the coordinate convention only. The observing span straddles UTC 2024 May 18 and 19."
+}

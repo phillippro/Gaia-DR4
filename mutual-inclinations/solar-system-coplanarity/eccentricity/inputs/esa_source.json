@@ -1,0 +1,306 @@
+{
+  "calibration": "https://github.com/sefffal/HipTyc/blob/v0.4/scripts/04_operators.py",
+  "calibration_blob": "08977809cd76793781522dfcdc0c735dc92fc5ba",
+  "credits": "Floor van Leeuwen and Daniel Michalik, Hipparcos 2 Interactive Data Access Tool",
+  "file": "ResRec_JavaTool_2014.zip",
+  "files": {
+    "H000522.d": {
+      "host": "HD142",
+      "path": "ResRec_JavaTool_2014/H000/H000522.d",
+      "sha256": "ede4ef631604eeccd3a4ed6f3cf6aa204a0ec3406d7caf15bc7191eed7156af1"
+    },
+    "H001640.d": {
+      "host": "HD1605",
+      "path": "ResRec_JavaTool_2014/H001/H001640.d",
+      "sha256": "281ff4f69dfd3a736985760b0c2fdfe0d8179aba79b5dd9f210d691780febd06"
+    },
+    "H003502.d": {
+      "host": "HD4203",
+      "path": "ResRec_JavaTool_2014/H003/H003502.d",
+      "sha256": "bc188f1b5e8323dd02361426a2a8a66ad719241426bdc8d86dd2b3ae6da7dd85"
+    },
+    "H008770.d": {
+      "host": "HD11506",
+      "path": "ResRec_JavaTool_2014/H008/H008770.d",
+      "sha256": "39e24448094feb51d7488c457a4d090ddb534bb01c79b722ad98d969c5adb9b9"
+    },
+    "H009683.d": {
+      "host": "HD12661",
+      "path": "ResRec_JavaTool_2014/H009/H009683.d",
+      "sha256": "0f6aa10966117fde155be149abdea82d3158d2c22dc583def0f8c7e0ea42f3c2"
+    },
+    "H010090.d": {
+      "host": "HIP10090",
+      "path": "ResRec_JavaTool_2014/H010/H010090.d",
+      "sha256": "4098f4e4e5844e5edb3d927b82142c334dc36a2a7865a5ad90e27931277c2043"
+    },
+    "H010337.d": {
+      "host": "BD-21397",
+      "path": "ResRec_JavaTool_2014/H010/H010337.d",
+      "sha256": "e4cbddb24eb9238bc88fd8ea24cc4c8384fa9daf5fad360b4342ffa57a995d92"
+    },
+    "H014810.d": {
+      "host": "HIP14810",
+      "path": "ResRec_JavaTool_2014/H014/H014810.d",
+      "sha256": "5cba08187b14a430565af1ff7415e7d68477de652384d39cf54e4a7031ee09cd"
+    },
+    "H021850.d": {
+      "host": "HD30177",
+      "path": "ResRec_JavaTool_2014/H021/H021850.d",
+      "sha256": "5a455be22388938b9376d9a21ff0c9fca0b1d93d446d233be9b8dc845b21ea17"
+    },
+    "H024681.d": {
+      "host": "HD34445",
+      "path": "ResRec_JavaTool_2014/H024/H024681.d",
+      "sha256": "18673e8ffbcfe6a22626965987abd0e0249066d24eedaf4b0ed1bd8050cd7578"
+    },
+    "H026381.d": {
+      "host": "HD37124",
+      "path": "ResRec_JavaTool_2014/H026/H026381.d",
+      "sha256": "80446d58016d86e9f86e3e865f95082db0b1055290cb99a23f1b078298186d95"
+    },
+    "H026664.d": {
+      "host": "HD37605",
+      "path": "ResRec_JavaTool_2014/H026/H026664.d",
+      "sha256": "d6be1470a838d3ab059aa610775a2a7cd0e8580e5ac6fb496809d7851e37b235"
+    },
+    "H029550.d": {
+      "host": "HD43197",
+      "path": "ResRec_JavaTool_2014/H029/H029550.d",
+      "sha256": "c5ea37c02f0fb5967549f34fce2a720acf9947aded4d5e0d29a2863f3c8f7e22"
+    },
+    "H031592.d": {
+      "host": "7CMa",
+      "path": "ResRec_JavaTool_2014/H031/H031592.d",
+      "sha256": "c8b91dc348d9c80d1b2ddb15e8166112b6be79a2c42a36683e520f97dab48d24"
+    },
+    "H031895.d": {
+      "host": "HD48265",
+      "path": "ResRec_JavaTool_2014/H031/H031895.d",
+      "sha256": "2742f18331dc6987d41b6154950da227403923af1c920d10569ee39e0c7b1beb"
+    },
+    "H032970.d": {
+      "host": "HD50499",
+      "path": "ResRec_JavaTool_2014/H032/H032970.d",
+      "sha256": "7489a1dd339f521d8b8d48415e40eefcacd595f96d3cb149646e19188f7896b9"
+    },
+    "H036941.d": {
+      "host": "HD62364",
+      "path": "ResRec_JavaTool_2014/H036/H036941.d",
+      "sha256": "2ced32bb47e639d7132a0c19a1a06642bb73af6be45aead908c40d27aa01634c"
+    },
+    "H038558.d": {
+      "host": "HD65216",
+      "path": "ResRec_JavaTool_2014/H038/H038558.d",
+      "sha256": "708a5598f8e06081a4393fd08b1a4bce1fd547d4fb7e55a8f7143b0e7eb80efa"
+    },
+    "H039417.d": {
+      "host": "HD66428",
+      "path": "ResRec_JavaTool_2014/H039/H039417.d",
+      "sha256": "ff01c1d6ab382b738f37c6a799b73443f1bf03735e9fdea4afa22e05354d355e"
+    },
+    "H039767.d": {
+      "host": "HD67087",
+      "path": "ResRec_JavaTool_2014/H039/H039767.d",
+      "sha256": "6446663d58c1ea9f5fd998fc5fca11382e0b00aa9e525b6e0506cf63c358fdba"
+    },
+    "H042030.d": {
+      "host": "HD72659",
+      "path": "ResRec_JavaTool_2014/H042/H042030.d",
+      "sha256": "f4787a7448e22d826f0c64911aa1a7420f92204ad3a9d6087d00138a8c99783c"
+    },
+    "H042202.d": {
+      "host": "HD73267",
+      "path": "ResRec_JavaTool_2014/H042/H042202.d",
+      "sha256": "54b10b30f874af9552c69bdf8efdd1f0d1eb7d67fe95f96215bd8306cdad34a2"
+    },
+    "H042282.d": {
+      "host": "HD73526",
+      "path": "ResRec_JavaTool_2014/H042/H042282.d",
+      "sha256": "dc5b0f0ac0379e39fdae2a919a1e43e52a48031b60b8faffd9b2e9f5a51df08c"
+    },
+    "H043569.d": {
+      "host": "HD75784",
+      "path": "ResRec_JavaTool_2014/H043/H043569.d",
+      "sha256": "4902b1853eef233e02df7a9cbde62053c44779420fef06c0ded25158090ba992"
+    },
+    "H043674.d": {
+      "host": "HD75898",
+      "path": "ResRec_JavaTool_2014/H043/H043674.d",
+      "sha256": "2e2c5e310fb3763171fb39c7e4e534681ab9e2cd2ae622bacf85ab5d73d4f19e"
+    },
+    "H047007.d": {
+      "host": "HD82943",
+      "path": "ResRec_JavaTool_2014/H047/H047007.d",
+      "sha256": "8678aa6997883d1671cc0546db71dee04ce12b4c10b1cb27b5a72802752c0ffd"
+    },
+    "H050887.d": {
+      "host": "24Sex",
+      "path": "ResRec_JavaTool_2014/H050/H050887.d",
+      "sha256": "68d1700641eb34812356cae2a19be694c72987fdba027c166d74b38bda4f15ec"
+    },
+    "H052409.d": {
+      "host": "HD92788",
+      "path": "ResRec_JavaTool_2014/H052/H052409.d",
+      "sha256": "8d00d83d591e3921ab5837f61d3fbfdd842b99d6ddea5586187d68e9f23d682d"
+    },
+    "H053721.d": {
+      "host": "47UMa",
+      "path": "ResRec_JavaTool_2014/H053/H053721.d",
+      "sha256": "bb9c528297423a031641a8a48e530e45627f1157eeda25ff1379bdda468fc470"
+    },
+    "H061028.d": {
+      "host": "HD108874",
+      "path": "ResRec_JavaTool_2014/H061/H061028.d",
+      "sha256": "4d8efb8c59f1255b1c58f40ebe407fb38827bb1816903eaeb0e035638f26a24c"
+    },
+    "H062534.d": {
+      "host": "HD111232",
+      "path": "ResRec_JavaTool_2014/H062/H062534.d",
+      "sha256": "c28926970b67b2d38f422bad5b138507645733c700e76103d9ffb1eb4b1f2571"
+    },
+    "H063584.d": {
+      "host": "HD113337",
+      "path": "ResRec_JavaTool_2014/H063/H063584.d",
+      "sha256": "be7769b99e0b4c837cc9bcb49d4fd94cfc8b6a190411e3c365d89113ba8f35d2"
+    },
+    "H063833.d": {
+      "host": "HD113538",
+      "path": "ResRec_JavaTool_2014/H063/H063833.d",
+      "sha256": "8ed4f3a93fa17e0c2bfb0c68c9902e0efc9ca35893ef52d3062a6b4286b0d368"
+    },
+    "H064295.d": {
+      "host": "HD114386",
+      "path": "ResRec_JavaTool_2014/H064/H064295.d",
+      "sha256": "8e60b3b7529740fd0aa4f05f756420e91e5e836de6685c49a21b3729121dbfec"
+    },
+    "H064457.d": {
+      "host": "HD114783",
+      "path": "ResRec_JavaTool_2014/H064/H064457.d",
+      "sha256": "828666b0273995cc222b5228b9ea88165f412706a2f63fb46551e258f80a9d7f"
+    },
+    "H070123.d": {
+      "host": "HD125612",
+      "path": "ResRec_JavaTool_2014/H070/H070123.d",
+      "sha256": "bb66bfb79c9733970704fdd7354a0e98e779163ed923936a2bd2b4e2168fbab7"
+    },
+    "H071395.d": {
+      "host": "HD128311",
+      "path": "ResRec_JavaTool_2014/H071/H071395.d",
+      "sha256": "12fb1abc9ff2ea6b07c5f17a4a00987fe4d6ea1f201be8fa07833566055ee341"
+    },
+    "H074500.d": {
+      "host": "HD134987",
+      "path": "ResRec_JavaTool_2014/H074/H074500.d",
+      "sha256": "df0ea8278a9989d5bb7e5d77daf325a9f7a07dd1006819c4ee2d886d84ff950f"
+    },
+    "H077301.d": {
+      "host": "HD141399",
+      "path": "ResRec_JavaTool_2014/H077/H077301.d",
+      "sha256": "16f1f21931b13b9c08a4f7d80a5ea77f3d9969b0c2fd8628053eb68db8632bf4"
+    },
+    "H079248.d": {
+      "host": "HD145675",
+      "path": "ResRec_JavaTool_2014/H079/H079248.d",
+      "sha256": "5feda5282c41802e2026f296df1e5ac320f6c67a156162025389ee8702b2d70f"
+    },
+    "H080484.d": {
+      "host": "HD148164",
+      "path": "ResRec_JavaTool_2014/H080/H080484.d",
+      "sha256": "e79393b7ffcd5acce0c2e11890c57b573ecd634bd950885fe5f6f30d365b952d"
+    },
+    "H083949.d": {
+      "host": "HD155358",
+      "path": "ResRec_JavaTool_2014/H083/H083949.d",
+      "sha256": "97356ede589e0c63e99ddea28cebe296c4132db802d22a973676b0e2194f493e"
+    },
+    "H084069.d": {
+      "host": "HD154857",
+      "path": "ResRec_JavaTool_2014/H084/H084069.d",
+      "sha256": "d92472698d75a42f5b640bfe6956a4a330c7df08ccee62362c62223636a73df7"
+    },
+    "H084171.d": {
+      "host": "HD156279",
+      "path": "ResRec_JavaTool_2014/H084/H084171.d",
+      "sha256": "987660113910f55b675a54232a9ca3b3c6c86340a0d6b5c5ef8d85b8e6f63fe2"
+    },
+    "H085647.d": {
+      "host": "GJ676A",
+      "path": "ResRec_JavaTool_2014/H085/H085647.d",
+      "sha256": "89acb21f2b3e88488f9cd2a68a982130e68e4548dc1c427eedc0bdb2b277d2b9"
+    },
+    "H086375.d": {
+      "host": "HD159868",
+      "path": "ResRec_JavaTool_2014/H086/H086375.d",
+      "sha256": "f39c43ed2023a9dda8392efc2fa4b669bb15288a1232daa66fc33b8861cb726c"
+    },
+    "H086796.d": {
+      "host": "HD160691",
+      "path": "ResRec_JavaTool_2014/H086/H086796.d",
+      "sha256": "73575fad0127f6358eae3a5a07388d140239c77cb9f11047d1fc4c2bd5ff4acc"
+    },
+    "H088048.d": {
+      "host": "nuOph",
+      "path": "ResRec_JavaTool_2014/H088/H088048.d",
+      "sha256": "67fc54de008be03f418d9ee170bae6858d7a2524f1aedfe0edd995aeb7e19ce0"
+    },
+    "H088414.d": {
+      "host": "HD164604",
+      "path": "ResRec_JavaTool_2014/H088/H088414.d",
+      "sha256": "325f68ffb1bbc4fdf53452dec5665a991b21c14c2d7a4d418d9e8c579e5039f9"
+    },
+    "H089844.d": {
+      "host": "HD168443",
+      "path": "ResRec_JavaTool_2014/H089/H089844.d",
+      "sha256": "83f1b51522b95ed3321e5eaf13b688431ae8c9022c3068ebb8f761d0dae907c8"
+    },
+    "H090485.d": {
+      "host": "HD169830",
+      "path": "ResRec_JavaTool_2014/H090/H090485.d",
+      "sha256": "7a129a6b15993a7763842b917ab1587fc557dc973d6a6db65d1172a87da17db9"
+    },
+    "H095467.d": {
+      "host": "HD181433",
+      "path": "ResRec_JavaTool_2014/H095/H095467.d",
+      "sha256": "7b7d1f3ded3df239e1ec34bae1d0e8f7970a74e5c5e9215b32be15f39af47fc8"
+    },
+    "H095740.d": {
+      "host": "HD183263",
+      "path": "ResRec_JavaTool_2014/H095/H095740.d",
+      "sha256": "7da840dd7e1ce34bf0c0288b1391f696ad2e6666ff7ae7f4b7af904b6a17a5de"
+    },
+    "H104202.d": {
+      "host": "HD200964",
+      "path": "ResRec_JavaTool_2014/H104/H104202.d",
+      "sha256": "534265af2d0afadea7ff55f00e173ac6ac114c8ea6702079ccc0cd64056273c5"
+    },
+    "H104903.d": {
+      "host": "HD202206",
+      "path": "ResRec_JavaTool_2014/H104/H104903.d",
+      "sha256": "6047d5e6105bd51f6b737660f52d9193522b018a51dabfb6c4a21f75b4b558f8"
+    },
+    "H106006.d": {
+      "host": "HD204313",
+      "path": "ResRec_JavaTool_2014/H106/H106006.d",
+      "sha256": "b97a50a919b8a61bf01d525e10a7f582fccd098a42e7633461a9e4402e78e855"
+    },
+    "H107985.d": {
+      "host": "HD207832",
+      "path": "ResRec_JavaTool_2014/H107/H107985.d",
+      "sha256": "caaa88e907d9bdc097524079021f1deb4cc725f18abef8ca8d3e0b2187fe36f9"
+    },
+    "H109388.d": {
+      "host": "GJ849",
+      "path": "ResRec_JavaTool_2014/H109/H109388.d",
+      "sha256": "7d94be67be57b803a6017023cf8fdbf00bce9d1e37ba8acd4668678c2abcca37"
+    },
+    "H111909.d": {
+      "host": "HIP111909",
+      "path": "ResRec_JavaTool_2014/H111/H111909.d",
+      "sha256": "bf24fd44ea33ee7c4b1316a12915ef8699dcb26b914f2c7058143179b8244148"
+    }
+  },
+  "reference": "https://www.cosmos.esa.int/web/hipparcos/hipparcos-2",
+  "sha256": "db850403b396ebfa493a5f457530edfac2c2fab33ad2c8795eb70c0e5a828b59",
+  "url": "https://www.cosmos.esa.int/documents/532822/6470227/ResRec_JavaTool_2014.zip/a58ad12e-cffb-f959-0ed5-2ae26899f61a?t=1631109433177&download=true"
+}

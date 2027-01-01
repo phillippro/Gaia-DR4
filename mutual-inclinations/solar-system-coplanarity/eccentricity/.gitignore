@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.so
+*.dylib
+.venv/
+.pytest_cache/
+tmp/
+!inputs/checked.csv
+!inputs/sources.csv
+!inputs/solar_elements.csv
+!inputs/power_distances.csv.gz
+!inputs/grids/*.npz
+!inputs/population_*.npz
+!tables/*.csv

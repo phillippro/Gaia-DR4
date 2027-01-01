@@ -1,0 +1,85 @@
+{
+  "full_fits": {
+    "chart_velocities.npz": {
+      "sha256": "838200fe579954867b6bfd42f20227c3f925a7c0f7d51a49cd549ce62deda31b",
+      "design_identity": "a1eef6b0c16ed0111d3af8ce90cc388e1c607adda858c411fdfaeaabe1b079e6",
+      "seeds": [
+        75305137,
+        75308246,
+        75311355,
+        75314464
+      ]
+    },
+    "chart_activity.npz": {
+      "sha256": "653a81792c7a8da671c0deb0588bf1904ccfb629684e31aee813df437f1b06cf",
+      "design_identity": "37510d2650a86e45f9de78164e7b0a0959f7d756c3f87207512c04685696672c",
+      "seeds": [
+        75396144,
+        75399253,
+        75402362,
+        75405471
+      ]
+    },
+    "integrate_velocities.npz": {
+      "sha256": "f08b55b786a3600c3f4261f06df1d90f93b427568a5fd225e41af9a3d4cc483e",
+      "design_identity": "d500e50f6a3588f16067b62b658cca8a5289e7be6183cbc615cee6b49b4b1cbb",
+      "seeds": [
+        65629105,
+        65672402,
+        65715699,
+        65758996
+      ]
+    },
+    "integrate_activity.npz": {
+      "sha256": "aa0d7b08f4b159fba8b114397e336f1f47f217eba5aa1fbfcd411194c9bb5e89",
+      "design_identity": "a25f6aea17b76814aeb8c3892970ad4bbb74804581abdc0ab384427521023331",
+      "seeds": [
+        66629112,
+        66672409,
+        66715706,
+        66759003
+      ]
+    }
+  },
+  "comparison": {
+    "absolute_tolerance": 2e-11,
+    "relative_tolerance": 5e-09,
+    "differences": [
+      {
+        "table": "wide14_events.csv",
+        "row_index": 13,
+        "metric": "rhat",
+        "mac": 1.001301560334946,
+        "astro": 1.0012975236334762
+      },
+      {
+        "table": "wide14_events.csv",
+        "row_index": 15,
+        "metric": "rhat",
+        "mac": 1.0015706238499098,
+        "astro": 1.0015690496780456
+      },
+      {
+        "table": "wide14_events.csv",
+        "row_index": 16,
+        "metric": "rhat",
+        "mac": 1.0029785305035634,
+        "astro": 1.002981540609283
+      },
+      {
+        "table": "wide14_summary.csv",
+        "row_index": 9,
+        "metric": "rhat",
+        "mac": 1.0011526861055247,
+        "astro": 1.0011461712947543
+      },
+      {
+        "table": "wide14_summary.csv",
+        "row_index": 11,
+        "metric": "rhat",
+        "mac": 1.0011460502805587,
+        "astro": 1.0011525649666368
+      }
+    ]
+  }
+}
