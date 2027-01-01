@@ -2,6 +2,8 @@
 
 [All Gaia DR4 projects](../README.md) · [ε Indi](../epsilon-indi/README.md) · [Survey report](moons/output/pdf/gaia-companion-search.pdf) · [Measurement catalogue](companion-data/README.md) · [Reproduction guide](REPRODUCE.md)
 
+[HIP 66074 and G 255−34 B](hip-66074/) · Joint orbit fits, later Gaia predictions and satellite sensitivity tests
+
 **No new satellite is securely detected.** The Gaia survey covers 132 ultracool components in 113 systems. The two-source analysis uses Gaia astrometry of both target and reference in 124 directions. The imaging and radial-velocity follow-up tests which object could produce a signal. The sample includes objects with uncertain substellar masses.
 
 **研究结论**　用 Gaia DR4 检查 113 个系统中的 132 个超冷天体，其中 124 个搜索方向同时纳入目标和参考星的天测。结合视向速度及成像资料，尚无可信的新卫星探测。ε Indi 的三源分析同时使用 A、Ba、Bb。在周期固定为 100 天、暗伴星和圆轨道假设下，Ba 和 Bb 的 99% 质量上限分别为 1.46 和 1.63 个木星质量。小质量卫星仍可能漏检。

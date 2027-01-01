@@ -1,0 +1,12 @@
+# Versions used for numerical inference and rendering with Python 3.9
+numpy==1.24.4
+scipy==1.8.0
+astropy==6.0.1
+astropy-iers-data==0.2025.2.10.0.33.26
+pyerfa==2.0.1.5
+rebound==4.6.0
+matplotlib==3.5.1
+reportlab==5.0.1
+PyMuPDF==1.26.4
+Pillow==9.2.0
+fonttools==4.30.0
