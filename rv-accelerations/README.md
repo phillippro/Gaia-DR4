@@ -1,5 +1,13 @@
 # 天测加速度与视向速度 · Astrometric accelerations and RV
 
+## Gaia 视向速度与加速度解的轨道检验 · Forecasting binary orbits
+
+[九页英文报告](acceleration-orbits/Gaia_RV_acceleration.pdf) · [方法与复核代码](acceleration-orbits/) · [汇总数据](acceleration-orbits/results/)
+
+在原样本之外，七参数组的视向速度检验通过数从 729/2,383 增至 744/2,383，改善仍不确定。九参数组在同一批星中恢复两项加速度时间导数后，通过数从 777/2,384 增至 972/2,384。导数能缩小轨道极点的范围，但不少系统仍允许多个周期。独立参考轨道保持盲态。
+
+Run `python3 rv-accelerations/acceleration-orbits/verify.py` from the repository root to check the paired statistics, sample counts and synthetic orbit examples offline.
+
 ## 从地面 RV 档案筛选伴星 · RV archive review
 
 [复核说明与代码](rv-archive/) · [15 页英文报告](rv-archive/RV_Gaia_supervised_20261224.pdf) · [89 个周期信号](rv-archive/results/observed/periodic.csv) · [111 个趋势信号](rv-archive/results/observed/trends.csv) · [逐源跟进清单](rv-archive/results/observed/follow_up.csv)

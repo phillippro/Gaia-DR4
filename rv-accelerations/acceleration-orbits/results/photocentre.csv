@@ -1,0 +1,13 @@
+cohort,subset,minimum_eta,trained,eligible,returned,returned_grids,pole,period,rival,changed,new_scale_only,outside,recentered,survives,pass_and_survives,passing_pair,passing_pair_grids,pair_recentered,pass_new_scale_only
+extension,all,0.8,245,245,173,173,34,50,68,68,68,23,39,183,138,9,9,6,9
+extension,strict,0.8,217,217,162,162,22,36,49,49,49,8,34,175,135,9,9,6,9
+extension,all,0.95,245,245,173,173,12,23,34,34,34,4,20,221,161,4,4,2,4
+extension,strict,0.95,217,217,162,162,7,21,27,27,27,1,18,198,152,4,4,2,4
+extension,all,1,245,245,173,173,0,0,0,0,0,0,0,245,173,0,0,0,0
+extension,strict,1,217,217,162,162,0,0,0,0,0,0,0,217,162,0,0,0,0
+earlier,all,0.8,460,460,405,405,28,49,69,69,69,36,35,389,353,18,18,7,18
+earlier,strict,0.8,407,407,377,377,18,33,48,48,48,9,35,363,342,12,12,7,12
+earlier,all,0.95,460,460,405,405,3,37,40,40,40,18,21,421,377,1,1,0,1
+earlier,strict,0.95,407,407,377,377,2,25,27,27,27,2,20,385,360,0,0,0,0
+earlier,all,1,460,460,405,405,0,0,0,0,0,0,0,460,405,0,0,0,0
+earlier,strict,1,407,407,377,377,0,0,0,0,0,0,0,407,377,0,0,0,0

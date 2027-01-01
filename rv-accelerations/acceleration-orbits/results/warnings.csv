@@ -1,0 +1,17 @@
+cohort,subset,target,trained,warned,warned_change,clear,clear_change
+extension,all,period,2386,2075,831,311,13
+extension,all,p15,2386,888,80,1498,6
+extension,all,p30,2386,302,39,2084,7
+extension,all,either,2386,2141,857,245,10
+extension,strict,period,2210,1934,752,276,4
+extension,strict,p15,2210,810,61,1400,3
+extension,strict,p30,2210,262,28,1948,4
+extension,strict,either,2210,1993,772,217,3
+earlier,all,period,1160,675,246,485,5
+earlier,all,p15,1160,168,19,992,4
+earlier,all,p30,1160,67,9,1093,3
+earlier,all,either,1160,700,253,460,6
+earlier,strict,period,1038,609,205,429,1
+earlier,strict,p15,1038,141,12,897,1
+earlier,strict,p30,1038,55,4,983,1
+earlier,strict,either,1038,631,210,407,1
