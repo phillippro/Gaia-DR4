@@ -236,11 +236,11 @@
   "manuscript": {
     "Letter.pdf": {
       "pages": 12,
-      "sha256": "c11b357c65d1d7683c1e0b01ebd00623ce45994509f74dd5bb39c8f05385e5d9"
+      "sha256": "9f7a37c9fa691fcf88120438ec0df75c6406c3af6bd503836ebf9696c5230e85"
     },
     "Appendices.pdf": {
       "pages": 4,
-      "sha256": "eb194f3434bfcc024c7b629754ce01ccbae01272b43efde197c688afce1584d8",
+      "sha256": "d96f420c18181c5f60233e54d4d9497199e3448fe2d604c52dc37463882ffaef",
       "first_page": 9,
       "last_page": 12,
       "links": 68,
@@ -278,13 +278,13 @@
       "https://github.com/phillippro/Gaia-DR4/blob/main/tau-ceti/apjl_followup/annual-orbits/output/Supporting_data.zip",
       "https://github.com/phillippro/Gaia-DR4/tree/main/tau-ceti/apjl_followup/annual-orbits"
     ],
-    "TeX_sha256": "11756a77b66b2f0e2dd62d1098452c43c94c29253fcf6dfbb62989189439c395",
+    "TeX_sha256": "08965690654d447a2543bd8dc20123f35bb4b960db2f109b925ad1c97aa5b070",
     "cited_references": 20,
     "black_panel_labels": 16,
     "abstract_words": 289,
     "abstract_within_250_words": false,
-    "body_text": 2686,
-    "inclusive": 3486
+    "body_text": 2698,
+    "inclusive": 3497
   },
   "versions": {
     "python": "3.9.0",
