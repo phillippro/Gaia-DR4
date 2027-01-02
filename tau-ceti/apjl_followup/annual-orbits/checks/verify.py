@@ -561,6 +561,10 @@ def extension_checks():
             (central if q["interval"] == "year" else sides).append(z)
         for tag in ("365", "385"):
             assert 0 <= float(z["weak1_" + tag]) <= float(z["weak2_" + tag]) <= 1.00000001
+    # Figure 1d uses the same brightness cut for all three period intervals.
+    assert all(310 <= float(row["P"]) < 410 for row in central)
+    assert sum(210 <= float(row["P"]) < 310 for row in sides) == 6
+    assert sum(410 <= float(row["P"]) < 510 for row in sides) == 2
     for seq, n, sgn, dist in ((central, 31, 27, 0.100), (sides, 8, 3, 0.724)):
         assert len(seq) == n and sum(int(v["signed_match"]) for v in seq) == sgn
         assert round(statistics.median(float(v["discrepancy"]) for v in seq), 3) == dist
@@ -961,8 +965,11 @@ def manuscript_test(proof, path, total, check, draft=False):
         "0.908",
         "+0.41",
         "26 of 28",
-        "27 have the predicted sense",
-        "25 of 31 central orbits and two of eight neighbors",
+        r"Circles mark 31 orbits with $310\le P<410$~days",
+        r"Squares mark six with $210\le P<310$~days and two with $410\le P<510$~days",
+        r"27 of 31 orbits with $310\le P<410$~days have the predicted sense",
+        "three of eight at 210--310 or 410--510 days",
+        "25 of 31 central orbits and two of eight in the flanking intervals",
         "0.562",
         r"0.03\%",
         "0.724",

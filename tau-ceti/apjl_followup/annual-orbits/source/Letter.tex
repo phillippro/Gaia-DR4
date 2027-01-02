@@ -49,7 +49,7 @@ For a parallax of 1~mas, the $+0.71$~mas AC component becomes a $-0.71$~mas AL s
 \begin{figure*}[t]
 \centering
 \includegraphics[width=.955\textwidth]{figures/geometry.pdf}
-\caption{How an AL offset mimics an annual orbit. (a) A $90^\circ$ turn from $\bb p$ (blue) to $\bb q$ (red) maps the AC component onto the negative AL axis (thick segments). We exaggerate the $\bb z$--$\bb h$ angle to $12^\circ$. Angles are measured in three dimensions. (b) AL factors at 59 visits to \tauCet{}. Rings mark two visits with opposite signs of $p_{\rm AL}$. The dashed line marks $-\cos45^\circ$. (c) Maximum squared overlap $f_W(P)$ for circular orbits. The band spans the central 80\% of the orbital sample. At 385.2 days, the circle shows $f_W(P)$ for \tauCet{} and the diamond shows $C_W^2$ for the K26 orbit. Shading marks 310--410 days. (d) Published inclinations at $G<4$ for 310--410 days (circles) and adjacent periods (squares). The diagonal shows the annual prediction.}\label{fig:geo}
+\caption{How an AL offset mimics an annual orbit. (a) A $90^\circ$ turn from $\bb p$ (blue) to $\bb q$ (red) maps the AC component onto the negative AL axis (thick segments). We exaggerate the $\bb z$--$\bb h$ angle to $12^\circ$. Angles are measured in three dimensions. (b) AL factors at 59 visits to \tauCet{}. Rings mark two visits with opposite signs of $p_{\rm AL}$. The dashed line marks $-\cos45^\circ$. (c) Maximum squared overlap $f_W(P)$ for circular orbits. The band spans the central 80\% of the orbital sample. At 385.2 days, the circle shows $f_W(P)$ for \tauCet{} and the diamond shows $C_W^2$ for the K26 orbit. Shading marks 310--410 days. (d) Published inclinations at $G<4$. Circles mark 31 orbits with $310\le P<410$~days. Squares mark six with $210\le P<310$~days and two with $410\le P<510$~days. The dashed line shows $\cos i=-\sin\beta$.}\label{fig:geo}
 \end{figure*}
 
 The fitted inclination $i$ tests the predicted sense of circulation (Figure~\ref{fig:geo}d). A projected circular orbit has axis ratio $|\cos i|$. At ecliptic latitude $\beta$, both the parallactic ellipse and its $90^\circ$ rotation have axis ratio $|\sin\beta|$ and the same sense of circulation. Hence $\cos i=-\sin\beta$ in the \textit{Gaia} convention, regardless of the sign of $b$ (Appendix~\ref{app:geometry}).
@@ -69,7 +69,7 @@ For a specified orbit, a free AL offset absorbs a fraction $C_W^2$ of the residu
 
 \section{Sample selection and measurements}\label{sec:data}
 \subsection{Orbital and comparison samples}
-Both samples require public \gdr{} epoch astrometry. We select \oa{} solutions with $210\le P<510$~days from the main and supplementary two-body orbit tables \citep{dr4,sahlmann}. To test whether the predicted alignment is strongest near one year, we compare the central interval flagged by K26 ($310\le P<410$~days) with the two adjacent 100-day intervals (Table~\ref{tab:sample}).
+Both samples require public \gdr{} epoch astrometry. We select \oa{} solutions with $210\le P<510$~days from the main and supplementary two-body orbit tables \citep{dr4,sahlmann}. We test for stronger alignment in the central interval flagged by K26 ($310\le P<410$~days) than in the two flanking 100-day intervals (Table~\ref{tab:sample}).
 
 We estimate AL offsets independently using comparison stars drawn from \texttt{gaia\_source}. We exclude the five examples discussed by K26 and any source with a period in the same 210--510 day range in either run's two-body or multiple-orbit tables. Undetected companions may remain.
 
@@ -138,9 +138,9 @@ The 295 comparison stars at $G<4$ have median AL offsets of $-527$~\uas{} below 
 
 To test the rotated ellipse directly, we replaced the negative unit offset in Equation~\ref{eq:cosine} by the measured $-p_{\rm AC}$ at each visit and refitted the five sky parameters. For all 49 central orbits at $G<5$ the sign was unchanged and the absolute change in the cosine was below 0.002.
 
-Of the 31 bright central orbits, 27 have the predicted sense of circulation ($\cos i$ and $-\sin\beta$ have the same sign), compared with three of eight in the adjacent period intervals (Figure~\ref{fig:geo}d). Both predictions hold for 25 of 31 central orbits and two of eight neighbors. The two tests share the same orbital elements.
+At $G<4$, 27 of 31 orbits with $310\le P<410$~days have the predicted sense of circulation ($\cos i$ and $-\sin\beta$ agree in sign), compared with three of eight at 210--310 or 410--510 days (Figure~\ref{fig:geo}d). Both predictions hold for 25 of 31 central orbits and two of eight in the flanking intervals. The tests share orbital elements.
 
-Let $Q$ be the semimajor axis divided by its formal error. In an exploratory split, all 26 central orbits with $Q<5$ have $C_W>0$, compared with three of five at $Q\ge5$ (Figure~\ref{fig:range}d). All eight neighbors have $Q\ge5$, so they provide no comparison at low precision.
+Let $Q$ be the semimajor axis divided by its formal error. In an exploratory split, all 26 central orbits with $Q<5$ have $C_W>0$, compared with three of five at $Q\ge5$ (Figure~\ref{fig:range}d). Neither flanking interval contains an orbit with $Q<5$ for comparison.
 
 To test for a selection bias in $C_W$, we simulated a circular orbit search on these 31 scan patterns with approximate catalog cuts (Appendix~\ref{app:selection}). With randomly oriented orbits added to resampled residuals, 50.0\% of selected central peaks had $C_W>0$. Adding the offset predicted from other sky regions raised this fraction to 94.7\%. Reversing the offset lowered it to 5.2\%. These simulations cannot quantify catalog contamination.
 
