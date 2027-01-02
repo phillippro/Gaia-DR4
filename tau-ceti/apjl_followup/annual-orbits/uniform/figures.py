@@ -88,92 +88,97 @@ def label(ax, x, y, s, col=INK, sz=8, ha="center", va="center", **kwargs):
 
 
 def diagram(fig):
-    """Orthographic view of the 3-D field-center construction in the geometry guide."""
-    ax = fig.add_axes([0.004, 0.512, 0.464, 0.477])
-    gold, slate = "#946200", "#445F75"
-    phi = np.pi / 4
+    """Orthographic drawing of the off-center construction in Gaia_AL, p. 1."""
+    ax = fig.add_axes([0.004, 0.518, 0.465, 0.47])
     ax.axis("off")
-    ax.set_xlim(-1.13, 1.48)
-    ax.set_ylim(-0.73, 1.22)
     ax.set_aspect("equal")
+    ax.set_xlim(-1.27, 1.32)
+    ax.set_ylim(-0.665, 1.17)
+    navy, purple, gold = "#18344D", "#8543A0", "#AB6800"
+    blue, red, green = "#0077B8", "#CC4224", "#007C6B"
+
+    # Coordinates are along scan, across scan, and toward the star.
+    # The 12 degree field angle is exaggerated. Fix the solar aspect
+    # angle in three dimensions before projecting into the drawing.
     al, h, n = np.eye(3)
-    spin = h.copy()
-    sun = np.array([0.5, np.cos(phi), 0.5])
-    p = sun - n * (sun @ n)
+    zeta, xi, phase = np.deg2rad([12, 45, 43])
+    spin = np.cos(zeta) * h + np.sin(zeta) * n
+    radial = np.cos(phase) * al + np.sin(phase) * np.cross(al, spin)
+    sun = np.cos(xi) * spin + np.sin(xi) * radial
+    p = sun - (sun @ n) * n
     q = np.cross(n, p)
+    pac = (p @ h) * h
+    qal = (q @ al) * al
+    np.testing.assert_allclose(np.cross(spin, n) / np.cos(zeta), al, atol=1e-14)
     np.testing.assert_allclose(
-        [sun @ sun, spin @ sun, p @ q, q @ al], [1, np.cos(phi), 0, -np.cos(phi)], atol=1e-14
+        [sun @ sun, spin @ sun, spin @ h, p @ n, q @ n, p @ q, q @ al],
+        [1, np.cos(xi), np.cos(zeta), 0, 0, 0, -(p @ h)], atol=1e-14,
     )
-    np.testing.assert_allclose(np.cross(spin, n), al, atol=1e-14)
-    np.testing.assert_allclose([n @ p, n @ q, q @ al], [0, 0, -(p @ h)], atol=1e-14)
-    # Rotate an orthonormal camera basis so the AL vector slopes 12 deg down.
-    a, b = np.deg2rad([49, 246])
-    camera = np.array(
-        [[np.cos(b), np.sin(b), 0], [-np.sin(b) * np.cos(a), np.cos(b) * np.cos(a), np.sin(a)]]
-    )
-    roll = np.deg2rad(-12) - np.arctan2(*((camera @ al)[::-1]))
-    c, s = np.cos(roll), np.sin(roll)
-    camera = np.array([[c, -s], [s, c]]) @ camera
+    np.testing.assert_allclose(q @ al, (np.sin(zeta) * (n @ sun) - np.cos(xi)) / np.cos(zeta))
+
+    # The sightline projects vertically, so the dashed segment from s
+    # to p visibly follows the normal to the tangent plane.
+    a, b = np.deg2rad([17, 37])
+    right = np.cos(a) * al + np.sin(a) * h
+    up = np.sin(b) * np.cross(n, right) + np.cos(b) * n
+    camera = np.stack((right, up))
     np.testing.assert_allclose(camera @ camera.T, np.eye(2), atol=1e-14)
 
-    def project(w):
-        return np.asarray(w) @ camera.T
+    def view(v):
+        return np.asarray(v) @ camera.T
 
-    def seg(x, y, colour, width=0.85, style="-", z=2):
-        ax.plot(*project([x, y]).T, lw=width, ls=style, color=colour, zorder=z)
+    def line(points, color, lw=0.8, z=2, style="-"):
+        ax.plot(*view(points).T, color=color, lw=lw, ls=style, zorder=z, solid_capstyle="round")
 
-    def vec(w, colour, width=1.55):
-        arrow(ax, (0, 0), project(w), colour, width, 9.4, 6)
+    def vec(v, color, lw=1.3, z=5):
+        arrow(ax, (0, 0), view(v), color, lw, 8.2, z)
 
-    box = [-1.16 * al - 0.34 * h, 1.13 * al - 0.34 * h, 1.13 * al + 0.98 * h, -1.16 * al + 0.98 * h]
-    ax.add_patch(Polygon(project(box), facecolor="#F0F6FA", lw=0.8, ec="#B9CEDC", zorder=0))
-    for x in [-0.76, -0.38, 0.38, 0.76]:
-        seg(x * al - 0.34 * h, x * al + 0.98 * h, GRID, 0.5)
-    for y in [0.33, 0.66]:
-        seg(-1.16 * al + y * h, 1.13 * al + y * h, GRID, 0.5)
-    # The Sun sits away from the plane. Its perpendicular foot gives p.
-    seg(-1.16 * al, 0 * al, slate, 0.85)
-    seg(-0.34 * h, 0 * h, LIGHT, 0.8)
-    seg(p, sun, gold, 1, (0, (2, 1.6)), 5)
-    # Project the rotated vector back onto the negative scan axis.
-    foot = (q @ al) * al
-    seg(q, foot, RUST, 0.95, (0, (2.2, 1.7)), 5)
-    seg(0 * al, foot, RUST, 2.3, z=5)
-    ax.plot(*project(foot), "s", ms=4.0, mfc=RUST, mec="white", mew=0.5, zorder=7)
-    # The right-angle mark lies in the sky plane, like the two vectors.
-    corner = 0.19 * np.array([p, p + q, q])
-    ax.plot(*project(corner).T, lw=0.8, color=slate, zorder=4)
-    vec(1.21 * al, slate, 1.0)
-    vec(1.12 * spin, TEAL, 1.28)
-    vec(n, INK, 1.25)
-    vec(sun, gold)
-    vec(p, BLUE)
-    vec(q, RUST)
-    # Exact 3D arc of the solar aspect angle.
-    t = np.linspace(0, phi, 50)[:, None]
-    perp = (sun - spin * (sun @ spin)) / np.sin(phi)
-    curved = 0.45 * (np.cos(t) * spin + np.sin(t) * perp)
-    # The projected parallax arrow is drawn in front of this curve.
-    ax.plot(*project(curved).T, color=gold, lw=0.85, zorder=4)
-    ax.plot(0, 0, "o", ms=5.6, mec="white", mew=0.6, mfc=INK, zorder=8)
-    label(ax, -0.150, -0.152, "Gaia", INK, 8.25, "right", weight="bold")
-    label(ax, 0.575, 1.052, r"Spin axis $\mathbf{z}$ (AC)", TEAL, 8.25, weight="bold")
-    label(ax, 0.91, -0.205, r"AL $\mathbf{l}$", slate, 8.2, "left", weight="bold")
-    label(ax, 0.592, -0.586, r"To star $\mathbf{n}$", INK, 8.5, "left", weight="bold")
-    label(ax, 1.01, 0.228, r"Sun $\mathbf{s}$", gold, 8.2, "left", weight="bold")
-    label(ax, 0.785, 0.58, r"$\mathbf{p}$", BLUE, 10.0, weight="bold")
-    label(ax, -0.322, 0.616, r"$\mathbf{q}$", RUST, 10.0, weight="bold")
-    label(ax, -0.607, -0.034, r"$q_{\rm AL}\simeq-0.71$", RUST, 7.8)
-    label(ax, 0.65, 0.292, r"$\xi$", gold, 9.6)
-    label(
-        ax,
-        -0.770,
-        0.391,
-        "Sky plane",
-        slate,
-        7.6,
-        rotation=np.rad2deg(np.arctan2(*project(h)[::-1])),
-    )
+    base = np.zeros(3)
+    left, right_edge, front, back = -1.02, 1.02, -0.65, 1.07
+    corners = [(left, front), (right_edge, front), (right_edge, back), (left, back)]
+    box = [x * al + y * h for x, y in corners]
+    ax.add_patch(Polygon(view(box), facecolor="#EEF6FB", lw=0.65, ec="#B5CDDD", zorder=0))
+    for x in np.arange(-4, 5) * 0.204:
+        if x:
+            line([x * al + y * h for y in (front, back)], "#D6E6F0", 0.4, 1)
+    for y in [-0.43, -0.215, 0.215, 0.43, 0.645, 0.86]:
+        line([x * al + y * h for x in (left, right_edge)], "#D6E6F0", 0.4, 1)
+    line([left * al, base], navy, 0.65)
+    line([front * h, base], navy, 0.65)
+    vec(1.15 * al, navy, 1.05)
+    vec(1.10 * n, navy, 1.25)
+    vec(1.48 * h, green, 1.05)
+    vec(1.24 * spin, purple, 1.45)
+    vec(sun, gold, 1.5)
+    dash = (0, (2.8, 1.65))
+    for u, v, color in [(sun, p, gold), (p, pac, blue), (q, qal, red)]:
+        line([u, v], color, 0.98, 4, dash)
+    vec(p, blue, 1.5, 7)
+    vec(q, red, 1.5, 7)
+    for component, color in [(pac, blue), (qal, red)]:
+        line([base, component], color, 2.6, 6)
+        ax.plot(*view(component), "o", ms=4.2, mec="none", mfc=color, zorder=8)
+
+    # Draw both arcs in their physical planes, then project them.
+    t = np.linspace(0, xi, 50)[:, None]
+    line(0.78 * (np.cos(t) * spin + np.sin(t) * radial), gold, 1.0, 4)
+    t = np.linspace(0, np.pi / 2, 50)[:, None]
+    line(0.44 * (np.cos(t) * p + np.sin(t) * q), navy, 0.9, 4)
+    ax.plot(0, 0, "o", ms=5.6, mec="white", mew=0.65, mfc=navy, zorder=9)
+
+    label(ax, -0.115, -0.140, "Gaia", navy, 7.5, "right", weight="bold")
+    label(ax, -0.043, 0.955, r"$\mathbf{n}$  Star", navy, 8.1, weight="bold")
+    label(ax, 0.363, 1.044, r"$\mathbf{z}$  Spin axis", purple, 8.1, weight="bold")
+    label(ax, 0.493, 0.912, r"+AC  $\mathbf{h}$", green, 7.9, "left", weight="bold")
+    label(ax, 0.775, 0.762, r"$\mathbf{s}$  Sun", gold, 8.1, "left", weight="bold")
+    label(ax, 1.090, -0.343, r"+AL  $\mathbf{l}$", navy, 8, weight="bold")
+    label(ax, *(view(p) + [0.085, 0.012]), r"$\mathbf{p}$", blue, 9.6)
+    label(ax, *(view(q) + [-0.075, 0.045]), r"$\mathbf{q}$", red, 9.6)
+    label(ax, 0.110, 0.509, r"$p_{\rm AC}$", blue, 8.0)
+    label(ax, -0.62, -0.025, r"$q_{\rm AL}$", red, 8.0)
+    label(ax, -0.120, 0.299, r"$90^\circ$", navy, 7.9)
+    label(ax, 0.505, 0.731, r"$45^\circ$", gold, 7.8)
+    label(ax, -1.20, -0.445, "Tangent plane", navy, 7.7, "left", weight="bold")
     return ax
 
 
