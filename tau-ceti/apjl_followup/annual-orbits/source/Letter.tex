@@ -35,24 +35,24 @@ In this Letter, we show that a constant AL offset can mimic motion along the par
 
 \section{The geometry of an annual signal}\label{sec:geometry}
 \subsection{The rotated parallactic ellipse}
-For a star with a parallax of 1~mas, the parallactic displacement along the scan can change sign between visits. At field center the across-scan (AC) displacement stays near $+0.71$~mas. A $90^\circ$ rotation on the sky turns this AC component into an AL shift of nearly $-0.71$~mas (Figure~\ref{fig:geo}a).
+In Figure~\ref{fig:geo}a, the unit vectors $\bb s$ and $\bb n$ point from \textit{Gaia} toward the Sun and the star, respectively. For a circular 1~au orbit, projecting $\bb s$ onto the star's tangent plane gives the parallax factor $\bb p=\bb s-(\bb s\cdot\bb n)\bb n$. As \textit{Gaia} orbits the Sun, the tip of this blue arrow traces the parallactic ellipse once a year.
 
-The unit vectors $\bb n$, $\bb l$, and $\bb s$ point toward the star, along the scan, and toward the Sun, respectively. The AC direction is $\bb h=\bb n\times\bb l$. For an observer on a circular 1~au orbit, projecting $\bb s$ onto the tangent plane gives the parallax factor $\bb p=\bb s-(\bb s\cdot\bb n)\bb n$. A $90^\circ$ rotation about $\bb n$ maps $\bb h$ to $-\bb l$. Thus $\bb q=\bb n\times\bb p$ satisfies $q_{\rm AL}=-p_{\rm AC}$ at every visit.
+Let $\bb z$ be the unit vector along \textit{Gaia}'s spin axis. As the spacecraft spins, the Sun appears to circle $\bb z$ at a nearly fixed solar aspect angle $\xi=\arccos(\bb z\cdot\bb s)\simeq45^\circ$ \citep{mission}. The scan direction $\bb l$ changes between visits, but the across-scan (AC) direction $\bb h=\bb n\times\bb l$ stays close to $\bb z$. Because $\bb h$ lies in the tangent plane, projecting $\bb s$ preserves its AC component. Thus $p_{\rm AC}$ stays near $\cos\xi$.
 
-Let $\bb z$ be the unit vector along \textit{Gaia}'s spin axis. The solar aspect angle $\xi=\arccos(\bb z\cdot\bb s)$ stays near $45^\circ$ \citep{mission}. With $\bb h=\bb z$ at field center,
+Rotating $\bb p$ by $90^\circ$ gives the perpendicular vector $\bb q=\bb n\times\bb p$. The same turn carries $\bb h$ into $-\bb l$. With $\bb h=\bb z$ at field center,
 \begin{equation}
  q_{\rm AL}=\bb l\cdot\bb q=-p_{\rm AC}=-\bb z\cdot\bb s=-\cos\xi .
  \label{eq:rotate}
 \end{equation}
-An AL offset $b$ mimics the displacement $-b\bb q/\cos\xi$. For uniform solar motion this traces a projected one-year circular orbit of semimajor axis $|b|/\cos\xi$. A negative offset produces a positive displacement along $\bb q$.
+For a parallax of 1~mas, the $+0.71$~mas AC component becomes a $-0.71$~mas AL shift. Thus a constant AL offset $b$ is nearly indistinguishable from annual motion $-b\bb q/\cos\xi$ along the rotated ellipse. For uniform solar motion this is a projected circular orbit of semimajor axis $|b|/\cos\xi$.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=.955\textwidth]{figures/geometry.pdf}
-\caption{How an AL offset mimics an annual orbit. (a) The thick segments show how rotating $\bb p$ into $\bb q$ maps $p_{\rm AC}$ to $q_{\rm AL}$. We exaggerate the separation of $\bb z$ and $\bb h$ to $12^\circ$. Both labeled angles are measured in three dimensions. (b) AL factors at 59 visits to \tauCet{}. Rings mark two visits with opposite signs of $p_{\rm AL}$. The dashed line marks $-\cos45^\circ$. (c) Maximum squared overlap $f_W(P)$ for circular orbits. The band spans the central 80\% of the orbital sample. At 385.2 days, the circle shows $f_W(P)$ for \tauCet{} and the diamond shows $C_W^2$ for the K26 orbit. Shading marks 310--410 days. (d) Published inclinations at $G<4$ for 310--410 days (circles) and adjacent periods (squares). The diagonal shows the annual prediction.}\label{fig:geo}
+\caption{How an AL offset mimics an annual orbit. (a) A $90^\circ$ turn from $\bb p$ (blue) to $\bb q$ (red) maps the AC component onto the negative AL axis (thick segments). We exaggerate the $\bb z$--$\bb h$ angle to $12^\circ$. Angles are measured in three dimensions. (b) AL factors at 59 visits to \tauCet{}. Rings mark two visits with opposite signs of $p_{\rm AL}$. The dashed line marks $-\cos45^\circ$. (c) Maximum squared overlap $f_W(P)$ for circular orbits. The band spans the central 80\% of the orbital sample. At 385.2 days, the circle shows $f_W(P)$ for \tauCet{} and the diamond shows $C_W^2$ for the K26 orbit. Shading marks 310--410 days. (d) Published inclinations at $G<4$ for 310--410 days (circles) and adjacent periods (squares). The diagonal shows the annual prediction.}\label{fig:geo}
 \end{figure*}
 
-The inclination $i$ of the apparent orbit provides a second test. A projected circular orbit has a minor-to-major axis ratio $|\cos i|$. At ecliptic latitude $\beta$, the parallactic ellipse traced by $\bb p$ and the rotated ellipse traced by $\bb q$ both have axis ratio $|\sin\beta|$ and the same sense of circulation. In the \textit{Gaia} convention this gives $\cos i=-\sin\beta$ (Appendix~\ref{app:geometry}). Reversing $b$ preserves the sense of circulation, so we can test this prediction without knowing the offset sign (Figure~\ref{fig:geo}d).
+The fitted inclination $i$ tests the predicted sense of circulation (Figure~\ref{fig:geo}d). A projected circular orbit has axis ratio $|\cos i|$. At ecliptic latitude $\beta$, both the parallactic ellipse and its $90^\circ$ rotation have axis ratio $|\sin\beta|$ and the same sense of circulation. Hence $\cos i=-\sin\beta$ in the \textit{Gaia} convention, regardless of the sign of $b$ (Appendix~\ref{app:geometry}).
 
 \subsection{Overlap between orbital motion and an AL offset}\label{sec:metric}
 We compare two noiseless AL signals at the actual \textit{Gaia} visits. We project the published orbit onto the scan direction at each epoch to obtain $\bb o$. The second signal is a constant negative unit offset $-\bb1$. This calculation excludes the measured AL positions, which we fit in Section~\ref{sec:subtract}.
