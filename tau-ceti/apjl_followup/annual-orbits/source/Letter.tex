@@ -35,11 +35,11 @@ In this Letter, we show that a constant AL offset can mimic motion along the par
 
 \section{The geometry of an annual signal}\label{sec:geometry}
 \subsection{The rotated parallactic ellipse}
-For a star with a parallax of 1~mas, the parallactic displacement along the scan can change sign between visits. Near the center of the field of view, the across-scan (AC) displacement stays near $+0.71$~mas. A $90^\circ$ rotation on the sky turns this AC component into an AL shift of nearly $-0.71$~mas (Figure~\ref{fig:geo}a).
+For a star with a parallax of 1~mas, the parallactic displacement along the scan can change sign between visits. At field center the across-scan (AC) displacement stays near $+0.71$~mas. A $90^\circ$ rotation on the sky turns this AC component into an AL shift of nearly $-0.71$~mas (Figure~\ref{fig:geo}a).
 
-Let $\bb n$, $\bb l$, and $\bb s$ be unit vectors toward the star, along the scan, and toward the Sun, respectively. The AC direction is $\bb h=\bb n\times\bb l$. For an observer on a circular 1~au orbit, the parallax factor $\bb p=\bb s-(\bb s\cdot\bb n)\bb n$ is the projection of $\bb s$ onto the tangent plane. A $90^\circ$ rotation about $\bb n$ maps $\bb h$ to $-\bb l$. Thus $\bb q=\bb n\times\bb p$ satisfies $q_{\rm AL}=-p_{\rm AC}$ at every visit.
+The unit vectors $\bb n$, $\bb l$, and $\bb s$ point toward the star, along the scan, and toward the Sun, respectively. The AC direction is $\bb h=\bb n\times\bb l$. For an observer on a circular 1~au orbit, projecting $\bb s$ onto the tangent plane gives the parallax factor $\bb p=\bb s-(\bb s\cdot\bb n)\bb n$. A $90^\circ$ rotation about $\bb n$ maps $\bb h$ to $-\bb l$. Thus $\bb q=\bb n\times\bb p$ satisfies $q_{\rm AL}=-p_{\rm AC}$ at every visit.
 
-At field center $\bb h$ coincides with the spin axis $\bb z$, which makes a nearly constant angle $\xi\simeq45^\circ$ with $\bb s$ \citep{mission}. Hence
+Let $\bb z$ be the unit vector along \textit{Gaia}'s spin axis. The solar aspect angle $\xi=\arccos(\bb z\cdot\bb s)$ stays near $45^\circ$ \citep{mission}. With $\bb h=\bb z$ at field center,
 \begin{equation}
  q_{\rm AL}=\bb l\cdot\bb q=-p_{\rm AC}=-\bb z\cdot\bb s=-\cos\xi .
  \label{eq:rotate}
