@@ -241,9 +241,9 @@ def response_plot(fig, path):
     assert np.isclose(fixed, case["precision"]["C"] ** 2)
     a.scatter([385.2], [value], s=21, c=RUST, ec="white", lw=0.66, zorder=5)
     a.annotate(
-        r"$f_W(P)$" + "\n" + f"{value:.1%}",
+        f"Maximum\n{value:.1%}",
         xy=(385.2, value),
-        xytext=(442, 0.883),
+        xytext=(436, 0.883),
         arrowprops=dict(arrowstyle="-", shrinkA=4, shrinkB=3, color=RUST, lw=0.8),
         fontsize=7.95,
         color=INK,
@@ -252,9 +252,9 @@ def response_plot(fig, path):
     )
     a.scatter([385.2], [fixed], marker="D", s=26, c=TEAL, ec="white", lw=0.65, zorder=6)
     a.annotate(
-        r"K26 $C_W^2$" + "\n" + f"{fixed:.1%}",
+        f"K26 orbit\n{fixed:.1%}",
         xy=(385.2, fixed),
-        xytext=(442, 0.55),
+        xytext=(436, 0.58),
         arrowprops=dict(arrowstyle="-", shrinkA=4, shrinkB=3, color=TEAL, lw=0.8),
         fontsize=7.95,
         color=INK,
@@ -265,19 +265,20 @@ def response_plot(fig, path):
     a.set_ylim(0, 1.076)
     a.set_xticks([210, 310, 365.25, 410, 510])
     a.set_xticklabels(["210", "310", "365", "410", "510"])
-    a.set_xlabel("Trial circular period (days)", labelpad=3.2)
-    a.set_ylabel(r"Squared overlap")
+    a.set_xlabel("Orbital period (days)", labelpad=3.2)
+    a.set_ylabel("Orbital power absorbed (%)")
     a.set_yticks([0, 0.25, 0.5, 0.75, 1])
-    a.set_yticklabels(["0", "0.25", "0.5", "0.75", "1"])
+    a.set_yticklabels(["0", "25", "50", "75", "100"])
     a.grid(axis="y")
     a.legend(
         handles=[
-            Line2D([], [], color=INK, lw=1.55, label="Median"),
-            Patch(facecolor=STEEL, label="10–90%"),
+            Line2D([], [], color=INK, lw=1.55, label="Sample median"),
+            Patch(facecolor=STEEL, label="10th–90th pct."),
             Line2D([], [], color=RUST, lw=1.4, ls=(0, (4, 1.6)), label="τ Ceti"),
         ],
         loc="upper left",
         borderaxespad=0.28,
+        bbox_to_anchor=(0, 0.952),
         fontsize=7.7,
         labelspacing=0.3,
     )

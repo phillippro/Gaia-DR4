@@ -58,7 +58,7 @@ This working draft has no byline. The author list and affiliations can be entere
 
 ## Results to check
 
-**Two uses of the same scans.** At the 59 visits of τ Ceti, a circular orbit with free orientation at 385.2 days can fit 93.3% of the residual power of a constant offset. In the reverse calculation a free offset absorbs 57.7% of the residual power in the specified K26 orbit. The two percentages have different denominators. The first optimizes four coefficients and the second only one. Both calculations refit the five astrometric parameters with the same measurement weights.
+**Orbital power absorbed by a free AL offset.** [Figure 1c](source/figures/geometry.pdf) compares two circular orbits at the same 385.2-day period, using the same 59 visits and weights for τ Ceti. After fitting the five astrometric parameters, a free AL offset absorbs 57.7% of the remaining orbital power for the orientation and phase reported by K26. Varying the orientation and phase gives a maximum loss of 93.3%. Appendix A shows why the same 93.3% also gives the fraction of residual offset power that a circular orbit can fit.
 
 **Two directional predictions.** At G < 4, 29 of the 31 central orbits have the predicted displacement sign, 27 have the predicted sense of circulation and 25 satisfy both. Only two of eight adjacent-period orbits satisfy both. All use the same measured elements. A parallax-like ellipse and its rotation have the same inclination in the ideal model. The inclination alone cannot attribute a signal to the AL constant.
 
@@ -218,7 +218,7 @@ The two source tables give different input parallaxes for 2,388 of the 4,715 ret
 
 图 2d 按轨道半长轴与其形式误差之比 Q 比较位移符号。在 G < 4 的近周年轨道中，Q < 5 的 26 个全部符合预期，Q ≥ 5 的 5 个中有 3 个符合预期。相邻周期区间没有 Q < 5 的对照星。采用随机取向的注入轨道时，在模拟搜索筛选出的近周年峰中，无偏移、加入参照星预测偏移和反转偏移符号三种情形下，符合原预测方向的比例分别为 50.0%、94.7% 和 5.2%。[模拟](extension/Selection.md)检验了偏移机制，不能据此估计星表中的假阳性率。
 
-以鲸鱼座 τ 星为例，允许自由选择轨道姿态和相位时，385.2 天圆轨道可以拟合恒定沿扫描偏移剩余功率的 93.3%。反过来，增加一个自由零点只能吸收已公布轨道剩余功率的 57.7%。两者都先拟合五个天测参数，分母不同。独立视向速度观测也不支持已公布轨道所对应的暗伴星解释。
+图 1c 以鲸鱼座 τ 星的 59 次观测为例。拟合五个天测参数后，对于 K26 报告的 385.2 天圆轨道，自由拟合沿扫描方向的恒定偏移会吸收剩余轨道信号功率的 57.7%。保持周期和观测权重不变，只改变轨道取向和相位，这一比例最高可达 93.3%。独立视向速度观测也不支持已公布轨道所对应的暗伴星解释。
 
 在 G < 4 的近周年轨道注入实验中，自由拟合偏移时的恢复率为 11.6%，采用以参照星偏移中位数为中心的高斯先验后升至 14.8%，同宽的零均值先验给出 14.6%。采用更严格的阈值后，中位数先验相对自由拟合的优势仅为 0.02 个百分点。建议同时报告加入沿扫描零点前后的结果。在独立恒星上验证校正及其不确定度，并用同样宽度的零均值先验作对照。不能把高重叠程度直接当作轨道虚假的概率。详见[论文](output/pdf/Letter.pdf)、[算法及示例](community/README.md)和[注入恢复检验](extension/README.md)。
 

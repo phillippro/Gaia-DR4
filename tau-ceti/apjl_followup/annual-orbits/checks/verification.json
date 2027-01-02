@@ -236,14 +236,14 @@
   "manuscript": {
     "Letter.pdf": {
       "pages": 12,
-      "sha256": "abc1615f7e188f69df494e80879f5d0b7a409269e751b4a7ff23b56f7e9c55b4"
+      "sha256": "411fbb2c9f737ea9ec62972dc7d31756d4590dbc5db19b21fb1b761488e2fb7b"
     },
     "Appendices.pdf": {
       "pages": 4,
-      "sha256": "fb18ea05730f81dd5614ca23d0ab5b68ce9c0c830acd31162a8c7adeb8510a0a",
+      "sha256": "86b30893db6374b59aa5825ae9c816d3de79db5ecf935997abaf6f3034feaec1",
       "first_page": 9,
       "last_page": 12,
-      "links": 68,
+      "links": 69,
       "identical_rendering_dpi": 110
     },
     "Supporting_data.zip": {
@@ -269,7 +269,7 @@
       "recovery",
       "rv"
     ],
-    "appendix_text": 2395,
+    "appendix_text": 2409,
     "reader_links": [
       "https://github.com/phillippro/Gaia-DR4/blob/d5b198484a9f91e3e66389aba5374dd37648b3ef/tau-ceti/apjl_followup/annual-orbits/community/gaia_al.py",
       "https://github.com/phillippro/Gaia-DR4/blob/main/tau-ceti/apjl_followup/annual-orbits/community/README.md",
@@ -278,13 +278,13 @@
       "https://github.com/phillippro/Gaia-DR4/blob/main/tau-ceti/apjl_followup/annual-orbits/output/Supporting_data.zip",
       "https://github.com/phillippro/Gaia-DR4/tree/main/tau-ceti/apjl_followup/annual-orbits"
     ],
-    "TeX_sha256": "edaa02e2009acc36351978cdb74576015e4adbffe3abe83e521528a869b0a934",
+    "TeX_sha256": "f288722d8a3d5c0988b6bb89e7e69efcfaea0e1aa138fe375f096b93a9a06eae",
     "cited_references": 20,
     "black_panel_labels": 16,
     "abstract_words": 289,
     "abstract_within_250_words": false,
-    "body_text": 2689,
-    "inclusive": 3499
+    "body_text": 2679,
+    "inclusive": 3496
   },
   "versions": {
     "python": "3.9.0",
