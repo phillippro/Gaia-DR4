@@ -2,7 +2,7 @@
 
 **Gaia DR4 and HST F814W · 23 December 2026**
 
-> **1 January 2027 update.** The [joint F814W and F606W study](../two_filter/README.md) supersedes the single-filter assessment at 214.48 days. It excludes the 0.179275 Jupiter-mass benchmark on either host under the tested models. This page retains the original 16-period curves and single-filter comparisons.
+> **2 January 2027 update.** Use the [two-filter survey](../two_filter/periods/README.md) for the 10–400 day limits and [matched comparison](../two_filter/periods/results/comparison_f814w.tsv) at these 16 periods. The [dedicated 214.48-day study](../two_filter/README.md) excludes the 0.179275 Jupiter-mass benchmark on either host under the tested models. This page retains the original F814W experiment.
 
 [Mass curves](results/limits.tsv) · [Recovery counts](results/recovery.tsv) · [Methods](METHODS.md) · [Reproduction](REPRODUCE.md) · [Earlier fit](../RESULTS.md)
 

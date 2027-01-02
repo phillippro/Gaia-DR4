@@ -105,7 +105,7 @@
 
 以下项目均提供两页中文研究报告、输入字段定义、模拟数据生成和数值自检。两页教学报告中的图表来自模拟。各课题另有真实档案下载程序，实测分析单独标注。请先看 [下载与预处理指南](DATA.md) 及 [12 项复验记录](VALIDATION.md)。2 个课题直接生成先导拟合输入，6 个支持显式情景分析，4 个先输出观测诊断并提供补充表模板。
 
-[Luhman 16 AB 实测分析](luhman-16/RESULTS.md) 联合 Gaia DR4 的 155 次分量过境和 HST 的 12 次访问，未发现有说服力的 214.48 天信号。[行星质量上限与盲搜恢复率](luhman-16/refit/README.md) 通过逐次注入重拟合双星轨道、共同误差、额外噪声和离群点概率，分别给出 A、B 两分量的约束。
+[Luhman 16 AB 双滤光片联合分析](luhman-16/two_filter/periods/README.md) 结合 Gaia DR4 的 155 次分量过境与 HST 的 12 次双滤光片访问，未发现显著行星信号。对 10–400 天内的 1,008 个周期逐次注入并重拟合双星轨道、参考系与噪声，分别给出 [A、B 的质量上限和盲搜恢复率](luhman-16/two_filter/periods/results/grid.tsv)。[214.48 天专项检验](luhman-16/two_filter/README.md) 另包含固定质量拟合及逐次剔除访问的检验。
 
 从仓库根目录运行以下命令可复验先导拟合并核对质量上限表。其他课题的数据准备要求请看对应目录。
 
@@ -120,13 +120,14 @@ python plot_joint.py
 python -m unittest -v test_joint
 python verify_results.py --run joint_fit
 python refit/verify.py
+python two_filter/periods/verify.py --checksums
 ~~~
 
-离线核对质量上限表可在 `luhman-16/` 下执行 `python refit/verify.py`。重新运行全部注入实验请看[复现说明](luhman-16/refit/REPRODUCE.md)。原有的[离线模拟和自定义 CSV 示例](luhman-16/README.md#离线模拟与安装)仍可独立运行。
+在 `luhman-16/` 下运行 `python3 two_filter/periods/verify.py --checksums` 可离线核对双滤光片质量上限，运行 `python3 two_filter/periods/explore.py` 可生成交互图。完整注入实验请看[复现说明](luhman-16/two_filter/periods/REPRODUCE.md)。原有的[离线模拟和自定义 CSV 示例](luhman-16/README.md#离线模拟与安装)仍可独立运行。
 
 | 课题目录 | 研究内容 | 材料 |
 |---|---|---|
-| [luhman-16](luhman-16/) | Luhman 16 AB 的 Gaia 与 HST 联合轨道拟合、214.48 天信号检验和注入恢复 | [下载](luhman-16/download.py) · [联合拟合](luhman-16/run_joint.py) · [实测报告](luhman-16/RESULTS.md) · [质量上限](luhman-16/refit/README.md) · [灵敏度图](luhman-16/refit/results/mass_limits.png) · [模拟报告](luhman-16/report.pdf) |
+| [luhman-16](luhman-16/) | Luhman 16 AB 的 Gaia 与 HST 联合轨道拟合、10–400 天行星质量上限和注入恢复 | [下载](luhman-16/download.py) · [联合拟合](luhman-16/run_joint.py) · [实测报告](luhman-16/RESULTS.md) · [质量上限](luhman-16/two_filter/periods/README.md) · [灵敏度图](luhman-16/two_filter/periods/results/mass_limits.png) · [模拟报告](luhman-16/report.pdf) |
 | [gj229](gj229/) | GJ 229 系统的天测约束 | [下载](gj229/download.py) · [代码](gj229/analysis.py) · [报告](gj229/report.pdf) · [自检](gj229/test_demo.py) |
 | [epsilon-indi](epsilon-indi/) | 联合拟合 A、Ba、Bb 的 Gaia 天测及相对成像。假设周期为 100 天的暗伴星沿圆轨道运行，Ba 和 Bb 的 99% 质量上限分别为 1.46 和 1.63 个木星质量。 | [双星轨道](epsilon-indi/RESULTS.md) · [卫星搜寻](epsilon-indi/SATELLITES.md) · [三源分析与灵敏度检验](brown-dwarfs/epsilon-indi-checks/README.md) · [下载](epsilon-indi/download.py) |
 | [epsilon-eridani](epsilon-eridani/) | ε Eridani b 的轨道偏心率 | [下载](epsilon-eridani/download.py) · [代码](epsilon-eridani/analysis.py) · [报告](epsilon-eridani/report.pdf) · [自检](epsilon-eridani/test_demo.py) |

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luhman 16 AB | Planet mass limits</title>
+<style>
+:root{--ink:#142f46;--slate:#496478;--edge:#d8e3e9;--light:#f1f6f7;--a:#006970;--b:#b74612;--red:#873653}
+*{box-sizing:border-box} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#f5f7f8;line-height:1.45}
+main{max-width:1150px;margin:auto;padding:28px 30px 52px}
+h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,42px);letter-spacing:-1.25px;line-height:1.2;font-weight:700}
+h2{font-size:20px;letter-spacing:-.3px}.overline{font-size:12px;color:var(--a);font-weight:700;text-transform:uppercase;letter-spacing:1.6px;margin:0 0 9px}
+small,.muted,footer{color:var(--slate);font-size:14px}
+header p:last-child{margin-top:8px}
+section{background:white;border:1px solid var(--edge);border-radius:15px;margin:20px 0;padding:24px}
+.flex,.tool,.legend{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.flex{justify-content:space-between}
+label{display:flex;flex-direction:column;font-size:13px;font-weight:600;color:var(--slate);gap:4px}
+.tool{align-items:flex-end;gap:8px}
+input,select,button{font:inherit;color:var(--ink);background:white;font-size:15px;height:38px;border:1px solid #bbcdd6;border-radius:7px;padding:5px 10px}
+button{font-weight:600;cursor:pointer}button:disabled{opacity:.35;cursor:default}
+button:hover:not(:disabled),button:focus-visible{border-color:var(--a);background:#eaf6f5}
+:focus-visible{outline:2px solid #0a717c;outline-offset:2px}
+input[type=number]{width:130px;font-variant-numeric:tabular-nums}
+span.a,.a{color:var(--a)}span.b,.b{color:var(--b)}
+.legend{font-size:13.5px;font-weight:600;gap:22px}
+.legend span::before{content:"";display:inline-block;border-top:3px solid currentColor;margin-right:6px;width:22px;vertical-align:middle}
+.legend span.ref{color:var(--red)}.legend span.ref::before{border-top:2px dashed}
+#score{margin-top:22px;padding-top:18px;border-top:1px solid var(--edge)}
+#explain{margin:8px 0 12px;font-size:14px;max-width:95%;min-height:21px;color:var(--slate)}
+#graph{width:100%;display:block;cursor:crosshair;touch-action:pan-y}
+svg text{font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:var(--slate);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;border:0;accent-color:var(--a);height:24px;padding:0;cursor:pointer}
+#position{display:flex;justify-content:space-between;font-size:12px;color:var(--slate)}
+table{width:100%;border-collapse:collapse;font-size:15px;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+td,th{padding:10px 13px;border-bottom:1px solid var(--edge)}
+th{font-weight:600;font-size:13px;color:var(--slate);background:var(--light)}
+td:first-child,td:nth-child(2),th:first-child,th:nth-child(2){text-align:left}
+td:first-child{font-weight:700}
+td small{display:block;font-size:12px}
+.scroll{overflow:auto;margin:16px 0 12px}
+#guard{font-size:14px;margin-top:13px;padding:13px 15px;background:var(--light);border-left:3px solid var(--a)}
+#selection{font-variant-numeric:tabular-nums;font-size:19px;display:flex;gap:18px;font-weight:600;flex-wrap:wrap}
+#selection strong{font-weight:700}
+footer{max-width:940px}footer p{margin-bottom:10px}
+@media(max-width:720px){main{padding:18px 10px 30px}section{padding:14px}input,button,select{font-size:14px}#selection{font-size:16px;gap:9px}.legend{gap:10px;font-size:12px}#explain{font-size:13px}#score{margin-top:14px}.tool{gap:6px}input[type=number]{width:102px}header{padding:0 5px}th,td{padding:9px}.muted,footer{font-size:13px}}
+</style></head>
+<body><main>
+<header><p class="overline">Gaia DR4   ·   HST F814W + F606W</p>
+<h1>Luhman 16 AB planet mass limits</h1>
+<p class="muted">One dark companion at a time, averaged over phase and isotropic orientation. Masses are in Jupiter masses.</p></header>
+<section>
+<div class="flex"><label>Measure<select id="metric">
+<option value="4">All models · conservative full search</option>
+<option value="3">Primary model · both exclusion tests</option>
+<option value="1">Full-search 95% upper limit</option>
+<option value="0">Specified-period 95% upper limit</option>
+<option value="2">95% correct blind recovery</option>
+</select></label>
+<div class="tool"><button id="prev" aria-label="Previous tested period">−</button>
+<label>Period in days<input type="number" min="10" max="400" step="any" id="period" value="214.48"></label>
+<button id="next" aria-label="Next tested period">+</button>
+<button id="ref">214.48 d</button>
+<button id="year">1 year</button></div></div>
+<div class="flex" id="score"><div id="selection" aria-live="polite"></div>
+<div class="legend"><span class="a">A</span><span class="b">B</span><span class="ref">0.179275 benchmark</span></div></div>
+<p id="explain"></p>
+<svg id="graph" role="img" aria-label="Mass in Jupiter masses versus period in days, logarithmic axes"></svg>
+<label for="slider">Choose a tested period</label>
+<input id="slider" type="range" min="0" max="1007" step="1" value="0">
+<div id="position"><span>10 days</span><span id="index"></span><span>400 days</span></div>
+</section>
+<section>
+<div class="flex"><h2 id="detailTitle">At the selected period</h2><p id="scale" class="muted"></p></div>
+<div class="scroll"><table><thead><tr><th>Host</th><th>Noise model</th><th>Specified period</th><th>Full search</th><th>Correct recovery</th><th>Benchmark recovery</th></tr></thead><tbody id="details"></tbody></table></div>
+<p class="muted" id="counts"></p>
+<div id="guard"><p id="protected"></p><p id="robust"></p><p id="bench"></p></div>
+</section>
+<footer>
+<p><b>How to read this plot.</b> Click the plot, move the slider or enter a period to inspect the nearest tested value. Dots mark the conservative masses. For the three nominal estimates, lines connect the higher of the two noise-model values at each period. The table separates the two noise laws in the primary circular model. A dash denotes an unbracketed result.</p>
+<p>Exclusion compares simulated signals with the observed statistic after a minimum-power safeguard. Correct recovery requires a peak above the 1% global threshold, the correct host and the right frequency.</p>
+<p>The two conservative measures account for simulation error across the tested grids. The primary model requires both tests under both noise laws. The all-model mass requires the full-search test under six circular and two eccentric scenarios, each with both noise laws. A benchmark marked “inconclusive” did not pass this check. “Unreached” means a higher mass failed first. Gaps between sampled periods, unmodeled systematics and individual orientations remain uncertain.</p>
+<p>One Gaia sample and 12 paired HST visits. The two filters have separate offsets and noise terms. Every injection refits the binary and noise. Host labels use the HST B minus A convention.</p>
+</footer>
+</main>
+<script>
+'use strict';
+const data=/*PERIOD_DATA*/[];
+const $=id=>document.getElementById(id);
+const colors=['#006970','#b74612'];
+const text=[
+  'The stronger signal on either host at the specified period is compared with the data.',
+  'The strongest peak anywhere in the 10–400 day search on either host is compared with the data.',
+  'This is the estimated mass for a 95% chance of clearing the detection threshold and identifying the right host and frequency.',
+  'Both exclusion tests and both noise laws pass at this mass and all higher masses on the primary grid.',
+  'The full search passes for all 16 combinations of orbit, frame and noise at this mass and all higher masses in the additional test.'
+];
+const fmt=v=>v==null?'—':v.toFixed(3);
+const conservative=v=>v==null?'—':v===.179275?'0.179275':v.toFixed(4);
+const day=v=>Number(v.toFixed(6)).toString();
+let idx=0, mode=4, left=52, right=900, w=900, height=350, y;
+const xp=p=>left+(right-left)*Math.log(p/10)/Math.log(40);
+function nearest(p) {
+  let i=0,j=data.length-1;
+  while(i<j) {let k=(i+j)>>1;if(data[k].p<p)i=k+1;else j=k}
+  return i && Math.abs(data[i-1].p-p)<Math.abs(data[i].p-p)?i-1:i;
+}
+function number(star) {
+  if(mode===3)return star.guard;
+  if(mode===4)return star.robust;
+  let a=star.details.map(row=>row[mode][0]);
+  return a.includes(null)?null:Math.max(...a);
+}
+function line(x1,y1,x2,y2,color='#d8e3e9',dash='') {
+  return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-dasharray="${dash}"/>`;
+}
+function label(x,y,value,anchor='middle') {
+  return '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+value+'</text>';
+}
+function plot(){
+  const chart=$('graph');
+  w=Math.max(300,chart.clientWidth||900);
+  height=w<560?282:338;
+  right=w-17;
+  const base=height-47;
+  chart.setAttribute('viewBox',[0,0,w,height].join(' '));
+  let factors=data.flatMap(r=>r.star.map(number)).filter(n=>n>0);
+  const low=Math.min(.179275,...factors)*.84, high=Math.max(.179275,...factors)*1.13;
+  y=v=>base-(base-24)*Math.log(v/low)/Math.log(high/low);
+  let s=label(left,13,'Jupiter masses','start');
+  for(let tick of [.02,.03,.05,.08,.12,.18,.3,.5,.8,1.2,2,3,5]) {
+    if(tick>=low && tick<=high)s+=line(left,y(tick),right,y(tick))+label(left-9,y(tick)+4,tick,'end');
+  }
+  for(let tick of (w<540?[10,20,40,100,200,400]:[10,15,20,30,50,75,100,150,200,300,400])) {
+    let x=xp(tick);s+=line(x,22,x,base,'#e5ecef')+label(x,base+18,tick);
+  }
+  s+=label((left+right)/2,height-4,'Orbital period (days)');
+  s+=line(left,y(.179275),right,y(.179275),'#873653','5 3');
+  for(let h of [0,1]){
+    let d='',pen='M';
+    for(let row of data) {
+      let a=number(row.star[h]);
+      if(a==null){pen='M';continue}
+      d+=pen+xp(row.p).toFixed(2)+' '+y(a).toFixed(2);
+      if(mode>=3)d+='h0.01';else pen='L';
+    }
+    s+='<path d="'+d+'" stroke="'+colors[h]+'" stroke-width="'+(mode>=3?3.25:1.7)+'" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
+  }
+  chart.innerHTML=s+'<g id="cursor"></g>';
+  select(idx);
+}
+function select(i) {
+  idx=Math.min(data.length-1,Math.max(0,i));
+  const row=data[idx],p=row.p,x=xp(p);
+  $('period').value=day(p);$('slider').value=idx;
+  $('slider').setAttribute('aria-valuetext',day(p)+' days');
+  $('prev').disabled=!idx;$('next').disabled=idx===data.length-1;
+  $('index').textContent='Point '+(idx+1).toLocaleString('en')+' of '+data.length.toLocaleString('en');
+  $('explain').textContent=text[mode];
+  $('detailTitle').textContent='Estimates at '+day(p)+' days';
+  let cur=line(x,21,x,height-47,'#284052','3 3');
+  let html='',head='<strong>'+day(p)+' days</strong>',axes=[],g=[],a=[],b=[];
+  for(let h of [0,1]) {
+    const o=row.star[h],c=colors[h],name='AB'[h],v=number(o);
+    if(v!=null)cur+='<circle cx="'+x+'" cy="'+y(v)+'" r="5.1" fill="'+c+'" stroke="white" stroke-width="1.6"/>';
+    axes.push(name+' '+fmt(o.axis)+' AU');
+    g.push(name+' '+conservative(o.guard));
+    a.push(name+' '+conservative(o.robust));
+    b.push(name+' '+(o.status==='pass'?'excluded':o.status));
+    head+='<span style="color:'+c+'">'+name+' '+(mode>=3?conservative(v):fmt(v))+'</span>';
+    for(let l of [0,1]) {
+      let record=o.details[l];
+      html+='<tr><td style="color:'+c+'">'+name+'</td><td>'+['Grouped residuals','Fitted mixture'][l]+'</td>';
+      for(let m=0;m<3;m++){
+        let [a,b,d]=record[m];
+        html+='<td>'+fmt(a)+'<small>['+fmt(b)+', '+fmt(d)+']</small></td>';
+      }
+      html+='<td>'+(record[3]*100).toFixed(1)+'%</td></tr>';
+    }
+  }
+  $('selection').innerHTML=head;
+  $('cursor').innerHTML=cur;
+  $('details').innerHTML=html;
+  $('scale').textContent='Relative axis   ·   '+axes.join('   /   ');
+  $('counts').textContent='The first three mass columns are nominal 95% estimates for circular orbits, with 95% Monte Carlo intervals in brackets. Each mass used '+row.star[0].n.toLocaleString('en')+' training injections per host and noise law. The last column uses fresh trials.';
+  $('protected').textContent='Primary model, both exclusion tests   ·   '+g.join('    /    ');
+  $('robust').textContent='All eight models, full-search test   ·   '+a.join('    /    ');
+  $('bench').textContent='0.179275 Jupiter masses across all eight models   ·   '+b.join('    /    ');
+}
+function fromPlot(e) {
+  let r=$('graph').getBoundingClientRect();
+  let p=10*Math.pow(40,((e.clientX-r.left)*w/r.width-left)/(right-left));
+  select(nearest(p));
+}
+if(data.length){
+  idx=nearest(214.48);
+  $('slider').max=data.length-1;
+  $('slider').oninput=e=>select(Number(e.target.value));
+  $('metric').onchange=e=>{mode=Number(e.target.value);plot()};
+  $('period').onchange=e=>select(nearest(Number(e.target.value)||data[idx].p));
+  $('period').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
+  $('graph').onpointerdown=fromPlot;
+  $('graph').onpointermove=e=>{if(e.buttons===1)fromPlot(e)};
+  $('next').onclick=()=>select(idx+1);$('prev').onclick=()=>select(idx-1);
+  $('ref').onclick=()=>select(nearest(214.48));$('year').onclick=()=>select(nearest(365.25));
+  window.addEventListener('resize',plot);
+  plot();
+}else{
+  $('selection').textContent='Run explore.py in this directory and open work/period-limits.html to load the tables.';
+}
+</script>
+</body>
+</html>

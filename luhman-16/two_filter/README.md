@@ -2,6 +2,8 @@
 
 **Gaia DR4 + HST F814W + F606W · 1 January 2027**
 
+> **Full period range.** See the [two-filter limits from 10 to 400 days](periods/README.md) for both components at 1,008 periods, with independent injections between neighboring frequencies. This page retains the higher-count 214.48-day experiment, the direct fixed-mass test and the visit-by-visit checks.
+
 [Mass limits](results/limits.tsv) · [Benchmark trials](results/benchmark.tsv) · [Robustness checks](results/robustness.tsv) · [Methods](METHODS.md) · [Reproduction](REPRODUCE.md)
 
 **The two-filter analysis excludes the project's 0.179275 Jupiter-mass benchmark at 214.48 days around either A or B at the 95% level under the tested assumptions.** It finds no significant planet signal. The primary limits average over random phase and isotropic orientation for a single dark companion on a circular orbit. Lower masses at the same period remain possible.

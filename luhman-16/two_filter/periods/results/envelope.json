@@ -1,0 +1,180 @@
+{
+  "benchmark_mj": 0.179275,
+  "budget": {
+    "envelope": 0.014409085482889656,
+    "floors": 0.025,
+    "grid": 0.008299564855218045,
+    "total": 0.0477086503381077
+  },
+  "checks": [
+    [
+      "combined",
+      0.5,
+      "grouped"
+    ],
+    [
+      "combined",
+      0.5,
+      "mixture"
+    ],
+    [
+      "joint",
+      0.5,
+      "grouped"
+    ],
+    [
+      "joint",
+      0.5,
+      "mixture"
+    ],
+    [
+      "rho50",
+      0.0,
+      "grouped"
+    ],
+    [
+      "rho50",
+      0.0,
+      "mixture"
+    ],
+    [
+      "combined",
+      0.0,
+      "grouped"
+    ],
+    [
+      "combined",
+      0.0,
+      "mixture"
+    ],
+    [
+      "drift",
+      0.0,
+      "grouped"
+    ],
+    [
+      "drift",
+      0.0,
+      "mixture"
+    ],
+    [
+      "independent",
+      0.0,
+      "grouped"
+    ],
+    [
+      "independent",
+      0.0,
+      "mixture"
+    ],
+    [
+      "clean",
+      0.0,
+      "grouped"
+    ],
+    [
+      "clean",
+      0.0,
+      "mixture"
+    ],
+    [
+      "joint",
+      0.0,
+      "grouped"
+    ],
+    [
+      "joint",
+      0.0,
+      "mixture"
+    ]
+  ],
+  "completed_checks": 115076,
+  "factors": [
+    2.1,
+    1.65,
+    1.45,
+    1.3,
+    1.15,
+    1.0
+  ],
+  "first_stage": 2000183,
+  "injections": 45238000,
+  "inputs": {
+    "clean": {
+      "clean.npz": "35875f01a6f3a3baae13094e51a7fcfd7c426faf114a6ec037c3975dc02ee7a3",
+      "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b"
+    },
+    "combined": {
+      "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b",
+      "joint.npz": "700359c172d7ecbac272b91e1cf17f5039144fbf4d57a555fbc33c483bfefa53"
+    },
+    "drift": {
+      "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b",
+      "joint.npz": "700359c172d7ecbac272b91e1cf17f5039144fbf4d57a555fbc33c483bfefa53"
+    },
+    "independent": {
+      "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b",
+      "joint.npz": "700359c172d7ecbac272b91e1cf17f5039144fbf4d57a555fbc33c483bfefa53"
+    },
+    "joint": {
+      "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b",
+      "joint.npz": "700359c172d7ecbac272b91e1cf17f5039144fbf4d57a555fbc33c483bfefa53"
+    },
+    "rho50": {
+      "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b",
+      "joint.npz": "700359c172d7ecbac272b91e1cf17f5039144fbf4d57a555fbc33c483bfefa53"
+    }
+  },
+  "looks": [
+    [
+      300,
+      1
+    ],
+    [
+      700,
+      11
+    ],
+    [
+      1500,
+      39
+    ]
+  ],
+  "periods": 1008,
+  "profiles": 859522000,
+  "reference": {
+    "clean": {
+      "grouped": 13.323104799101998,
+      "mixture": 15.342997965246582
+    },
+    "combined": {
+      "grouped": 13.782975968471192,
+      "mixture": 15.32977465602346
+    },
+    "drift": {
+      "grouped": 16.048735660838133,
+      "mixture": 16.048735660838133
+    },
+    "independent": {
+      "grouped": 16.3439346114709,
+      "mixture": 16.3439346114709
+    },
+    "joint": {
+      "grouped": 16.343934624932103,
+      "mixture": 16.343934624932103
+    },
+    "rho50": {
+      "grouped": 14.17651345047318,
+      "mixture": 14.861312020029914
+    }
+  },
+  "seed": 1620270101,
+  "source_sha256": {
+    "collect_range.py": "b161c1d2f802267e33176d50b575b409bbf3f9794ba099aa4b6d2dd8f556a1b6",
+    "curves.py": "e3a07a558bb0863c49a4a7a069a4638c8d9287b020f1a1dcc74a398fc2eef164",
+    "envelope.py": "862204c597b596094f5f61fa745ed9dc353c4617061ae1c0483961010292b905",
+    "foundation.py": "f2034c7831df220b5b4157370861fe0caed9de1933c9a125c8cb18ed4103abbf",
+    "inject_range.py": "43b13b62847214a4293fb9ec70a92d5d8179e05207f78eb19d73c986e041c9e6",
+    "publish.py": "6036abb28339c353fc0f414e98f438612bddff138420d1454894b6bc73aacba9",
+    "references.py": "041f5f91cbe2e6430a456989408e7f83eac03608a384f208ed852b90668ed263"
+  }
+}

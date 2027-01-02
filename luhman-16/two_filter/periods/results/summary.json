@@ -1,0 +1,308 @@
+{
+  "angles_mas": [
+    0.09,
+    0.145,
+    0.185,
+    0.215,
+    0.245,
+    0.275,
+    0.305,
+    0.335,
+    0.37,
+    0.41,
+    0.45,
+    0.5,
+    0.56,
+    0.62,
+    0.68,
+    0.74,
+    0.8,
+    0.86,
+    0.92,
+    1.0,
+    1.1,
+    1.25,
+    1.5,
+    1.9
+  ],
+  "benchmark_mj": 0.179275,
+  "blind_frequencies": 960,
+  "bootstrap_dense": 1000,
+  "bootstrap_landmarks": 2000,
+  "bootstrap_seed": 1620270209,
+  "by_model": {
+    "clean_circular": {
+      "periods": 20,
+      "training": 1587200,
+      "validation": 160000
+    },
+    "combined_circular": {
+      "periods": 20,
+      "training": 1587200,
+      "validation": 160000
+    },
+    "combined_eccentric": {
+      "periods": 20,
+      "training": 1587200,
+      "validation": 160000
+    },
+    "drift_circular": {
+      "periods": 20,
+      "training": 1587200,
+      "validation": 160000
+    },
+    "independent_circular": {
+      "periods": 20,
+      "training": 1585600,
+      "validation": 160000
+    },
+    "joint_circular": {
+      "periods": 1008,
+      "training": 81978400,
+      "validation": 16608000
+    },
+    "joint_eccentric": {
+      "periods": 20,
+      "training": 1585600,
+      "validation": 160000
+    },
+    "rho50_circular": {
+      "periods": 20,
+      "training": 1584000,
+      "validation": 160000
+    }
+  },
+  "calibration_per_law": {
+    "holdout": 2000,
+    "null": 6000
+  },
+  "challenge_counts": {
+    "alternate": 400,
+    "dense": 800,
+    "landmarks": 2000,
+    "midpoint": 400
+  },
+  "challenge_stage": {
+    "alternate": 104,
+    "eccentric": 106,
+    "midpoint": 105,
+    "primary": 102
+  },
+  "fit": {
+    "clean": {
+      "input_sha": {
+        "clean.npz": "35875f01a6f3a3baae13094e51a7fcfd7c426faf114a6ec037c3975dc02ee7a3",
+        "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b"
+      },
+      "mass_mj": [
+        35.103927101545246,
+        29.096124366106487
+      ],
+      "n_gaia": 106,
+      "n_visits": 12,
+      "parallax_mas": 501.3399407098522,
+      "peak_days": 16.514953445035008,
+      "peak_gain": 13.323104799101998,
+      "peak_host": "A",
+      "scores_at_214": [
+        4.030679464031778,
+        2.686753216362547
+      ],
+      "span_days": 1965.5402812787956
+    },
+    "combined": {
+      "input_sha": {
+        "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b",
+        "joint.npz": "700359c172d7ecbac272b91e1cf17f5039144fbf4d57a555fbc33c483bfefa53"
+      },
+      "mass_mj": [
+        34.841574879753495,
+        28.875725084115615
+      ],
+      "n_gaia": 155,
+      "n_visits": 12,
+      "parallax_mas": 501.38136976530296,
+      "peak_days": 45.97649113195298,
+      "peak_gain": 13.782975968471192,
+      "peak_host": "B",
+      "scores_at_214": [
+        3.1804381074712182,
+        2.531256569229754
+      ],
+      "span_days": 1965.5402812787956
+    },
+    "drift": {
+      "input_sha": {
+        "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b",
+        "joint.npz": "700359c172d7ecbac272b91e1cf17f5039144fbf4d57a555fbc33c483bfefa53"
+      },
+      "mass_mj": [
+        34.84703942240519,
+        28.880588415619073
+      ],
+      "n_gaia": 155,
+      "n_visits": 12,
+      "parallax_mas": 501.38029675651245,
+      "peak_days": 45.920727986462445,
+      "peak_gain": 16.048735660838133,
+      "peak_host": "B",
+      "scores_at_214": [
+        3.8262164247961437,
+        3.30138875443879
+      ],
+      "span_days": 1965.5402812787956
+    },
+    "independent": {
+      "input_sha": {
+        "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b",
+        "joint.npz": "700359c172d7ecbac272b91e1cf17f5039144fbf4d57a555fbc33c483bfefa53"
+      },
+      "mass_mj": [
+        35.102897595216156,
+        29.093279118849306
+      ],
+      "n_gaia": 155,
+      "n_visits": 12,
+      "parallax_mas": 501.3557789285593,
+      "peak_days": 45.906058393464455,
+      "peak_gain": 16.3439346114709,
+      "peak_host": "B",
+      "scores_at_214": [
+        3.429263986810497,
+        2.8676114223258082
+      ],
+      "span_days": 1965.5402812787956
+    },
+    "joint": {
+      "input_sha": {
+        "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b",
+        "joint.npz": "700359c172d7ecbac272b91e1cf17f5039144fbf4d57a555fbc33c483bfefa53"
+      },
+      "mass_mj": [
+        35.10289760313849,
+        29.093279137558092
+      ],
+      "n_gaia": 155,
+      "n_visits": 12,
+      "parallax_mas": 501.35577891330564,
+      "peak_days": 45.906058387266796,
+      "peak_gain": 16.343934624932103,
+      "peak_host": "B",
+      "scores_at_214": [
+        3.4292640015802363,
+        2.8676114248924023
+      ],
+      "span_days": 1965.5402812787956
+    },
+    "rho50": {
+      "input_sha": {
+        "f606.npz": "76f8e78dbbe29dd51116067030f18b57e1f449a56c5acafef579bb090bf9195b",
+        "joint.npz": "700359c172d7ecbac272b91e1cf17f5039144fbf4d57a555fbc33c483bfefa53"
+      },
+      "mass_mj": [
+        35.04918312166629,
+        29.04765535429722
+      ],
+      "n_gaia": 155,
+      "n_visits": 12,
+      "parallax_mas": 501.36224271050946,
+      "peak_days": 45.97001262195243,
+      "peak_gain": 14.17651345047318,
+      "peak_host": "B",
+      "scores_at_214": [
+        3.0022009424731095,
+        2.2494498932779834
+      ],
+      "span_days": 1965.5402812787956
+    }
+  },
+  "floor_alpha": 1.1220825852782766e-05,
+  "floor_tests": 2228,
+  "injections": 115644000,
+  "landmarks_d": [
+    10.0,
+    15.0,
+    20.0,
+    28.31,
+    30.0,
+    40.0,
+    45.90605839,
+    60.0,
+    62.29,
+    80.0,
+    100.0,
+    125.0,
+    150.0,
+    182.625,
+    214.48,
+    250.0,
+    300.0,
+    335.0,
+    365.25,
+    400.0
+  ],
+  "mass_alpha": 1.088850174216028e-07,
+  "mass_prune_tolerance_mas": 0.006,
+  "mass_test_bound": 229600,
+  "midpoints": 4833600,
+  "min_power": 0.15865525393145707,
+  "new_simulation_profiles": 2234852000,
+  "parent_sha256": {
+    "../refit/core.hpp": "f718ab897534e3252fd827a05671899db22f48787121d227e1bfddca385663c3",
+    "../refit/fitter.py": "6b022b742f41a060fec2b4c686c53d690913d20633ab0cb3b76af0425ba9b331",
+    "../refit/scan.hpp": "66f074196c2ecccffd318d5ad621f888aa3cbeae73d92a317a75ed48df20561f",
+    "../refit/simulate.py": "b6f96a45cd23a549361d5fe7079f2e936c4a0da0d61ae96d5cda2abb433c3288",
+    "joint.cpp": "56b3436821aff43427ec7ddc9d21c26502bced3776e2d21f66f3d8d816462e68",
+    "joint.hpp": "ac996a983c99f153d4c10ed1f6afe266663fe567c03935bd0cba98fb21fcfcba",
+    "model.py": "ec9d35841188787e8eb737fa27dfde977d96ea98a877b034c556b960e8fdd006",
+    "run.py": "02d6c2195c83b51928695c5ffde607fedf38e8c9e583a72c55b83e84a4ae162b",
+    "search.hpp": "a201e813e03330629b185cf93273b0d164c981247d0e492e0ac78cd3231d871d"
+  },
+  "period_count": 1008,
+  "preselection_per_host": 8,
+  "profiles_per_injection": 19,
+  "recalibrated_wave_fits": 37616000,
+  "reused_nulls_including_holdout": 150000,
+  "seed": 1620270101,
+  "source_sha256": {
+    "assess.py": "eb9c596ff360d18ee1c9faf9f54ed57bee056d50a75dd7bbd4a003235e0d9547",
+    "calibrate.py": "11658f477ea317bf76d956f3a4afe140fc7c80acf9a0b37bba668105481c5378",
+    "challenge.py": "c9ed0e0374e6b983c5854390ebf38d5e66ddc33df886974c4d0194ad644e8610",
+    "collect_range.py": "b161c1d2f802267e33176d50b575b409bbf3f9794ba099aa4b6d2dd8f556a1b6",
+    "crosscheck.py": "1b60854a1672a38583cf86b9690741d579710aebe03787aa19cf359699029aaf",
+    "curves.py": "e3a07a558bb0863c49a4a7a069a4638c8d9287b020f1a1dcc74a398fc2eef164",
+    "exact.cpp": "b30dae9c9143769cf8789e88cf3e1b9940096e1e309a18ca961d4b86ab66313d",
+    "foundation.py": "f2034c7831df220b5b4157370861fe0caed9de1933c9a125c8cb18ed4103abbf",
+    "inject_range.py": "43b13b62847214a4293fb9ec70a92d5d8179e05207f78eb19d73c986e041c9e6",
+    "publish.py": "6036abb28339c353fc0f414e98f438612bddff138420d1454894b6bc73aacba9",
+    "references.py": "041f5f91cbe2e6430a456989408e7f83eac03608a384f208ed852b90668ed263",
+    "restart.py": "8c9e524f4695fac9f3094e762a94bd9fe856e35b39ee54ca4b683c38d09fb185",
+    "stationary.py": "b72bb74b8a8c7aad5debdc723552ef007ce205f252e445f55e2aeee0955e3c80"
+  },
+  "starts_per_fit": 2,
+  "supplemental": {
+    "depth_examples": 1008,
+    "independent_fits": 312,
+    "restart_nulls": 12000,
+    "restart_planets": 144000
+  },
+  "target_d": 214.48,
+  "training": 93082400,
+  "training_counts": {
+    "alternate": 800,
+    "dense": 800,
+    "eccentric": 800,
+    "landmarks": 2000
+  },
+  "training_stage": {
+    "circular": 101,
+    "eccentric": 103
+  },
+  "trial_block": 200,
+  "validation": 17728000,
+  "versions": {
+    "numpy": "2.2.6",
+    "python": "3.10.4",
+    "scipy": "1.15.3"
+  }
+}
