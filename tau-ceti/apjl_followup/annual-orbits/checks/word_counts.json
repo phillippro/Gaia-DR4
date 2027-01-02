@@ -1,5 +1,5 @@
 {
-  "source_sha256": "d0ade6ae2697511c4c91cb61a077ddfba23ecff83446d45b1ce55d5694f9e336",
+  "source_sha256": "aabe659aa5aae533cc687f4b04d61ae4a39e4eb39ddbfb7f17b6080e7d3e13fd",
   "appendix_sha256": "6308cbeaeb42c18b4b48c1db8f6e91f180b000fd9819df5fbcc51df5cc4032af",
   "appendix_text": 2395,
   "appendix_sections": 5,
@@ -7,9 +7,9 @@
   "guidelines": "https://journals.aas.org/the-astrophysical-journal-letters/",
   "abstract_plain_whitespace": 289,
   "abstract_texcount": 279,
-  "body_texcount_text": 2683,
-  "body_inclusive": 3476,
-  "body_inclusive_plus_title": 3490,
+  "body_texcount_text": 2689,
+  "body_inclusive": 3485,
+  "body_inclusive_plus_title": 3499,
   "subsections_included": [
     "The rotated parallactic ellipse",
     "Overlap between orbital motion and an AL offset",
@@ -45,21 +45,21 @@
       "display_math": 0
     },
     "main": {
-      "text": 2683,
+      "text": 2689,
       "headings": 95,
       "captions_and_footnotes": 374,
       "n_headings": 18,
       "n_floats": 5,
-      "inline_math": 190,
+      "inline_math": 193,
       "display_math": 5
     },
     "expanded": {
-      "text": 2745,
+      "text": 2751,
       "headings": 95,
       "captions_and_footnotes": 383,
       "n_headings": 18,
       "n_floats": 5,
-      "inline_math": 190,
+      "inline_math": 193,
       "display_math": 5
     },
     "table_note": {

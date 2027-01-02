@@ -69,13 +69,15 @@ For a specified orbit, a free AL offset absorbs a fraction $C_W^2$ of the residu
 
 \section{Sample selection and measurements}\label{sec:data}
 \subsection{Orbital and comparison samples}
-Both samples require public \gdr{} epoch astrometry. We select \oa{} solutions with $210\le P<510$~days from the main and supplementary two-body orbit tables \citep{dr4,sahlmann}. We test for stronger alignment in the central interval flagged by K26 ($310\le P<410$~days) than in the two flanking 100-day intervals (Table~\ref{tab:sample}).
+We use public \gdr{} epoch astrometry for 1,592 comparison stars and 3,123 stars with published orbits. In each of nine $G$ magnitude bins, we test whether the median AL offset among comparison stars predicts the sign of $C_W$ in the orbital sample.
 
-We estimate AL offsets independently using comparison stars drawn from \texttt{gaia\_source}. We exclude the five examples discussed by K26 and any source with a period in the same 210--510 day range in either run's two-body or multiple-orbit tables. Undetected companions may remain.
+We select \oa{} solutions with $210\le P<510$~days from the main and supplementary two-body orbit tables \citep{dr4,sahlmann}. We test for stronger alignment in the central interval flagged by K26 ($310\le P<410$~days) than in the two flanking 100-day intervals (Table~\ref{tab:sample}).
 
-In each of the nine $G$ bins in Table~\ref{tab:sample}, we select up to 192 stars in increasing order of \texttt{random\_index}. We apply this limit separately to the comparison sample and to each combination of period interval and processing run. We impose no cuts on color, gate, orbital precision, or RV.
+We draw the comparison sample from \texttt{gaia\_source}, excluding the five K26 examples and stars with $210\le P<510$~days in either run's two-body or multiple-orbit tables. Undetected companions may remain.
 
-A visit combines at least five accepted astrometric-field CCDs in one transit. We require at least 20 visits, at least ten groups separated by gaps exceeding seven days, and a full-rank fit of five sky terms plus one AL constant. All 3,123 stars in the orbital sample pass these cuts, including 1,084 in the central interval. We retain 1,592 of 1,697 comparison stars without replacing the 105 with fewer than 20 visits. Appendix~\ref{app:sample} gives the weights and bounds the effects of these losses.
+We select up to 192 stars per $G$ bin in increasing \texttt{random\_index} order. This limit applies separately to the comparison sample and to each period interval in each run. We impose no cuts on color, gate, orbital precision, or RV.
+
+A visit combines at least five accepted astrometric-field CCDs in one transit. We require at least 20 visits, at least ten groups separated by gaps exceeding seven days, and a full-rank fit of five sky terms plus one AL constant. All 3,123 orbital targets pass these cuts, including 1,084 in the central interval. We retain 1,592 of 1,697 comparison stars without replacing the 105 with fewer than 20 visits. Appendix~\ref{app:sample} gives the weights and bounds the effects of these losses.
 
 \begin{table*}[t]
 \caption{Offsets of comparison stars and signed alignment of published orbits by magnitude and period\label{tab:sample}}
