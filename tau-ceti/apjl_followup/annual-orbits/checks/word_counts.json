@@ -1,5 +1,5 @@
 {
-  "source_sha256": "dfcad28489619fb06035040052d1f7d2607d73737f5f16025c45262797faaf12",
+  "source_sha256": "f6ff1ed4cef4105d0d488d132aa9d367edd665f55789eec3b81277b3b3a1b673",
   "appendix_sha256": "09c75ade50d679a1d45b4a60f9bef42ad9e9a81b95bd5f219771890cdf93cfd1",
   "appendix_text": 2365,
   "appendix_sections": 5,
@@ -7,9 +7,9 @@
   "guidelines": "https://journals.aas.org/the-astrophysical-journal-letters/",
   "abstract_plain_whitespace": 289,
   "abstract_texcount": 279,
-  "body_texcount_text": 2277,
-  "body_inclusive": 2973,
-  "body_inclusive_plus_title": 2987,
+  "body_texcount_text": 2567,
+  "body_inclusive": 3268,
+  "body_inclusive_plus_title": 3282,
   "subsections_included": [
     "The rotated parallactic ellipse",
     "Two different measures of overlap",
@@ -43,21 +43,21 @@
       "display_math": 0
     },
     "main": {
-      "text": 2277,
-      "headings": 86,
+      "text": 2567,
+      "headings": 82,
       "captions_and_footnotes": 341,
       "n_headings": 16,
       "n_floats": 5,
-      "inline_math": 141,
+      "inline_math": 146,
       "display_math": 5
     },
     "expanded": {
-      "text": 2335,
-      "headings": 86,
+      "text": 2629,
+      "headings": 82,
       "captions_and_footnotes": 348,
       "n_headings": 16,
       "n_floats": 5,
-      "inline_math": 141,
+      "inline_math": 146,
       "display_math": 5
     },
     "table_note": {

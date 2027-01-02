@@ -20,12 +20,18 @@ Astrometric detection of companions with orbital periods close to one year is pa
 
 \keywords{Astrometry --- Astrometric binary stars --- Exoplanet detection methods --- Radial velocity}
 
-\section{One-year orbits and annual parallax}\label{sec:intro}
-An astrometric fit can absorb a one-year orbit into parallax if the two motions follow the same ellipse in phase \citep{butkevich}. What if the orbital displacement is perpendicular to the parallactic displacement at every epoch? The parallax fit cannot rotate the ellipse, yet \textit{Gaia} measures nearly the same projection of this rotated motion along every scan.
+\section{Introduction}\label{sec:intro}
+Nearby bright stars are prime targets for exoplanet searches and direct imaging. For a given planetary system, both the angular separation of the planet from its star and the angular amplitude of the star's reflex motion scale inversely with distance. Bright hosts also lend themselves to precise radial velocity (RV) measurements. Together, astrometry and RVs can constrain a planet's mass and predict when it will lie outside a coronagraph's inner working angle.
 
-\citet[][p.~19]{holl} recovered an annual orbit after adding a constant along-scan (AL) offset in simulations. We test this mechanism in \gdr{}. A half turn on the sky reverses every displacement while preserving the period, shape, and sense of circulation. If bright stars share an AL offset, its sign in an independent sample should predict which orientation is favored.
+Recent discoveries illustrate the value of astrometry for imaging follow-up. The acceleration of HIP~99770 measured with \textit{Hipparcos} and \textit{Gaia} led to the direct imaging discovery of HIP~99770~b \citep{currie}. For $\epsilon$~Indi~A~b, the position measured with \textit{JWST} prompted a substantial revision of the orbit inferred from RVs and astrometry \citep{indfeng,matthews}.
 
-The orientation matters for direct imaging, as illustrated by the revised orbit of $\epsilon$~Indi~A~b \citep{indfeng,matthews}. For \tauCet{}, \citet[][hereafter K26]{k26} reported a $385.2\pm5.8$~day photocenter orbit of semimajor axis $0.59\pm0.24$~mas. They flagged five orbits, including this one, for possible saturation errors (their Section~5.1 and Table~A.8). We test the reported orbit against independent radial velocities (RVs). The RV planet candidates have different periods \citep{feng}.
+Some of the most promising imaging targets are also among the most difficult stars to measure with \textit{Gaia}. Even with shortened exposures, the cores of bright stellar images can saturate. Masking saturated samples makes the centroid more sensitive to errors in the modeled wings of the image, which can bias the along-scan (AL) position \citep{delgado,rowell}. In their study of stars within 10~pc using \gdr{} epoch astrometry, \citet[][hereafter K26]{k26} flagged near-annual orbits of \tauCet{}, $\delta$~Pav, $\beta$~Hyi, Tabit, and Rana as spurious. They attributed these signals to likely errors in the calibration of core saturation (their Section~5.1 and Table~A.8). All five stars are on NASA's 2023 precursor science target list for the Habitable Worlds Observatory \citep{hwo}.
+
+For \tauCet{} ($G=3.31$), \textit{Gaia} discarded saturated samples in all 522 CCD measurements retained here. K26 fitted a $385.2\pm5.8$~day photocenter orbit with a semimajor axis of $0.59\pm0.24$~mas. If a dark companion caused this motion, it would have a mass of about two Jupiter masses and an orbital radius of 0.97~au. At 3.65~pc, its maximum projected separation would be $0\farcs27$. The RV planet candidates have different periods \citep{feng}. Rejecting all near-annual solutions would avoid such ambiguous cases at the cost of losing sensitivity to planets near 1~au around solar-mass stars.
+
+How can a constant AL bias mimic an orbit even after parallax has been fitted? The familiar degeneracy arises when orbital motion follows the parallactic ellipse in phase \citep{butkevich}. A different effect emerged in simulations by \citet[][p.~19]{holl}, who recovered an annual orbit after adding a constant AL offset. We show that the scanning geometry of \textit{Gaia} makes such an offset nearly indistinguishable from the AL projection of the parallactic ellipse rotated by $90^\circ$.
+
+This geometry gives a testable prediction. A half turn on the sky reverses every orbital displacement while preserving the period and shape. We test whether the sign of the offset measured in comparison stars predicts which orientation is favored. We then use injected orbits to determine how well we can correct the bias without suppressing genuine planetary signals. Independent RVs provide a separate test of the proposed companion to \tauCet{}.
 
 \section{Sample selection and measurements}\label{sec:data}
 We use \oa{} solutions from both \gdr{} two-body orbit tables \citep{dr4,sahlmann}. The central interval is $310\le P<410$~days, as flagged by K26. We use the two adjacent 100-day intervals for comparison. We keep the main and supplementary runs separate because an exposure-gate error in the main run disproportionately affected bright stars (Appendix~\ref{app:sample}).
@@ -229,6 +235,10 @@ We used data from the ESA \textit{Gaia} mission processed by DPAC \citep{mission
 \begin{thebibliography}{99}
 \bibitem[Butkevich(2018)]{butkevich}
 Butkevich, A.~G. 2018, \href{https://doi.org/10.1093/mnras/sty686}{MNRAS, 476, 5658}
+\bibitem[Currie et al.(2023)]{currie}
+Currie, T., Brandt, G.~M., Brandt, T.~D., et al. 2023, \href{https://doi.org/10.1126/science.abo6192}{Science, 380, 198}
+\bibitem[Delgado et al.(2020)]{delgado}
+Delgado, A., Mora, A., Crowley, C., et al. 2020, in ASP Conf. Ser. 527, Astronomical Data Analysis Software and Systems XXIX, ed. R.~Pizzo et al. (San Francisco, CA, ASP), \href{https://www.aspbooks.org/publications/527/523.pdf}{523}
 \bibitem[ESA(1997)]{hip}
 ESA. 1997, \href{https://www.cosmos.esa.int/web/hipparcos/catalogues}{The Hipparcos and Tycho Catalogues}, ESA SP-1200 (Noordwijk, ESA)
 \bibitem[Feng et al.(2017)]{feng}
@@ -249,12 +259,14 @@ G\'orski, K.~M., Hivon, E., Banday, A.~J., et al. 2005, \href{https://doi.org/10
 Hern\'andez, J., Lindegren, L., Klioner, S., et al. 2026, \arx{2612.03167}
 \bibitem[Holl et al.(2023)]{holl}
 Holl, B., Fabricius, C., Portell, J., et al. 2023, \href{https://doi.org/10.1051/0004-6361/202245353}{A\&A, 674, A25}
+\bibitem[Mamajek \& Stapelfeldt(2023)]{hwo}
+Mamajek, E., \& Stapelfeldt, K. 2023, \href{https://exoplanetarchive.ipac.caltech.edu/docs/2645_NASA_ExEP_Target_List_HWO_Documentation_2023.pdf}{NASA ExEP Mission Star List for the Habitable Worlds Observatory} (Pasadena, CA, JPL), Table~A
 \bibitem[Matthews et al.(2024)]{matthews}
 Matthews, E.~C., Carter, A.~L., Pathak, P., et al. 2024, \href{https://doi.org/10.1038/s41586-024-07837-8}{Nature, 633, 789}
 \bibitem[Pepe et al.(2021)]{pepe}
 Pepe, F., Cristiani, S., Rebolo, R., et al. 2021, \href{https://doi.org/10.1051/0004-6361/202037745}{A\&A, 645, A96}
 \bibitem[Rowell et al.(2026)]{rowell}
-Rowell, N., Davidson, M., Hambly, N.~C., et al. 2026, \arx{2602.20906}
+Rowell, N., Davidson, M., Hambly, N.~C., et al. 2026, \href{https://doi.org/10.1051/0004-6361/202558618}{A\&A, 708, A174}
 \bibitem[Sahlmann et al.(2026)]{sahlmann}
 Sahlmann, J., Delisle, J.-B., Holl, B., et al. 2026, \arx{2612.02820}
 \bibitem[Sen(1968)]{sen}

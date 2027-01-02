@@ -460,13 +460,17 @@ def case_test():
     tau = cases["tau"]
     hd = cases["hd"]
     assert tau["coverage"]["source_id"] == TAU and hd["coverage"]["source_id"] == HD
-    assert tau["coverage"]["gate4"] == tau["coverage"]["ccd"] == 522
+    coverage = tau["coverage"]
+    assert coverage["gate4"] == coverage["ccd"] == coverage["saturated"] == 522
+    visits = list(read(OUT / "tau_visits.tsv"))
+    assert sum(int(v["ccd"]) for v in visits) == coverage["ccd"]
+    assert all(int(v["saturated"]) == int(v["ccd"]) for v in visits)
     near(tau["precision"]["C"], example["cosine"])
     near(tau["precision"]["power"], example["nested_fit_power_removed"])
     near(example["s_fixed_subtraction"], 0.585667754, 1e-8)
     # Reconstruct the standard error of the fixed-track coefficient using
     # the weighted rms and the per-visit uncertainties (separate solver).
-    sigmas = [float(v["sigma_uas"]) for v in read(OUT / "tau_visits.tsv")]
+    sigmas = [float(v["sigma_uas"]) for v in visits]
     scale = tau["intercept"]["G_noise"] / statistics.median(sigmas)
     sky_rms = tau["template_rms"]["precision"]["sky"]
     se = scale / (sky_rms * math.sqrt(sum(s ** -2 for s in sigmas)))
@@ -510,6 +514,7 @@ def case_test():
     for k in ("C", "scale", "free_scale", "offset"):
         near(hd["precision"][k], official[k], 1.0e-6)
     return {
+        "tau_ccds_with_saturated_samples_removed": coverage["saturated"],
         "tau_C_W": tau["precision"]["C"],
         "tau_power_removed": example["power_removed"],
         "tau_noise_only_fixed_track": {

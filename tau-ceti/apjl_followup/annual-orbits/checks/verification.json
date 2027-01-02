@@ -56,6 +56,7 @@
     "both": 24.695499183057855
   },
   "case_studies": {
+    "tau_ccds_with_saturated_samples_removed": 522,
     "tau_C_W": 0.7592893143909303,
     "tau_power_removed": 0.5765202629482488,
     "tau_noise_only_fixed_track": {
@@ -234,15 +235,15 @@
   },
   "manuscript": {
     "Letter.pdf": {
-      "pages": 11,
-      "sha256": "ec938554ae28fa12c2ae984371d13455c57126c4d9d8907a65d7d16dad75e0ff"
+      "pages": 12,
+      "sha256": "c2de8781ad729f33ea4c8d8f55ec4c3f42fa0ea41af1d799273441f6ba2f187f"
     },
     "Appendices.pdf": {
       "pages": 4,
-      "sha256": "4f03f4930cf62b6205f5a0735f238c74546ce9fcf8cbdf8479e52022b8c3379c",
-      "first_page": 8,
-      "last_page": 11,
-      "links": 60,
+      "sha256": "e27f931036a6268c24fbaa668dd47bb1348e6015e6484417aa7c2d6276ff32b7",
+      "first_page": 9,
+      "last_page": 12,
+      "links": 67,
       "identical_rendering_dpi": 110
     },
     "Supporting_data.zip": {
@@ -277,13 +278,13 @@
       "https://github.com/phillippro/Gaia-DR4/blob/main/tau-ceti/apjl_followup/annual-orbits/output/Supporting_data.zip",
       "https://github.com/phillippro/Gaia-DR4/tree/main/tau-ceti/apjl_followup/annual-orbits"
     ],
-    "TeX_sha256": "efb117517b0a7b05e32d312348f8ff0344201f8a8a38a92b4e7998c71f0ac244",
-    "cited_references": 17,
+    "TeX_sha256": "1d42f1cbc16cea6484d4f786678640fcc94f2ab8a17f7cdc1d295c26b59e6750",
+    "cited_references": 20,
     "black_panel_labels": 16,
     "abstract_words": 289,
     "abstract_within_250_words": false,
-    "body_text": 2277,
-    "inclusive": 2987
+    "body_text": 2567,
+    "inclusive": 3282
   },
   "versions": {
     "python": "3.9.0",

@@ -8,7 +8,7 @@ ApJL working draft · Revision 6 · 2 January 2027 · [中文摘要](#中文摘�
 
 Gaia observes a nearly constant along-scan displacement when the parallactic ellipse is rotated by 90° at each epoch. A systematic offset can therefore mimic a one-year orbit even after fitting parallax. At G < 4, offsets in comparison stars predict the displacement sign of 29 of 31 orbits with periods of 310–410 days. At 4 ≤ G < 5 the median offset reverses sign and the 18 orbits split evenly.
 
-**Revision 6** tests the rotated ellipse directly. Replacing the negative unit offset with the negative across-scan parallax factor for each visit preserves all 49 signs at G < 5 in the central period interval. The largest change in the weighted cosine is 0.00178. See [Section 4.1](output/pdf/Letter.pdf#page=2) and the entry named `rotated_parallax` in the [verification record](checks/verification.json).
+**Revision 6** tests the rotated ellipse directly. Replacing the negative unit offset with the negative across-scan parallax factor for each visit preserves all 49 signs at G < 5 in the central period interval. The largest change in the weighted cosine is 0.00178. See [Section 4.1](output/pdf/Letter.pdf#page=3) and the entry named `rotated_parallax` in the [verification record](checks/verification.json).
 
 The sample contains 1,592 comparison stars and 3,123 orbital solutions selected using nine common magnitude bins and the same coverage cuts. The [earlier magnitude study](../across_G/) and [97-host study](../../annual-candidates/) use different samples.
 
