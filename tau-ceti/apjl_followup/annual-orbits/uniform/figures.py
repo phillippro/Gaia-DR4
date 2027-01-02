@@ -182,23 +182,13 @@ def diagram(fig):
     return ax
 
 
-def time_plot(fig, t, x, q, examples):
+def time_plot(fig, t, x, q):
     ax = fig.add_axes([0.545, 0.613, 0.433, 0.331])
     ax.grid(axis="y")
     ax.axhline(0, color=LIGHT, lw=0.67)
     ax.axhline(-1 / np.sqrt(2), ls=(0, (3, 2)), color=RUST, lw=0.88, alpha=0.8)
     ax.scatter(t, x, s=16.5, c=BLUE, marker="o", lw=0.3, ec="white", zorder=3)
     ax.scatter(t, q, s=13.0, c=RUST, marker="s", lw=0.34, ec="white", zorder=4)
-    ax.scatter(
-        np.tile(t[examples], 2),
-        np.r_[x[examples], q[examples]],
-        s=62,
-        marker="o",
-        facecolors="none",
-        edgecolors=GREY,
-        lw=0.82,
-        zorder=8,
-    )
     ax.set_xlim(2014.87, 2020.13)
     ax.set_ylim(-1.01, 0.98)
     ax.set_yticks([-0.7, 0, 0.7])
@@ -211,7 +201,7 @@ def time_plot(fig, t, x, q, examples):
         0.98,
         0.6,
         r"Parallax $p_{\rm AL}$",
-        color=INK,
+        color=BLUE,
         fontsize=8.2,
         ha="right",
         va="center",
@@ -222,7 +212,7 @@ def time_plot(fig, t, x, q, examples):
         0.98,
         0.057,
         r"Rotated $q_{\rm AL}$",
-        color=INK,
+        color=RUST,
         fontsize=8.2,
         ha="right",
         va="center",
@@ -337,15 +327,13 @@ def inclination(fig):
 def geometry(path):
     visits = list(read(OUT / "tau_visits.tsv"))
     t = 2017.5 + col(visits, "t_day") / 365.25
-    x, y = col(visits, "p_al"), col(visits, "p_ac")
-    examples = [1, 32]
+    p_al, q_al = col(visits, "p_al"), -col(visits, "p_ac")
     assert len(t) == 59
-    assert [visits[i]["transit_id"] for i in examples] == ["25874272532844968", "62681185688110902"]
-    np.testing.assert_allclose(x[examples], [0.517, -0.487], atol=5e-4)
-    np.testing.assert_allclose(y[examples], [0.7065, 0.7065], atol=5e-5)
+    np.testing.assert_allclose([p_al.min(), p_al.max()], [-0.721, 0.720], atol=5e-4)
+    np.testing.assert_allclose([q_al.min(), q_al.max()], [-0.729, -0.701], atol=5e-4)
     fig = plt.figure(figsize=(7.14, 4.96))
     diagram(fig)
-    time_plot(fig, t, x, -y, examples)
+    time_plot(fig, t, p_al, q_al)
     response_plot(fig, path)
     inclination(fig)
     for x, y, letter in [
