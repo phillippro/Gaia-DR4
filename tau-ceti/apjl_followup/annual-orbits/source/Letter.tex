@@ -29,18 +29,55 @@ Some of the most promising imaging targets are also among the most difficult sta
 
 For \tauCet{} ($G=3.31$), \textit{Gaia} discarded saturated samples in all 522 CCD measurements retained here. K26 fitted a $385.2\pm5.8$~day photocenter orbit with a semimajor axis of $0.59\pm0.24$~mas. If a dark companion caused this motion, it would have a mass of about two Jupiter masses and an orbital radius of 0.97~au. At 3.65~pc, its maximum projected separation would be $0\farcs27$. The RV planet candidates have different periods \citep{feng}. Rejecting all near-annual solutions would avoid such ambiguous cases at the cost of losing sensitivity to planets near 1~au around solar-mass stars.
 
-How can a constant AL bias mimic an orbit even after parallax has been fitted? The familiar degeneracy arises when orbital motion follows the parallactic ellipse in phase \citep{butkevich}. A different effect emerged in simulations by \citet[][p.~19]{holl}, who recovered an annual orbit after adding a constant AL offset. We show that the scanning geometry of \textit{Gaia} makes such an offset nearly indistinguishable from the AL projection of the parallactic ellipse rotated by $90^\circ$.
+The familiar degeneracy between parallax and orbital motion arises when the orbit follows the parallactic ellipse in phase \citep{butkevich}. In simulations of \textit{Gaia} astrometry, \citet[][p.~19]{holl} recovered an annual orbit after adding a constant AL offset. Because the scan direction changes between observations, a constant instrumental offset can project onto a time-dependent displacement on the sky.
 
-In this Letter, we investigate whether systematic AL offsets contribute to the near-annual orbits reported for bright stars in \gdr{}. Section~\ref{sec:data} describes our samples and astrometric measurements. In Sections~\ref{sec:geometry} and~\ref{sec:results}, we derive the expected sign of the orbital displacement and test this prediction as a function of stellar magnitude. We use injection--recovery experiments to evaluate alternative corrections (Section~\ref{sec:search}) and independent RVs to test the orbital solutions for \tauCet{} and HD~33564 (Section~\ref{sec:rv}). We discuss the implications for planet searches and direct imaging in Section~\ref{sec:discussion}.
+In this Letter, we show that a constant AL offset can mimic motion along the parallactic ellipse rotated by $90^\circ$. We derive the predicted sign of this displacement in Section~\ref{sec:geometry}, describe our \gdr{} samples in Section~\ref{sec:data}, and test the prediction as a function of stellar magnitude in Section~\ref{sec:results}. We use injection--recovery experiments to evaluate alternative corrections (Section~\ref{sec:search}) and independent RVs to test the orbital solutions for \tauCet{} and HD~33564 (Section~\ref{sec:rv}). We discuss the implications for planet searches and direct imaging in Section~\ref{sec:discussion}.
+
+\section{The geometry of an annual signal}\label{sec:geometry}
+\subsection{The rotated parallactic ellipse}
+Rotating the parallactic displacement by $90^\circ$ at the \emph{same epoch} exchanges its AL and across-scan (AC) components up to a sign (Figure~\ref{fig:geo}a).
+
+Let $\bb n$, $\bb z$, and $\bb s$ be unit vectors toward the star, along the spin axis, and toward the Sun. The solar aspect angle $\xi$ is the angle between $\bb z$ and $\bb s$. At field center $\bb z\cdot\bb n=0$ and the scan direction is $\bb l=\bb z\times\bb n$. For a circular orbit of the observer at 1~au, the displacement per unit parallax is $\bb p=\bb s-(\bb s\cdot\bb n)\bb n$. Its rotation $\bb q=\bb n\times\bb p$ projects onto the scan as
+\begin{equation}
+ \begin{split}
+ q_{\rm AL}=\bb l\cdot\bb q
+ &= (\bb z\times\bb n)\cdot(\bb n\times\bb s)\\
+ &=-\bb z\cdot\bb s=-\cos\xi .
+ \end{split}
+ \label{eq:rotate}
+\end{equation}
+\textit{Gaia} maintains $\xi$ near $45^\circ$ \citep{mission}, so the projection in Equation~\ref{eq:rotate} is nearly constant despite changes in scan direction. Thus a signed AL offset $b$ has the same projection as $-b\bb q/\cos\xi$. In particular, a \emph{negative} offset mimics a \emph{positive} displacement along the rotated ellipse $\bb q$. If solar longitude advances uniformly, this displacement traces a projected circular orbit of semimajor axis $|b|/\cos\xi$ in one year.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.955\textwidth]{figures/geometry.pdf}
+\caption{How an AL offset mimics an annual orbit. (a) At one visit to \tauCet{}, a $90^\circ$ rotation maps the positive AC component of parallax onto the negative AL axis. The sightline points out of the page. (b) AL projections at 59 visits. Rings mark the visit in (a). The dashed line gives $-\cos45^\circ$. (c) Offset power fitted by a circular orbit. The band spans the central 80\% of the scan patterns in Section~\ref{sec:data}. Shading marks 310--410 days. (d) Inclinations at $G<4$ for periods of 310--410 days (circles) and the two adjacent 100-day intervals (squares). The diagonal gives the annual prediction.}\label{fig:geo}
+\end{figure*}
+
+Both ellipses predict the same inclination, $\cos i=-\sin\beta$ at ecliptic latitude $\beta$ (Appendix~\ref{app:geometry}). Reversing the offset reverses each displacement but preserves the sense of circulation. Inclination alone cannot identify the offset.
+
+\subsection{Overlap between orbital motion and an AL offset}\label{sec:metric}
+The extent to which an orbit can mimic an AL offset depends on the scan directions and observing times. Let $X$ be the design matrix for position, proper motion, and parallax projected along the scans, and $W=\Sigma^{-1}$ the inverse measurement covariance. After fitting $X$, we define $f_W(P)$ as the fraction of the remaining power of a constant AL offset that a circular orbit of period $P$ can reproduce. All four projected sine and cosine coefficients are free.
+
+For a published orbit, the orientation and phase are fixed. To measure how much of its signal an AL offset can absorb, we project the orbit onto each scan to obtain $\bb o$. Fitting $X$ separately to $\bb o$ and a negative unit offset gives residuals $\bb r$ and $\bb d$, respectively. Their weighted cosine is
+\begin{equation}
+ C_W=\frac{\bb r^{\mathsf T}W\bb d}
+ {\sqrt{(\bb r^{\mathsf T}W\bb r)(\bb d^{\mathsf T}W\bb d)}} .
+ \label{eq:cosine}
+\end{equation}
+A free offset absorbs a fraction $C_W^2$ of the residual orbital power (Appendix~\ref{app:geometry}). By construction, $C_W>0$ indicates alignment with a negative AL offset.
+
+If AL offsets contribute to the fitted orbits, we expect an excess of $C_W>0$ where the offsets are predominantly negative and of $C_W<0$ where they are positive. We measure the offsets and the orbital displacements in separate samples to test this prediction.
 
 \section{Sample selection and measurements}\label{sec:data}
-We use \oa{} solutions from both \gdr{} two-body orbit tables \citep{dr4,sahlmann}. The central interval is $310\le P<410$~days, as flagged by K26. We use the two adjacent 100-day intervals for comparison. We keep the main and supplementary runs separate because an exposure-gate error in the main run disproportionately affected bright stars (Appendix~\ref{app:sample}).
+\subsection{Orbital and comparison samples}
+Both samples require public \gdr{} epoch astrometry. We select \oa{} solutions with $210\le P<510$~days from the main and supplementary two-body orbit tables \citep{dr4,sahlmann}. To test whether the predicted alignment is strongest near one year, we compare the central interval flagged by K26 ($310\le P<410$~days) with the two adjacent 100-day intervals (Table~\ref{tab:sample}).
 
-We draw comparison stars from \texttt{gaia\_source}, excluding the five K26 examples and sources with a published period of 210--510 days in either run's two-body or multiple-orbit tables. Undetected companions may remain.
+We estimate AL offsets independently using comparison stars drawn from \texttt{gaia\_source}. We exclude the five examples discussed by K26 and any source with a period in the same 210--510 day range in either run's two-body or multiple-orbit tables. Undetected companions may remain.
 
-Both samples require public epoch astrometry. The nine magnitude bins in Table~\ref{tab:sample} reflect an earlier exploration. In each bin we take up to 192 stars in increasing archive \texttt{random\_index} order, separately for comparison stars and each orbital interval and run. We impose no color, gate, orbital precision or RV cut.
+In each of the nine $G$ bins in Table~\ref{tab:sample}, we select up to 192 stars in increasing order of \texttt{random\_index}. We apply this limit separately to the comparison sample and to each combination of period interval and processing run. We impose no cuts on color, gate, orbital precision, or RV.
 
-A visit combines at least five accepted astrometric-field CCDs in one transit. We require at least 20 visits, at least ten groups separated by gaps exceeding seven days, and a full-rank fit of five sky terms plus one AL constant. All 3,123 orbit stars pass, including 1,084 in the central interval. Of 1,697 comparison stars, 1,592 pass. We did not replace the 105 with fewer than 20 visits. Appendix~\ref{app:sample} gives the weights and bounds the effects of these losses.
+A visit combines at least five accepted astrometric-field CCDs in one transit. We require at least 20 visits, at least ten groups separated by gaps exceeding seven days, and a full-rank fit of five sky terms plus one AL constant. All 3,123 stars in the orbital sample pass these cuts, including 1,084 in the central interval. We retain 1,592 of 1,697 comparison stars without replacing the 105 with fewer than 20 visits. Appendix~\ref{app:sample} gives the weights and bounds the effects of these losses.
 
 \begin{table*}[t]
 \caption{Offsets of comparison stars and signed alignment of published orbits by magnitude and period\label{tab:sample}}
@@ -77,54 +114,15 @@ $\geq18$ & 147 & $-31.8$ & Main & 192 & $+0.01$ & 85/192 & $-0.07$ & 192 & $-0.0
 \end{minipage}
 \end{table*}
 
-\section{The geometry of an annual signal}\label{sec:geometry}
-\subsection{The rotated parallactic ellipse}
-Rotating the parallactic displacement by $90^\circ$ at the \emph{same epoch} exchanges its AL and across-scan (AC) components up to a sign (Figure~\ref{fig:geo}a).
+\subsection{Overlap at the observed scan times}
+The finite field of view, small variations in $\xi$, and departures of the spacecraft's barycentric orbit from a circle of radius 1~au cause $q_{\rm AL}$ to vary slightly. For example, over 59 visits to \tauCet{}, the AL parallax factor ranges from $-0.721$ to $+0.720$, whereas the rotated factor $q_{\rm AL}=-p_{\rm AC}$ varies only from $-0.729$ to $-0.701$ (Figure~\ref{fig:geo}b).
 
-Let $\bb n$, $\bb z$, and $\bb s$ be unit vectors toward the star, along the spin axis, and toward the Sun. At field center $\bb z\cdot\bb n=0$ and the scan direction is $\bb l=\bb z\times\bb n$. For a circular orbit of the observer at 1~au, the displacement per unit parallax is $\bb p=\bb s-(\bb s\cdot\bb n)\bb n$. Its rotation $\bb q=\bb n\times\bb p$ projects onto the scan as
-\begin{equation}
- \begin{split}
- \bb l\cdot\bb q
- &= (\bb z\times\bb n)\cdot(\bb n\times\bb s)\\
- &=-\bb z\cdot\bb s=-\cos\xi .
- \end{split}
- \label{eq:rotate}
-\end{equation}
-\textit{Gaia} holds the solar aspect angle $\xi$ near $45^\circ$ \citep{mission}. Equation~\ref{eq:rotate} holds at each visit, regardless of precession or gaps in the observations. Thus a signed AL offset $b$ has the same projection as $-b\bb q/\cos\xi$. In particular, a \emph{negative} offset mimics a \emph{positive} displacement along the rotated ellipse $\bb q$. If solar longitude advances uniformly, this displacement traces a projected circular orbit of semimajor axis $|b|/\cos\xi$ in one year.
+Across the 3,123 scan patterns in the orbital sample, the median $f_W(P)$ is 99.984\% at 365.25 days (Figure~\ref{fig:geo}c). For \tauCet{}, a circular orbit at the K26 period of 385.2 days can reproduce 93.3\% of the offset power when its orientation and phase are free.
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=.955\textwidth]{figures/geometry.pdf}
-\caption{How an AL offset mimics an annual orbit. (a) In one \tauCet{} visit the thick AC component rotates left along the scan. The sightline points out of the page. (b) AL projections at 59 visits. Rings mark (a). The dashed line gives $-\cos45^\circ$. (c) Offset power fitted by a circular orbit. The band spans the central 80\% of 3,123 scan patterns. Shading marks 310--410 days. (d) Inclinations at $G<4$ for central (circles) and adjacent (squares) periods. The diagonal gives the annual prediction.}\label{fig:geo}
-\end{figure*}
+For the specific orbit reported by K26, fitting position and proper motion leaves a weighted rms of 281~\uas{}. Fitting parallax reduces it to 210~\uas{}. A free AL constant removes 57.7\% of the remaining orbital power ($C_W=0.7593$), leaving 136~\uas{}.
 
-Real visits depart slightly from this limit because of the observer's orbit, the finite field and changes in $\xi$. For \tauCet{}, the published AL parallax factor ranges from $-0.721$ to $+0.720$. Rotating the two tabulated parallax factors gives $q_{\rm AL}=-p_{\rm AC}$ between $-0.729$ and $-0.701$ (Figure~\ref{fig:geo}b).
-
-Both ellipses predict the same inclination, $\cos i=-\sin\beta$ at ecliptic latitude $\beta$ (Appendix~\ref{app:geometry}). Reversing the offset reverses each displacement but preserves the sense of circulation. Inclination alone cannot identify the offset.
-
-\subsection{Two different measures of overlap}\label{sec:metric}
-\textit{How well can an orbit fit an offset?} First fit the two positions, two proper motions and parallax, all projected along the scans (design $X$). Let $f_W(P)$ be the fraction of the remaining power of a constant AL offset that a circular orbit of period $P$ can fit. We allow all four projected sine and cosine coefficients to vary. At 365.25 days the median is 99.984\% across 3,123 scan patterns. At 385.2 days it remains 93.3\% for \tauCet{} (Figure~\ref{fig:geo}c).
-
-\textit{How well can an offset fit a given orbit?} Project the published orbit onto each scan to obtain $\bb o$. Fit $X$ separately to $\bb o$ and a negative unit offset. Call their residuals $\bb r$ and $\bb d$. With the same inverse covariance $W=\Sigma^{-1}$ in both fits, the weighted cosine is
-\begin{equation}
- C_W=\frac{\bb r^{\mathsf T}W\bb d}
- {\sqrt{(\bb r^{\mathsf T}W\bb r)(\bb d^{\mathsf T}W\bb d)}} .
- \label{eq:cosine}
-\end{equation}
-A positive $C_W$ indicates alignment with a negative offset. Reversing the orbit reverses $C_W$. A free offset absorbs the fraction $C_W^2$ of the orbit's residual power (Appendix~\ref{app:geometry}). We retain the means of both residuals because $X$ contains no AL intercept.
-
-\begin{samepage}
-For the K26 \tauCet{} track, fitting position and proper motion leaves a weighted rms of 281~\uas{}. Fitting parallax reduces it to 210~\uas{}. A free AL constant removes 57.7\% of that remaining power ($C_W=0.7593$), leaving 136~\uas{}. The difference from 93.3\% arises because only the first experiment optimizes orbital orientation and phase.\par
-\end{samepage}
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=.97\textwidth]{figures/sample.pdf}
-\caption{Brightness and orbital precision. (a) Median AL offsets with 95\% intervals from 10,000 resamples of comparison stars. The scale is $\operatorname{asinh}[b/(8\,\uas)]$ with ticks in \uas. (b) Fraction of 310--410 day orbits with $C_W>0$ and exact 95\% binomial intervals assuming independent signs. (c) Median $100|\Delta s|$ and central 50\% for those orbits. Shading marks $G<4$. Bins widen at the dotted line. (d) Signed cosines at $G<4$. The dotted line marks $Q=5$.}\label{fig:range}
-\end{figure*}
-
-\subsection{Sensitivity of an orbit to subtraction}
-For each comparison star we fit $X$ and an AL constant $b$ to the measurements. Let $\tilde b$ be their median offset in a magnitude bin. For an orbit star we fit $\bb y=X\bb\gamma+s\bb o$ to measured positions. A multiplier $s=1$ gives the published amplitude. Subtracting $\tilde b\bb1$ and refitting changes $s$ by
+\subsection{Effect of subtracting the median offset}
+For each comparison star we fit the five astrometric parameters and a constant AL offset $b$. We denote the median offset in each magnitude bin by $\tilde b$. For each star in the orbital sample we fit $\bb y=X\bb\gamma+s\bb o$ to the AL measurements $\bb y$, where $\bb\gamma$ contains the five astrometric parameters. A multiplier $s=1$ gives the published amplitude. Subtracting $\tilde b\bb1$ and refitting changes $s$ by
 \begin{equation}
  \Delta s=s_{\rm corrected}-s_{\rm original}
  =\tilde b\,\frac{\bb r^{\mathsf T}W\bb d}{\bb r^{\mathsf T}W\bb r}.
@@ -136,13 +134,19 @@ Thus for $\tilde b<0$, subtraction reduces $s$ when $C_W>0$ and increases it whe
 \subsection{Displacement and circulation of the brightest stars}
 The 295 comparison stars at $G<4$ have median AL offsets of $-527$~\uas{} below $G=3$ and $-88$~\uas{} at $3\le G<4$ (Figure~\ref{fig:range}a). Both medians predict $C_W>0$. Of the 31 published orbits with $310\le P<410$~days, 29 have this sign (14 of 14 and 15 of 17, respectively). Excluding the three K26 examples in this sample leaves 26 of 28. The sign predominates in all 12 sky regions (Appendix~\ref{app:sample}).
 
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.97\textwidth]{figures/sample.pdf}
+\caption{Brightness and orbital precision. (a) Median AL offsets with 95\% intervals from 10,000 resamples of comparison stars. The scale is $\operatorname{asinh}[b/(8\,\uas)]$ with ticks in \uas. (b) Fraction of 310--410 day orbits with $C_W>0$ and exact 95\% binomial intervals assuming independent signs. (c) Median $100|\Delta s|$ and central 50\% for those orbits. Shading marks $G<4$. Bins widen at the dotted line. (d) Signed cosines at $G<4$. The dotted line marks $Q=5$.}\label{fig:range}
+\end{figure*}
+
 To test the rotated ellipse directly, we replaced the negative unit offset in Equation~\ref{eq:cosine} by the measured $-p_{\rm AC}$ at each visit and refitted the five sky parameters. For all 49 central orbits at $G<5$ the sign was unchanged and the absolute change in the cosine was below 0.002.
 
 Of the 31 bright central orbits, 27 have the predicted sense of circulation, compared with three of eight in the adjacent period intervals (Figure~\ref{fig:geo}d). Both predictions hold for 25 of 31 central orbits and two of eight neighbors. The two tests share the same orbital elements.
 
 Let $Q$ be the semimajor axis divided by its formal error. In an exploratory split, all 26 central orbits with $Q<5$ have $C_W>0$, compared with three of five at $Q\ge5$ (Figure~\ref{fig:range}d). All eight neighbors have $Q\ge5$, so they provide no comparison at low precision.
 
-Could selection itself favor one sign? We repeated a circular search with approximate catalog cuts on these 31 scan patterns (Appendix~\ref{app:selection}). With randomly oriented orbits added to resampled residuals, 50.0\% of selected central peaks had $C_W>0$. Adding the offset predicted from other sky regions raised this fraction to 94.7\%. Reversing the offset lowered it to 5.2\%. This test illustrates how an offset can select a direction. It cannot estimate catalog contamination.
+To test for a selection bias in $C_W$, we simulated a circular orbit search on these 31 scan patterns with approximate catalog cuts (Appendix~\ref{app:selection}). With randomly oriented orbits added to resampled residuals, 50.0\% of selected central peaks had $C_W>0$. Adding the offset predicted from other sky regions raised this fraction to 94.7\%. Reversing the offset lowered it to 5.2\%. These simulations cannot quantify catalog contamination.
 
 \begin{figure*}[t]
 \centering
