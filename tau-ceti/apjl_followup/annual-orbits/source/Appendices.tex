@@ -28,7 +28,13 @@ The determinant is $(u^2+v^2)\sin\beta$ and the squared semimajor axis is $u^2+v
 \end{equation}
 Here $a$ multiplies a \emph{negative} shift. A positive $C_W$ favors a negative physical AL offset. Subtracting a signed $\tilde b$ from the visits adds $\tilde b\bb d$ to the sky residuals, yielding Equation~\ref{eq:scale}. A zero residual norm makes the cosine undefined.
 
-For the reverse experiment let $H_P$ contain sine and cosine in both sky coordinates projected along the scans. With $\Pi_P$ the weighted projector onto the columns of $M_WH_P$, $f_W(P)=\|\Pi_P\bb d\|_W^2/\|\bb d\|_W^2$. This maximizes squared overlap over the four circular coefficients. A particular circular track can have much smaller overlap. For \tauCet{} the K26 track retains 42.3\% of its power after the offset fit, even though the best circular orbit fits 93.3\% of the offset power at that period.
+Exchanging $\bb r$ and $\bb d$ in Equation~\ref{eq:power} leaves the fractional reduction $C_W^2$ unchanged. For a circular orbit write $\bb o=H_P\bb a$, where $H_P$ contains sine and cosine terms in both sky coordinates projected along the scans. Let $\Pi_P$ be the weighted projector onto the columns of $M_WH_P$. Maximizing over the coefficient vector $\bb a$ gives
+\begin{equation}
+ f_W(P)=\max_{\bb a:\, M_WH_P\bb a\ne0} C_W^2(H_P\bb a)
+ =\frac{\|\Pi_P\bb d\|_W^2}{\|\bb d\|_W^2}.
+ \label{eq:maxoverlap}
+\end{equation}
+For \tauCet{}, the K26 orbit retains 42.3\% of its residual power after fitting an offset, even though a circular orbit at the same period can fit 93.3\% of the offset power.
 
 \textit{Dependence on orbital orientation and phase.} Whiten the measurements, project out position and proper motion, and orthonormalize the four circular columns. Project out parallax and a constant from this basis. Two singular values remain unity because the two extra terms can affect at most two independent directions. The other two give the smallest surviving rms fractions for orthogonal combinations of the orbital coefficients. Their medians over 3,123 stars are 0.72\% and 1.37\% at 365.25 days, rising to 26.17\% and 47.32\% at 385.2 days. Even at one year, the loss depends on orientation and phase.
 

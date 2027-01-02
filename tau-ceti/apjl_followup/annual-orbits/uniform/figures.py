@@ -7,7 +7,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyArrowPatch, Patch, Polygon, Circle
+from matplotlib.patches import FancyArrowPatch, Patch, Polygon
 from matplotlib.lines import Line2D
 import numpy as np
 
@@ -84,59 +84,100 @@ def arrow(ax, a, b, color, width=1.3, size=8.4, z=5):
 
 
 def label(ax, x, y, s, col=INK, sz=8, ha="center", va="center", **kwargs):
-    ax.text(x, y, s, ha=ha, va=va, fontsize=sz, color=INK, zorder=10, **kwargs)
+    ax.text(x, y, s, ha=ha, va=va, fontsize=sz, color=col, zorder=10, **kwargs)
 
 
-def origin(ax):
-    ax.add_patch(Circle((0, 0), 0.045, facecolor="white", edgecolor=INK, lw=0.8, zorder=11))
-    ax.add_patch(Circle((0, 0), 0.014, facecolor=INK, edgecolor="none", zorder=12))
-
-
-def diagram(fig, x, y):
-    """In the instantaneous right-handed frame l is right, h up, n out."""
-    ax = fig.add_axes([0.024, 0.516, 0.416, 0.446])
-    ax.set_xlim(-1.17, 1.16)
-    ax.set_ylim(-0.36, 1.15)
-    ax.set_aspect("equal")
+def diagram(fig):
+    """Orthographic view of the 3-D field-center construction in the geometry guide."""
+    ax = fig.add_axes([0.004, 0.512, 0.464, 0.477])
+    gold, slate = "#946200", "#445F75"
+    phi = np.pi / 4
     ax.axis("off")
-    arrow(ax, (-1.01, 0), (0.95, 0), GREY, 0.83, 7, 2)
-    arrow(ax, (0, 0), (0, 1.005), GREY, 0.83, 7, 2)
-    label(ax, 0.985, 0, "AL", INK, 8.5, "left", weight="bold")
-    label(ax, 0, 1.09, "AC", INK, 8.5, weight="bold")
-    p = np.array([x, y])
-    q = np.array([-y, x])
-    for v, leg, color, fc in [(p, [0, y], BLUE, "#EAF2FA"), (q, [-y, 0], RUST, "#FCF0EA")]:
-        ax.add_patch(
-            Polygon([(0, 0), leg, v], closed=True, facecolor=fc, edgecolor="none", zorder=1)
-        )
-        ax.plot([leg[0], v[0]], [leg[1], v[1]], lw=1, color=color, ls=(0, (2, 1.7)), zorder=3)
-        ax.plot([0, leg[0]], [0, leg[1]], lw=3.7, color=color, solid_capstyle="butt", zorder=4)
-        arrow(ax, (0, 0), v, color, 1.45, 9.5)
-        ax.plot(
-            *leg,
-            "s" if color == RUST else "o",
-            ms=4.6,
-            mfc=color,
-            mec="white",
-            mew=0.5,
-            zorder=7,
-        )
-    ax.plot([x, x], [0, y], color=BLUE, lw=0.8, ls=(0, (2, 1.7)), zorder=3)
-    ax.plot([0, x], [0, 0], color=BLUE, lw=1.05, zorder=4)
-    ax.plot(x, 0, "o", ms=4.8, mfc=BLUE, mec="white", mew=0.55, zorder=7)
-    mark = np.array([p, p + q, q]) * 0.153
-    ax.plot(*mark.T, color=INK, lw=0.76, zorder=8)
-    origin(ax)
-    label(ax, 0.646, 0.84, r"Parallax $\mathbf{p}$", BLUE, 8.15, weight="bold")
-    label(ax, -0.766, 0.624, r"Rotated $\mathbf{q}$", RUST, 8.15, weight="bold")
-    label(ax, -0.087, 0.851, rf"$p_{{\rm AC}}={y:+.2f}$", BLUE, 8.3, "right")
-    label(ax, -0.537, -0.153, rf"$q_{{\rm AL}}={-y:+.2f}$", RUST, 8.3)
-    label(ax, 0.54, -0.153, rf"$p_{{\rm AL}}={x:+.2f}$", BLUE, 8.3)
-    label(ax, 0, -0.155, r"$\mathbf{n}$", INK, 8.6, "center")
-    label(ax, -0.172, 0.363, r"$90^\circ$", INK, 7.7)
+    ax.set_xlim(-1.13, 1.48)
+    ax.set_ylim(-0.73, 1.22)
+    ax.set_aspect("equal")
+    al, h, n = np.eye(3)
+    spin = h.copy()
+    sun = np.array([0.5, np.cos(phi), 0.5])
+    p = sun - n * (sun @ n)
+    q = np.cross(n, p)
+    np.testing.assert_allclose(
+        [sun @ sun, spin @ sun, p @ q, q @ al], [1, np.cos(phi), 0, -np.cos(phi)], atol=1e-14
+    )
+    np.testing.assert_allclose(np.cross(spin, n), al, atol=1e-14)
+    np.testing.assert_allclose([n @ p, n @ q, q @ al], [0, 0, -(p @ h)], atol=1e-14)
+    # Rotate an orthonormal camera basis so the AL vector slopes 12 deg down.
+    a, b = np.deg2rad([49, 246])
+    camera = np.array(
+        [[np.cos(b), np.sin(b), 0], [-np.sin(b) * np.cos(a), np.cos(b) * np.cos(a), np.sin(a)]]
+    )
+    roll = np.deg2rad(-12) - np.arctan2(*((camera @ al)[::-1]))
+    c, s = np.cos(roll), np.sin(roll)
+    camera = np.array([[c, -s], [s, c]]) @ camera
+    np.testing.assert_allclose(camera @ camera.T, np.eye(2), atol=1e-14)
+
+    def project(w):
+        return np.asarray(w) @ camera.T
+
+    def seg(x, y, colour, width=0.85, style="-", z=2):
+        ax.plot(*project([x, y]).T, lw=width, ls=style, color=colour, zorder=z)
+
+    def vec(w, colour, width=1.55):
+        arrow(ax, (0, 0), project(w), colour, width, 9.4, 6)
+
+    box = [-1.16 * al - 0.34 * h, 1.13 * al - 0.34 * h, 1.13 * al + 0.98 * h, -1.16 * al + 0.98 * h]
+    ax.add_patch(Polygon(project(box), facecolor="#F0F6FA", lw=0.8, ec="#B9CEDC", zorder=0))
+    for x in [-0.76, -0.38, 0.38, 0.76]:
+        seg(x * al - 0.34 * h, x * al + 0.98 * h, GRID, 0.5)
+    for y in [0.33, 0.66]:
+        seg(-1.16 * al + y * h, 1.13 * al + y * h, GRID, 0.5)
+    # The Sun sits away from the plane. Its perpendicular foot gives p.
+    seg(-1.16 * al, 0 * al, slate, 0.85)
+    seg(-0.34 * h, 0 * h, LIGHT, 0.8)
+    seg(p, sun, gold, 1, (0, (2, 1.6)), 5)
+    # Project the rotated vector back onto the negative scan axis.
+    foot = (q @ al) * al
+    seg(q, foot, RUST, 0.95, (0, (2.2, 1.7)), 5)
+    seg(0 * al, foot, RUST, 2.3, z=5)
+    ax.plot(*project(foot), "s", ms=4.0, mfc=RUST, mec="white", mew=0.5, zorder=7)
+    # The right-angle mark lies in the sky plane, like the two vectors.
+    corner = 0.19 * np.array([p, p + q, q])
+    ax.plot(*project(corner).T, lw=0.8, color=slate, zorder=4)
+    vec(1.21 * al, slate, 1.0)
+    vec(1.12 * spin, TEAL, 1.28)
+    vec(n, INK, 1.25)
+    vec(sun, gold)
+    vec(p, BLUE)
+    vec(q, RUST)
+    # Exact 3D arc of the solar aspect angle.
+    t = np.linspace(0, phi, 50)[:, None]
+    perp = (sun - spin * (sun @ spin)) / np.sin(phi)
+    curved = 0.45 * (np.cos(t) * spin + np.sin(t) * perp)
+    # The projected parallax arrow is drawn in front of this curve.
+    ax.plot(*project(curved).T, color=gold, lw=0.85, zorder=4)
+    ax.plot(0, 0, "o", ms=5.6, mec="white", mew=0.6, mfc=INK, zorder=8)
+    label(ax, -0.150, -0.152, "Gaia", INK, 8.25, "right", weight="bold")
+    label(ax, 0.575, 1.052, r"Spin axis $\mathbf{z}$ (AC)", TEAL, 8.25, weight="bold")
+    label(ax, 0.91, -0.205, r"AL $\mathbf{l}$", slate, 8.2, "left", weight="bold")
+    label(ax, 0.592, -0.586, r"To star $\mathbf{n}$", INK, 8.5, "left", weight="bold")
+    label(ax, 1.01, 0.228, r"Sun $\mathbf{s}$", gold, 8.2, "left", weight="bold")
+    label(ax, 0.785, 0.58, r"$\mathbf{p}$", BLUE, 10.0, weight="bold")
+    label(ax, -0.322, 0.616, r"$\mathbf{q}$", RUST, 10.0, weight="bold")
+    label(ax, -0.607, -0.034, r"$q_{\rm AL}\simeq-0.71$", RUST, 7.8)
+    label(ax, 0.65, 0.292, r"$\xi$", gold, 9.6)
+    label(
+        ax,
+        -0.770,
+        0.391,
+        "Sky plane",
+        slate,
+        7.6,
+        rotation=np.rad2deg(np.arctan2(*project(h)[::-1])),
+    )
+    return ax
 
 
-def time_plot(fig, t, x, q):
+def time_plot(fig, t, x, q, examples):
     ax = fig.add_axes([0.545, 0.613, 0.433, 0.331])
     ax.grid(axis="y")
     ax.axhline(0, color=LIGHT, lw=0.67)
@@ -144,8 +185,8 @@ def time_plot(fig, t, x, q):
     ax.scatter(t, x, s=16.5, c=BLUE, marker="o", lw=0.3, ec="white", zorder=3)
     ax.scatter(t, q, s=13.0, c=RUST, marker="s", lw=0.34, ec="white", zorder=4)
     ax.scatter(
-        [t[1], t[1]],
-        [x[1], q[1]],
+        np.tile(t[examples], 2),
+        np.r_[x[examples], q[examples]],
         s=62,
         marker="o",
         facecolors="none",
@@ -197,13 +238,29 @@ def response_plot(fig, path):
     a.fill_between(periods, lo, hi, color=STEEL, lw=0, alpha=0.88, zorder=1)
     a.plot(periods, median, color=INK, lw=1.5, zorder=3)
     a.plot(periods, tau, color=RUST, lw=1.43, zorder=4, ls=(0, (4, 1.6)))
-    (value,) = tau[periods == 385.2]
+    case = json.loads((OUT / "cases.json").read_text())["tau"]
+    assert case["period"] == 385.2
+    (value,) = tau[periods == case["period"]]
+    fixed = case["precision"]["power"]
+    assert np.isclose(value, case["power385"]) and 0 <= fixed <= value <= 1
+    assert np.isclose(fixed, case["precision"]["C"] ** 2)
     a.scatter([385.2], [value], s=21, c=RUST, ec="white", lw=0.66, zorder=5)
     a.annotate(
-        "385.2 d\n" + f"{value:.1%}",
+        r"$f_W(P)$" + "\n" + f"{value:.1%}",
         xy=(385.2, value),
         xytext=(442, 0.883),
         arrowprops=dict(arrowstyle="-", shrinkA=4, shrinkB=3, color=RUST, lw=0.8),
+        fontsize=7.95,
+        color=INK,
+        ha="left",
+        va="center",
+    )
+    a.scatter([385.2], [fixed], marker="D", s=26, c=TEAL, ec="white", lw=0.65, zorder=6)
+    a.annotate(
+        r"K26 $C_W^2$" + "\n" + f"{fixed:.1%}",
+        xy=(385.2, fixed),
+        xytext=(442, 0.55),
+        arrowprops=dict(arrowstyle="-", shrinkA=4, shrinkB=3, color=TEAL, lw=0.8),
         fontsize=7.95,
         color=INK,
         ha="left",
@@ -214,7 +271,7 @@ def response_plot(fig, path):
     a.set_xticks([210, 310, 365.25, 410, 510])
     a.set_xticklabels(["210", "310", "365", "410", "510"])
     a.set_xlabel("Trial circular period (days)", labelpad=3.2)
-    a.set_ylabel(r"Offset power fitted  $f_W$")
+    a.set_ylabel(r"Squared overlap")
     a.set_yticks([0, 0.25, 0.5, 0.75, 1])
     a.set_yticklabels(["0", "0.25", "0.5", "0.75", "1"])
     a.grid(axis="y")
@@ -276,10 +333,14 @@ def geometry(path):
     visits = list(read(OUT / "tau_visits.tsv"))
     t = 2017.5 + col(visits, "t_day") / 365.25
     x, y = col(visits, "p_al"), col(visits, "p_ac")
-    assert len(t) == 59 and x[1] > 0.5
+    examples = [1, 32]
+    assert len(t) == 59
+    assert [visits[i]["transit_id"] for i in examples] == ["25874272532844968", "62681185688110902"]
+    np.testing.assert_allclose(x[examples], [0.517, -0.487], atol=5e-4)
+    np.testing.assert_allclose(y[examples], [0.7065, 0.7065], atol=5e-5)
     fig = plt.figure(figsize=(7.14, 4.96))
-    diagram(fig, x[1], y[1])
-    time_plot(fig, t, x, -y)
+    diagram(fig)
+    time_plot(fig, t, x, -y, examples)
     response_plot(fig, path)
     inclination(fig)
     for x, y, letter in [
