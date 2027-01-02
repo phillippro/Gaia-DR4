@@ -48,7 +48,12 @@ def main():
         default=2,
         help="Parallel workers for the injection run only.",
     )
+    parser.add_argument(
+        "--draft", action="store_true",
+        help="Warn about the abstract length while verifying a working draft.",
+    )
     opts = parser.parse_args()
+    paper_flags = ["--draft"] if opts.draft else []
     for key in (
         "OMP_NUM_THREADS",
         "OPENBLAS_NUM_THREADS",
@@ -86,11 +91,11 @@ def main():
     if opts.analysis_only:
         return
     if not opts.verify_only:
-        run("checks/count_words.py")
+        run("checks/count_words.py", *paper_flags)
         run("build.py")
     run("community/test_gaia_al.py")
     run("community/quickstart.py", "--self-test")
-    run("checks/verify.py")
+    run("checks/verify.py", *paper_flags)
 
 
 if __name__ == "__main__":

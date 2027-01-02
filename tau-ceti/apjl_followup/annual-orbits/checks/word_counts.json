@@ -1,20 +1,21 @@
 {
-  "source_sha256": "17a89f78ea9089cb2dc74bd89afd916df753b4e4349c8dc93add4634a57d2b8f",
+  "source_sha256": "dfcad28489619fb06035040052d1f7d2607d73737f5f16025c45262797faaf12",
   "appendix_sha256": "09c75ade50d679a1d45b4a60f9bef42ad9e9a81b95bd5f219771890cdf93cfd1",
   "appendix_text": 2365,
   "appendix_sections": 5,
   "engine": "TeXcount version 3.1, 2017 Sep 16.",
   "guidelines": "https://journals.aas.org/the-astrophysical-journal-letters/",
-  "abstract_plain_whitespace": 215,
-  "abstract_texcount": 205,
-  "body_texcount_text": 2173,
-  "body_inclusive": 2854,
-  "body_inclusive_plus_title": 2868,
+  "abstract_plain_whitespace": 289,
+  "abstract_texcount": 279,
+  "body_texcount_text": 2277,
+  "body_inclusive": 2973,
+  "body_inclusive_plus_title": 2987,
   "subsections_included": [
-    "A second annual ellipse",
+    "The rotated parallactic ellipse",
     "Two different measures of overlap",
     "Sensitivity of an orbit to subtraction",
-    "Two predictions for bright stars",
+    "Displacement and circulation of the brightest stars",
+    "The reversal of the median offset",
     "The limits of a common correction",
     "Clues to the origin of the offset",
     "Practical mitigation of along-scan offsets in epoch astrometry"
@@ -33,7 +34,7 @@
       "display_math": 0
     },
     "abstract": {
-      "text": 205,
+      "text": 279,
       "headings": 0,
       "captions_and_footnotes": 0,
       "n_headings": 0,
@@ -42,21 +43,21 @@
       "display_math": 0
     },
     "main": {
-      "text": 2173,
-      "headings": 80,
-      "captions_and_footnotes": 342,
-      "n_headings": 15,
+      "text": 2277,
+      "headings": 86,
+      "captions_and_footnotes": 341,
+      "n_headings": 16,
       "n_floats": 5,
-      "inline_math": 131,
+      "inline_math": 141,
       "display_math": 5
     },
     "expanded": {
-      "text": 2231,
-      "headings": 80,
-      "captions_and_footnotes": 349,
-      "n_headings": 15,
+      "text": 2335,
+      "headings": 86,
+      "captions_and_footnotes": 348,
+      "n_headings": 16,
       "n_floats": 5,
-      "inline_math": 131,
+      "inline_math": 141,
       "display_math": 5
     },
     "table_note": {

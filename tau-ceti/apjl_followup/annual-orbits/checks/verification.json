@@ -33,6 +33,20 @@
       "rho50_scale": 6.439293542825908e-15,
       "rho50_free_scale": 8.329170686494081e-13,
       "rho50_slope": 1.734723475976807e-18
+    },
+    "rotated_parallax": {
+      "n": {
+        "3-4": 17,
+        "4-5": 18,
+        "<3": 14
+      },
+      "positive": {
+        "3-4": 15,
+        "4-5": 9,
+        "<3": 14
+      },
+      "changed_signs": 0,
+      "max_absolute_change": 0.0017786213647308369
     }
   },
   "bright_absolute_change_percent": {
@@ -221,18 +235,18 @@
   "manuscript": {
     "Letter.pdf": {
       "pages": 11,
-      "sha256": "6473a1788145f8efceeb8cecd7fb313014ff9dd41725f20c11d94e48f6807c9c"
+      "sha256": "ec938554ae28fa12c2ae984371d13455c57126c4d9d8907a65d7d16dad75e0ff"
     },
     "Appendices.pdf": {
       "pages": 4,
-      "sha256": "1bd62b50598d1db4f7a724db19b254af3c8a17b87aaeffd4811464aff9e0471f",
+      "sha256": "4f03f4930cf62b6205f5a0735f238c74546ce9fcf8cbdf8479e52022b8c3379c",
       "first_page": 8,
       "last_page": 11,
       "links": 60,
       "identical_rendering_dpi": 110
     },
     "Supporting_data.zip": {
-      "sha256": "16e900a73152a4a0c1a9e6703bdc8bf1dbac27a8204ab41089909f6b5886cc61",
+      "sha256": "ce803d54249d5dcdb5fc23b7f49f7521a529c062e474e3b64798c1088945c791",
       "tables": {
         "A_geometry.tsv": 3123,
         "A_tau.tsv": 59,
@@ -263,12 +277,13 @@
       "https://github.com/phillippro/Gaia-DR4/blob/main/tau-ceti/apjl_followup/annual-orbits/output/Supporting_data.zip",
       "https://github.com/phillippro/Gaia-DR4/tree/main/tau-ceti/apjl_followup/annual-orbits"
     ],
-    "TeX_sha256": "e94924066b827442613b7589c5183faf780a6e338ae21e0c72baa75844110176",
+    "TeX_sha256": "efb117517b0a7b05e32d312348f8ff0344201f8a8a38a92b4e7998c71f0ac244",
     "cited_references": 17,
     "black_panel_labels": 16,
-    "abstract_words": 215,
-    "body_text": 2173,
-    "inclusive": 2868
+    "abstract_words": 289,
+    "abstract_within_250_words": false,
+    "body_text": 2277,
+    "inclusive": 2987
   },
   "versions": {
     "python": "3.9.0",

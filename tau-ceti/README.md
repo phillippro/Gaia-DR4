@@ -2,15 +2,15 @@
 
 **[Open the direct imaging feasibility calculator](https://phillippro.github.io/Gaia-DR4/tau-ceti/)** · [Roman 575 nm example](https://phillippro.github.io/Gaia-DR4/tau-ceti/?mode=wide575&hours=100&year=2027.5) · [Roman 825 nm example](https://phillippro.github.io/Gaia-DR4/tau-ceti/?mode=wide825&hours=100&year=2027.5)
 
-## Annual orbits in Gaia DR4 · 30 December 2026
+## Annual orbits in Gaia DR4 · 2 January 2027
 
-**[Revision 5 of the Letter](apjl_followup/annual-orbits/output/pdf/Letter.pdf)** · [Editable TeX](apjl_followup/annual-orbits/output/Letter_TeX.zip) · [Analysis and data](apjl_followup/annual-orbits/) · [Observer guide](apjl_followup/annual-orbits/community/) · [中文摘要](apjl_followup/annual-orbits/README.md#中文摘要)
+**[Revision 6 of the Letter](apjl_followup/annual-orbits/output/pdf/Letter.pdf)** · [Editable TeX](apjl_followup/annual-orbits/output/Letter_TeX.zip) · [Analysis and data](apjl_followup/annual-orbits/) · [Observer guide](apjl_followup/annual-orbits/community/) · [中文摘要](apjl_followup/annual-orbits/README.md#中文摘要)
 
 [Appendices A–E](apjl_followup/annual-orbits/output/pdf/Appendices.pdf) · [Download the 11 supporting tables](https://raw.githubusercontent.com/phillippro/Gaia-DR4/main/tau-ceti/apjl_followup/annual-orbits/output/Supporting_data.zip) · [Table guide and verification](apjl_followup/annual-orbits/support/README.md)
 
 The full Letter includes the geometry, sample coverage, selection simulations, injection tests and joint fits. To check the headline numbers offline, unzip the supporting tables and run `python3 check_data.py` in `Gaia_AL_support`.
 
-A half turn on the sky reverses the displacement of an orbit while preserving its period. For 29 of 31 bright stars with G < 4 and periods of 310–410 days, the observed displacement has the sign predicted by other stars’ along-scan offsets. The agreement is strongest for the least precise orbits. At 4 ≤ G < 5, the median offset reverses and the orbits split 9–9. [Figure 2](apjl_followup/annual-orbits/source/figures/sample.pdf) and the [selection test](apjl_followup/annual-orbits/extension/Selection.md) explain the limits of this result.
+A systematic along-scan offset can mimic a one-year orbit even after fitting parallax. Testing the rotated parallactic ellipse directly gives the same signs as the constant-offset test for all 49 near-annual systems at G < 5. For 29 of 31 bright stars with G < 4 and periods of 310–410 days, the observed displacement has the sign predicted by other stars’ along-scan offsets. The agreement is strongest for the least precise orbits. At 4 ≤ G < 5, the median offset reverses and the orbits split 9–9. [Figure 2](apjl_followup/annual-orbits/source/figures/sample.pdf) and the [selection test](apjl_followup/annual-orbits/extension/Selection.md) explain the limits of this result.
 
 **[Download the Python starter kit](https://raw.githubusercontent.com/phillippro/Gaia-DR4/main/tau-ceti/apjl_followup/annual-orbits/output/Gaia_AL_quickstart.zip)** · [Run the examples](apjl_followup/annual-orbits/community/Quickstart.md). Section 7.1 explains how to compare the same orbit with and without a free offset and propagate uncertainty in a validated calibration. The examples use 59 measured visits of τ Ceti and a separate simulated two-gate calibration.
 
@@ -56,9 +56,9 @@ The calculator runs entirely in the browser. For offline use, download [the stan
 
 Hipparcos、Gaia 和视向速度的联合搜索在约 16 年处出现一个弱峰。10,000 次无伴星模拟中有 2,871 次达到或超过这一水平。计算器假设这颗行星存在，分别给出进入视场和同时满足亮度要求的轨道比例。即使观测几何条件最有利，假设行星大小和反射光谱与海王星相同，Roman 在 100 小时内的最高模拟信噪比也只有 1.38。宽视场模式的实际表现仍待在轨验证。
 
-**2026 年 12 月 30 日 · [第五版论文与附录](apjl_followup/annual-orbits/output/pdf/Letter.pdf) · [中文摘要与复现步骤](apjl_followup/annual-orbits/README.md#中文摘要) · [逐星检验程序](apjl_followup/annual-orbits/community/)**
+**2027 年 1 月 2 日 · [第六版论文与附录](apjl_followup/annual-orbits/output/pdf/Letter.pdf) · [中文摘要与复现步骤](apjl_followup/annual-orbits/README.md#中文摘要) · [逐星检验程序](apjl_followup/annual-orbits/community/)**
 
-在 G < 4 的 31 个近周年轨道中，29 个轨道的位移符号符合参照星给出的预期。第五版收录[附录 A–E](apjl_followup/annual-orbits/output/pdf/Appendices.pdf)，并提供[11 张数据表及独立核验脚本](https://raw.githubusercontent.com/phillippro/Gaia-DR4/main/tau-ceti/apjl_followup/annual-orbits/output/Supporting_data.zip)。第 7.1 节给出逐历元拟合、信号损失评估和定标误差传播步骤。可[下载示例程序](https://raw.githubusercontent.com/phillippro/Gaia-DR4/main/tau-ceti/apjl_followup/annual-orbits/output/Gaia_AL_quickstart.zip)，用鲸鱼座 τ 星的 59 次实测观测复核结果，再用独立的双门控模拟数据练习导出校正值及完整协方差。
+在 G < 4 的 31 个近周年轨道中，29 个轨道的位移符号符合参照星给出的预期。第六版收录[附录 A–E](apjl_followup/annual-orbits/output/pdf/Appendices.pdf)，并提供[11 张数据表及独立核验脚本](https://raw.githubusercontent.com/phillippro/Gaia-DR4/main/tau-ceti/apjl_followup/annual-orbits/output/Supporting_data.zip)。第 7.1 节给出逐历元拟合、信号损失评估和定标误差传播步骤。可[下载示例程序](https://raw.githubusercontent.com/phillippro/Gaia-DR4/main/tau-ceti/apjl_followup/annual-orbits/output/Gaia_AL_quickstart.zip)，用鲸鱼座 τ 星的 59 次实测观测复核结果，再用独立的双门控模拟数据练习导出校正值及完整协方差。
 
 **2026 年 12 月 28 日 · [论文修订稿](apjl_followup/Letter.pdf) · [新增样本和证据](apjl_followup/across_G/output/pdf/Evidence.pdf) · [联合拟合与补充检验](apjl_followup/Evidence.pdf) · [沿扫描方向偏差的成因](apjl_followup/mechanism/paper/Origin.pdf) · [中文摘要](apjl_followup/README.md#中文摘要)**
 

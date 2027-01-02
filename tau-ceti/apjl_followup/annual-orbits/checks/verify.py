@@ -20,6 +20,7 @@ import sys
 import zipfile
 
 import fitz
+from count_words import check_abstract_length, draft_mode, readable
 
 if not __debug__:
     raise RuntimeError("Run without -O to enable all checks")
@@ -181,6 +182,38 @@ def dense_check(stars, samples, path):
     }
 
 
+def rotated_check(stars, samples, orbits):
+    """Compare the residual AL constant with the visit-specific rotated ellipse."""
+    import numpy as np
+    from projection import design, projection, residual
+
+    counts = Counter()
+    positive = Counter()
+    differences = []
+    for sid, rows in samples.items():
+        # Keep p_ac in the same epoch order as the orbit and the design columns.
+        rows = sorted(rows, key=lambda row: float(row["t_day"]))
+        visit = design(rows)
+        orbit = projection(visit, stars[sid])
+        rotated = -np.array([float(row["p_ac"]) for row in rows])
+        sigma = visit.sigma[:, None]
+        tracks = np.column_stack((orbit, -np.ones(len(rows)), rotated))
+        rem = residual(visit.X / sigma, tracks / sigma)
+        unit = rem / np.linalg.norm(rem, axis=0)
+        fixed, measured = unit[:, 0] @ unit[:, 1:]
+        near(fixed, orbits[sid]["C"], 1e-10)
+        assert fixed * measured > 0, sid
+        differences.append(float(abs(measured - fixed)))
+        band = orbits[sid]["band"]
+        counts[band] += 1
+        positive[band] += int(measured > 0)
+    assert counts == {"<3": 14, "3-4": 17, "4-5": 18}
+    assert positive == {"<3": 14, "3-4": 15, "4-5": 9}
+    assert max(differences) < 0.002
+    return dict(n=dict(counts), positive=dict(positive), changed_signs=0,
+                max_absolute_change=max(differences))
+
+
 def coverage_test(stars):
     counts = check_counts()
     raw = json_data(DATA / "raw_sha256.json")
@@ -232,7 +265,9 @@ def coverage_test(stars):
         ]:
             assert status[a] == int(v[b])
     print("All selected stars checked against the single-source counts.")
-    # Stream all visits, keeping just the cases for the dense covariance test.
+    # Retain only the bright central orbits for the two projection checks.
+    orbits = {v["source_id"]: v for v in read(OUT / "orbits.tsv")
+              if v["interval"] == "year" and float(v["G"]) < 5}
     targets = set(unique(OUT / "bright31.tsv")) | {HD}
     samples = {}
     seen = set()
@@ -241,7 +276,7 @@ def coverage_test(stars):
         assert sid not in seen and sid in used
         seen.add(sid)
         cov = actual[sid]
-        if sid in targets:
+        if sid in orbits:
             samples[sid] = group
         assert len({r["transit_id"] for r in group}) == len(group) == int(cov["visits"])
         assert len({r["group"] for r in group}) == int(cov["groups"])
@@ -251,7 +286,10 @@ def coverage_test(stars):
         if len(seen) % 1000 == 0:
             print("Visit records verified for", len(seen), "sources")
     assert seen == used
-    return used, ledger, len(raw), dense_check(stars, samples, OUT)
+    assert set(samples) == set(orbits) and targets <= set(samples)
+    dense = dense_check(stars, {sid: samples[sid] for sid in targets}, OUT)
+    dense["rotated_parallax"] = rotated_check(stars, samples, orbits)
+    return used, ledger, len(raw), dense
 
 
 def descriptive_test(used):
@@ -852,7 +890,7 @@ def check_extract(article, extract):
     return report
 
 
-def manuscript_test(proof, path, total, check):
+def manuscript_test(proof, path, total, check, draft=False):
     src = proof / "source"
     body = (src / "Letter.tex").read_text(encoding="utf8")
     app = (src / "Appendices.tex").read_text(encoding="utf8")
@@ -876,11 +914,11 @@ def manuscript_test(proof, path, total, check):
     assert counts["source_sha256"] == digest(src / "Letter.tex")
     assert counts["appendix_sha256"] == digest(src / "Appendices.tex")
     assert counts["appendix_sections"] == 5 and counts["appendix_text"] > 0
-    assert (
-        counts["abstract_plain_whitespace"]
-        == len((proof / "output/Abstract.txt").read_text().split())
-        <= 250
-    )
+    abstract = body.split(r"\begin{abstract}")[1].split(r"\end{abstract}")[0]
+    exported = (proof / "output/Abstract.txt").read_text(encoding="utf-8").strip()
+    assert readable(abstract) == exported
+    assert counts["abstract_plain_whitespace"] == len(exported.split())
+    check_abstract_length(counts, draft)
     assert counts["body_inclusive_plus_title"] <= 3500
     assert counts["figures"] == 4 and counts["tables"] == 1
     assert make_table(path) in tex
@@ -902,7 +940,7 @@ def manuscript_test(proof, path, total, check):
         assert k not in tex, k
     for k in (
         "weighted cosine",
-        "A Second Annual Ellipse in Gaia DR4",
+        "Along-scan Offsets and One-year Orbits in Gaia DR4",
         r"\label{sec:mitigate}",
         "Practical mitigation of along-scan offsets in epoch astrometry",
         "Fit the offset jointly.", "Propagate calibration uncertainty.",
@@ -924,7 +962,8 @@ def manuscript_test(proof, path, total, check):
         r"0.03\%",
         "0.724",
         r"93.3\%",
-        "29 of 31",
+        "29 of 31", "49 central orbits", "below 0.002", "nine of the 18",
+        "3.23 to 0.02 percentage points",
         "1,084",
         "105 with fewer",
         "385.2-day",
@@ -1018,6 +1057,8 @@ def manuscript_test(proof, path, total, check):
         "cited_references": len(refs),
         "black_panel_labels": 16,
         "abstract_words": counts["abstract_plain_whitespace"],
+        "abstract_within_250_words": max(counts["abstract_plain_whitespace"],
+                                          counts["abstract_texcount"]) <= 250,
         "body_text": counts["body_texcount_text"],
         "inclusive": counts["body_inclusive_plus_title"],
     }
@@ -1025,6 +1066,7 @@ def manuscript_test(proof, path, total, check):
 
 
 def main():
+    draft = draft_mode()
     stars = roster_test()
     used, ledger, packets, dense = coverage_test(stars)
     totals, checks = descriptive_test(used)
@@ -1071,7 +1113,7 @@ def main():
         "case_studies": case_test(),
         "extension": extension_checks(),
         "conditional_sign_control": sign_check(),
-        "manuscript": manuscript_test(ROOT, OUT, totals, checks),
+        "manuscript": manuscript_test(ROOT, OUT, totals, checks, draft),
         "versions": {
             "python": sys.version.split()[0],
             **{

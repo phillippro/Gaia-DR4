@@ -1,12 +1,14 @@
-# Along-scan Offsets Predict the Sign of Annual Orbital Displacements in Bright Gaia DR4 Stars
+# Systematic Along-scan Offsets Can Mimic One-year Orbits in Gaia DR4 Astrometry of Bright Stars
 
-ApJL working draft · Revision 5 · 30 December 2026 · [中文摘要](#中文摘要)
+ApJL working draft · Revision 6 · 2 January 2027 · [中文摘要](#中文摘要)
 
 **[Read the Letter and Appendices A–E](output/pdf/Letter.pdf)** · [Appendices only](output/pdf/Appendices.pdf) · [Download supporting data](https://raw.githubusercontent.com/phillippro/Gaia-DR4/main/tau-ceti/apjl_followup/annual-orbits/output/Supporting_data.zip)
 
 [Download the starter ZIP](https://raw.githubusercontent.com/phillippro/Gaia-DR4/main/tau-ceti/apjl_followup/annual-orbits/output/Gaia_AL_quickstart.zip) · [Use your own data](community/README.md#prepare-another-target) · [Inspect the selection test](extension/Selection.md)
 
-A constant along-scan offset can imitate an annual orbit even after parallax is fitted. A half turn leaves the period and shape unchanged but reverses every displacement. For 29 of 31 orbits with G < 4 and periods of 310–410 days, offsets measured in other stars predict the observed sign. How much to subtract from one star remains uncertain.
+Gaia observes a nearly constant along-scan displacement when the parallactic ellipse is rotated by 90° at each epoch. A systematic offset can therefore mimic a one-year orbit even after fitting parallax. At G < 4, offsets in comparison stars predict the displacement sign of 29 of 31 orbits with periods of 310–410 days. At 4 ≤ G < 5 the median offset reverses sign and the 18 orbits split evenly.
+
+**Revision 6** tests the rotated ellipse directly. Replacing the negative unit offset with the negative across-scan parallax factor for each visit preserves all 49 signs at G < 5 in the central period interval. The largest change in the weighted cosine is 0.00178. See [Section 4.1](output/pdf/Letter.pdf#page=2) and the entry named `rotated_parallax` in the [verification record](checks/verification.json).
 
 The sample contains 1,592 comparison stars and 3,123 orbital solutions selected using nine common magnitude bins and the same coverage cuts. The [earlier magnitude study](../across_G/) and [97-host study](../../annual-candidates/) use different samples.
 
@@ -52,7 +54,7 @@ The first command fits the 59 observed visits of τ Ceti. The second also writes
 | [Verification](checks/verification.json) | Source counts, numerical checks, PDF digests and tested software versions |
 | [Offline replay](checks/offline_replay.json) | Comparison with a separate reconstruction from the supplied inputs |
 
-This working draft has no byline. The author list and affiliations can be entered in [authors.tex](source/authors.tex). The manuscript includes acknowledgments and a disclosure of AI assistance.
+This working draft has no byline. The author list and affiliations can be entered in [authors.tex](source/authors.tex). The manuscript includes acknowledgments and a disclosure of AI assistance. The [working abstract](output/Abstract.txt) exceeds the [ApJL guideline of 250 words](https://journals.aas.org/the-astrophysical-journal-letters/). The [local count](checks/word_counts.json) is 279 words with TeXcount, or 289 when counting whitespace-separated items including mathematical symbols.
 
 ## Results to check
 
@@ -94,13 +96,13 @@ cd tau-ceti/apjl_followup/annual-orbits
 shasum -a 256 -c SHA256SUMS
 ```
 
-Use [the tested package versions](requirements.txt) with Python 3.9. Create a virtual environment and run the offline checks. The verification command does not require TeX.
+Use [the tested package versions](requirements.txt) with Python 3.9. Create a virtual environment and run the offline checks. The verification command does not require TeX. For this working copy, `--draft` reports the overlength abstract as a warning. Omit that flag for the strict 250-word check. All other checks apply in both modes.
 
 ```bash
 python3 -m venv .venv
 . .venv/bin/activate
 python3 -m pip install -r requirements.txt
-python3 -B reproduce.py --verify-only
+python3 -B reproduce.py --verify-only --draft
 ```
 
 For a specific rebuild, choose one of these commands.
@@ -108,9 +110,9 @@ For a specific rebuild, choose one of these commands.
 ```bash
 python3 -B support/package.py --check
 python3 -B build.py
-python3 -B reproduce.py --paper-only
+python3 -B reproduce.py --paper-only --draft
 python3 -B reproduce.py --analysis-only --jobs 3
-python3 -B reproduce.py --jobs 3
+python3 -B reproduce.py --jobs 3 --draft
 ```
 
 The final command runs the full analysis, typesetting and checks.
@@ -204,18 +206,20 @@ The two source tables give different input parallaxes for 2,388 of the 4,715 ret
 
 ## 中文摘要
 
-**第五版 · [论文与附录全文](output/pdf/Letter.pdf) · [附录 A–E 单独阅读版](output/pdf/Appendices.pdf) · [下载配套数据](https://raw.githubusercontent.com/phillippro/Gaia-DR4/main/tau-ceti/apjl_followup/annual-orbits/output/Supporting_data.zip) · [数据表说明](support/README.md)**
+**第六版 · [论文与附录全文](output/pdf/Letter.pdf) · [附录 A–E 单独阅读版](output/pdf/Appendices.pdf) · [下载配套数据](https://raw.githubusercontent.com/phillippro/Gaia-DR4/main/tau-ceti/apjl_followup/annual-orbits/output/Supporting_data.zip) · [数据表说明](support/README.md)**
+
+由于 Gaia 的太阳相角近乎恒定，将每个历元的视差位移在天球切平面内旋转 90° 后，所得位移在扫描方向上的投影几乎不变。因此，即使已经拟合视差，沿扫描方向的系统偏移仍能模拟周期为一年的轨道。第六版用各次观测的负跨扫描视差因子直接检验了这一预测。在 G < 5、周期为 310 至 410 天的 49 个系统中，位移符号与恒定偏移检验全部一致，加权余弦的变化均小于 0.002。
 
 附录 A 推导第二个周年椭圆和加权投影，B 说明样本选择及缺失观测的影响，C 检验选择效应，D 比较不同零点处理下的注入恢复率，E 给出鲸鱼座 τ 星和 HD 33564 的 Gaia、Hipparcos 与视向速度联合拟合。附录已编入论文。单独阅读版保留原文页码及参考文献。
 
 配套压缩包含 11 张数据表、字段说明和独立核验脚本。解压后进入 `Gaia_AL_support`，运行 `python3 check_data.py` 即可复核 29/31、模拟分母、注入恢复率和联合拟合结果。安装 NumPy 后加上 `--projection`，还可从 59 次观测重算加权余弦、考虑定标不确定度的轨道振幅和视向速度散布下限。
 
-这项研究用统一的九个星等分箱和观测覆盖条件，比较了 1,592 颗参照星与 3,123 个已公布的 Gaia DR4 轨道解。对于 G < 4 且周期在 310 至 410 天的 31 个轨道，29 个轨道的位移符号与参照星的负沿扫描偏移一致，27 个轨道的绕行方向符合几何预期，25 个同时满足这两个条件。
+这项研究用统一的九个星等分箱和观测覆盖条件，比较了 1,592 颗参照星与 3,123 个已公布的 Gaia DR4 轨道解。对于 G < 4 且周期在 310 至 410 天的 31 个轨道，29 个轨道的位移符号与参照星的负沿扫描偏移一致，27 个轨道的绕行方向符合几何预期，25 个同时满足这两个条件。对于 4 ≤ G < 5 的恒星，参照星的偏移中位数转为正值，但 18 个近周年轨道中正负符号各占一半。
 
 图 2d 按轨道半长轴与其形式误差之比 Q 比较位移符号。在 G < 4 的近周年轨道中，Q < 5 的 26 个全部符合预期，Q ≥ 5 的 5 个中有 3 个符合预期。相邻周期区间没有 Q < 5 的对照星。采用随机取向的注入轨道时，在模拟搜索筛选出的近周年峰中，无偏移、加入参照星预测偏移和反转偏移符号三种情形下，符合原预测方向的比例分别为 50.0%、94.7% 和 5.2%。[模拟](extension/Selection.md)检验了偏移机制，不能据此估计星表中的假阳性率。
 
 以鲸鱼座 τ 星为例，允许自由选择轨道姿态和相位时，385.2 天圆轨道可以拟合恒定沿扫描偏移剩余功率的 93.3%。反过来，增加一个自由零点只能吸收已公布轨道剩余功率的 57.7%。两者都先拟合五个天测参数，分母不同。独立视向速度观测也不支持已公布轨道所对应的暗伴星解释。
 
-建议同时报告加入沿扫描零点前后的结果。在独立恒星上验证校正及其不确定度，并用同样宽度的零均值先验作对照。不能把高重叠程度直接当作轨道虚假的概率。详见[论文](output/pdf/Letter.pdf)、[算法及示例](community/README.md)和[注入恢复检验](extension/README.md)。
+在 G < 4 的近周年轨道注入实验中，自由拟合偏移时的恢复率为 11.6%，采用以参照星偏移中位数为中心的高斯先验后升至 14.8%，同宽的零均值先验给出 14.6%。采用更严格的阈值后，中位数先验相对自由拟合的优势仅为 0.02 个百分点。建议同时报告加入沿扫描零点前后的结果。在独立恒星上验证校正及其不确定度，并用同样宽度的零均值先验作对照。不能把高重叠程度直接当作轨道虚假的概率。详见[论文](output/pdf/Letter.pdf)、[算法及示例](community/README.md)和[注入恢复检验](extension/README.md)。
 
 **复现第 7.1 节。** [下载离线示例](https://raw.githubusercontent.com/phillippro/Gaia-DR4/main/tau-ceti/apjl_followup/annual-orbits/output/Gaia_AL_quickstart.zip)，解压后进入 `Gaia_AL_quickstart`，运行 `python3 community/quickstart.py`。若要检查双门控模拟数据的校正值和完整协方差，可运行 `python3 community/quickstart.py --demo-dir example`。请勿将模拟先验套用到实测目标。

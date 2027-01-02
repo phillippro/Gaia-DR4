@@ -2,7 +2,7 @@
 
 [Full manuscript](https://github.com/phillippro/Gaia-DR4/blob/main/tau-ceti/apjl_followup/annual-orbits/output/pdf/Letter.pdf) · [Appendices A–E](https://github.com/phillippro/Gaia-DR4/blob/main/tau-ceti/apjl_followup/annual-orbits/output/pdf/Appendices.pdf) · [Download all 11 tables and checks](https://raw.githubusercontent.com/phillippro/Gaia-DR4/main/tau-ceti/apjl_followup/annual-orbits/output/Supporting_data.zip) · [Use your own observations](https://github.com/phillippro/Gaia-DR4/blob/main/tau-ceti/apjl_followup/annual-orbits/community/README.md)
 
-These files accompany *Along-scan Offsets Predict the Sign of Annual Orbital Displacements in Bright Gaia DR4 Stars*. They connect each appendix to the sample, fits or simulations behind it. The complete manuscript includes all five appendices. The shorter PDF reproduces the same pages and references.
+These files accompany *Systematic Along-scan Offsets Can Mimic One-year Orbits in Gaia DR4 Astrometry of Bright Stars*. They connect each appendix to the sample, fits or simulations behind it. The complete manuscript includes all five appendices. The shorter PDF reproduces the same pages and references.
 
 ## Verify the main results
 

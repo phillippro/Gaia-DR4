@@ -4,6 +4,7 @@ Run with Python 3.9+ and TeXcount. This is a documented local estimate, not
 a simulation of a journal submission system. Formula counts include one unit
 per inline or displayed block in the inclusive estimate.
 """
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -33,6 +34,7 @@ def readable(s):
     s = expand(s)
     for before, after in [
         (r"$90^\circ$", "90°"),
+        (r"$G=4$", "G = 4"),
         (r"$G<4$", "G < 4"),
         (r"$4\le G<5$", "4 ≤ G < 5"),
         (r"$G\ge6$", "G ≥ 6"),
@@ -69,7 +71,23 @@ def counts(pieces):
     return stats
 
 
-def count():
+def draft_mode():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--draft", action="store_true",
+                        help="Report an overlength working abstract without stopping the build.")
+    return parser.parse_args().draft
+
+
+def check_abstract_length(counts, draft):
+    words = max(counts["abstract_plain_whitespace"], counts["abstract_texcount"])
+    if words > 250:
+        warning = f"Abstract exceeds the ApJL guideline of 250 words ({words} by local count)."
+        if not draft:
+            raise SystemExit(warning + " Use --draft only for a working copy.")
+        print("Draft warning:", warning)
+
+
+def count(draft=False):
     src = ARTICLE.read_text(encoding="utf-8")
     appfile = ARTICLE.with_name("Appendices.tex")
     appendix = appfile.read_text(encoding="utf-8")
@@ -140,9 +158,10 @@ def count():
     print("Appendices", r["appendix_sections"], "sections", r["appendix_text"], "TeXcount")
     if r["appendix_sections"] != 5 or parts["appendices"]["n_floats"]:
         raise SystemExit("Review appendix structure.")
-    if max(len(plain.split()), r["abstract_texcount"]) > 250 or total > 3500 or nf + nt > 5:
+    check_abstract_length(r, draft)
+    if total > 3500 or nf + nt > 5:
         raise SystemExit("Review the ApJL length recommendations.")
 
 
 if __name__ == "__main__":
-    count()
+    count(draft_mode())
