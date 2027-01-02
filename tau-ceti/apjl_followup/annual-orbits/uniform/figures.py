@@ -11,7 +11,8 @@ from matplotlib.patches import FancyArrowPatch, Patch, Polygon
 from matplotlib.lines import Line2D
 import numpy as np
 
-from select_stars import HOME, OUT, LABELS, read
+from case_inputs import TAU
+from select_stars import DATA, HOME, OUT, LABELS, read
 from summarize import col, matching
 
 ROOT = HOME.parent
@@ -315,6 +316,26 @@ def inclination(fig):
             marker=marker,
             zorder=3 if yes else 4,
         )
+    # The K26 case is separate from the Gaia orbital sample. Use the
+    # catalog latitude and the same inclination as the 385.2-day RV test.
+    assert all(r["source_id"] != TAU for r in values)
+    (case,) = (r for r in read(DATA / "case_elements.tsv") if r["source_id"] == TAU)
+    (star,) = (r for r in read(DATA / "field_parent.tsv.gz") if r["source_id"] == TAU)
+    assert float(case["P"]) == 385.2 and float(star["G"]) < 4
+    x = -np.sin(np.deg2rad(float(star["ecl_lat"])))
+    y = np.cos(np.deg2rad(float(case["inc"])))
+    a.scatter([x], [y], marker="D", s=32, c=TEAL, ec="white", lw=0.65, zorder=5)
+    a.annotate(
+        "τ Ceti",
+        xy=(x, y),
+        xytext=(0.21, 0.94),
+        arrowprops=dict(arrowstyle="-", shrinkA=2, shrinkB=4, color=TEAL, lw=0.8),
+        fontsize=8.2,
+        color=TEAL,
+        ha="center",
+        va="center",
+        zorder=6,
+    )
     ticks = [-1.0, -0.5, 0, 0.5, 1.0]
     a.set(xlim=(-1.09, 1.09), ylim=(-1.09, 1.09), xticks=ticks, yticks=ticks)
     a.set_xticklabels(["−1", "−0.5", "0", "0.5", "1"])

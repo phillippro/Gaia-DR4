@@ -1,5 +1,5 @@
 {
-  "source_sha256": "e8d13dd814a1ad22f3e42a1c13abd46be36aa39f5d9b8aa8fc2c600bd52a122c",
+  "source_sha256": "91cb41a227f00802d706802b2a90986368e250251b6ed719248f36150a6e6b70",
   "appendix_sha256": "0684c250deaf54df75e905913b4cee40dc02b6544d15f4a771aa6f33acb6a6c2",
   "appendix_text": 2409,
   "appendix_sections": 5,
@@ -8,8 +8,8 @@
   "abstract_plain_whitespace": 289,
   "abstract_texcount": 279,
   "body_texcount_text": 2679,
-  "body_inclusive": 3482,
-  "body_inclusive_plus_title": 3496,
+  "body_inclusive": 3484,
+  "body_inclusive_plus_title": 3498,
   "subsections_included": [
     "The rotated parallactic ellipse",
     "Overlap between orbital motion and an AL offset",
@@ -56,7 +56,7 @@
     "expanded": {
       "text": 2741,
       "headings": 95,
-      "captions_and_footnotes": 389,
+      "captions_and_footnotes": 391,
       "n_headings": 18,
       "n_floats": 5,
       "inline_math": 194,
